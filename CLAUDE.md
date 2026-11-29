@@ -665,6 +665,11 @@ mesmo commit, sem esperar pedido:
 | completar quadrados | completing the square |
 | polinômio mônico | monic polynomial |
 | relações de Girard (Viète) | Vieta's formulas |
+| triângulo de Pascal | Pascal's triangle |
+| identidade de Pascal | Pascal's rule |
+| teorema binomial | binomial theorem |
+| número triangular | triangular number |
+| identidade do taco de hóquei | hockey-stick identity |
 
 ---
 

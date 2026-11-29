@@ -1308,6 +1308,44 @@ pt:
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
 
+  - termo: "Triângulo de Pascal"
+    slug: triangulo-de-pascal
+    ordem: "triangulo de pascal"
+    def: "Tabela triangular de números com 1 nas bordas em que cada entrada interna é a soma das duas imediatamente acima. A linha n contém os coeficientes binomiais C(n, k)."
+    veja:
+      - { t: "Triângulo de Pascal", u: "/triangulo-de-pascal/" }
+
+  - termo: "Identidade de Pascal"
+    slug: identidade-de-pascal
+    ordem: "identidade de pascal"
+    tambem: ["relação de Stifel", "regra de Pascal"]
+    def: "A igualdade C(n + 1, k + 1) = C(n, k) + C(n, k + 1), que gera cada linha do triângulo de Pascal a partir da linha anterior somando dois vizinhos."
+    veja:
+      - { t: "Triângulo de Pascal", u: "/triangulo-de-pascal/" }
+
+  - termo: "Teorema binomial"
+    slug: teorema-binomial
+    ordem: "teorema binomial"
+    tambem: ["Binômio de Newton"]
+    def: "Fórmula que expande (a + b)ⁿ para qualquer inteiro n ≥ 0 como soma de C(n, k) · a^(n−k) · b^k, de k = 0 até n. Os coeficientes vêm da linha n do triângulo de Pascal."
+    veja:
+      - { t: "Triângulo de Pascal", u: "/triangulo-de-pascal/" }
+
+  - termo: "Número triangular"
+    slug: numero-triangular
+    ordem: "numero triangular"
+    tambem: ["números triangulares"]
+    def: "Soma dos primeiros inteiros positivos, 1 + 2 + ⋯ + m = m(m + 1)/2, que forma um triângulo de pontos (1, 3, 6, 10, 15…). Aparece na terceira diagonal do triângulo de Pascal."
+    veja:
+      - { t: "Triângulo de Pascal", u: "/triangulo-de-pascal/" }
+
+  - termo: "Identidade do taco de hóquei"
+    slug: identidade-do-taco-de-hoquei
+    ordem: "identidade do taco de hoquei"
+    def: "Propriedade do triângulo de Pascal segundo a qual a soma de termos consecutivos ao longo de uma diagonal a partir da borda iguala o número logo abaixo na direção oposta."
+    veja:
+      - { t: "Triângulo de Pascal", u: "/triangulo-de-pascal/" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -1377,7 +1415,7 @@ en:
     def: "The number of ways to choose k elements out of n, regardless of order. It is also each entry of Pascal's triangle."
     veja:
       - { t: "Interactive formula", u: "/en/formulas/binomial-coefficient.html" }
-      - { t: "Pascal's triangle (in Portuguese)", u: "/triangulo-de-pascal/" }
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }
 
   - termo: "Coefficient of variation"
     slug: coefficient-of-variation
@@ -1699,7 +1737,7 @@ en:
     ordem: "permutation"
     def: "An arrangement of elements in which order matters. Changing the order produces a new permutation, unlike a combination."
     veja:
-      - { t: "Pascal's triangle (in Portuguese)", u: "/triangulo-de-pascal/" }
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }
 
   - termo: "Statistical power"
     slug: statistical-power
@@ -2600,3 +2638,40 @@ en:
     def: "Formulas linking a polynomial's coefficients to the sum and product of its roots: for x² + px + q = 0, the sum of the roots is −p and their product is q."
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
+
+  - termo: "Pascal's triangle"
+    slug: pascals-triangle
+    ordem: "pascals triangle"
+    def: "A triangular array of numbers with 1s along the edges where each interior entry is the sum of the two directly above it. Row n lists the binomial coefficients C(n, k)."
+    veja:
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }
+
+  - termo: "Pascal's rule"
+    slug: pascals-rule
+    ordem: "pascals rule"
+    tambem: ["Pascal's identity"]
+    def: "The identity C(n + 1, k + 1) = C(n, k) + C(n, k + 1), which builds each row of Pascal's triangle from the row above by adding adjacent entries."
+    veja:
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }
+
+  - termo: "Binomial theorem"
+    slug: binomial-theorem
+    ordem: "binomial theorem"
+    def: "The formula expanding (a + b)ⁿ for any integer n ≥ 0 as the sum of C(n, k) · a^(n−k) · b^k from k = 0 to n. The coefficients come from row n of Pascal's triangle."
+    veja:
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }
+
+  - termo: "Triangular number"
+    slug: triangular-number
+    ordem: "triangular number"
+    tambem: ["triangular numbers"]
+    def: "The sum of the first positive integers, 1 + 2 + ⋯ + m = m(m + 1)/2, forming a triangle of dots (1, 3, 6, 10, 15…). They appear along the third diagonal of Pascal's triangle."
+    veja:
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }
+
+  - termo: "Hockey-stick identity"
+    slug: hockey-stick-identity
+    ordem: "hockey-stick identity"
+    def: "A property of Pascal's triangle stating that the sum of consecutive entries along a diagonal starting at an edge equals the entry directly below it in the opposite direction."
+    veja:
+      - { t: "Pascal's triangle", u: "/pascals-triangle/" }

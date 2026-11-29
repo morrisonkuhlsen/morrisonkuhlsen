@@ -28,3 +28,4 @@ import Provas.Euler
 import Provas.Drake
 import Provas.CaraOuCoroa
 import Provas.Funcoes
+import Provas.TrianguloPascal
