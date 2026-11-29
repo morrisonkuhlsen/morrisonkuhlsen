@@ -27,3 +27,4 @@ import Provas.CicloVida
 import Provas.Euler
 import Provas.Drake
 import Provas.CaraOuCoroa
+import Provas.Funcoes

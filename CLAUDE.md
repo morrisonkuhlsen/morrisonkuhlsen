@@ -650,6 +650,15 @@ mesmo commit, sem esperar pedido:
 | estado estacionário | steady state |
 | passeio aleatório | random walk |
 | lei do arco-seno | arcsine law |
+| domínio (de uma função) | domain (of a function) |
+| contradomínio | codomain |
+| imagem (de uma função) | range (of a function) |
+| composição de funções | function composition |
+| função inversa | inverse function |
+| função bijetora | bijective function |
+| função par / função ímpar | even function / odd function |
+| função por partes | piecewise function |
+| quociente diferencial | difference quotient |
 
 ---
 

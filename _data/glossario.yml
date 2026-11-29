@@ -1186,6 +1186,81 @@ pt:
     veja:
       - { t: "Mistérios do cara ou coroa", u: "/cara-ou-coroa/" }
 
+  - termo: "Domínio (de uma função)"
+    slug: dominio-de-uma-funcao
+    ordem: "dominio de uma funcao"
+    auto: false
+    def: "Conjunto de todas as entradas x em que a função f está definida. Fora do domínio, a expressão f(x) não tem valor (como divisão por zero ou raiz quadrada real de número negativo)."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Contradomínio"
+    slug: contradominio
+    ordem: "contradominio"
+    def: "Conjunto de saídas possíveis declarado na definição de uma função f: A → B. Nem todo elemento do contradomínio precisa ser atingido por algum x do domínio."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Imagem (de uma função)"
+    slug: imagem-de-uma-funcao
+    ordem: "imagem de uma funcao"
+    auto: false
+    def: "Conjunto de todos os valores f(x) realmente produzidos quando x percorre o domínio. A imagem é sempre um subconjunto do contradomínio."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Composição de funções"
+    slug: composicao-de-funcoes
+    ordem: "composicao de funcoes"
+    def: "Operação que aplica uma função ao resultado de outra: (f ∘ g)(x) = f(g(x)). A ordem importa: em geral, f ∘ g ≠ g ∘ f."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Função inversa"
+    slug: funcao-inversa
+    ordem: "funcao inversa"
+    def: "Função f⁻¹ que desfaz a ação de f: f(f⁻¹(y)) = y e f⁻¹(f(x)) = x. Só existe quando f é bijetora, e seu gráfico é o reflexo de f na reta y = x."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Função bijetora"
+    slug: funcao-bijetora
+    ordem: "funcao bijetora"
+    tambem: ["bijetora", "injetora", "sobrejetora"]
+    def: "Função que é ao mesmo tempo injetora (entradas diferentes dão saídas diferentes) e sobrejetora (todo elemento do contradomínio é atingido). É exatamente o tipo de função que tem inversa."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Função par"
+    slug: funcao-par
+    ordem: "funcao par"
+    def: "Função de domínio simétrico em relação à origem que satisfaz f(−x) = f(x) para todo x do domínio. Seu gráfico é simétrico em relação ao eixo vertical y."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Função ímpar"
+    slug: funcao-impar
+    ordem: "funcao impar"
+    def: "Função de domínio simétrico em relação à origem que satisfaz f(−x) = −f(x) para todo x do domínio. Seu gráfico é simétrico em relação à origem (rotação de 180°)."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Função por partes"
+    slug: funcao-por-partes
+    ordem: "funcao por partes"
+    tambem: ["definida em ramos"]
+    def: "Função definida por fórmulas diferentes em subconjuntos distintos do domínio, como o módulo |x| ou a função degrau de Heaviside. Para avaliar, escolhe-se o ramo que contém x."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Quociente diferencial"
+    slug: quociente-diferencial
+    ordem: "quociente diferencial"
+    def: "Razão (f(x + h) − f(x))/h, para h ≠ 0, que mede a taxa média de variação de f entre x e x + h. Seu limite quando h → 0 define a derivada."
+    veja:
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+      - { t: "Derivadas no Cálculo", u: "/derivadas/" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2357,3 +2432,77 @@ en:
     def: "A result for symmetric random walks stating that the fraction of time spent on the positive side follows a U-shaped distribution. Staying ahead or behind almost the whole time is more common than staying near 50%."
     veja:
       - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }
+
+  - termo: "Domain (of a function)"
+    slug: domain-of-a-function
+    ordem: "domain of a function"
+    auto: false
+    def: "The set of all inputs x for which the function f is defined. Outside the domain, f(x) has no value (such as division by zero or a real square root of a negative number)."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Codomain"
+    slug: codomain
+    ordem: "codomain"
+    def: "The set of allowed outputs declared in the definition of a function f: A → B. Not every element of the codomain has to be reached by some x in the domain."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Range (of a function)"
+    slug: range-of-a-function
+    ordem: "range of a function"
+    auto: false
+    def: "The set of all values f(x) actually produced as x runs through the domain. The range (or image) is always a subset of the codomain."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Function composition"
+    slug: function-composition
+    ordem: "function composition"
+    def: "An operation that applies one function to the output of another: (f ∘ g)(x) = f(g(x)). Order matters: in general, f ∘ g ≠ g ∘ f."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Inverse function"
+    slug: inverse-function
+    ordem: "inverse function"
+    def: "A function f⁻¹ that undoes f: f(f⁻¹(y)) = y and f⁻¹(f(x)) = x. It exists only when f is bijective, and its graph is the reflection of f across y = x."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Bijective function"
+    slug: bijective-function
+    ordem: "bijective function"
+    tambem: ["bijective", "injective", "surjective", "one-to-one"]
+    def: "A function that is both injective (different inputs give different outputs) and surjective (every element of the codomain is hit). It is precisely the kind of function that has an inverse."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Even function"
+    slug: even-function
+    ordem: "even function"
+    def: "A function on a domain symmetric about the origin that satisfies f(−x) = f(x) for every x in its domain. Its graph is symmetric across the vertical y-axis."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Odd function"
+    slug: odd-function
+    ordem: "odd function"
+    def: "A function on a domain symmetric about the origin that satisfies f(−x) = −f(x) for every x in its domain. Its graph is symmetric about the origin (a 180° rotation)."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Piecewise function"
+    slug: piecewise-function
+    ordem: "piecewise function"
+    def: "A function defined by different formulas on distinct subsets of its domain, such as the absolute value |x| or the Heaviside step function. To evaluate it, pick the branch containing x."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Difference quotient"
+    slug: difference-quotient
+    ordem: "difference quotient"
+    def: "The ratio (f(x + h) − f(x))/h, for h ≠ 0, measuring the average rate of change of f between x and x + h. Its limit as h → 0 defines the derivative."
+    veja:
+      - { t: "Functions in Calculus", u: "/functions/" }
+      - { t: "Derivatives in Calculus (in Portuguese)", u: "/derivadas/" }
