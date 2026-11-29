@@ -1172,6 +1172,20 @@ pt:
     veja:
       - { t: "A equação de Drake", u: "/equacao-de-drake-quantas-civilizacoes/" }
 
+  - termo: "Passeio aleatório"
+    slug: passeio-aleatorio
+    ordem: "passeio aleatorio"
+    def: "Soma acumulada de passos aleatórios independentes, como somar +1 a cada cara e −1 a cada coroa. Mesmo quando o passo tem média zero, a trajetória costuma ficar longos períodos de um mesmo lado."
+    veja:
+      - { t: "Mistérios do cara ou coroa", u: "/cara-ou-coroa/" }
+
+  - termo: "Lei do arco-seno"
+    slug: lei-do-arco-seno
+    ordem: "lei do arco-seno"
+    def: "Resultado sobre passeios aleatórios simétricos segundo o qual a fração do tempo passada do lado positivo segue distribuição em forma de U. Ficar quase o tempo todo na frente ou atrás é mais comum do que ficar perto de 50%."
+    veja:
+      - { t: "Mistérios do cara ou coroa", u: "/cara-ou-coroa/" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -1311,7 +1325,7 @@ en:
     def: "Describes the number of successes in n independent trials with the same probability p. It is the sum of n Bernoulli trials."
     veja:
       - { t: "Interactive formula", u: "/en/formulas/binomial-distribution.html" }
-      - { t: "Heads or tails (in Portuguese)", u: "/cara-ou-coroa/" }
+      - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }
 
   - termo: "Bernoulli distribution"
     slug: bernoulli-distribution
@@ -1488,7 +1502,7 @@ en:
     ordem: "law of large numbers"
     def: "With many repetitions, the observed average approaches the expected value. It is what makes the long-run frequency converge, and it guarantees nothing about the next play."
     veja:
-      - { t: "Heads or tails (in Portuguese)", u: "/cara-ou-coroa/" }
+      - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }
 
   - termo: "Arithmetic mean"
     slug: arithmetic-mean
@@ -2329,3 +2343,17 @@ en:
     def: "A situation in which inflows and outflows balance and the total stops changing. If r items arise per year and each lasts L years, there are r · L at any one time."
     veja:
       - { t: "The Drake equation", u: "/drake-equation-how-many-civilizations/" }
+
+  - termo: "Random walk"
+    slug: random-walk
+    ordem: "random walk"
+    def: "Cumulative sum of independent random steps, such as adding +1 for each head and −1 for each tail. Even when each step has mean zero, the path tends to stay on one side for long stretches."
+    veja:
+      - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }
+
+  - termo: "Arcsine law"
+    slug: arcsine-law
+    ordem: "arcsine law"
+    def: "A result for symmetric random walks stating that the fraction of time spent on the positive side follows a U-shaped distribution. Staying ahead or behind almost the whole time is more common than staying near 50%."
+    veja:
+      - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }

@@ -648,6 +648,8 @@ mesmo commit, sem esperar pedido:
 | paradoxo de Fermi | Fermi paradox |
 | distribuição log-uniforme | log-uniform distribution |
 | estado estacionário | steady state |
+| passeio aleatório | random walk |
+| lei do arco-seno | arcsine law |
 
 ---
 

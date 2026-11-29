@@ -536,7 +536,7 @@ $$
 E[X] = 1 \cdot \tfrac{1}{6} + 2 \cdot \tfrac{1}{6} + \dots + 6 \cdot \tfrac{1}{6} = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3.5
 $$
 
-No roll gives 3.5. But the mean of many rolls approaches 3.5: this is the **law of large numbers**, the same as in the post [Heads or tails](/cara-ou-coroa/) (in Portuguese).
+No roll gives 3.5. But the mean of many rolls approaches 3.5: this is the **law of large numbers**, the same as in the post [Mysteries of the coin toss](/coin-toss-mysteries/).
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">
