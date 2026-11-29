@@ -163,7 +163,7 @@ Note that the mean (21.5) is well above the middle value (10): the high values p
 | $f_c$ | 0.214976 | 0.0512584 |
 | $L$ | $5.42868 \times 10^{8}$ | $2.78265 \times 10^{7}$ |
 
-The mean of $N$ is $2.7827 \times 10^7$: **about 28 million civilizations**. The paper reports 27 million; the small difference comes from its rounding the mean of $f_l$ to 0.5.
+The exact mean of $N$ is $2.78265 \times 10^7$ ($2.7827 \times 10^7$ to five significant digits): **about 28 million civilizations**. In Table 2 of the paper, the authors report $2.7 \times 10^7$ (27 million), obtained from their Monte Carlo simulation — in a distribution with such a heavy tail, the sample mean easily fluctuates in that range (as seen in the R output below, which gives $2.71 \times 10^7$).
 
 28 million, 2,000 or none? The simulation shows how all three fit in the same ranges.
 
@@ -175,7 +175,7 @@ In the Julia version of the code below:
 
 - the **median** of $N$ is 0.312: half of the simulated galaxies have fewer than 0.312 detectable civilizations;
 - in **52.17%** of them, $N < 1$, that is, there is nobody besides us (the paper gives 52%);
-- in **39.39%**, $N < 10^{-10}$, the cut-off the authors use for "alone in the observable universe" (the paper gives 38%);
+- in **39.39%**, $N < 10^{-10}$, the cut-off in Table 2 of the paper for "alone in the observable universe" (the paper reports 38%; the difference of just over one percentage point exceeds the noise of a million draws and may reflect implementation details in the authors' simulation);
 - the **mean** of $N$ over the draws is $2.83 \times 10^7$, close to the exact mean of $2.78 \times 10^7$;
 - only **3.40%** of the simulated galaxies have $N$ above the exact mean, and the 1% of galaxies with the most civilizations account for **89.85%** of the sum of all the $N$.
 
@@ -183,8 +183,8 @@ The R and Python versions draw different numbers with the same seed and give sli
 
 <figure style="text-align:center; margin: 2em auto; max-width: 900px;">
   <img src="/assets/images/drake_distribution.png" alt="Histogram of the base-10 logarithm of N over one million simulated galaxies, from −100 to 15. There is a peak between 0 and 8 and a long, low tail to the left, down to −100 and beyond. Vertical lines mark N = 1 (dashed, at 0), the median (N ≈ 0.3, just left of 0), the middle value of each factor (N ≈ 2,000, at 3.3) and the mean (N ≈ 2.8 × 10⁷, at 7.4). Text on the chart: N < 1 (alone in the galaxy): 52%." style="width:100%; border-radius:10px;" />
-  <figcaption style="margin-top:0.75em; font-size:0.88rem; color:#555;">
-    Figure 1. Distribution of $\log_{10} N$ over one million simulated galaxies (Python version of the code below). The grey band is the region $N < 1$. The mean (blue) lies to the right of almost the whole histogram; the median (red) lies just below $N = 1$. Draws with $\log_{10} N < -100$ fall outside the chart.
+  <figcaption class="img-caption-contrast">
+    <strong>Figure 1.</strong> Distribution of $\log_{10} N$ over one million simulated galaxies (Python version of the code below). The grey band is the region $N < 1$. The mean (blue) lies to the right of almost the whole histogram; the median (red) lies just below $N = 1$. Draws with $\log_{10} N < -100$ (1.94% of the total) fall outside the chart.
   </figcaption>
 </figure>
 
@@ -545,7 +545,7 @@ minus_sign(vs) = [replace(@sprintf("%.0f", v), "-" =&gt; "−") for v in vs]
 fig = Figure(size = (900, 500))
 ax = Axis(fig[1, 1]; xlabel = "log₁₀(N): order of magnitude of the number of civilizations", ylabel = "density",
           title = "The Drake equation with uncertainty: where N lands", xtickformat = minus_sign, ytickformat = decimal)
-vspan!(ax, -100, 0; color = (:gray, 0.08))
+vspan!(ax, -100, 0; color = (:gray, 0.14))
 hist!(ax, filter(x -&gt; x &gt;= -100, log10_N); bins = -100:1:15, normalization = :none,
       weights = fill(1 / n, count(&gt;=(-100), log10_N)), color = :lightsteelblue, strokecolor = :white,
       strokewidth = 0.5, label = "one million simulated galaxies")
@@ -590,7 +590,7 @@ h &lt;- hist(inside, breaks = seq(-100, 15, by = 1), plot = FALSE)
 plot(NA, xlim = c(-100, 15), ylim = c(0, max(h$counts / n) * 1.05), axes = FALSE,
      xlab = "log₁₀(N): order of magnitude of the number of civilizations", ylab = "density",
      main = "The Drake equation with uncertainty: where N lands")
-rect(-100, 0, 0, 1, col = adjustcolor("gray", 0.08), border = NA)
+rect(-100, 0, 0, 1, col = adjustcolor("gray", 0.14), border = NA)
 rect(h$breaks[-length(h$breaks)], 0, h$breaks[-1], h$counts / n, col = "lightsteelblue", border = "white")
 ticks_y &lt;- pretty(c(0, max(h$counts / n)))
 axis(1, at = seq(-100, 0, by = 20), labels = sub("-", "−", seq(-100, 0, by = 20)))
@@ -635,9 +635,9 @@ log10_fl = np.where(z &lt; -15, z, np.log10(-np.expm1(-10.0 ** np.maximum(z, -15
 log10_N = log10_factors.sum(axis=1) + log10_fl
 
 fig, ax = plt.subplots(figsize=(9, 5))
-ax.hist(log10_N, bins=np.arange(-100, 15.5, 1), density=True, color="lightsteelblue",
-        edgecolor="white", label="one million simulated galaxies")
-ax.axvspan(-100, 0, color="gray", alpha=0.08)
+ax.axvspan(-100, 0, color="gray", alpha=0.14)
+ax.hist(log10_N, bins=np.arange(-100, 15.5, 1), weights=np.full(n, 1 / n),
+        color="lightsteelblue", edgecolor="white", label="one million simulated galaxies")
 marks = [(0, "black", "--", "N = 1"),
           (np.median(log10_N), "firebrick", "-", "median: N ≈ 0.3"),
           (np.log10(1998.94), "darkorange", "-", "middle value of each factor: N ≈ 2,000"),
@@ -646,7 +646,7 @@ for x, colour, style, label_text in marks:
     ax.axvline(x, color=colour, linestyle=style, lw=2, label=label_text)
 ax.text(-97, ax.get_ylim()[1] * 0.92, f"N &lt; 1 (alone in the galaxy): {np.mean(log10_N &lt; 0):.0%}",
         fontsize=10)
-ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}"))
+ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}"))
 ax.set(xlim=(-100, 15), xlabel="log₁₀(N): order of magnitude of the number of civilizations",
        ylabel="density", title="The Drake equation with uncertainty: where N lands")

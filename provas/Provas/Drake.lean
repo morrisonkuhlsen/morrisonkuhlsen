@@ -27,11 +27,17 @@ theorem estado_estacionario (r : ℝ) (L : ℕ) :
 
 /-! ## Produto e logaritmo -/
 
-/-- O logaritmo de um produto de fatores positivos é a soma dos logaritmos
+/-- O logaritmo natural de um produto de fatores positivos é a soma dos logaritmos
 (seção "Por que a escala logarítmica"). -/
 theorem log_do_produto {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, 0 < x i) :
     Real.log (∏ i, x i) = ∑ i, Real.log (x i) :=
   Real.log_prod (fun i _ => (hx i).ne')
+
+/-- O logaritmo de base 10 de um produto de fatores positivos é a soma dos logaritmos
+de base 10 (seção "Por que a escala logarítmica"). -/
+theorem log10_do_produto {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, 0 < x i) :
+    Real.logb 10 (∏ i, x i) = ∑ i, Real.logb 10 (x i) := by
+  simp only [Real.logb, Real.log_prod (fun i _ => (hx i).ne'), Finset.sum_div]
 
 /-- Se cada fator está entre um mínimo e um máximo não negativos, o produto está entre o
 produto dos mínimos e o produto dos máximos (seção "Faixas, não números"). -/

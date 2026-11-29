@@ -164,7 +164,7 @@ Repare que a média (21,5) fica bem acima do valor do meio (10): os valores alto
 | $f_c$ | 0,214976 | 0,0512584 |
 | $L$ | $5{,}42868 \times 10^{8}$ | $2{,}78265 \times 10^{7}$ |
 
-A média de $N$ é $2{,}7827 \times 10^7$: **cerca de 28 milhões de civilizações**. O artigo relata 27 milhões; a pequena diferença vem de ele arredondar a média de $f_l$ para 0,5.
+A média exata de $N$ é $2{,}78265 \times 10^7$ ($2{,}7827 \times 10^7$ com cinco algarismos): **cerca de 28 milhões de civilizações**. Na tabela 2 do artigo, os autores relatam $2{,}7 \times 10^7$ (27 milhões), obtidos da simulação de Monte Carlo — numa distribuição de cauda tão pesada, a média amostral oscila facilmente nessa faixa (como se vê na saída em R abaixo, que dá $2{,}71 \times 10^7$).
 
 28 milhões, 2.000 ou nenhuma? A simulação mostra como as três coisas cabem nas mesmas faixas.
 
@@ -176,7 +176,7 @@ Na versão em Julia do código abaixo:
 
 - a **mediana** de $N$ é 0,312: metade das galáxias simuladas tem menos de 0,312 civilização detectável;
 - em **52,17%** delas, $N < 1$, isto é, não há ninguém além de nós (o artigo dá 52%);
-- em **39,39%**, $N < 10^{-10}$, o corte que os autores usam para "sozinhos no universo observável" (o artigo dá 38%);
+- em **39,39%**, $N < 10^{-10}$, o corte da tabela 2 do artigo para "sozinhos no universo observável" (o artigo relata 38%; a diferença de pouco mais de um ponto percentual está acima do ruído de um milhão de sorteios e pode refletir detalhes da simulação dos autores);
 - a **média** de $N$ nos sorteios é $2{,}83 \times 10^7$, perto da média exata de $2{,}78 \times 10^7$;
 - só **3,40%** das galáxias simuladas têm $N$ acima da média exata, e o 1% de galáxias com mais civilizações responde por **89,85%** da soma de todos os $N$.
 
@@ -184,8 +184,8 @@ As versões em R e Python sorteiam números diferentes com a mesma semente e dã
 
 <figure style="text-align:center; margin: 2em auto; max-width: 900px;">
   <img src="/assets/images/drake_distribuicao.png" alt="Histograma do logaritmo de base 10 de N em um milhão de galáxias simuladas, de −100 a 15. Há um pico entre 0 e 8 e uma cauda longa e baixa à esquerda, até −100 e além. Linhas verticais marcam N = 1 (tracejada, em 0), a mediana (N ≈ 0,3, logo à esquerda de 0), o valor do meio de cada fator (N ≈ 2.000, em 3,3) e a média (N ≈ 2,8 × 10⁷, em 7,4). Texto no gráfico: N < 1 (sozinhos na galáxia): 52%." style="width:100%; border-radius:10px;" />
-  <figcaption style="margin-top:0.75em; font-size:0.88rem; color:#555;">
-    Figura 1. Distribuição de $\log_{10} N$ em um milhão de galáxias simuladas (versão em Python do código abaixo). A faixa cinza é a região $N < 1$. A média (azul) fica à direita de quase todo o histograma; a mediana (vermelha) fica logo abaixo de $N = 1$. Os sorteios com $\log_{10} N < -100$ ficam fora do gráfico.
+  <figcaption class="img-caption-contrast">
+    <strong>Figura 1.</strong> Distribuição de $\log_{10} N$ em um milhão de galáxias simuladas (versão em Python do código abaixo). A faixa cinza é a região $N < 1$. A média (azul) fica à direita de quase todo o histograma; a mediana (vermelha) fica logo abaixo de $N = 1$. Os sorteios com $\log_{10} N < -100$ (1,94% do total) ficam fora do gráfico.
   </figcaption>
 </figure>
 
@@ -546,7 +546,7 @@ menos(vs) = [replace(@sprintf("%.0f", v), "-" =&gt; "−") for v in vs]
 fig = Figure(size = (900, 500))
 ax = Axis(fig[1, 1]; xlabel = "log₁₀(N): ordem de grandeza do número de civilizações", ylabel = "densidade",
           title = "Equação de Drake com incerteza: onde cai N", xtickformat = menos, ytickformat = virgula)
-vspan!(ax, -100, 0; color = (:gray, 0.08))
+vspan!(ax, -100, 0; color = (:gray, 0.14))
 hist!(ax, filter(x -&gt; x &gt;= -100, log10_N); bins = -100:1:15, normalization = :none,
       weights = fill(1 / n, count(&gt;=(-100), log10_N)), color = :lightsteelblue, strokecolor = :white,
       strokewidth = 0.5, label = "um milhão de galáxias simuladas")
@@ -591,7 +591,7 @@ h &lt;- hist(dentro, breaks = seq(-100, 15, by = 1), plot = FALSE)
 plot(NA, xlim = c(-100, 15), ylim = c(0, max(h$counts / n) * 1.05), axes = FALSE,
      xlab = "log₁₀(N): ordem de grandeza do número de civilizações", ylab = "densidade",
      main = "Equação de Drake com incerteza: onde cai N")
-rect(-100, 0, 0, 1, col = adjustcolor("gray", 0.08), border = NA)
+rect(-100, 0, 0, 1, col = adjustcolor("gray", 0.14), border = NA)
 rect(h$breaks[-length(h$breaks)], 0, h$breaks[-1], h$counts / n, col = "lightsteelblue", border = "white")
 marcas_y &lt;- pretty(c(0, max(h$counts / n)))
 axis(1, at = seq(-100, 0, by = 20), labels = sub("-", "−", seq(-100, 0, by = 20)))
@@ -636,9 +636,9 @@ log10_fl = np.where(z &lt; -15, z, np.log10(-np.expm1(-10.0 ** np.maximum(z, -15
 log10_N = log10_fatores.sum(axis=1) + log10_fl
 
 fig, ax = plt.subplots(figsize=(9, 5))
-ax.hist(log10_N, bins=np.arange(-100, 15.5, 1), density=True, color="lightsteelblue",
-        edgecolor="white", label="um milhão de galáxias simuladas")
-ax.axvspan(-100, 0, color="gray", alpha=0.08)
+ax.axvspan(-100, 0, color="gray", alpha=0.14)
+ax.hist(log10_N, bins=np.arange(-100, 15.5, 1), weights=np.full(n, 1 / n),
+        color="lightsteelblue", edgecolor="white", label="um milhão de galáxias simuladas")
 marcas = [(0, "black", "--", "N = 1"),
           (np.median(log10_N), "firebrick", "-", "mediana: N ≈ 0,3"),
           (np.log10(1998.94), "darkorange", "-", "valor do meio de cada fator: N ≈ 2.000"),
