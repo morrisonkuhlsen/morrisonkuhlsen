@@ -4,967 +4,805 @@ image: /assets/images/algebra1.avif
 title: "Binômio ao Quadrado: a prova geométrica de (a+b)² = a² + 2ab + b²"
 categories: [ALGEBRA, MATEMATICA]
 lang: pt
-tags: [Álgebra]
+tags: [Álgebra, Matemática, Julia, R, Python, Lean]
 ref: binomio-quadrado
 author: dante-bertuzzi
-description: "Entenda geometricamente por que (a+b)² = a² + 2ab + b² usando um gadget interativo com sliders — mova os valores e veja a identidade acontecer em tempo real."
+description: "Entenda por que (a + b)² = a² + 2ab + b² com prova geométrica interativa, prova algébrica, relações de Girard, fatoração e 12 exemplos resolvidos."
 mathjax: true
 ---
 
-<div style="border-left: 4px solid #f44336; padding: 1em; background-color: #ffebee; margin: 1em 0; border-radius: 4px;">
-  <h4 style="margin-top: 0;">Pergunta</h4>
-  <p>Por que $(a+b)^2 = a^2 + 2ab + b^2$? Como visualizar essa identidade de forma geométrica e intuitiva?</p>
-</div>
+Muita gente decora $(a + b)^2 = a^2 + 2ab + b^2$ na escola — e, numa hora de pressa, escreve $(a + b)^2 = a^2 + b^2$, esquecendo o termo $2ab$. Quando você enxerga essa identidade como a área de um quadrado dividido em quatro peças, esse erro praticamente desaparece: fica impossível esquecer os dois retângulos que completam a figura.
+
+Neste post, mostramos a prova geométrica (que já aparece em Euclides, *Elementos*, Livro II, Proposição 4) com gadgets interativos, a prova algébrica que vale para quaisquer números reais, o exercício clássico de calcular $a^3 + b^3$ a partir de $a + b$ e $a^2 + b^2$, a ligação entre produtos notáveis, fatoração e relações de Girard (Viète), 12 exemplos resolvidos passo a passo, verificação em Julia, R e Python, e provas formais em Lean (`provas/Provas/ProdutosNotaveis.lean`).
 
 ---
 
-## A ideia geométrica
+## 1. A ideia geométrica (para $a > 0$ e $b > 0$)
 
-Imagine um quadrado de lado $(a + b)$. Sua área total é $(a+b)^2$.
+Imagine dois comprimentos positivos $a > 0$ e $b > 0$, colocados lado a lado para formar um segmento de comprimento $a + b$. Construindo um quadrado de lado $a + b$, sua área total é $(a + b)^2$.
 
-Agora divida esse quadrado em quatro partes usando uma linha horizontal e uma vertical:
+Divida esse quadrado em quatro regiões usando um corte vertical e um horizontal na fronteira entre $a$ e $b$:
 
-- Um quadrado de lado $a$ → área $a^2$
-- Um quadrado de lado $b$ → área $b^2$
-- **Dois** retângulos de lados $a$ e $b$ → cada um com área $ab$
+- um quadrado de lado $a$, com área $a^2$;
+- um quadrado de lado $b$, com área $b^2$;
+- **dois** retângulos de lados $a$ e $b$, cada um com área $ab$.
 
-Somando: $a^2 + ab + ab + b^2 = a^2 + 2ab + b^2$.
+Como as quatro peças cobrem o quadrado inteiro sem sobreposição, a área total é a soma das quatro áreas:
 
-Isso é exatamente $(a+b)^2$. &nbsp; $\checkmark$
+$$
+(a + b)^2 = a^2 + ab + ab + b^2 = a^2 + 2ab + b^2.
+$$
 
----
+### Gadget interativo
 
-## Gadget interativo
+Mova os controles abaixo para alterar $a$ e $b$ e ver a área total e as quatro peças se atualizarem ao mesmo tempo:
 
-Ajuste os sliders abaixo e veja a identidade acontecer em tempo real:
+<style>
+.bn-gadget {
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  max-width: 680px;
+  margin: 1.4rem auto;
+  color: var(--ink);
+}
+.bn-formula {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.bn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+.bn-controls {
+  flex: 1 1 230px;
+  min-width: 210px;
+}
+.bn-field {
+  margin-bottom: 0.9rem;
+}
+.bn-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.bn-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.bn-readout {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-top: 0.8rem;
+}
+.bn-readout .bn-main {
+  font-weight: 700;
+  color: var(--ink);
+}
+.bn-readout .bn-sub {
+  color: var(--ink-soft);
+}
+.bn-readout .bn-note {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+.bn-vis {
+  flex: 0 0 auto;
+  text-align: center;
+}
+.bn-vis canvas {
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+.bn-caption {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 0.35rem;
+}
+.bn-bar {
+  display: flex;
+  height: 42px;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.bn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.bn-sq-row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.bn-op {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.bn-res-big {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+</style>
 
-<div id="binom-gadget" style="
-  background: transparent;
-  border-radius: 12px;
-  padding: 28px 24px;
-  max-width: 700px;
-  margin: 1.5em auto;
-  font-family: 'Segoe UI', sans-serif;
-  color: #000000;
-">
-
-  <!-- Fórmula principal -->
-  <div style="text-align:center; font-size: 1.5rem; font-weight: 700; color: #000000; margin-bottom: 22px; letter-spacing: 0.01em;">
-    $(a + b)^2 = a^2 + 2ab + b^2$
-  </div>
-
-  <div style="display:flex; flex-wrap:wrap; gap: 24px; align-items:flex-start; justify-content:center;">
-
-    <!-- Coluna esquerda: sliders + cálculo -->
-    <div style="flex: 1 1 220px; min-width: 200px;">
-
-      <!-- Slider a -->
-      <div style="margin-bottom: 18px;">
-        <label style="display:flex; justify-content:space-between; color:#000000; font-size:1rem; font-weight:600; margin-bottom:6px;">
+<div id="binom-gadget" class="bn-gadget">
+  <div class="bn-formula">$(a + b)^2 = a^2 + 2ab + b^2$</div>
+  <div class="bn-row">
+    <div class="bn-controls">
+      <div class="bn-field">
+        <label class="bn-label" for="slider-a">
           <span><em>a</em></span>
-          <span id="val-a" style="color:#000000;">5.0</span>
+          <span id="val-a">5</span>
         </label>
-        <input type="range" id="slider-a" min="1" max="10" step="0.5" value="5"
-          style="width:100%; accent-color:#17324d; cursor:pointer;" />
+        <input class="bn-slider" type="range" id="slider-a" aria-label="Valor de a" min="1" max="10" step="0.5" value="5" />
       </div>
-
-      <!-- Slider b -->
-      <div style="margin-bottom: 24px;">
-        <label style="display:flex; justify-content:space-between; color:#000000; font-size:1rem; font-weight:600; margin-bottom:6px;">
+      <div class="bn-field">
+        <label class="bn-label" for="slider-b">
           <span><em>b</em></span>
-          <span id="val-b" style="color:#000000;">3.0</span>
+          <span id="val-b">3</span>
         </label>
-        <input type="range" id="slider-b" min="1" max="10" step="0.5" value="3"
-          style="width:100%; accent-color:#17324d; cursor:pointer;" />
+        <input class="bn-slider" type="range" id="slider-b" aria-label="Valor de b" min="1" max="10" step="0.5" value="3" />
       </div>
-
-      <!-- Cálculo dinâmico -->
-      <div style="background:rgba(0,0,0,0.05); border-radius:8px; padding: 14px 16px; font-size:0.93rem; line-height:1.9; color:#000000;">
-        <div id="line1" style="color:#000000; font-weight:600;"></div>
-        <div id="line2" style="color:#333333;"></div>
+      <div class="bn-readout" aria-live="polite">
+        <div id="line1" class="bn-main"></div>
+        <div id="line2" class="bn-sub"></div>
       </div>
     </div>
-
-    <!-- Coluna direita: grid geométrico -->
-    <div style="flex: 0 0 auto; text-align:center;">
-      <canvas id="binom-canvas" width="220" height="220"
-        style="border-radius:8px; display:block; margin: 0 auto;"></canvas>
-      <div style="font-size:0.8rem; color:#555555; margin-top:6px;">(a + b)</div>
+    <div class="bn-vis">
+      <canvas id="binom-canvas" width="220" height="220"></canvas>
+      <div class="bn-caption">quadrado de lado (a + b)</div>
     </div>
-
   </div>
 </div>
 
 <script>
+window.__bnDrawers = window.__bnDrawers || [];
+window.__bnFmt = function(n, dec) {
+  var d = dec === undefined ? 2 : dec;
+  var p = Math.pow(10, d);
+  var r = Math.round(n * p) / p;
+  if (r === 0) r = 0;
+  return String(r).replace('.', ',');
+};
+window.__bnInk = function() {
+  var st = getComputedStyle(document.documentElement);
+  return (st.getPropertyValue('--ink') || '#14161c').trim();
+};
 (function() {
-  const sliderA = document.getElementById('slider-a');
-  const sliderB = document.getElementById('slider-b');
-  const valA    = document.getElementById('val-a');
-  const valB    = document.getElementById('val-b');
-  const line1   = document.getElementById('line1');
-  const line2   = document.getElementById('line2');
-  const canvas  = document.getElementById('binom-canvas');
-  const ctx     = canvas.getContext('2d');
-
-  const SIZE = 220;
-  const COLORS = {
-    a2:  '#89b4fa',  // azul — quadrado a²
-    ab:  '#b4befe',  // lavanda — retângulos ab
-    b2:  '#a6e3a1',  // verde — quadrado b²
-    text:'#1e1e2e',
-    border: '#313244'
-  };
-
-  function fmt(n) { return parseFloat(n.toFixed(1)); }
+  var sliderA = document.getElementById('slider-a');
+  var sliderB = document.getElementById('slider-b');
+  var valA    = document.getElementById('val-a');
+  var valB    = document.getElementById('val-b');
+  var line1   = document.getElementById('line1');
+  var line2   = document.getElementById('line2');
+  var canvas  = document.getElementById('binom-canvas');
+  var ctx     = canvas.getContext('2d');
+  var SIZE = 220;
+  var COLORS = { a2: '#89b4fa', ab: '#b4befe', b2: '#a6e3a1', text: '#1e1e2e', border: '#313244' };
 
   function draw(a, b) {
-    const total = a + b;
-    const pad   = 12;
-    const avail = SIZE - 2 * pad;
-    const pxA   = (a / total) * avail;
-    const pxB   = (b / total) * avail;
-    const ox    = pad, oy = pad;
-
+    var total = a + b, pad = 16, avail = SIZE - 2 * pad;
+    var pxA = (a / total) * avail, pxB = (b / total) * avail;
+    var ox = pad, oy = pad;
     ctx.clearRect(0, 0, SIZE, SIZE);
     ctx.strokeStyle = COLORS.border;
     ctx.lineWidth = 1;
 
-    // a²
-    ctx.fillStyle = COLORS.a2;
-    ctx.fillRect(ox, oy, pxA, pxA);
-    ctx.strokeRect(ox, oy, pxA, pxA);
+    ctx.fillStyle = COLORS.a2; ctx.fillRect(ox, oy, pxA, pxA); ctx.strokeRect(ox, oy, pxA, pxA);
+    ctx.fillStyle = COLORS.ab; ctx.fillRect(ox + pxA, oy, pxB, pxA); ctx.strokeRect(ox + pxA, oy, pxB, pxA);
+    ctx.fillStyle = COLORS.ab; ctx.fillRect(ox, oy + pxA, pxA, pxB); ctx.strokeRect(ox, oy + pxA, pxA, pxB);
+    ctx.fillStyle = COLORS.b2; ctx.fillRect(ox + pxA, oy + pxA, pxB, pxB); ctx.strokeRect(ox + pxA, oy + pxA, pxB, pxB);
 
-    // ab (top-right)
-    ctx.fillStyle = COLORS.ab;
-    ctx.fillRect(ox + pxA, oy, pxB, pxA);
-    ctx.strokeRect(ox + pxA, oy, pxB, pxA);
-
-    // ab (bottom-left)
-    ctx.fillStyle = COLORS.ab;
-    ctx.fillRect(ox, oy + pxA, pxA, pxB);
-    ctx.strokeRect(ox, oy + pxA, pxA, pxB);
-
-    // b²
-    ctx.fillStyle = COLORS.b2;
-    ctx.fillRect(ox + pxA, oy + pxA, pxB, pxB);
-    ctx.strokeRect(ox + pxA, oy + pxA, pxB, pxB);
-
-    // Labels
-    ctx.font = 'bold 13px Segoe UI, sans-serif';
+    ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.text;
+    if (pxA > 28) ctx.fillText('a²', ox + pxA / 2, oy + pxA / 2);
+    if (pxB > 20 && pxA > 20) {
+      ctx.fillText('ab', ox + pxA + pxB / 2, oy + pxA / 2);
+      ctx.fillText('ab', ox + pxA / 2, oy + pxA + pxB / 2);
+    }
+    if (pxB > 28) ctx.fillText('b²', ox + pxA + pxB / 2, oy + pxA + pxB / 2);
 
-    if (pxA > 28) { ctx.fillText('a²',  ox + pxA/2,        oy + pxA/2); }
-    if (pxB > 20 && pxA > 20) { ctx.fillText('ab', ox + pxA + pxB/2, oy + pxA/2); }
-    if (pxA > 20 && pxB > 20) { ctx.fillText('ab', ox + pxA/2,       oy + pxA + pxB/2); }
-    if (pxB > 28) { ctx.fillText('b²',  ox + pxA + pxB/2,  oy + pxA + pxB/2); }
-
-    // Axis labels
-    ctx.font = '11px Segoe UI, sans-serif';
-    ctx.fillStyle = '#89b4fa';
-    ctx.fillText('a', ox + pxA/2, oy - 6);
-    ctx.fillStyle = '#a6e3a1';
-    ctx.fillText('b', ox + pxA + pxB/2, oy - 6);
-    ctx.fillStyle = '#89b4fa';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillStyle = window.__bnInk();
+    ctx.textAlign = 'center';
+    ctx.fillText('a', ox + pxA / 2, oy - 7);
+    ctx.fillText('b', ox + pxA + pxB / 2, oy - 7);
     ctx.textAlign = 'right';
-    ctx.fillText('a', ox - 4, oy + pxA/2);
-    ctx.fillStyle = '#a6e3a1';
-    ctx.fillText('b', ox - 4, oy + pxA + pxB/2);
+    ctx.fillText('a', ox - 5, oy + pxA / 2);
+    ctx.fillText('b', ox - 5, oy + pxA + pxB / 2);
   }
 
   function update() {
-    const a = parseFloat(sliderA.value);
-    const b = parseFloat(sliderB.value);
-
-    valA.textContent = fmt(a);
-    valB.textContent = fmt(b);
-
-    const sum  = fmt(a + b);
-    const a2   = fmt(a * a);
-    const ab   = fmt(a * b);
-    const b2   = fmt(b * b);
-    const tot  = fmt(a2 + 2*ab + b2);
-
-    line1.textContent = `(a+b)² = (${a} + ${b})² = ${sum}² = ${tot}`;
-    line2.textContent = `= ${a2} + ${ab} + ${ab} + ${b2}  =  a² + 2ab + b²`;
-
+    var a = parseFloat(sliderA.value);
+    var b = parseFloat(sliderB.value);
+    var f = window.__bnFmt;
+    valA.textContent = f(a, 1);
+    valB.textContent = f(b, 1);
+    var sum = a + b, a2 = a * a, ab = a * b, b2 = b * b, tot = sum * sum;
+    line1.textContent = '(a + b)² = (' + f(a, 1) + ' + ' + f(b, 1) + ')² = ' + f(sum, 1) + '² = ' + f(tot, 2);
+    line2.textContent = 'a² + ab + ab + b² = ' + f(a2, 2) + ' + ' + f(ab, 2) + ' + ' + f(ab, 2) + ' + ' + f(b2, 2) + ' = ' + f(tot, 2);
     draw(a, b);
   }
 
   sliderA.addEventListener('input', update);
   sliderB.addEventListener('input', update);
+  window.__bnDrawers.push(update);
   update();
 })();
 </script>
 
 ---
 
-## Prova algébrica
+## 2. Prova algébrica (para quaisquer números reais)
 
-Expandindo diretamente com distributividade:
+A prova geométrica supõe $a > 0$ e $b > 0$ porque comprimentos e áreas são positivos. Mas a identidade vale para **qualquer** $a$ e $b$ reais — positivos, negativos ou zero (na verdade, em qualquer anel comutativo; provado em Lean em `provas/Provas/ProdutosNotaveis.lean`).
 
-$$
-(a+b)^2 = (a+b)(a+b) = a\cdot a + a\cdot b + b\cdot a + b\cdot b = a^2 + 2ab + b^2.
-$$
-
----
-
-## Casos de uso no Cálculo
-
-A identidade aparece com frequência ao completar quadrados, fatorar e desenvolver binômios:
-
-| Situação | Aplicação |
-|---|---|
-| Completar quadrado | $x^2 + 6x = (x+3)^2 - 9$ |
-| Fatoração | $x^2 + 2x + 1 = (x+1)^2$ |
-| Limites notáveis | $\lim_{h\to 0}\frac{(x+h)^2 - x^2}{h} = 2x$ |
-| Integrais | $\int (x+1)^2\,dx = \frac{(x+1)^3}{3} + C$ |
-
----
-
-## Exercício resolvido
-
-<div style="border-left: 4px solid #f44336; padding: 1em; background-color: #ffebee; margin: 1em 0; border-radius: 4px;">
-  <h4 style="margin-top: 0;">Questão</h4>
-  <p>Sabendo que $a + b = 1$ e $a^2 + b^2 = 2$, calcule $a^3 + b^3$.</p>
-</div>
-
-### 1. Primeiro objetivo: descobrir $ab$
-
-Para achar $a^3 + b^3$, vamos precisar saber o valor de $ab$.
-
-A identidade que usamos é o **quadrado da soma**. Vamos demonstrá-la sem pular etapas:
-
-$$
-(a+b)^2 = (a+b)(a+b).
-$$
-
-Aplicamos a distributiva:
-
-$$
-(a+b)(a+b) = a(a+b) + b(a+b).
-$$
-
-Distribuindo cada parcela:
-
-$$
-a(a+b) = a^2 + ab,
-$$
-
-$$
-b(a+b) = ba + b^2.
-$$
-
-Somando tudo:
-
-$$
-(a+b)(a+b) = a^2 + ab + ba + b^2.
-$$
-
-Como $ab = ba$, temos $ab + ba = ab + ab = 2ab$. Logo:
-
-$$
-(a+b)^2 = a^2 + 2ab + b^2.
-$$
-
-Podemos escrever também assim:
-
-$$
-(a+b)^2 = a^2 + b^2 + 2ab.
-$$
-
-Agora substituímos as informações do problema. Sabemos que $a + b = 1$, então:
-
-$$
-(a+b)^2 = 1^2.
-$$
-
-Calculando $1^2$:
-
-$$
-1^2 = 1 \cdot 1 = 1.
-$$
-
-E sabemos que $a^2 + b^2 = 2$. Substituindo na identidade:
-
-$$
-1 = 2 + 2ab.
-$$
-
-Subtraímos $2$ dos dois lados:
-
-$$
-1 - 2 = 2 + 2ab - 2.
-$$
-
-No lado direito, $2 - 2 = 0$, então:
-
-$$
--1 = 2ab.
-$$
-
-Dividimos os dois lados por $2$:
-
-$$
-\frac{-1}{2} = \frac{2ab}{2}.
-$$
-
-Como $\dfrac{2ab}{2} = ab$, temos:
-
-$$
-ab = -\frac{1}{2}.
-$$
-
----
-
-### 2. Agora queremos $a^3 + b^3$
-
-Vamos usar a identidade:
-
-$$
-a^3 + b^3 = (a+b)^3 - 3ab(a+b).
-$$
-
-Mas vamos mostrar de onde ela vem, partindo do zero.
-
-Começamos com $(a+b)^3$, que significa:
-
-$$
-(a+b)^3 = (a+b)(a+b)(a+b).
-$$
-
-Já demonstramos que $(a+b)^2 = a^2 + 2ab + b^2$. Então:
-
-$$
-(a+b)^3 = (a+b)\cdot(a^2 + 2ab + b^2).
-$$
-
-Aplicamos a distributiva:
-
-$$
-(a+b)(a^2 + 2ab + b^2) = a(a^2 + 2ab + b^2) + b(a^2 + 2ab + b^2).
-$$
-
-Calculando a primeira parte:
-
-$$
-a(a^2 + 2ab + b^2) = a \cdot a^2 + a \cdot 2ab + a \cdot b^2 = a^3 + 2a^2b + ab^2.
-$$
-
-Calculando a segunda parte:
-
-$$
-b(a^2 + 2ab + b^2) = b \cdot a^2 + b \cdot 2ab + b \cdot b^2 = a^2b + 2ab^2 + b^3.
-$$
-
-Somando tudo:
-
-$$
-(a+b)^3 = a^3 + 2a^2b + ab^2 + a^2b + 2ab^2 + b^3.
-$$
-
-Agrupando os termos semelhantes:
-
-$$
-(a+b)^3 = a^3 + b^3 + 2a^2b + a^2b + ab^2 + 2ab^2.
-$$
-
-Somando os termos do meio:
-
-$$
-2a^2b + a^2b = 3a^2b, \qquad ab^2 + 2ab^2 = 3ab^2.
-$$
-
-Então:
-
-$$
-(a+b)^3 = a^3 + b^3 + 3a^2b + 3ab^2.
-$$
-
-Nos dois últimos termos, colocamos $3ab$ em evidência:
-
-$$
-3a^2b + 3ab^2 = 3ab(a + b).
-$$
-
-Portanto:
-
-$$
-(a+b)^3 = a^3 + b^3 + 3ab(a+b).
-$$
-
-Para deixar $a^3 + b^3$ sozinho, subtraímos $3ab(a+b)$ dos dois lados:
-
-$$
-(a+b)^3 - 3ab(a+b) = a^3 + b^3 + 3ab(a+b) - 3ab(a+b).
-$$
-
-Como $3ab(a+b) - 3ab(a+b) = 0$, fica:
-
-$$
-a^3 + b^3 = (a+b)^3 - 3ab(a+b).
-$$
-
----
-
-### 3. Substituindo os valores
-
-Já temos $a + b = 1$ e $ab = -\dfrac{1}{2}$. Substituindo na fórmula:
-
-$$
-a^3 + b^3 = (1)^3 - 3\!\left(-\frac{1}{2}\right)(1).
-$$
-
-Calculamos $(1)^3$:
-
-$$
-1^3 = 1 \cdot 1 \cdot 1 = 1.
-$$
-
-Calculamos $-3\\!\left(-\dfrac{1}{2}\right)$. Negativo vezes negativo dá positivo:
-
-$$
--3 \cdot \left(-\frac{1}{2}\right) = \frac{3}{2}.
-$$
-
-Multiplicando por $(1)$:
-
-$$
-\frac{3}{2} \cdot 1 = \frac{3}{2}.
-$$
-
-Então:
-
-$$
-a^3 + b^3 = 1 + \frac{3}{2}.
-$$
-
-Escrevendo $1$ como fração de denominador $2$:
-
-$$
-1 = \frac{2}{2}.
-$$
-
-Somando as frações:
-
-$$
-a^3 + b^3 = \frac{2}{2} + \frac{3}{2} = \frac{2 + 3}{2} = \boxed{\dfrac{5}{2}}.
-$$
-
----
-
-### 4. Conferindo pela ideia de Girard
-
-As **relações de Girard** (também chamadas de relações de Viète) estabelecem que, para um polinômio mônico de grau 2 com raízes $a$ e $b$:
-
-$$
-\boxed{a + b = -\frac{p}{1} = s_1, \qquad ab = \frac{q}{1} = s_2}
-$$
-
-De forma geral, para o polinômio $x^2 + px + q = 0$ com raízes $a$ e $b$:
+Pela definição de quadrado e pela propriedade distributiva:
 
 $$
 \begin{aligned}
-a + b &= -p \quad \text{(soma das raízes)},\\
-a \cdot b &= q \quad \text{(produto das raízes)}.
+(a + b)^2 &= (a + b)(a + b) \\
+&= a(a + b) + b(a + b) \\
+&= a^2 + ab + ba + b^2.
 \end{aligned}
 $$
 
-Isso significa que, conhecendo apenas a **soma** e o **produto** das raízes, conseguimos reconstruir o polinômio — e calcular potências como $a^3 + b^3$ — sem precisar encontrar $a$ e $b$ individualmente.
-
-Como $a$ e $b$ são duas raízes, podemos montar um polinômio de grau 2. Se $a$ e $b$ são raízes de um <abbr title="Polinômio cujo coeficiente do termo de maior grau é igual a 1. Exemplo: x² − 3x + 2 é mônico porque o coeficiente de x² é 1." style="text-decoration: underline dotted #17324d; text-underline-offset: 3px; color: #17324d; font-weight: 600; cursor: help;">polinômio mônico</abbr>, ele tem a forma:
+Como a multiplicação de números reais é comutativa ($ab = ba$), somamos os dois termos do meio: $ab + ba = ab + ab = 2ab$. Portanto:
 
 $$
-x^2 - (a+b)x + ab = 0.
+(a + b)^2 = a^2 + 2ab + b^2.
 $$
 
-Substituindo $a + b = 1$ e $ab = -\dfrac{1}{2}$:
+---
+
+## 3. Onde a identidade aparece no Cálculo
+
+O binômio ao quadrado aparece o tempo todo ao simplificar expressões, calcular derivadas pela definição e preparar integrais (as identidades algébricas abaixo estão provadas em Lean):
+
+| Situação | Aplicação |
+|---|---|
+| Completar quadrados | $x^2 + 6x = (x + 3)^2 - 9$ |
+| Fatoração | $x^2 + 2x + 1 = (x + 1)^2$ |
+| [Limites](/limites/) e quociente diferencial | $\lim_{h \to 0}\dfrac{(x + h)^2 - x^2}{h} = \lim_{h \to 0}(2x + h) = 2x$ |
+| Integrais | $\int (x + 1)^2\,dx = \int (x^2 + 2x + 1)\,dx = \dfrac{x^3}{3} + x^2 + x + C$ |
+
+---
+
+## 4. Exercício resolvido passo a passo
+
+> **Questão:** sabendo que $a + b = 1$ e $a^2 + b^2 = 2$ (com $a, b \in \mathbb{R}$), calcule $a^3 + b^3$.
+
+Repare que não precisamos descobrir $a$ e $b$ separadamente. Basta combinar dois produtos notáveis — o quadrado da soma e o cubo da soma (o resultado completo está provado em Lean).
+
+### Passo 1: descobrir o produto $ab$
+
+Partimos de $(a + b)^2 = a^2 + b^2 + 2ab$.
+
+- **Dados:** $a + b = 1$ e $a^2 + b^2 = 2$ (do enunciado).
+- **Substituição:**
+
+$$
+\begin{aligned}
+(1)^2 &= 2 + 2ab \\
+1 &= 2 + 2ab.
+\end{aligned}
+$$
+
+- **Isolando $ab$:** subtraímos $2$ dos dois lados e dividimos por $2$:
+
+$$
+\begin{aligned}
+1 - 2 &= 2ab \\
+-1 &= 2ab \\
+ab &= -\frac{1}{2}.
+\end{aligned}
+$$
+
+### Passo 2: expressar $a^3 + b^3$ em termos de $a + b$ e $ab$
+
+Começamos expandindo o cubo da soma $(a + b)^3 = (a + b)(a + b)^2$ (provado em Lean):
+
+$$
+\begin{aligned}
+(a + b)^3 &= (a + b)(a^2 + 2ab + b^2) \\
+&= a(a^2 + 2ab + b^2) + b(a^2 + 2ab + b^2) \\
+&= (a^3 + 2a^2b + ab^2) + (a^2b + 2ab^2 + b^3) \\
+&= a^3 + 3a^2b + 3ab^2 + b^3.
+\end{aligned}
+$$
+
+Colocando $3ab$ em evidência nos dois termos centrais, temos $3a^2b + 3ab^2 = 3ab(a + b)$, logo:
+
+$$
+(a + b)^3 = a^3 + b^3 + 3ab(a + b).
+$$
+
+Subtraindo $3ab(a + b)$ dos dois lados:
+
+$$
+a^3 + b^3 = (a + b)^3 - 3ab(a + b).
+$$
+
+### Passo 3: substituir os valores conhecidos
+
+Usando $a + b = 1$ (do enunciado) e $ab = -\dfrac{1}{2}$ (do Passo 1):
+
+$$
+\begin{aligned}
+a^3 + b^3 &= (1)^3 - 3\!\left(-\frac{1}{2}\right)(1) \\
+&= 1 + \frac{3}{2} \\
+&= \frac{2}{2} + \frac{3}{2} = \frac{5}{2} = 2{,}5.
+\end{aligned}
+$$
+
+### Passo 4: conferindo pelas relações de Girard (Viète)
+
+Se $a$ e $b$ são raízes de um **polinômio mônico** de grau $2$ (coeficiente de $x^2$ igual a $1$), ele se escreve como:
+
+$$
+(x - a)(x - b) = x^2 - (a + b)x + ab = 0.
+$$
+
+Comparando com $x^2 + px + q = 0$, obtemos as **relações de Girard** (também chamadas de relações de Viète; provadas em Lean):
+
+$$
+a + b = -p \quad \text{(soma das raízes)}, \qquad ab = q \quad \text{(produto das raízes)}.
+$$
+
+Substituindo $a + b = 1$ e $ab = -\dfrac{1}{2}$, o polinômio cujas raízes são $a$ e $b$ é:
 
 $$
 x^2 - x - \frac{1}{2} = 0.
 $$
 
-Então $a$ e $b$ satisfazem essa equação. Isolando $x^2$:
+(Note que o discriminante é $\Delta = (-1)^2 - 4(1)(-1/2) = 1 + 2 = 3 > 0$, o que confirma que existem de fato dois números reais $a = \frac{1 + \sqrt{3}}{2}$ e $b = \frac{1 - \sqrt{3}}{2}$ satisfazendo o enunciado.)
+
+Isolando $x^2$ na equação e multiplicando os dois lados por $x$:
 
 $$
-x^2 = x + \frac{1}{2}.
+x^2 = x + \frac{1}{2} \implies x^3 = x^2 + \frac{x}{2}.
 $$
 
-Multiplicamos os dois lados por $x$:
+Como a igualdade vale para $x = a$ e para $x = b$, somamos as duas equações:
 
 $$
-x \cdot x^2 = x\!\left(x + \frac{1}{2}\right),
+a^3 + b^3 = \left(a^2 + \frac{a}{2}\right) + \left(b^2 + \frac{b}{2}\right) = (a^2 + b^2) + \frac{a + b}{2} = 2 + \frac{1}{2} = \frac{5}{2}.
 $$
 
-$$
-x^3 = x^2 + \frac{x}{2}.
-$$
-
-Como isso vale para $a$:
-
-$$
-a^3 = a^2 + \frac{a}{2}.
-$$
-
-E vale para $b$:
-
-$$
-b^3 = b^2 + \frac{b}{2}.
-$$
-
-Somando as duas equações:
-
-$$
-a^3 + b^3 = a^2 + b^2 + \frac{a}{2} + \frac{b}{2}.
-$$
-
-Colocando a fração em evidência:
-
-$$
-a^3 + b^3 = a^2 + b^2 + \frac{a + b}{2}.
-$$
-
-Substituindo $a^2 + b^2 = 2$ e $a + b = 1$:
-
-$$
-a^3 + b^3 = 2 + \frac{1}{2} = \frac{4}{2} + \frac{1}{2} = \boxed{\dfrac{5}{2}}.
-$$
-
-A resposta se confirma pelos dois métodos.
+Os dois caminhos dão exatamente $\dfrac{5}{2}$.
 
 ---
 
-## Produtos notáveis, fatoração e as relações de Girard: a conexão
+## 5. Produtos notáveis, fatoração e relações de Girard: o ciclo
 
-Os três tópicos formam um ciclo: produtos notáveis **expandem**, fatoração **reverte** essa expansão, e as relações de Girard **explicam por quê** a reversão funciona.
+Os três tópicos formam um ciclo completo: **produtos notáveis** expandem, **fatoração** reverte a expansão, e as **relações de Girard** explicam como ler as raízes nos coeficientes.
 
-### Produtos notáveis: da forma fatorada para a expandida
-
-Um **produto notável** é uma multiplicação cujo resultado segue um padrão fixo — útil para expandir rapidamente sem distribuir termo a termo:
+1. **Produtos notáveis (da forma fatorada para a expandida):** multiplicações com padrão fixo, provadas em Lean para quaisquer reais:
 
 $$
 \begin{aligned}
-(a+b)^2 &= a^2 + 2ab + b^2,\\
-(a-b)^2 &= a^2 - 2ab + b^2,\\
-(a+b)(a-b) &= a^2 - b^2.
+(a + b)^2 &= a^2 + 2ab + b^2, \\
+(a - b)^2 &= a^2 - 2ab + b^2, \\
+(a + b)(a - b) &= a^2 - b^2.
 \end{aligned}
 $$
 
-Em todos os casos, o ponto de partida é a **forma fatorada** $(a+b)$, $(a-b)$… e o resultado é a **forma expandida** (polinômio).
-
-### Fatoração: o caminho inverso
-
-**Fatorar** é o processo oposto — dado um polinômio expandido, encontrar as expressões cujo produto o gera:
-
-$$
-x^2 - 5x + 6 \;\longrightarrow\; (x-2)(x-3).
-$$
-
-Para quadráticas, a questão se resume a: *"quais dois números têm soma $5$ e produto $6$?"* — e a resposta é $2$ e $3$.
-
-### Relações de Girard: a ponte entre os dois
-
-Aqui entra Girard. Para o polinômio $x^2 + px + q$, as relações garantem:
-
-$$
-\text{soma das raízes} = -p, \qquad \text{produto das raízes} = q.
-$$
-
-Isso significa que os **coeficientes do polinômio são, literalmente, a soma e o produto das raízes**. Fatorar $x^2 + px + q$ é, portanto, resolver o sistema:
-
-$$
-r_1 + r_2 = -p \quad \text{e} \quad r_1 \cdot r_2 = q,
-$$
-
-e escrever $(x - r_1)(x - r_2)$ — que, ao ser expandido com o produto notável do quadrado da soma, volta ao polinômio original.
-
-<div style="border-left: 4px solid #17324d; padding: 0.75em 1em; background-color: #f0f4f8; margin: 1.2em 0;">
-  <strong>Ciclo completo</strong><br>
-  <ol style="margin: 0.5em 0 0 1.2em; padding: 0;">
-    <li><strong>Produto notável</strong> expande $(x - r_1)(x - r_2)$ → obtém $x^2 - (r_1+r_2)x + r_1 r_2$.</li>
-    <li><strong>Relações de Girard</strong> identificam que $-p = r_1 + r_2$ e $q = r_1 r_2$.</li>
-    <li><strong>Fatoração</strong> lê esses coeficientes e reconstrói $(x - r_1)(x - r_2)$.</li>
-  </ol>
-</div>
-
-No exercício resolvido acima, usamos exatamente esse ciclo ao contrário: partimos dos valores $a + b = 1$ e $ab = -\tfrac{1}{2}$ (as "relações de Girard" do nosso par) para montar o polinômio $x^2 - x - \tfrac{1}{2} = 0$ — e então manipulá-lo para obter $a^3 + b^3$.
+2. **Fatoração (o caminho inverso):** dado um polinômio expandido, encontrar fatores cujo produto o recupera — por exemplo, $x^2 - 5x + 6 = (x - 2)(x - 3)$.
+3. **Relações de Girard (a ponte):** em um polinômio mônico $x^2 + px + q$, os coeficientes codificam diretamente a soma e o produto das raízes ($r_1 + r_2 = -p$ e $r_1 r_2 = q$). Ao fatorar como $(x - r_1)(x - r_2)$ e expandir pela distributiva, recuperamos $x^2 - (r_1 + r_2)x + r_1 r_2 = x^2 + px + q$.
 
 ---
 
-## Exemplos resolvidos passo a passo
+## 6. Exemplos resolvidos: produtos notáveis
 
-### Produtos notáveis
+### Exemplo 1 — Quadrado da soma: $(x + 3)^2$
 
----
-
-**Exemplo 1 — Quadrado da soma: $(x + 3)^2$**
-
-Aplicamos a identidade $(a + b)^2 = a^2 + 2ab + b^2$ com $a = x$ e $b = 3$:
+Aplicamos $(a + b)^2 = a^2 + 2ab + b^2$ com $a = x$ e $b = 3$:
 
 $$
 (x + 3)^2 = x^2 + 2 \cdot x \cdot 3 + 3^2 = x^2 + 6x + 9.
 $$
 
-<div id="g1" style="background:transparent;border-radius:12px;padding:20px 18px;max-width:580px;margin:1.2em auto;font-family:'Segoe UI',sans-serif;color:#000;">
-  <div style="text-align:center;font-size:1.25rem;font-weight:700;margin-bottom:14px;">$(x + 3)^2 = x^2 + 6x + 9$</div>
-  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:center;">
-    <div style="flex:1 1 190px;min-width:170px;">
-      <label style="display:flex;justify-content:space-between;color:#000;font-size:1rem;font-weight:600;margin-bottom:5px;"><span><em>x</em></span><span id="g1-vx">5.0</span></label>
-      <input type="range" id="g1-sx" min="1" max="10" step="0.5" value="5" style="width:100%;accent-color:#17324d;cursor:pointer;" />
-      <div style="background:rgba(0,0,0,0.05);border-radius:8px;padding:10px 12px;font-size:0.88rem;line-height:2;color:#000;margin-top:14px;">
-        <div id="g1-l1" style="font-weight:600;"></div>
-        <div id="g1-l2" style="color:#333;"></div>
+<div id="g1" class="bn-gadget">
+  <div class="bn-formula">$(x + 3)^2 = x^2 + 6x + 9$</div>
+  <div class="bn-row">
+    <div class="bn-controls">
+      <div class="bn-field">
+        <label class="bn-label" for="g1-sx"><span><em>x</em></span><span id="g1-vx">5</span></label>
+        <input class="bn-slider" type="range" id="g1-sx" aria-label="Valor de x no Exemplo 1" min="1" max="10" step="0.5" value="5" />
+      </div>
+      <div class="bn-readout" aria-live="polite">
+        <div id="g1-l1" class="bn-main"></div>
+        <div id="g1-l2" class="bn-sub"></div>
       </div>
     </div>
-    <div style="flex:0 0 auto;text-align:center;">
-      <canvas id="g1-c" width="180" height="180" style="border-radius:6px;display:block;margin:0 auto;"></canvas>
-      <div style="font-size:0.72rem;color:#555;margin-top:4px;">lado = (x + 3)</div>
+    <div class="bn-vis">
+      <canvas id="g1-c" width="190" height="190"></canvas>
+      <div class="bn-caption">quadrado de lado (x + 3)</div>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var sx=document.getElementById('g1-sx'),vx=document.getElementById('g1-vx');
-  var l1=document.getElementById('g1-l1'),l2=document.getElementById('g1-l2');
-  var cv=document.getElementById('g1-c'),ctx=cv.getContext('2d');
-  var S=180,pad=10,bv=3;
-  var C={a2:'#89b4fa',ab:'#b4befe',b2:'#a6e3a1',txt:'#1e1e2e',brd:'#313244'};
-  function fmt(n){return parseFloat(n.toFixed(1));}
+  var sx = document.getElementById('g1-sx'), vx = document.getElementById('g1-vx');
+  var l1 = document.getElementById('g1-l1'), l2 = document.getElementById('g1-l2');
+  var cv = document.getElementById('g1-c'), ctx = cv.getContext('2d');
+  var S = 190, pad = 16, bv = 3;
+  var C = { a2: '#89b4fa', ab: '#b4befe', b2: '#a6e3a1', txt: '#1e1e2e', brd: '#313244' };
   function draw(x){
-    var total=x+bv,av=S-2*pad,pA=(x/total)*av,pB=(bv/total)*av,ox=pad,oy=pad;
-    ctx.clearRect(0,0,S,S); ctx.strokeStyle=C.brd; ctx.lineWidth=1;
-    ctx.fillStyle=C.a2; ctx.fillRect(ox,oy,pA,pA); ctx.strokeRect(ox,oy,pA,pA);
-    ctx.fillStyle=C.ab; ctx.fillRect(ox+pA,oy,pB,pA); ctx.strokeRect(ox+pA,oy,pB,pA);
-    ctx.fillStyle=C.ab; ctx.fillRect(ox,oy+pA,pA,pB); ctx.strokeRect(ox,oy+pA,pA,pB);
-    ctx.fillStyle=C.b2; ctx.fillRect(ox+pA,oy+pA,pB,pB); ctx.strokeRect(ox+pA,oy+pA,pB,pB);
-    ctx.font='bold 11px Segoe UI,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=C.txt;
-    if(pA>24)ctx.fillText('x²',ox+pA/2,oy+pA/2);
-    if(pB>14&&pA>14){ctx.fillText('3x',ox+pA+pB/2,oy+pA/2);ctx.fillText('3x',ox+pA/2,oy+pA+pB/2);}
-    if(pB>16)ctx.fillText('9',ox+pA+pB/2,oy+pA+pB/2);
-    ctx.font='10px Segoe UI,sans-serif';
-    ctx.fillStyle='#89b4fa'; ctx.textAlign='center'; ctx.fillText('x',ox+pA/2,oy-4);
-    ctx.fillStyle='#a6e3a1'; ctx.fillText('3',ox+pA+pB/2,oy-4);
-    ctx.textAlign='right'; ctx.fillStyle='#89b4fa'; ctx.fillText('x',ox-3,oy+pA/2);
-    ctx.fillStyle='#a6e3a1'; ctx.fillText('3',ox-3,oy+pA+pB/2);
+    var total = x + bv, av = S - 2 * pad, pA = (x / total) * av, pB = (bv / total) * av, ox = pad, oy = pad;
+    ctx.clearRect(0, 0, S, S); ctx.strokeStyle = C.brd; ctx.lineWidth = 1;
+    ctx.fillStyle = C.a2; ctx.fillRect(ox, oy, pA, pA); ctx.strokeRect(ox, oy, pA, pA);
+    ctx.fillStyle = C.ab; ctx.fillRect(ox + pA, oy, pB, pA); ctx.strokeRect(ox + pA, oy, pB, pA);
+    ctx.fillStyle = C.ab; ctx.fillRect(ox, oy + pA, pA, pB); ctx.strokeRect(ox, oy + pA, pA, pB);
+    ctx.fillStyle = C.b2; ctx.fillRect(ox + pA, oy + pA, pB, pB); ctx.strokeRect(ox + pA, oy + pA, pB, pB);
+    ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.txt;
+    if (pA > 24) ctx.fillText('x²', ox + pA / 2, oy + pA / 2);
+    if (pB > 16 && pA > 16) { ctx.fillText('3x', ox + pA + pB / 2, oy + pA / 2); ctx.fillText('3x', ox + pA / 2, oy + pA + pB / 2); }
+    if (pB > 16) ctx.fillText('9', ox + pA + pB / 2, oy + pA + pB / 2);
+    ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = window.__bnInk();
+    ctx.textAlign = 'center'; ctx.fillText('x', ox + pA / 2, oy - 6); ctx.fillText('3', ox + pA + pB / 2, oy - 6);
+    ctx.textAlign = 'right'; ctx.fillText('x', ox - 4, oy + pA / 2); ctx.fillText('3', ox - 4, oy + pA + pB / 2);
   }
   function update(){
-    var x=parseFloat(sx.value); vx.textContent=fmt(x);
-    var x2=fmt(x*x),xb=fmt(x*bv),res=fmt(x*x+6*x+9);
-    l1.textContent='(x+3)² = ('+x+'+3)² = '+fmt(x+3)+'² = '+res;
-    l2.textContent='= '+x2+' + '+xb+' + '+xb+' + 9  =  x² + 6x + 9';
+    var x = parseFloat(sx.value), f = window.__bnFmt;
+    vx.textContent = f(x, 1);
+    var x2 = x * x, xb = x * bv, res = (x + 3) * (x + 3);
+    l1.textContent = '(x + 3)² = (' + f(x, 1) + ' + 3)² = ' + f(x + 3, 1) + '² = ' + f(res, 2);
+    l2.textContent = 'x² + 3x + 3x + 9 = ' + f(x2, 2) + ' + ' + f(xb, 2) + ' + ' + f(xb, 2) + ' + 9 = ' + f(res, 2);
     draw(x);
   }
-  sx.addEventListener('input',update); update();
+  sx.addEventListener('input', update);
+  window.__bnDrawers.push(update);
+  update();
 })();
 </script>
 
----
+### Exemplo 2 — Quadrado da diferença: $(2x - 5)^2$
 
-**Exemplo 2 — Quadrado da diferença: $(2x - 5)^2$**
-
-Identidade: $(a - b)^2 = a^2 - 2ab + b^2$ com $a = 2x$ e $b = 5$:
+Aplicamos $(a - b)^2 = a^2 - 2ab + b^2$ com $a = 2x$ e $b = 5$:
 
 $$
-(2x - 5)^2 = (2x)^2 - 2 \cdot 2x \cdot 5 + 5^2 = 4x^2 - 20x + 25.
+(2x - 5)^2 = (2x)^2 - 2 \cdot (2x) \cdot 5 + 5^2 = 4x^2 - 20x + 25.
 $$
 
-<div id="g2" style="background:transparent;border-radius:12px;padding:20px 18px;max-width:580px;margin:1.2em auto;font-family:'Segoe UI',sans-serif;color:#000;">
-  <div style="text-align:center;font-size:1.25rem;font-weight:700;margin-bottom:14px;">$(2x - 5)^2 = 4x^2 - 20x + 25$</div>
-  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:center;">
-    <div style="flex:1 1 190px;min-width:170px;">
-      <label style="display:flex;justify-content:space-between;color:#000;font-size:1rem;font-weight:600;margin-bottom:5px;"><span><em>x</em></span><span id="g2-vx">5.0</span></label>
-      <input type="range" id="g2-sx" min="3" max="9" step="0.5" value="5" style="width:100%;accent-color:#17324d;cursor:pointer;" />
-      <div style="background:rgba(0,0,0,0.05);border-radius:8px;padding:10px 12px;font-size:0.88rem;line-height:2;color:#000;margin-top:14px;">
-        <div id="g2-l1" style="font-weight:600;"></div>
-        <div id="g2-l2" style="color:#333;"></div>
-        <div id="g2-l3" style="color:#555;font-size:0.8rem;"></div>
+Para a visualização por áreas abaixo, usamos $x \geq 3$ para que o lado restante $2x - 5$ seja positivo (a identidade algébrica vale para todo $x \in \mathbb{R}$):
+
+<div id="g2" class="bn-gadget">
+  <div class="bn-formula">$(2x - 5)^2 = 4x^2 - 20x + 25$</div>
+  <div class="bn-row">
+    <div class="bn-controls">
+      <div class="bn-field">
+        <label class="bn-label" for="g2-sx"><span><em>x</em></span><span id="g2-vx">5</span></label>
+        <input class="bn-slider" type="range" id="g2-sx" aria-label="Valor de x no Exemplo 2" min="3" max="9" step="0.5" value="5" />
+      </div>
+      <div class="bn-readout" aria-live="polite">
+        <div id="g2-l1" class="bn-main"></div>
+        <div id="g2-l2" class="bn-sub"></div>
+        <div id="g2-l3" class="bn-note"></div>
       </div>
     </div>
-    <div style="flex:0 0 auto;text-align:center;">
-      <canvas id="g2-c" width="180" height="180" style="border-radius:6px;display:block;margin:0 auto;"></canvas>
-      <div style="font-size:0.72rem;color:#555;margin-top:4px;">quadrado de lado 2x</div>
+    <div class="bn-vis">
+      <canvas id="g2-c" width="190" height="190"></canvas>
+      <div class="bn-caption">quadrado maior de lado 2x (para x &ge; 3)</div>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var sx=document.getElementById('g2-sx'),vx=document.getElementById('g2-vx');
-  var l1=document.getElementById('g2-l1'),l2=document.getElementById('g2-l2'),l3=document.getElementById('g2-l3');
-  var cv=document.getElementById('g2-c'),ctx=cv.getContext('2d');
-  var S=180,pad=10,bv=5;
-  var C={res:'#89b4fa',strip:'#b4befe',b2:'#a6e3a1',txt:'#1e1e2e',brd:'#313244'};
-  function fmt(n){return parseFloat(n.toFixed(1));}
+  var sx = document.getElementById('g2-sx'), vx = document.getElementById('g2-vx');
+  var l1 = document.getElementById('g2-l1'), l2 = document.getElementById('g2-l2'), l3 = document.getElementById('g2-l3');
+  var cv = document.getElementById('g2-c'), ctx = cv.getContext('2d');
+  var S = 190, pad = 18, bv = 5;
+  var C = { res: '#89b4fa', strip: '#b4befe', b2: '#a6e3a1', txt: '#1e1e2e', brd: '#313244' };
   function draw(x){
-    var a=2*x,rest=a-bv,av=S-2*pad,pR=(rest/a)*av,pB=(bv/a)*av,ox=pad,oy=pad;
-    ctx.clearRect(0,0,S,S); ctx.strokeStyle=C.brd; ctx.lineWidth=1;
-    ctx.fillStyle=C.res; ctx.fillRect(ox,oy,pR,pR); ctx.strokeRect(ox,oy,pR,pR);
-    ctx.fillStyle=C.strip; ctx.fillRect(ox+pR,oy,pB,pR); ctx.strokeRect(ox+pR,oy,pB,pR);
-    ctx.fillStyle=C.strip; ctx.fillRect(ox,oy+pR,pR,pB); ctx.strokeRect(ox,oy+pR,pR,pB);
-    ctx.fillStyle=C.b2; ctx.fillRect(ox+pR,oy+pR,pB,pB); ctx.strokeRect(ox+pR,oy+pR,pB,pB);
-    ctx.font='bold 10px Segoe UI,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=C.txt;
-    if(pR>34)ctx.fillText('(2x−5)²',ox+pR/2,oy+pR/2);
-    if(pB>12&&pR>22){ctx.fillText('5(2x−5)',ox+pR+pB/2,oy+pR/2);ctx.fillText('5(2x−5)',ox+pR/2,oy+pR+pB/2);}
-    if(pB>16)ctx.fillText('25',ox+pR+pB/2,oy+pR+pB/2);
-    ctx.font='10px Segoe UI,sans-serif';
-    ctx.fillStyle='#89b4fa'; ctx.textAlign='center'; ctx.fillText('2x−5',ox+pR/2,oy-4);
-    ctx.fillStyle='#a6e3a1'; ctx.fillText('5',ox+pR+pB/2,oy-4);
-    ctx.textAlign='right'; ctx.fillStyle='#89b4fa'; ctx.fillText('2x−5',ox-3,oy+pR/2);
-    ctx.fillStyle='#a6e3a1'; ctx.fillText('5',ox-3,oy+pR+pB/2);
+    var a = 2 * x, rest = a - bv, av = S - 2 * pad, pR = (rest / a) * av, pB = (bv / a) * av, ox = pad, oy = pad;
+    ctx.clearRect(0, 0, S, S); ctx.strokeStyle = C.brd; ctx.lineWidth = 1;
+    ctx.fillStyle = C.res; ctx.fillRect(ox, oy, pR, pR); ctx.strokeRect(ox, oy, pR, pR);
+    ctx.fillStyle = C.strip; ctx.fillRect(ox + pR, oy, pB, pR); ctx.strokeRect(ox + pR, oy, pB, pR);
+    ctx.fillStyle = C.strip; ctx.fillRect(ox, oy + pR, pR, pB); ctx.strokeRect(ox, oy + pR, pR, pB);
+    ctx.fillStyle = C.b2; ctx.fillRect(ox + pR, oy + pR, pB, pB); ctx.strokeRect(ox + pR, oy + pR, pB, pB);
+    ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.txt;
+    if (pR > 42) ctx.fillText('(2x−5)²', ox + pR / 2, oy + pR / 2);
+    if (pB > 22 && pR > 38) {
+      ctx.fillText('5(2x−5)', ox + pR + pB / 2, oy + pR / 2);
+      ctx.fillText('5(2x−5)', ox + pR / 2, oy + pR + pB / 2);
+    }
+    if (pB > 18) ctx.fillText('25', ox + pR + pB / 2, oy + pR + pB / 2);
+    ctx.font = 'bold 9.5px sans-serif'; ctx.fillStyle = window.__bnInk();
+    ctx.textAlign = 'center';
+    if (pR > 26) ctx.fillText('2x−5', ox + pR / 2, oy - 7);
+    ctx.fillText('5', ox + pR + pB / 2, oy - 7);
+    ctx.textAlign = 'right';
+    ctx.fillText('5', ox - 4, oy + pR + pB / 2);
   }
   function update(){
-    var x=parseFloat(sx.value); vx.textContent=fmt(x);
-    var a=2*x,rest=a-bv,r2=fmt(rest*rest),strip=fmt(bv*rest),res=fmt(4*x*x-20*x+25);
-    l1.textContent='(2x−5)² = ('+fmt(a)+'−5)² = '+fmt(rest)+'² = '+res;
-    l2.textContent='= '+r2+' + '+fmt(2*strip)+' + 25  =  4x²−20x+25';
-    l3.textContent='(2x)² = '+fmt(a*a)+' = (2x−5)² + 2·5·(2x−5) + 5²';
+    var x = parseFloat(sx.value), f = window.__bnFmt;
+    vx.textContent = f(x, 1);
+    var a = 2 * x, rest = a - bv, res = rest * rest;
+    var t1 = 4 * x * x, t2 = 20 * x, strip = bv * rest;
+    l1.textContent = '(2x − 5)² = (' + f(a, 1) + ' − 5)² = ' + f(rest, 1) + '² = ' + f(res, 2);
+    l2.textContent = '4x² − 20x + 25 = ' + f(t1, 2) + ' − ' + f(t2, 2) + ' + 25 = ' + f(res, 2);
+    l3.textContent = 'Área total (2x)² = ' + f(a * a, 2) + ' = ' + f(res, 2) + ' + 2·' + f(strip, 2) + ' + 25';
     draw(x);
   }
-  sx.addEventListener('input',update); update();
+  sx.addEventListener('input', update);
+  window.__bnDrawers.push(update);
+  update();
 })();
 </script>
 
----
+### Exemplo 3 — Produto da soma pela diferença: $(x + 7)(x - 7)$
 
-**Exemplo 3 — Produto da soma pela diferença: $(x + 7)(x - 7)$**
-
-Identidade: $(a + b)(a - b) = a^2 - b^2$ com $a = x$ e $b = 7$:
+Aplicamos $(a + b)(a - b) = a^2 - b^2$ com $a = x$ e $b = 7$:
 
 $$
 (x + 7)(x - 7) = x^2 - 7^2 = x^2 - 49.
 $$
 
-<div id="g3" style="background:transparent;border-radius:12px;padding:20px 18px;max-width:580px;margin:1.2em auto;font-family:'Segoe UI',sans-serif;color:#000;">
-  <div style="text-align:center;font-size:1.25rem;font-weight:700;margin-bottom:14px;">$(x+7)(x-7) = x^2 - 49$</div>
-  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:center;">
-    <div style="flex:1 1 190px;min-width:170px;">
-      <label style="display:flex;justify-content:space-between;color:#000;font-size:1rem;font-weight:600;margin-bottom:5px;"><span><em>x</em></span><span id="g3-vx">10.0</span></label>
-      <input type="range" id="g3-sx" min="8" max="15" step="0.5" value="10" style="width:100%;accent-color:#17324d;cursor:pointer;" />
-      <div style="background:rgba(0,0,0,0.05);border-radius:8px;padding:10px 12px;font-size:0.88rem;line-height:2;color:#000;margin-top:14px;">
-        <div id="g3-l1" style="font-weight:600;"></div>
-        <div id="g3-l2" style="color:#333;"></div>
-        <div id="g3-l3" style="color:#555;font-size:0.8rem;"></div>
+Para visualizar a diferença de áreas abaixo, usamos $x \geq 8$ (assim o canto de lado $7$ cabe dentro do quadrado de lado $x$):
+
+<div id="g3" class="bn-gadget">
+  <div class="bn-formula">$(x + 7)(x - 7) = x^2 - 49$</div>
+  <div class="bn-row">
+    <div class="bn-controls">
+      <div class="bn-field">
+        <label class="bn-label" for="g3-sx"><span><em>x</em></span><span id="g3-vx">10</span></label>
+        <input class="bn-slider" type="range" id="g3-sx" aria-label="Valor de x no Exemplo 3" min="8" max="15" step="0.5" value="10" />
+      </div>
+      <div class="bn-readout" aria-live="polite">
+        <div id="g3-l1" class="bn-main"></div>
+        <div id="g3-l2" class="bn-sub"></div>
+        <div id="g3-l3" class="bn-note"></div>
       </div>
     </div>
-    <div style="flex:0 0 auto;text-align:center;">
-      <canvas id="g3-c" width="180" height="180" style="border-radius:6px;display:block;margin:0 auto;"></canvas>
-      <div style="font-size:0.72rem;color:#555;margin-top:4px;">quadrado x² menos canto 7² (vermelho)</div>
+    <div class="bn-vis">
+      <canvas id="g3-c" width="190" height="190"></canvas>
+      <div class="bn-caption">quadrado x² menos canto 7² (vermelho)</div>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var sx=document.getElementById('g3-sx'),vx=document.getElementById('g3-vx');
-  var l1=document.getElementById('g3-l1'),l2=document.getElementById('g3-l2'),l3=document.getElementById('g3-l3');
-  var cv=document.getElementById('g3-c'),ctx=cv.getContext('2d');
-  var S=180,pad=10,bv=7;
-  function fmt(n){return parseFloat(n.toFixed(1));}
+  var sx = document.getElementById('g3-sx'), vx = document.getElementById('g3-vx');
+  var l1 = document.getElementById('g3-l1'), l2 = document.getElementById('g3-l2'), l3 = document.getElementById('g3-l3');
+  var cv = document.getElementById('g3-c'), ctx = cv.getContext('2d');
+  var S = 190, pad = 16, bv = 7;
   function draw(x){
-    var av=S-2*pad,pX=av,pB=(bv/x)*av,ox=pad,oy=pad;
-    ctx.clearRect(0,0,S,S);
-    // L-shape top: x × (x-7) → full width, height pX-pB
-    ctx.fillStyle='#89b4fa'; ctx.fillRect(ox,oy,pX,pX-pB); ctx.strokeStyle='#313244'; ctx.lineWidth=1; ctx.strokeRect(ox,oy,pX,pX-pB);
-    // L-shape bottom-left: (x-7) × 7 → width pX-pB, height pB
-    ctx.fillStyle='#b4befe'; ctx.fillRect(ox,oy+pX-pB,pX-pB,pB); ctx.strokeRect(ox,oy+pX-pB,pX-pB,pB);
-    // Missing corner: 7×7 → bottom-right
-    ctx.fillStyle='#f38ba8'; ctx.fillRect(ox+pX-pB,oy+pX-pB,pB,pB); ctx.strokeRect(ox+pX-pB,oy+pX-pB,pB,pB);
-    ctx.beginPath(); ctx.strokeStyle='#cc2222'; ctx.lineWidth=1.5;
-    ctx.moveTo(ox+pX-pB,oy+pX-pB); ctx.lineTo(ox+pX,oy+pX);
-    ctx.moveTo(ox+pX,oy+pX-pB); ctx.lineTo(ox+pX-pB,oy+pX);
-    ctx.stroke(); ctx.lineWidth=1; ctx.strokeStyle='#313244';
-    ctx.font='bold 10px Segoe UI,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#1e1e2e';
-    if(pX-pB>20)ctx.fillText('x(x−7)',ox+pX/2,oy+(pX-pB)/2);
-    if(pX-pB>18&&pB>10)ctx.fillText('7(x−7)',ox+(pX-pB)/2,oy+pX-pB/2);
-    ctx.font='10px Segoe UI,sans-serif'; ctx.fillStyle='#cc2222';
-    if(pB>16)ctx.fillText('49',ox+pX-pB/2,oy+pX-pB/2);
-    ctx.fillStyle='#555'; ctx.textAlign='center'; ctx.font='10px Segoe UI,sans-serif';
-    ctx.fillText('x',ox+pX/2,oy-4);
-    ctx.textAlign='right'; ctx.fillText('x',ox-3,oy+pX/2);
+    var av = S - 2 * pad, pX = av, pB = (bv / x) * av, ox = pad, oy = pad;
+    ctx.clearRect(0, 0, S, S);
+    ctx.strokeStyle = '#313244'; ctx.lineWidth = 1;
+    ctx.fillStyle = '#89b4fa'; ctx.fillRect(ox, oy, pX, pX - pB); ctx.strokeRect(ox, oy, pX, pX - pB);
+    ctx.fillStyle = '#b4befe'; ctx.fillRect(ox, oy + pX - pB, pX - pB, pB); ctx.strokeRect(ox, oy + pX - pB, pX - pB, pB);
+    ctx.fillStyle = '#f38ba8'; ctx.fillRect(ox + pX - pB, oy + pX - pB, pB, pB); ctx.strokeRect(ox + pX - pB, oy + pX - pB, pB, pB);
+    ctx.beginPath(); ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 1.5;
+    ctx.moveTo(ox + pX - pB, oy + pX - pB); ctx.lineTo(ox + pX, oy + pX);
+    ctx.moveTo(ox + pX, oy + pX - pB); ctx.lineTo(ox + pX - pB, oy + pX);
+    ctx.stroke();
+    ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1e1e2e';
+    if (pX - pB > 18) ctx.fillText('x(x−7)', ox + pX / 2, oy + (pX - pB) / 2);
+    if (pX - pB > 36 && pB > 14) ctx.fillText('7(x−7)', ox + (pX - pB) / 2, oy + pX - pB / 2);
+    ctx.fillStyle = '#7f1d1d';
+    if (pB > 18) ctx.fillText('49', ox + pX - pB / 2, oy + pX - pB / 2);
+    ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = window.__bnInk();
+    ctx.textAlign = 'center'; ctx.fillText('x', ox + pX / 2, oy - 6);
+    ctx.textAlign = 'right'; ctx.fillText('x', ox - 4, oy + pX / 2);
   }
   function update(){
-    var x=parseFloat(sx.value); vx.textContent=fmt(x);
-    var x2=fmt(x*x),res=fmt(x*x-49),prod=fmt((x+7)*(x-7));
-    l1.textContent='x²−49 = '+x2+'−49 = '+res;
-    l2.textContent='(x+7)(x−7) = '+fmt(x+7)+'×'+fmt(x-7)+' = '+prod;
-    l3.textContent='L-shape = x(x−7) + 7(x−7) = (x−7)(x+7)';
+    var x = parseFloat(sx.value), f = window.__bnFmt;
+    vx.textContent = f(x, 1);
+    var x2 = x * x, res = x2 - 49, prod = (x + 7) * (x - 7);
+    l1.textContent = 'x² − 49 = ' + f(x2, 2) + ' − 49 = ' + f(res, 2);
+    l2.textContent = '(x + 7)(x − 7) = ' + f(x + 7, 1) + ' × ' + f(x - 7, 1) + ' = ' + f(prod, 2);
+    l3.textContent = 'Região em L: x(x − 7) + 7(x − 7) = ' + f(x * (x - 7), 2) + ' + ' + f(7 * (x - 7), 2) + ' = ' + f(res, 2);
     draw(x);
   }
-  sx.addEventListener('input',update); update();
+  sx.addEventListener('input', update);
+  window.__bnDrawers.push(update);
+  update();
 })();
 </script>
 
----
+### Exemplo 4 — Cubo da soma: $(x + 2)^3$
 
-**Exemplo 4 — Cubo da soma: $(x + 2)^3$**
-
-Expandimos com a identidade $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, sendo $a = x$ e $b = 2$:
+Expandimos usando $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ com $a = x$ e $b = 2$:
 
 $$
 (x + 2)^3 = x^3 + 3 \cdot x^2 \cdot 2 + 3 \cdot x \cdot 2^2 + 2^3 = x^3 + 6x^2 + 12x + 8.
 $$
 
-<div id="g4" style="background:transparent;border-radius:12px;padding:20px 18px;max-width:580px;margin:1.2em auto;font-family:'Segoe UI',sans-serif;color:#000;">
-  <div style="text-align:center;font-size:1.25rem;font-weight:700;margin-bottom:14px;">$(x+2)^3 = x^3 + 6x^2 + 12x + 8$</div>
-  <label style="display:flex;justify-content:space-between;color:#000;font-size:1rem;font-weight:600;margin-bottom:5px;max-width:320px;"><span><em>x</em></span><span id="g4-vx">4.0</span></label>
-  <input type="range" id="g4-sx" min="1" max="8" step="0.5" value="4" style="width:100%;max-width:320px;accent-color:#17324d;cursor:pointer;display:block;" />
-  <div style="margin-top:16px;">
-    <div id="g4-bar" style="display:flex;height:44px;border-radius:6px;overflow:hidden;width:100%;max-width:520px;"></div>
-    <div id="g4-legend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:0.83rem;"></div>
+<div id="g4" class="bn-gadget">
+  <div class="bn-formula">$(x + 2)^3 = x^3 + 6x^2 + 12x + 8$</div>
+  <div class="bn-field" style="max-width: 320px;">
+    <label class="bn-label" for="g4-sx"><span><em>x</em></span><span id="g4-vx">4</span></label>
+    <input class="bn-slider" type="range" id="g4-sx" aria-label="Valor de x no Exemplo 4" min="1" max="8" step="0.5" value="4" />
   </div>
-  <div style="background:rgba(0,0,0,0.05);border-radius:8px;padding:10px 12px;font-size:0.88rem;line-height:2;color:#000;margin-top:14px;max-width:520px;">
-    <div id="g4-l1" style="font-weight:600;"></div>
-    <div id="g4-l2" style="color:#333;"></div>
+  <div style="margin-top: 0.9rem;">
+    <div id="g4-bar" class="bn-bar"></div>
+    <div id="g4-legend" class="bn-legend"></div>
+  </div>
+  <div class="bn-readout" aria-live="polite">
+    <div id="g4-l1" class="bn-main"></div>
+    <div id="g4-l2" class="bn-sub"></div>
   </div>
 </div>
 <script>
 (function(){
-  var sx=document.getElementById('g4-sx'),vx=document.getElementById('g4-vx');
-  var bar=document.getElementById('g4-bar'),leg=document.getElementById('g4-legend');
-  var l1=document.getElementById('g4-l1'),l2=document.getElementById('g4-l2');
-  var cols=['#89b4fa','#b4befe','#a6e3a1','#fab387'];
-  var lbls=['x³','6x²','12x','8'];
-  function fmt(n){return parseFloat(n.toFixed(1));}
+  var sx = document.getElementById('g4-sx'), vx = document.getElementById('g4-vx');
+  var bar = document.getElementById('g4-bar'), leg = document.getElementById('g4-legend');
+  var l1 = document.getElementById('g4-l1'), l2 = document.getElementById('g4-l2');
+  var cols = ['#89b4fa', '#b4befe', '#a6e3a1', '#fab387'];
   function update(){
-    var x=parseFloat(sx.value); vx.textContent=fmt(x);
-    var t1=Math.pow(x,3),t2=6*x*x,t3=12*x,t4=8,tot=t1+t2+t3+t4;
-    var vals=[t1,t2,t3,t4];
-    bar.innerHTML='';
-    vals.forEach(function(v,i){
-      var pct=(v/tot)*100;
-      var d=document.createElement('div');
-      d.style.cssText='width:'+pct+'%;background:'+cols[i]+';display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:#1e1e2e;overflow:hidden;';
-      d.textContent=pct>6?fmt(v):'';
+    var x = parseFloat(sx.value), f = window.__bnFmt;
+    vx.textContent = f(x, 1);
+    var t1 = x * x * x, t2 = 6 * x * x, t3 = 12 * x, t4 = 8, tot = t1 + t2 + t3 + t4;
+    var vals = [t1, t2, t3, t4];
+    bar.innerHTML = '';
+    vals.forEach(function(v, i){
+      var pct = (v / tot) * 100;
+      var d = document.createElement('div');
+      d.style.cssText = 'width:' + pct + '%;background:' + cols[i] + ';display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:#1e1e2e;overflow:hidden;';
+      d.textContent = pct > 7 ? f(v, 3) : '';
       bar.appendChild(d);
     });
-    leg.innerHTML='';
-    var names=['x³ = '+fmt(t1),'6x² = '+fmt(t2),'12x = '+fmt(t3),'8'];
-    names.forEach(function(n,i){
-      var d=document.createElement('div');
-      d.style.cssText='display:flex;align-items:center;gap:5px;';
-      d.innerHTML='<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:'+cols[i]+'"></span>'+n;
+    leg.innerHTML = '';
+    var names = ['x³ = ' + f(t1, 3), '6x² = ' + f(t2, 2), '12x = ' + f(t3, 1), '8'];
+    names.forEach(function(n, i){
+      var d = document.createElement('div');
+      d.style.cssText = 'display:flex;align-items:center;gap:5px;';
+      d.innerHTML = '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:' + cols[i] + '"></span>' + n;
       leg.appendChild(d);
     });
-    l1.textContent='(x+2)³ = ('+x+'+2)³ = '+fmt(x+2)+'³ = '+fmt(tot);
-    l2.textContent='= '+fmt(t1)+' + '+fmt(t2)+' + '+fmt(t3)+' + 8';
+    l1.textContent = '(x + 2)³ = (' + f(x, 1) + ' + 2)³ = ' + f(x + 2, 1) + '³ = ' + f(tot, 3);
+    l2.textContent = 'x³ + 6x² + 12x + 8 = ' + f(t1, 3) + ' + ' + f(t2, 2) + ' + ' + f(t3, 1) + ' + 8 = ' + f(tot, 3);
   }
-  sx.addEventListener('input',update); update();
+  sx.addEventListener('input', update);
+  window.__bnDrawers.push(update);
+  update();
 })();
 </script>
 
----
-
-**Exemplo 5 — Expressão composta: $(3x + 1)^2 - (3x - 1)^2$**
+### Exemplo 5 — Diferença de quadrados conjugados: $(3x + 1)^2 - (3x - 1)^2$
 
 Expandimos cada quadrado separadamente:
 
 $$
-(3x + 1)^2 = 9x^2 + 6x + 1,
+\begin{aligned}
+(3x + 1)^2 &= 9x^2 + 6x + 1, \\
+(3x - 1)^2 &= 9x^2 - 6x + 1.
+\end{aligned}
 $$
 
-$$
-(3x - 1)^2 = 9x^2 - 6x + 1.
-$$
-
-Subtraindo:
+Subtraindo com atenção ao sinal de menos na frente dos parênteses:
 
 $$
-(3x + 1)^2 - (3x - 1)^2 = (9x^2 + 6x + 1) - (9x^2 - 6x + 1)
+\begin{aligned}
+(3x + 1)^2 - (3x - 1)^2 &= (9x^2 + 6x + 1) - (9x^2 - 6x + 1) \\
+&= 9x^2 + 6x + 1 - 9x^2 + 6x - 1 \\
+&= 12x.
+\end{aligned}
 $$
 
-$$
-= 9x^2 + 6x + 1 - 9x^2 + 6x - 1
-$$
+(Este é um caso particular da identidade $(a + b)^2 - (a - b)^2 = 4ab$, provada em Lean, com $a = 3x$ e $b = 1$: $4 \cdot 3x \cdot 1 = 12x$.)
 
-$$
-= 12x.
-$$
-
-<div id="g5" style="background:transparent;border-radius:12px;padding:20px 18px;max-width:580px;margin:1.2em auto;font-family:'Segoe UI',sans-serif;color:#000;">
-  <div style="text-align:center;font-size:1.25rem;font-weight:700;margin-bottom:14px;">$(3x+1)^2 - (3x-1)^2 = 12x$</div>
-  <label style="display:flex;justify-content:space-between;color:#000;font-size:1rem;font-weight:600;margin-bottom:5px;max-width:320px;"><span><em>x</em></span><span id="g5-vx">3.0</span></label>
-  <input type="range" id="g5-sx" min="1" max="8" step="0.5" value="3" style="width:100%;max-width:320px;accent-color:#17324d;cursor:pointer;display:block;" />
-  <div style="display:flex;gap:24px;align-items:flex-end;justify-content:center;margin-top:18px;flex-wrap:wrap;">
-    <div style="text-align:center;">
-      <canvas id="g5-ca" width="100" height="100" style="display:block;margin:0 auto;border-radius:4px;"></canvas>
-      <div id="g5-la" style="font-size:0.8rem;color:#333;margin-top:4px;"></div>
+<div id="g5" class="bn-gadget">
+  <div class="bn-formula">$(3x + 1)^2 - (3x - 1)^2 = 12x$</div>
+  <div class="bn-field" style="max-width: 320px;">
+    <label class="bn-label" for="g5-sx"><span><em>x</em></span><span id="g5-vx">3</span></label>
+    <input class="bn-slider" type="range" id="g5-sx" aria-label="Valor de x no Exemplo 5" min="1" max="8" step="0.5" value="3" />
+  </div>
+  <div class="bn-sq-row">
+    <div class="bn-vis">
+      <canvas id="g5-ca" width="104" height="104"></canvas>
+      <div id="g5-la" class="bn-caption"></div>
     </div>
-    <div style="font-size:1.6rem;font-weight:700;color:#17324d;align-self:center;">−</div>
-    <div style="text-align:center;">
-      <canvas id="g5-cb" width="100" height="100" style="display:block;margin:0 auto;border-radius:4px;"></canvas>
-      <div id="g5-lb" style="font-size:0.8rem;color:#333;margin-top:4px;"></div>
+    <div class="bn-op">−</div>
+    <div class="bn-vis">
+      <canvas id="g5-cb" width="104" height="104"></canvas>
+      <div id="g5-lb" class="bn-caption"></div>
     </div>
-    <div style="font-size:1.6rem;font-weight:700;color:#17324d;align-self:center;">=</div>
-    <div style="text-align:center;align-self:center;">
-      <div id="g5-res" style="font-size:1.5rem;font-weight:700;color:#17324d;"></div>
-      <div style="font-size:0.78rem;color:#555;">= 12x</div>
+    <div class="bn-op">=</div>
+    <div class="bn-vis">
+      <div id="g5-res" class="bn-res-big"></div>
+      <div class="bn-caption">= 12x</div>
     </div>
   </div>
-  <div style="background:rgba(0,0,0,0.05);border-radius:8px;padding:10px 12px;font-size:0.88rem;line-height:2;color:#000;margin-top:14px;">
-    <div id="g5-l1" style="font-weight:600;"></div>
-    <div id="g5-l2" style="color:#333;"></div>
+  <div class="bn-readout" aria-live="polite">
+    <div id="g5-l1" class="bn-main"></div>
+    <div id="g5-l2" class="bn-sub"></div>
   </div>
 </div>
 <script>
 (function(){
-  var sx=document.getElementById('g5-sx'),vx=document.getElementById('g5-vx');
-  var ca=document.getElementById('g5-ca'),ctxa=ca.getContext('2d');
-  var cb=document.getElementById('g5-cb'),ctxb=cb.getContext('2d');
-  var la=document.getElementById('g5-la'),lb=document.getElementById('g5-lb');
-  var res=document.getElementById('g5-res'),l1=document.getElementById('g5-l1'),l2=document.getElementById('g5-l2');
-  function fmt(n){return parseFloat(n.toFixed(1));}
-  function drawSquare(ctx,size,color,label,S){
-    var sc=Math.min(size/20,1)*S;
-    ctx.clearRect(0,0,S,S);
-    var off=(S-sc)/2;
-    ctx.fillStyle=color; ctx.fillRect(off,off,sc,sc);
-    ctx.strokeStyle='#313244'; ctx.lineWidth=1; ctx.strokeRect(off,off,sc,sc);
-    ctx.font='bold 11px Segoe UI,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#1e1e2e';
-    if(sc>24)ctx.fillText(label,S/2,S/2);
+  var sx = document.getElementById('g5-sx'), vx = document.getElementById('g5-vx');
+  var ca = document.getElementById('g5-ca'), ctxa = ca.getContext('2d');
+  var cb = document.getElementById('g5-cb'), ctxb = cb.getContext('2d');
+  var la = document.getElementById('g5-la'), lb = document.getElementById('g5-lb');
+  var res = document.getElementById('g5-res'), l1 = document.getElementById('g5-l1'), l2 = document.getElementById('g5-l2');
+  function drawSquare(ctx, size, color, label, S){
+    var sc = Math.min(size / 25, 1) * (S - 6);
+    ctx.clearRect(0, 0, S, S);
+    var off = (S - sc) / 2;
+    ctx.fillStyle = color; ctx.fillRect(off, off, sc, sc);
+    ctx.strokeStyle = '#313244'; ctx.lineWidth = 1; ctx.strokeRect(off, off, sc, sc);
+    ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1e1e2e';
+    if (sc > 26) ctx.fillText(label, S / 2, S / 2);
   }
   function update(){
-    var x=parseFloat(sx.value); vx.textContent=fmt(x);
-    var sA=3*x+1,sB=3*x-1,aA=sA*sA,aB=sB*sB,diff=aA-aB;
-    drawSquare(ctxa,sA,'#89b4fa',fmt(aA),100);
-    drawSquare(ctxb,sB,'#b4befe',fmt(aB),100);
-    la.textContent='(3x+1)² = '+fmt(aA);
-    lb.textContent='(3x−1)² = '+fmt(aB);
-    res.textContent=fmt(diff);
-    l1.textContent='(3x+1)²−(3x−1)² = '+fmt(aA)+'−'+fmt(aB)+' = '+fmt(diff);
-    l2.textContent='12x = 12×'+x+' = '+fmt(12*x);
+    var x = parseFloat(sx.value), f = window.__bnFmt;
+    vx.textContent = f(x, 1);
+    var sA = 3 * x + 1, sB = 3 * x - 1, aA = sA * sA, aB = sB * sB, diff = aA - aB;
+    drawSquare(ctxa, sA, '#89b4fa', f(aA, 2), 104);
+    drawSquare(ctxb, sB, '#b4befe', f(aB, 2), 104);
+    la.textContent = '(3x + 1)² = ' + f(aA, 2);
+    lb.textContent = '(3x − 1)² = ' + f(aB, 2);
+    res.textContent = f(diff, 2);
+    l1.textContent = '(3x + 1)² − (3x − 1)² = ' + f(aA, 2) + ' − ' + f(aB, 2) + ' = ' + f(diff, 2);
+    l2.textContent = '12x = 12 × ' + f(x, 1) + ' = ' + f(12 * x, 2);
   }
-  sx.addEventListener('input',update); update();
+  sx.addEventListener('input', update);
+  window.__bnDrawers.push(update);
+  update();
+
+  new MutationObserver(function(){
+    window.__bnDrawers.forEach(function(fn){ fn(); });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
 </script>
 
 ---
 
-### Fatoração algébrica
+## 7. Exemplos resolvidos: fatoração algébrica
 
----
+Todas as sete fatorações abaixo estão provadas em Lean (`provas/Provas/ProdutosNotaveis.lean`).
 
-**Exemplo 6 — Fator comum: $6x^2 + 9x$**
+### Exemplo 6 — Fator comum em evidência: $6x^2 + 9x$
 
-Identificamos o maior fator comum entre os termos. $6x^2 = 3x \cdot 2x$ e $9x = 3x \cdot 3$, então o MDC é $3x$:
+O maior fator comum entre $6x^2 = 3x \cdot 2x$ e $9x = 3x \cdot 3$ é $3x$:
 
 $$
 6x^2 + 9x = 3x \cdot 2x + 3x \cdot 3 = 3x(2x + 3).
 $$
 
-Verificação: $3x \cdot 2x + 3x \cdot 3 = 6x^2 + 9x$. ✓
+**Verificação:** $3x \cdot 2x + 3x \cdot 3 = 6x^2 + 9x$.
 
----
+### Exemplo 7 — Trinômio quadrado perfeito: $x^2 + 10x + 25$
 
-**Exemplo 7 — Trinômio quadrado perfeito: $x^2 + 10x + 25$**
-
-Reconhecemos o padrão $a^2 + 2ab + b^2$ com $a = x$ e $b = 5$ (pois $2ab = 2 \cdot x \cdot 5 = 10x$ e $b^2 = 25$):
+Reconhecemos o padrão $a^2 + 2ab + b^2$ com $a = x$ e $b = 5$, conferindo o termo central ($2ab = 2 \cdot x \cdot 5 = 10x$) e o último ($b^2 = 5^2 = 25$):
 
 $$
 x^2 + 10x + 25 = (x + 5)^2.
 $$
 
----
-
-**Exemplo 8 — Diferença de quadrados: $4x^2 - 49$**
+### Exemplo 8 — Diferença de quadrados: $4x^2 - 49$
 
 Reconhecemos $a^2 - b^2$ com $a = 2x$ (pois $(2x)^2 = 4x^2$) e $b = 7$ (pois $7^2 = 49$):
 
@@ -972,97 +810,52 @@ $$
 4x^2 - 49 = (2x + 7)(2x - 7).
 $$
 
----
+### Exemplo 9 — Trinômio mônico geral: $x^2 - 7x + 12$
 
-**Exemplo 9 — Trinômio geral: $x^2 - 7x + 12$**
+Pelas relações de Girard, procuramos $r_1$ e $r_2$ tais que $r_1 + r_2 = 7$ e $r_1 \cdot r_2 = 12$:
 
-Procuramos dois números $r_1$ e $r_2$ tais que (relações de Girard):
-
-$$
-r_1 + r_2 = 7 \quad \text{e} \quad r_1 \cdot r_2 = 12.
-$$
-
-Testamos pares de fatores de $12$:
-
-| Par $(r_1, r_2)$ | Soma | Produto |
+| Par $(r_1;\, r_2)$ | Soma $r_1 + r_2$ | Produto $r_1 \cdot r_2$ |
 |---|---|---|
 | $1$ e $12$ | $13$ | $12$ |
 | $2$ e $6$ | $8$ | $12$ |
-| $3$ e $4$ | $7$ ✓ | $12$ ✓ |
+| $3$ e $4$ | $7$ | $12$ |
 
-Logo $r_1 = 3$ e $r_2 = 4$, portanto:
+Logo $r_1 = 3$ e $r_2 = 4$, e:
 
 $$
 x^2 - 7x + 12 = (x - 3)(x - 4).
 $$
 
-Verificação: $(x-3)(x-4) = x^2 - 4x - 3x + 12 = x^2 - 7x + 12$. ✓
+**Verificação:** $(x - 3)(x - 4) = x^2 - 4x - 3x + 12 = x^2 - 7x + 12$.
 
----
+### Exemplo 10 — Trinômio com coeficiente líder $a \neq 1$: $2x^2 + 7x + 3$
 
-**Exemplo 10 — Trinômio com coeficiente $a \neq 1$: $2x^2 + 7x + 3$**
-
-Como o coeficiente de $x^2$ é $2$, usamos o método do produto $a \cdot c$:
+Usamos o método do produto $a \cdot c = 2 \cdot 3 = 6$. Procuramos dois números com soma $7$ (coeficiente de $x$) e produto $6$: são $1$ e $6$. Quebramos $7x = x + 6x$ e fatoramos por agrupamento:
 
 $$
-a \cdot c = 2 \cdot 3 = 6.
+\begin{aligned}
+2x^2 + 7x + 3 &= 2x^2 + x + 6x + 3 \\
+&= x(2x + 1) + 3(2x + 1) \\
+&= (2x + 1)(x + 3).
+\end{aligned}
 $$
 
-Precisamos de dois números com soma $7$ (coeficiente de $x$) e produto $6$: são $1$ e $6$.
+**Verificação:** $(2x + 1)(x + 3) = 2x^2 + 6x + x + 3 = 2x^2 + 7x + 3$.
 
-Reescrevemos o termo do meio:
+### Exemplo 11 — Soma de cubos: $x^3 + 8$
 
-$$
-2x^2 + 7x + 3 = 2x^2 + 1x + 6x + 3.
-$$
-
-Agrupamos em dois pares e fatoramos cada um:
-
-$$
-= x(2x + 1) + 3(2x + 1).
-$$
-
-O fator $(2x + 1)$ aparece em ambos — colocamos em evidência:
-
-$$
-= (2x + 1)(x + 3).
-$$
-
-Verificação: $(2x+1)(x+3) = 2x^2 + 6x + x + 3 = 2x^2 + 7x + 3$. ✓
-
----
-
-**Exemplo 11 — Soma de cubos: $x^3 + 8$**
-
-Identidade: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ com $a = x$ e $b = 2$ (pois $2^3 = 8$):
+Usamos a fatoração da soma de cubos $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ (provada em Lean) com $a = x$ e $b = 2$ ($2^3 = 8$):
 
 $$
 x^3 + 8 = x^3 + 2^3 = (x + 2)(x^2 - 2x + 4).
 $$
 
-Verificação pela distribuição:
+**Verificação:** $(x + 2)(x^2 - 2x + 4) = x^3 - 2x^2 + 4x + 2x^2 - 4x + 8 = x^3 + 8$.
 
-$$
-(x + 2)(x^2 - 2x + 4) = x^3 - 2x^2 + 4x + 2x^2 - 4x + 8 = x^3 + 8. \checkmark
-$$
+### Exemplo 12 — Fatoração em duas etapas: $3x^3 - 12x$
 
----
-
-**Exemplo 12 — Fatoração completa: $3x^3 - 12x$**
-
-**Passo 1:** fator comum.
-
-$$
-3x^3 - 12x = 3x(x^2 - 4).
-$$
-
-**Passo 2:** $x^2 - 4$ é diferença de quadrados ($a = x$, $b = 2$):
-
-$$
-x^2 - 4 = (x + 2)(x - 2).
-$$
-
-**Resultado final:**
+1. **Fator comum:** colocamos $3x$ em evidência: $3x^3 - 12x = 3x(x^2 - 4)$.
+2. **Diferença de quadrados:** $x^2 - 4 = (x + 2)(x - 2)$.
 
 $$
 3x^3 - 12x = 3x(x + 2)(x - 2).
@@ -1070,80 +863,179 @@ $$
 
 ---
 
-## Atenção: erro mais comum
+## 8. Conferindo no computador (Julia, R e Python)
 
-$$
-(a + b)^2 \neq a^2 + b^2
-$$
+O bloco abaixo testa $(a + b)^2 = a^2 + 2ab + b^2$ também para valores negativos (onde a prova por áreas não se aplica), mostra o erro de esquecer $2ab$, e confere o exercício da Seção 4 diretamente nas raízes exatas $a = \frac{1 + \sqrt{3}}{2}$ e $b = \frac{1 - \sqrt{3}}{2}$.
 
-O termo $2ab$ é **sempre** necessário. Geometricamente: esquecer os dois retângulos do meio.
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Printf
+
+# 1) (a + b)² = a² + 2ab + b² vale para reais quaisquer (inclusive negativos)
+println("1) Identidade (a + b)² vs. a² + 2ab + b² e o erro sem 2ab:")
+for (a, b) in ((5.0, 3.0), (1.5, 1.5), (-4.0, 2.5))
+    lhs  = (a + b)^2
+    rhs  = a^2 + 2a*b + b^2
+    erro = a^2 + b^2
+    @printf("   a = %4.1f, b = %3.1f -&gt; (a+b)² = %6.2f,  a²+2ab+b² = %6.2f,  só a²+b² = %6.2f (falta 2ab = %6.2f)\n",
+            a, b, lhs, rhs, erro, 2a*b)
+end
+
+# 2) Conferência direta do exercício resolvido: raízes de x² - x - 1/2 = 0
+a = (1 + sqrt(3)) / 2
+b = (1 - sqrt(3)) / 2
+println("\n2) Raízes exatas de x² - x - 1/2 = 0:")
+@printf("   a = %.6f,  b = %.6f\n", a, b)
+@printf("   a + b   = %.4f  (dado: 1)\n", a + b)
+@printf("   a² + b² = %.4f  (dado: 2)\n", a^2 + b^2)
+@printf("   a * b   = %.4f  (obtido: -1/2 = -0.5)\n", a * b)
+@printf("   a³ + b³ = %.4f  (obtido:  5/2 =  2.5)\n", a^3 + b^3)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">1) Identidade (a + b)² vs. a² + 2ab + b² e o erro sem 2ab:
+   a =  5.0, b = 3.0 -&gt; (a+b)² =  64.00,  a²+2ab+b² =  64.00,  só a²+b² =  34.00 (falta 2ab =  30.00)
+   a =  1.5, b = 1.5 -&gt; (a+b)² =   9.00,  a²+2ab+b² =   9.00,  só a²+b² =   4.50 (falta 2ab =   4.50)
+   a = -4.0, b = 2.5 -&gt; (a+b)² =   2.25,  a²+2ab+b² =   2.25,  só a²+b² =  22.25 (falta 2ab = -20.00)
+
+2) Raízes exatas de x² - x - 1/2 = 0:
+   a = 1.366025,  b = -0.366025
+   a + b   = 1.0000  (dado: 1)
+   a² + b² = 2.0000  (dado: 2)
+   a * b   = -0.5000  (obtido: -1/2 = -0.5)
+   a³ + b³ = 2.5000  (obtido:  5/2 =  2.5)</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># 1) (a + b)² = a² + 2ab + b² vale para reais quaisquer (inclusive negativos)
+pares &lt;- list(c(5.0, 3.0), c(1.5, 1.5), c(-4.0, 2.5))
+cat("1) Identidade (a + b)² vs. a² + 2ab + b² e o erro sem 2ab:\n")
+for (p in pares) {
+  a &lt;- p[1]; b &lt;- p[2]
+  lhs  &lt;- (a + b)^2
+  rhs  &lt;- a^2 + 2 * a * b + b^2
+  erro &lt;- a^2 + b^2
+  cat(sprintf("   a = %4.1f, b = %3.1f -&gt; (a+b)² = %6.2f,  a²+2ab+b² = %6.2f,  só a²+b² = %6.2f (falta 2ab = %6.2f)\n",
+              a, b, lhs, rhs, erro, 2 * a * b))
+}
+
+# 2) Conferência direta do exercício resolvido: raízes de x² - x - 1/2 = 0
+a &lt;- (1 + sqrt(3)) / 2
+b &lt;- (1 - sqrt(3)) / 2
+cat("\n2) Raízes exatas de x² - x - 1/2 = 0:\n")
+cat(sprintf("   a = %.6f,  b = %.6f\n", a, b))
+cat(sprintf("   a + b   = %.4f  (dado: 1)\n", a + b))
+cat(sprintf("   a² + b² = %.4f  (dado: 2)\n", a^2 + b^2))
+cat(sprintf("   a * b   = %.4f  (obtido: -1/2 = -0.5)\n", a * b))
+cat(sprintf("   a³ + b³ = %.4f  (obtido:  5/2 =  2.5)\n", a^3 + b^3))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">1) Identidade (a + b)² vs. a² + 2ab + b² e o erro sem 2ab:
+   a =  5.0, b = 3.0 -&gt; (a+b)² =  64.00,  a²+2ab+b² =  64.00,  só a²+b² =  34.00 (falta 2ab =  30.00)
+   a =  1.5, b = 1.5 -&gt; (a+b)² =   9.00,  a²+2ab+b² =   9.00,  só a²+b² =   4.50 (falta 2ab =   4.50)
+   a = -4.0, b = 2.5 -&gt; (a+b)² =   2.25,  a²+2ab+b² =   2.25,  só a²+b² =  22.25 (falta 2ab = -20.00)
+
+2) Raízes exatas de x² - x - 1/2 = 0:
+   a = 1.366025,  b = -0.366025
+   a + b   = 1.0000  (dado: 1)
+   a² + b² = 2.0000  (dado: 2)
+   a * b   = -0.5000  (obtido: -1/2 = -0.5)
+   a³ + b³ = 2.5000  (obtido:  5/2 =  2.5)</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import math
+
+# 1) (a + b)² = a² + 2ab + b² vale para reais quaisquer (inclusive negativos)
+print("1) Identidade (a + b)² vs. a² + 2ab + b² e o erro sem 2ab:")
+for a, b in ((5.0, 3.0), (1.5, 1.5), (-4.0, 2.5)):
+    lhs  = (a + b) ** 2
+    rhs  = a**2 + 2 * a * b + b**2
+    erro = a**2 + b**2
+    print(f"   a = {a:4.1f}, b = {b:3.1f} -&gt; (a+b)² = {lhs:6.2f},  a²+2ab+b² = {rhs:6.2f},  só a²+b² = {erro:6.2f} (falta 2ab = {2*a*b:6.2f})")
+
+# 2) Conferência direta do exercício resolvido: raízes de x² - x - 1/2 = 0
+a = (1 + math.sqrt(3)) / 2
+b = (1 - math.sqrt(3)) / 2
+print("\n2) Raízes exatas de x² - x - 1/2 = 0:")
+print(f"   a = {a:.6f},  b = {b:.6f}")
+print(f"   a + b   = {a + b:.4f}  (dado: 1)")
+print(f"   a² + b² = {a**2 + b**2:.4f}  (dado: 2)")
+print(f"   a * b   = {a * b:.4f}  (obtido: -1/2 = -0.5)")
+print(f"   a³ + b³ = {a**3 + b**3:.4f}  (obtido:  5/2 =  2.5)")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">1) Identidade (a + b)² vs. a² + 2ab + b² e o erro sem 2ab:
+   a =  5.0, b = 3.0 -&gt; (a+b)² =  64.00,  a²+2ab+b² =  64.00,  só a²+b² =  34.00 (falta 2ab =  30.00)
+   a =  1.5, b = 1.5 -&gt; (a+b)² =   9.00,  a²+2ab+b² =   9.00,  só a²+b² =   4.50 (falta 2ab =   4.50)
+   a = -4.0, b = 2.5 -&gt; (a+b)² =   2.25,  a²+2ab+b² =   2.25,  só a²+b² =  22.25 (falta 2ab = -20.00)
+
+2) Raízes exatas de x² - x - 1/2 = 0:
+   a = 1.366025,  b = -0.366025
+   a + b   = 1.0000  (dado: 1)
+   a² + b² = 2.0000  (dado: 2)
+   a * b   = -0.5000  (obtido: -1/2 = -0.5)
+   a³ + b³ = 2.5000  (obtido:  5/2 =  2.5)</pre>
+</div>
+  </div>
+</div>
 
 ---
 
-<div style="border-left: 4px solid #2196F3; padding: 0.5em; background-color: #e3f2fd; margin: 1em 0;">
-  <strong>Resumo</strong>
-  <ul>
-    <li>$(a+b)^2 = a^2 + 2ab + b^2$ — <strong>sempre inclua o $2ab$</strong>.</li>
-    <li>Geometricamente: o quadrado de lado $(a+b)$ contém <em>quatro</em> regiões.</li>
-    <li>A identidade análoga: $(a-b)^2 = a^2 - 2ab + b^2$.</li>
-    <li>Produto notável complementar: $(a+b)(a-b) = a^2 - b^2$.</li>
-  </ul>
-</div>
+## 9. O que dá errado na prática (armadilhas comuns)
 
-<style>
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: 0.95rem;
-}
-table thead tr {
-  background-color: var(--mk-ink);
-  color: var(--mk-surface);
-}
-table th {
-  padding: 12px 16px;
-  text-align: left;
-  font-weight: 700;
-}
-table td {
-  padding: 10px 16px;
-  color: var(--mk-ink);
-}
-table tbody tr:nth-child(odd)  { background-color: var(--mk-surface-2); }
-table tbody tr:nth-child(even) { background-color: var(--mk-surface); }
-</style>
+1. **Esquecer o termo $2ab$:** para números reais $a$ e $b$, temos $(a + b)^2 = a^2 + b^2$ **se, e somente se, $a = 0$ ou $b = 0$** (provado em Lean). Sempre que ambos são diferentes de zero, omitir $2ab$ erra exatamente por $2ab$: por exemplo, $(3 + 4)^2 = 49$, mas $3^2 + 4^2 = 25$ (falta $2 \cdot 3 \cdot 4 = 24$).
+2. **Trocar o sinal de $b^2$ em $(a - b)^2$:** o último termo é **$+b^2$**, nunca $-b^2$, porque $(-b)^2 = +b^2$. Assim, $(x - 3)^2 = x^2 - 6x + 9$, não $x^2 - 6x - 9$.
+3. **Esquecer o expoente no coeficiente:** em $(2x - 5)^2$, o primeiro termo é $(2x)^2 = 4x^2$, não $2x^2$.
+4. **Distribuir o sinal de menos de forma incompleta:** em $(3x + 1)^2 - (3x - 1)^2$, o sinal negativo na frente do segundo parêntese troca o sinal de **todos** os termos internos ($-9x^2 + 6x - 1$).
+5. **Tentar fatorar soma de quadrados nos reais:** $x^2 - 49 = (x + 7)(x - 7)$ fatora, mas $x^2 + 49$ **não** se fatora em polinômios reais de grau $1$ (pois $x^2 + 49 \geq 49 > 0$ para todo $x \in \mathbb{R}$).
 
-<style>
-.mk-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: 0.95rem;
-}
-.mk-table thead tr {
-  background-color: var(--mk-ink);
-  color: var(--mk-surface);
-}
-.mk-table th {
-  padding: 14px 18px;
-  text-align: center;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.mk-table td {
-  padding: 12px 18px;
-  text-align: center;
-  color: var(--mk-ink);
-}
-.mk-table tbody tr:nth-child(odd) {
-  background-color: var(--mk-surface-2);
-}
-.mk-table tbody tr:nth-child(even) {
-  background-color: var(--mk-surface);
-}
-.mk-table tbody tr:last-child td {
-  font-weight: 700;
-}
-</style>
-<!-- Fim do artigo -->
+---
+
+## 10. Resumo
+
+- **Quadrado da soma:** $(a + b)^2 = a^2 + 2ab + b^2$. Para $a, b > 0$, é a soma das áreas de quatro regiões dentro de um quadrado de lado $a + b$; pela distributiva, vale para quaisquer $a, b \in \mathbb{R}$.
+- **Identidades irmãs:** $(a - b)^2 = a^2 - 2ab + b^2$, $(a + b)(a - b) = a^2 - b^2$ e $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$.
+- **Ciclo da álgebra:** produtos notáveis expandem, fatoração reverte e as relações de Girard ($r_1 + r_2 = -p$, $r_1 r_2 = q$ em $x^2 + px + q$) conectam coeficientes e raízes.
+- **Armadilha clássica:** $(a + b)^2 = a^2 + b^2$ só acontece quando $a = 0$ ou $b = 0$.
+
+---
+
+## 11. Referências
+
+- Euclides. *The Thirteen Books of Euclid's Elements*, Vol. 1 (trad. e comentários de T. L. Heath). 2ª ed., Dover Publications, 1956. (Livro II, Proposição 4: versão geométrica de $(a + b)^2 = a^2 + 2ab + b^2$.)
+- Girard, A. (1629). *Invention nouvelle en l'algèbre*. Willem Blaeu, Amsterdã. (Relações entre raízes e coeficientes de polinômios e somas de potências das raízes.)
+- Lima, E. L., Carvalho, P. C. P., Wagner, E., & Morgado, A. C. (2016). *A Matemática do Ensino Médio*, Vol. 1. 11ª ed. Sociedade Brasileira de Matemática (SBM).
+- Stewart, J. (2016). *Calculus: Early Transcendentals*. 8th ed. Cengage Learning.

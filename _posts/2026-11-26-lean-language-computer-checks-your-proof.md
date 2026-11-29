@@ -181,7 +181,7 @@ Reading it piece by piece:
 - After the colon comes the claim: $(a + b)^2 = a^2 + 2ab + b^2$. In Lean, `^` is a power and `*` is multiplication.
 - `:= by` opens the proof, and `ring` is the tactic that settles it. It knows the algebra that holds in any commutative ring (distributivity, commutativity, associativity) and closes the equation on its own.
 
-No message appears, and that is what we want: Lean accepted the proof. The same identity, with a geometric proof, is in the post [Binomial squared](/binomio-quadrado/) (in Portuguese).
+No message appears, and that is what we want: Lean accepted the proof. The same identity, with a geometric proof, is in the post [Binomial squared](/binomial-squared/).
 
 ## When the statement is false
 

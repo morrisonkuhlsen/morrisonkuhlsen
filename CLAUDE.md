@@ -659,6 +659,12 @@ mesmo commit, sem esperar pedido:
 | função par / função ímpar | even function / odd function |
 | função por partes | piecewise function |
 | quociente diferencial | difference quotient |
+| produto notável | special product |
+| fatoração | factoring |
+| diferença de quadrados | difference of squares |
+| completar quadrados | completing the square |
+| polinômio mônico | monic polynomial |
+| relações de Girard (Viète) | Vieta's formulas |
 
 ---
 

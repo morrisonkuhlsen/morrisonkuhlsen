@@ -1261,6 +1261,53 @@ pt:
       - { t: "Funções no Cálculo", u: "/funcoes/" }
       - { t: "Derivadas no Cálculo", u: "/derivadas/" }
 
+  - termo: "Produto notável"
+    slug: produto-notavel
+    ordem: "produto notavel"
+    tambem: ["produtos notáveis"]
+    def: "Identidade algébrica que dá diretamente a forma expandida de certas multiplicações, como (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b² e (a + b)(a − b) = a² − b²."
+    veja:
+      - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+
+  - termo: "Fatoração"
+    slug: fatoracao
+    ordem: "fatoracao"
+    tambem: ["fatorar"]
+    def: "Reescrever uma soma ou polinômio como produto de fatores mais simples, como x² − 7x + 12 = (x − 3)(x − 4). É o caminho inverso da expansão."
+    veja:
+      - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+
+  - termo: "Diferença de quadrados"
+    slug: diferenca-de-quadrados
+    ordem: "diferenca de quadrados"
+    def: "Identidade a² − b² = (a + b)(a − b), válida para quaisquer números reais a e b. Muito usada para fatorar polinômios e eliminar indeterminações 0/0 em limites."
+    veja:
+      - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+      - { t: "Limites no Cálculo", u: "/limites/" }
+
+  - termo: "Completar quadrados"
+    slug: completar-quadrados
+    ordem: "completar quadrados"
+    tambem: ["completar quadrado", "completar o quadrado"]
+    def: "Técnica que reescreve x² + bx como (x + b/2)² − (b/2)², transformando uma expressão quadrática em um quadrado perfeito mais uma constante. Serve para achar o vértice, resolver equações e integrar."
+    veja:
+      - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+
+  - termo: "Polinômio mônico"
+    slug: polinomio-monico
+    ordem: "polinomio monico"
+    def: "Polinômio cujo coeficiente do termo de maior grau é igual a 1, como x² − 5x + 6. Em polinômios mônicos de grau 2, os coeficientes dão diretamente menos a soma e o produto das raízes."
+    veja:
+      - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+
+  - termo: "Relações de Girard (Viète)"
+    slug: relacoes-de-girard
+    ordem: "relacoes de girard"
+    tambem: ["relações de Girard", "relações de Viète"]
+    def: "Fórmulas que ligam os coeficientes de um polinômio à soma e ao produto de suas raízes: em x² + px + q = 0, a soma das raízes é −p e o produto é q."
+    veja:
+      - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2506,3 +2553,50 @@ en:
     veja:
       - { t: "Functions in Calculus", u: "/functions/" }
       - { t: "Derivatives in Calculus (in Portuguese)", u: "/derivadas/" }
+
+  - termo: "Special product"
+    slug: special-product
+    ordem: "special product"
+    tambem: ["special products"]
+    def: "An algebraic identity that gives the expanded form of common products directly, such as (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², and (a + b)(a − b) = a² − b²."
+    veja:
+      - { t: "Binomial squared", u: "/binomial-squared/" }
+
+  - termo: "Factoring"
+    slug: factoring
+    ordem: "factoring"
+    tambem: ["factorization", "factor"]
+    auto: false
+    def: "Rewriting a sum or polynomial as a product of simpler factors, such as x² − 7x + 12 = (x − 3)(x − 4). It is the reverse of expanding."
+    veja:
+      - { t: "Binomial squared", u: "/binomial-squared/" }
+
+  - termo: "Difference of squares"
+    slug: difference-of-squares
+    ordem: "difference of squares"
+    def: "The identity a² − b² = (a + b)(a − b), valid for all real numbers a and b. Widely used to factor polynomials and cancel 0/0 indeterminate forms in limits."
+    veja:
+      - { t: "Binomial squared", u: "/binomial-squared/" }
+      - { t: "Limits in Calculus", u: "/limits/" }
+
+  - termo: "Completing the square"
+    slug: completing-the-square
+    ordem: "completing the square"
+    def: "Rewriting x² + bx as (x + b/2)² − (b/2)², turning a quadratic expression into a perfect square plus a constant. Used to find the vertex, solve equations, and integrate."
+    veja:
+      - { t: "Binomial squared", u: "/binomial-squared/" }
+
+  - termo: "Monic polynomial"
+    slug: monic-polynomial
+    ordem: "monic polynomial"
+    def: "A polynomial whose leading coefficient equals 1, such as x² − 5x + 6. For a monic quadratic, the coefficients directly encode minus the sum and the product of its roots."
+    veja:
+      - { t: "Binomial squared", u: "/binomial-squared/" }
+
+  - termo: "Vieta's formulas"
+    slug: vietas-formulas
+    ordem: "vietas formulas"
+    tambem: ["Girard's relations", "Vieta–Girard formulas"]
+    def: "Formulas linking a polynomial's coefficients to the sum and product of its roots: for x² + px + q = 0, the sum of the roots is −p and their product is q."
+    veja:
+      - { t: "Binomial squared", u: "/binomial-squared/" }
