@@ -392,7 +392,7 @@ Antes de modelar, é preciso conhecer os dados. A EDA é deliberadamente aberta:
 - **Bivariada:** correlações, tabelas cruzadas, comparações entre grupos, gráficos de dispersão.
 - **Multivariada:** interações, redução de dimensionalidade, agrupamentos, estrutura temporal e espacial.
 
-Visualização não é enfeite: é o instrumento principal desta etapa. O [quarteto de Anscombe](/quarteto-de-anscombe-por-que-graficos-sao-indispensaveis-na-estatistica/) e os conjuntos de Matejka e Fitzmaurice (2017), conhecidos como *Datasaurus Dozen*, mostram dados com médias, variâncias e correlações praticamente iguais e formatos radicalmente diferentes. **Resumos numéricos escondem; gráficos revelam.**
+Visualização não é enfeite: é o instrumento principal desta etapa. O [quarteto de Anscombe](/quarteto-de-anscombe-por-que-graficos-sao-indispensaveis-na-estatistica/) e os conjuntos de Matejka e Fitzmaurice (2017), que os autores chamam de *Datasaurus Dozen*, têm a mesma média, o mesmo desvio padrão e a mesma correlação de Pearson até a segunda casa decimal, e formatos radicalmente diferentes. **Resumos numéricos escondem; gráficos revelam.**
 
 **Armadilha típica:** *p-hacking* por exploração — testar dezenas de relações e reportar apenas as significativas. A EDA **gera** hipóteses; ela não as confirma. Confirmação exige dados que não foram usados para formulá-las.
 
@@ -499,7 +499,7 @@ Diferentes tradições nomeiam as mesmas etapas de formas distintas. Vale conhec
     <tr>
       <td>1. Problema</td>
       <td>Entendimento do negócio</td>
-      <td>—</td>
+      <td>Entendimento do domínio e do objetivo</td>
       <td>—</td>
       <td>—</td>
     </tr>
@@ -513,14 +513,14 @@ Diferentes tradições nomeiam as mesmas etapas de formas distintas. Vale conhec
     <tr>
       <td>3. Preparação</td>
       <td>Preparação dos dados</td>
-      <td>Pré-processamento e transformação</td>
+      <td>Limpeza e pré-processamento; redução e projeção</td>
       <td><em>Modify</em></td>
       <td><em>Scrub</em></td>
     </tr>
     <tr>
       <td>4. Exploração</td>
       <td>Entendimento dos dados</td>
-      <td>—</td>
+      <td>Análise exploratória e escolha do modelo</td>
       <td><em>Explore</em></td>
       <td><em>Explore</em></td>
     </tr>
@@ -541,7 +541,7 @@ Diferentes tradições nomeiam as mesmas etapas de formas distintas. Vale conhec
     <tr>
       <td>7. Comunicação</td>
       <td>Implantação</td>
-      <td>Consolidação do conhecimento</td>
+      <td>Agir sobre o conhecimento (usar, documentar, relatar)</td>
       <td>—</td>
       <td>i<em>N</em>terpret</td>
     </tr>
@@ -556,10 +556,10 @@ Diferentes tradições nomeiam as mesmas etapas de formas distintas. Vale conhec
 </table>
 </div>
 
-- **CRISP-DM** tem seis fases (entendimento do negócio, entendimento dos dados, preparação dos dados, modelagem, avaliação e implantação), é explicitamente iterativo e começa no negócio, não nos dados.
-- **KDD** (*knowledge discovery in databases*) enfatiza a descoberta de conhecimento; na versão mais citada, suas etapas são seleção, pré-processamento, transformação, mineração de dados e interpretação/avaliação.
-- **SEMMA** (*Sample, Explore, Modify, Model, Assess*) vem da SAS e cobre o ciclo técnico da modelagem; não tem etapa para o enquadramento do problema nem para a implantação. A própria SAS o apresenta como uma organização das ferramentas do seu software, e não como uma metodologia geral.
-- **OSEMN** é um mnemônico (*Obtain, Scrub, Explore, Model, iNterpret*).
+- **CRISP-DM** (Chapman et al., 2000) tem seis fases (entendimento do negócio, entendimento dos dados, preparação dos dados, modelagem, avaliação e implantação), é explicitamente iterativo e começa no negócio, não nos dados. O próprio guia diz que a ordem das fases não é rígida e que voltar a fases anteriores é sempre necessário.
+- **KDD** (*knowledge discovery in databases*), na descrição de Fayyad, Piatetsky-Shapiro e Smyth (1996), tem nove passos: entender o domínio e o objetivo, criar o conjunto de dados-alvo, limpar e pré-processar, reduzir e projetar os dados, escolher a tarefa de mineração, fazer a análise exploratória e escolher o modelo, minerar, interpretar os padrões e agir sobre o conhecimento descoberto. A figura do mesmo artigo, que é a versão mais reproduzida, mostra só cinco etapas: seleção, pré-processamento, transformação, mineração de dados e interpretação/avaliação. Quem conhece só a figura conclui que o KDD não trata do problema nem da exploração, mas o texto do artigo trata dos dois.
+- **SEMMA** (*Sample, Explore, Modify, Model, Assess*) vem da SAS e cobre o ciclo técnico da modelagem; não tem etapa para o enquadramento do problema nem para a implantação. Numa página do seu site (arquivada em 2006), a própria SAS dizia que o SEMMA não era uma metodologia de mineração de dados, e sim a organização lógica das ferramentas do SAS Enterprise Miner, e que formular bem o problema e reunir boas fontes de dados continuavam essenciais, fora do SEMMA.
+- **OSEMN** (*Obtain, Scrub, Explore, Model, iNterpret*) foi proposto por Hilary Mason e Chris Wiggins (2010) como uma taxonomia do que faz um cientista de dados, em ordem aproximadamente cronológica.
 
 A correspondência da tabela é aproximada e é uma leitura deste post: cada framework divide o trabalho do seu jeito.
 
@@ -617,5 +617,9 @@ O ciclo existe para maximizar a segunda parte da frase.
 
 - Rubin, D. B. (1976). Inference and missing data. *Biometrika*, 63(3), 581–592. DOI: [10.1093/biomet/63.3.581](https://doi.org/10.1093/biomet/63.3.581). (Não consultado diretamente.)
 - Little, R. J. A. (1988). A test of missing completely at random for multivariate data with missing values. *Journal of the American Statistical Association*, 83(404), 1198–1202. DOI: [10.1080/01621459.1988.10478722](https://doi.org/10.1080/01621459.1988.10478722).
-- Matejka, J.; Fitzmaurice, G. (2017). Same stats, different graphs. In: *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems*, p. 1290–1294. DOI: [10.1145/3025453.3025912](https://doi.org/10.1145/3025453.3025912). (Não consultado diretamente.)
+- Matejka, J.; Fitzmaurice, G. (2017). Same stats, different graphs: generating datasets with varied appearance and identical statistics through simulated annealing. In: *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems*, p. 1290–1294. DOI: [10.1145/3025453.3025912](https://doi.org/10.1145/3025453.3025912). O nome *Datasaurus Dozen* está na [página do projeto](https://www.research.autodesk.com/publications/same-stats-different-graphs/), na Autodesk Research.
+- Chapman, P.; Clinton, J.; Kerber, R.; Khabaza, T.; Reinartz, T.; Shearer, C.; Wirth, R. (2000). *CRISP-DM 1.0: step-by-step data mining guide*. SPSS. Cópia arquivada: [web.archive.org](https://web.archive.org/web/20200912023158/https://www.the-modeling-agency.com/crisp-dm.pdf).
+- Fayyad, U.; Piatetsky-Shapiro, G.; Smyth, P. (1996). From data mining to knowledge discovery in databases. *AI Magazine*, 17(3), 37–54. DOI: [10.1609/aimag.v17i3.1230](https://doi.org/10.1609/aimag.v17i3.1230). Os nove passos estão nas p. 41–42; a figura de cinco etapas, na p. 41.
+- SAS Institute. *SEMMA*. Página do SAS Enterprise Miner (em inglês), cópia arquivada em 30/12/2006: [web.archive.org](https://web.archive.org/web/20061230084241/http://www.sas.com:80/technologies/analytics/datamining/miner/semma.html).
+- Mason, H.; Wiggins, C. (2010). A taxonomy of data science. *dataists* (blog), 25 set. 2010. O blog saiu do ar; cópia arquivada em 28/09/2010: [web.archive.org](https://web.archive.org/web/20100928220143/http://www.dataists.com:80/2010/09/a-taxonomy-of-data-science/).
 - Box, G. E. P. (1979). Robustness in the strategy of scientific model building. In: Launer, R. L.; Wilkinson, G. N. (Eds.). *Robustness in Statistics*. Academic Press, p. 201–236.
