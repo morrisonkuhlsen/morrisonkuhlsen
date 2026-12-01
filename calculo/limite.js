@@ -3,7 +3,7 @@
  * desafio do ε e do δ, em que a página procura o δ que cabe na margem ε.
  */
 (() => {
-  const { fmt, fmtNum, texNum, tone, math, saveParams } = Licao;
+  const { fmt, fmtNum, forma, texNum, tone, math, saveParams } = Licao;
   const { plot, slider, fromUrl, choice, onResize } = Grafico;
 
   // a: o ponto; L: o limite (null se não existe, Infinity se explode);
@@ -22,11 +22,11 @@
     infinito: "Os valores crescem sem parar dos dois lados: com h = 0,01, já passam de 10 mil. Não há número de que se aproximem. Dizemos que o limite é <strong>infinito</strong> — um jeito de descrever como ele deixa de existir.",
     oscila: "Perto de 0, sen(1/x) vai e volta entre −1 e 1 cada vez mais depressa: os valores pulam de um lado a outro e nunca se acomodam. <strong>O limite não existe</strong>, mesmo sem salto nem explosão.",
   };
-  // Número pequeno em notação científica no KaTeX: 3,2 × 10⁻⁵.
+  // O δ no KaTeX com o mesmo número que fmtNum escreve na frase logo abaixo:
+  // pelo menos 3 algarismos significativos, e notação científica abaixo de 10⁻⁴.
   const texSmall = v => {
-    if (v >= 1e-3) return texNum(v, 4);
-    const e = Math.floor(Math.log10(v));
-    return `${texNum(v / 10 ** e, 2)} \\times 10^{${e}}`;
+    const { x, casas, k } = forma(v);
+    return k === undefined ? texNum(x, casas) : `${texNum(x, casas)} \\times 10^{${k}}`;
   };
   // Passos redondos para os sliders: 1; 0,5; 0,2; 0,1; … ; 0,0001.
   const STEPS = [1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005, 0.0001];

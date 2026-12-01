@@ -24,24 +24,43 @@ window.Licao = (() => {
   const t = (pt, en) => (EN ? en : pt);
   // Negativo com o sinal tipográfico − (U+2212), no texto e no KaTeX.
   const fmt = (v, d = 4) => new Intl.NumberFormat(EN ? "en-US" : "pt-BR", { maximumFractionDigits: d }).format(Math.abs(v) < 5e-13 ? 0 : v).replace("-", "−");
-  // Para frases: números muito grandes ou muito pequenos em notação
-  // científica, para 10⁻¹⁸ não virar "0" no veredito.
+  // Para frases. Quatro casas decimais, como nas fórmulas dos cards, e mais
+  // casas quando quatro deixariam menos de 3 algarismos significativos:
+  // 1/4.096 sai 0,000244, e não 0,0002. Número que termina em até 6 casas sai
+  // inteiro (1/64 = 0,015625). Abaixo de 10⁻⁴ e a partir de 10¹², notação
+  // científica com mantissa de 4 algarismos, para 10⁻¹⁸ não virar "0".
   const sup = v => String(v).replace(/[-\d]/g, c => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
-  function fmtNum(v) {
+  // x arredondado em `casas` casas é o próprio x, com folga de poucas unidades
+  // da precisão do ponto flutuante.
+  const termina = (x, casas) => Math.abs(Math.round(x * 10 ** casas) / 10 ** casas - x) <= 8 * Number.EPSILON * Math.max(1, Math.abs(x));
+  // Como fmtNum escreve v: o número x que aparece, quantas casas ele leva e,
+  // na notação científica, o expoente k (v = x · 10^k).
+  function forma(v) {
     const a = Math.abs(v);
-    if (a === 0 || (a >= 1e-4 && a < 1e12)) return fmt(v);
-    const k = Math.floor(Math.log10(a)), m = v / 10 ** k;
-    return Math.abs(Math.abs(m) - 1) < 1e-9 ? `${m < 0 ? "−" : ""}10${sup(k)}` : `${fmt(m, 3)} × 10${sup(k)}`;
+    if (a === 0) return { x: 0, casas: 0 };
+    let k = Math.floor(Math.log10(a));
+    if (a >= 1e-4 && a < 1e12) {
+      // 10^k ≤ |v| < 10^(k+1): com 2 − k casas, sobram 3 algarismos significativos.
+      // Abaixo de 10⁶, a 6ª casa fica longe do ruído do ponto flutuante.
+      const casas = Math.max(4, 2 - k);
+      return { x: v, casas: casas < 6 && a < 1e6 && termina(v, 6) ? 6 : casas };
+    }
+    let x = v / 10 ** k;
+    // 9,9996 com 3 casas daria "10 × 10ᵏ": sobe o expoente.
+    if (Math.round(Math.abs(x) * 1e3) >= 1e4) { x /= 10; k += 1; }
+    return { x, casas: 3, k };
   }
-  // fmtNum arredonda (4 casas, ou 3 na mantissa): diz se o número mostrado
-  // é o valor inteiro ou só uma aproximação dele.
+  function fmtNum(v) {
+    const { x, casas, k } = forma(v);
+    if (k === undefined) return fmt(x, casas);
+    // Mantissa que aparece como 1: escreve só a potência de 10.
+    return Math.round(Math.abs(x) * 1e3) === 1e3 ? `${x < 0 ? "−" : ""}10${sup(k)}` : `${fmt(x, casas)} × 10${sup(k)}`;
+  }
+  // fmtNum arredonda: diz se o número mostrado é o valor inteiro ou só uma
+  // aproximação dele.
   function fmtExato(v) {
-    const a = Math.abs(v);
-    // Folga de poucas unidades da precisão do ponto flutuante.
-    const perto = (x, y) => Math.abs(x - y) <= 8 * Number.EPSILON * Math.max(1, Math.abs(y));
-    if (a === 0 || (a >= 1e-4 && a < 1e12)) return perto(Math.round(v * 1e4) / 1e4, v);
-    const k = Math.floor(Math.log10(a)), m = v / 10 ** k;
-    return perto(Math.round(m * 1e3) / 1e3, m);
+    const { x, casas } = forma(v);
+    return termina(x, casas);
   }
   // No KaTeX, vírgula e ponto entre chaves não ganham espaço de pontuação.
   const texNum = (v, d) => fmt(v, d).replace(/[.,]/g, c => `{${c}}`);
@@ -177,5 +196,5 @@ window.Licao = (() => {
     document.querySelectorAll("[data-tex]").forEach(e => math(e, "\\displaystyle " + e.dataset.tex));
   }
 
-  return { EN, t, fmt, fmtNum, fmtExato, sup, texNum, tone, isInt, sgn, paren, same, math, el, svg, factor, saveParams, regras, renderTex };
+  return { EN, t, fmt, forma, fmtNum, fmtExato, sup, texNum, tone, isInt, sgn, paren, same, math, el, svg, factor, saveParams, regras, renderTex };
 })();

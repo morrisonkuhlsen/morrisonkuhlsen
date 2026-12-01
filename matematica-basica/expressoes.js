@@ -217,6 +217,21 @@
     c: { min: 1, max: 12, value: 4 },
   };
 
+  // n ÷ d (inteiros positivos) num card: o inteiro ou o decimal quando a
+  // divisão termina em até 6 casas; senão a fração simplificada, que é exata
+  // (1 ÷ 3 × 3 = 1/3 × 3 = 1, e não 0,3333 × 3 = 1). Com `aprox`, a fração
+  // ganha ao lado o decimal com "≈", com as casas que o veredito usa.
+  const mdc = (x, y) => (y ? mdc(y, x % y) : x);
+  function quoc(n, d, aprox = false) {
+    const g = mdc(n, d);
+    n /= g; d /= g;
+    if (d === 1) return `${n}`;
+    // O denominador simplificado divide 10⁶: o decimal termina em até 6 casas.
+    if (1e6 % d === 0) return Licao.texNum(n / d, 6);
+    const frac = `\\dfrac{${n}}{${d}}`;
+    return aprox ? `${frac} \\approx ${Licao.texNum(n / d, Licao.forma(n / d).casas)}` : frac;
+  }
+
   const RULES = {
     // a + b × c: a multiplicação primeiro.
     multAntes({ a, b, c }) {
@@ -238,8 +253,8 @@
     divMult({ a, b, c }) {
       const l = (a / b) * c, r = a / (b * c);
       return {
-        lhs: [`${a} \\div ${b} \\times ${c} = ${Licao.texNum(a / b)} \\times ${c} = ${Licao.texNum(l)}`, l],
-        rhs: [`${a} \\div (${b} \\times ${c}) = ${a} \\div ${b * c} = ${Licao.texNum(r)}`, r],
+        lhs: [`${a} \\div ${b} \\times ${c} = ${quoc(a, b)} \\times ${c} = ${quoc(a * c, b, true)}`, l],
+        rhs: [`${a} \\div (${b} \\times ${c}) = ${a} \\div ${b * c} = ${quoc(a, b * c, true)}`, r],
         note: "Multiplicação não vem antes da divisão: as duas têm a mesma força, e a conta segue da esquerda para a direita.",
       };
     },
