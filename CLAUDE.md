@@ -670,6 +670,8 @@ mesmo commit, sem esperar pedido:
 | teorema binomial | binomial theorem |
 | número triangular | triangular number |
 | identidade do taco de hóquei | hockey-stick identity |
+| potência / expoente | power / exponent |
+| notação científica | scientific notation |
 
 ---
 

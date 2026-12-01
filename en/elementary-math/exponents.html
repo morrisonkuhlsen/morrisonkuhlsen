@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exponents — Rules of Powers</title>
+  <meta name="description" content="Exponents from scratch: why a⁰ = 1 and a negative exponent becomes a fraction, the rules tested with your own numbers, negative bases, common traps and scientific notation.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/exponents.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/potencias.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/exponents.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/potencias.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/exponents.html">
+  <meta property="og:title" content="Exponents — Rules of Powers">
+  <meta property="og:description" content="Exponents from scratch: why a⁰ = 1 and a negative exponent becomes a fraction, the rules tested with your own numbers, negative bases, common traps and scientific notation.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Exponents — Rules of Powers">
+  <meta name="twitter:description" content="Exponents from scratch: why a⁰ = 1 and a negative exponent becomes a fraction, the rules tested with your own numbers, negative bases, common traps and scientific notation.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/potencias.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/potencias.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Exponents — Rules of Powers</h1>
+    <p class="page-lede">A power is repeated multiplication: <strong>aⁿ is a multiplied by itself n times</strong>. Every rule follows from this simple idea — including the ones that look strange, like a⁰ = 1 and the negative exponent that turns into a fraction.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#o-que-e">What it is</a>
+      <a href="#regras">Rules</a>
+      <a href="#sinal">Negative base</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#especiais">Special cases</a>
+      <a href="#cientifica">Scientific notation</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- 1. The ladder: each step down divides by the base. -->
+    <section class="calc intro" id="o-que-e" aria-labelledby="intro-title">
+      <h2 id="intro-title">What a power is</h2>
+      <div class="vars">
+        <label class="var">
+          <i>a</i>
+          <input name="base" type="range" min="2" max="10" step="1" value="2" aria-label="Base">
+          <output class="out-base">2</output>
+        </label>
+        <label class="var">
+          <i>n</i>
+          <input name="expoente" type="range" min="-3" max="5" step="1" value="3" aria-label="Exponent">
+          <output class="out-expoente">3</output>
+        </label>
+      </div>
+      <div class="intro-expand calc-result" data-tone="1" aria-live="polite"></div>
+      <h3>The ladder of powers</h3>
+      <ol class="ladder-steps" aria-label="Powers of the base, from exponent 5 down to −3"></ol>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Rules. -->
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">Rules</h2>
+      <p>Each rule comes with controls. Drag the values, including to negative and zero exponents, and watch both sides give the same number. The values are shared across the whole page.</p>
+      <p><strong>When the rules hold:</strong> on this page, the exponents <i>m</i>, <i>n</i> and <i>k</i> are integers (…, −2, −1, 0, 1, 2, …). With exponents 1, 2, 3…, the product rule, the power-of-a-power rule and the power-of-a-product rule hold for any base, even 0. The quotient rule, the zero exponent and the negative exponent need a nonzero base: otherwise a division by zero appears (or 0⁰, which is left for the special cases). In fractions, the denominator <i>b</i> must also be nonzero.</p>
+
+      <article class="rule">
+        <header><h3>Product of powers with the same base</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="a^m \cdot a^n = a^{m+n}"></span>
+        <p>Multiplying powers of the same base just puts the factors together: 2³ · 2² = (2·2·2) · (2·2) = 2⁵. The exponents <strong>add</strong>.</p>
+        <div class="rule-try" data-rule="produto" data-vars="a m n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Quotient of powers with the same base</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{a^m}{a^n} = a^{m-n} \quad (a \ne 0)"></span>
+        <p>Dividing cancels factors on top against factors below: the exponents <strong>subtract</strong>. If there are more below, the exponent turns negative — and that is where negative exponents come from.</p>
+        <div class="rule-try" data-rule="quociente" data-vars="a m n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Zero exponent</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="a^0 = 1 \quad (a \ne 0)"></span>
+        <p>It is not an arbitrary convention: it is the only value that does not break the quotient rule.</p>
+        <div class="rule-try" data-rule="zero" data-vars="a m"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Negative exponent</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="a^{-n} = \frac{1}{a^n} \quad (a \ne 0)"></span>
+        <p>The minus sign in the exponent means “reciprocal”: 2⁻³ = 1/2³ = 1/8. It does not make the number negative: with a positive base, the result stays positive. (With a negative base, the parity of the exponent decides the sign, as in the next section: (−2)⁻³ = 1/(−2)³ = −1/8.)</p>
+        <div class="rule-try" data-rule="negativo" data-vars="a k"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Power of a power</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\left(a^m\right)^n = a^{m \cdot n}"></span>
+        <p>(2³)² is 2³ repeated twice: 2³ · 2³ = 2⁶. The exponents <strong>multiply</strong>.</p>
+        <div class="rule-try" data-rule="potPot" data-vars="a m n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Power of a product</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="(a \cdot b)^n = a^n \cdot b^n"></span>
+        <p>The exponent distributes over multiplication: (2 · 3)² = 2·3·2·3 = 2² · 3².</p>
+        <div class="rule-try" data-rule="produtoBase" data-vars="a b n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Power of a fraction</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n} \quad (b \ne 0) \qquad \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n \quad (a, b \ne 0)"></span>
+        <p>You raise both the numerator and the denominator. With a negative exponent, flip the fraction first: (3/4)⁻² = (4/3)² = 16/9.</p>
+        <div class="rule-try" data-rule="fracao" data-vars="a b n"></div>
+        <div class="rule-try" data-rule="fracaoNeg" data-vars="a b k"></div>
+      </article>
+
+      <p>And a fractional exponent is a root: <i>a</i><sup>1/n</sup> = ⁿ√<i>a</i> and <i>a</i><sup>m/n</sup> = ⁿ√(<i>a</i><sup>m</sup>), with <i>a</i> &gt; 0. That is covered on the <a href="/matematica-basica/raizes.html#indice-n">roots</a> page (in Portuguese).</p>
+    </section>
+
+    <!-- 3. Sign. -->
+    <section class="lesson" id="sinal" aria-labelledby="sinal-title">
+      <h2 id="sinal-title">Negative base: the exponent decides the sign</h2>
+      <p>Minus times minus is plus. In a power with a negative base, the signs cancel in pairs: <strong>an even exponent gives a positive result, an odd one gives a negative result</strong>.</p>
+
+      <article class="rule">
+        <header><h3>Even or odd</h3><span class="badge is-warn">depends</span></header>
+        <span class="rule-tex" data-tex="(-a)^n = \begin{cases} +\,a^n & n \text{ even} \\ -\,a^n & n \text{ odd} \end{cases}"></span>
+        <p>The right side is the prediction from the rule; the left side, the calculation done factor by factor.</p>
+        <div class="rule-try" data-rule="sinal" data-vars="x p"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>The classic mistake: −a² is not (−a)²</h3><span class="badge is-bad">careful</span></header>
+        <span class="rule-tex" data-tex="-a^2 = -(a^2) \qquad\text{but}\qquad (-a)^2 = a^2"></span>
+        <p>The exponent only applies to what is immediately to its left. Without parentheses, the minus sign stays outside: −3² = −9. With parentheses, it goes inside: (−3)² = 9.</p>
+        <p>That is the convention in written mathematics, and Julia, R and Python follow it (<code>-3^2</code> gives −9 in Julia and R; <code>-3**2</code> gives −9 in Python). But not every program does the same: in Excel’s precedence table, negation comes before exponentiation, so <code>=-3^2</code> gives 9 (Microsoft, <i>Calculation operators and precedence in Excel</i>); and JavaScript rejects <code>-3**2</code> without parentheses. When in doubt, write the parentheses.</p>
+        <div class="rule-try" data-rule="semParenteses" data-vars="a p"></div>
+      </article>
+    </section>
+
+    <!-- 4. What does not hold. -->
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps: what does not hold</h2>
+      <p>Just like a root, a power distributes over multiplication and division, but <strong>not over addition</strong>. And each exponent rule belongs to one operation only — swapping one for another is the most common mistake.</p>
+
+      <article class="rule">
+        <header><h3>Power of a sum</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="(a + b)^n \ne a^n + b^n"></span>
+        <p>Set <i>p</i> = 2 to see the square of side <i>a</i> + <i>b</i>: besides <i>a</i>² and <i>b</i>², there are two <i>a</i>·<i>b</i> rectangles that the wrong formula forgets.</p>
+        <div class="rule-try" data-rule="somaPot" data-vars="a b p"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Sum of powers</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="a^m + a^n \ne a^{m+n}"></span>
+        <div class="rule-try" data-rule="somaExp" data-vars="a m n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiplying exponents in a product</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="a^m \cdot a^n \ne a^{m \cdot n}"></span>
+        <div class="rule-try" data-rule="prodExp" data-vars="a m n"></div>
+      </article>
+    </section>
+
+    <!-- 5. Zero and one. -->
+    <section class="lesson" id="especiais" aria-labelledby="especiais-title">
+      <h2 id="especiais-title">Special cases: bases 0, 1 and −1</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="0^n = 0 \quad (n > 0)"></span>
+          <p>Multiplying zero by itself always gives zero.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0^{-n} \text{ does not exist} \quad (n > 0)"></span>
+          <p>It would be 1/0ⁿ = 1/0: division by zero.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0^0 \;?"></span>
+          <p>The two rules clash: a⁰ = 1 asks for 1, and 0ⁿ = 0 asks for 0. As a number, 0⁰ is usually defined as 1, which is the value used in counting, in polynomials and in programming languages. In a limit, “0⁰” is an <a href="/limits/">indeterminate form</a>: the result depends on the case.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="1^n = 1"></span>
+          <p>For any <i>n</i>, even negative: 1 neither grows nor shrinks. It is a 0% interest rate.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(-1)^n = \pm 1"></span>
+          <p>It alternates: +1 when <i>n</i> is even, −1 when <i>n</i> is odd. Handy for writing alternating signs, like +, −, +, −…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Calculator; state in ?num=. -->
+    <section class="calc" id="cientifica" data-calc="cientifica" aria-labelledby="sci-title">
+      <h2 id="sci-title">Scientific notation</h2>
+      <p class="calc-lede">Very large or very small numbers are written as a number between 1 and 10 (ignoring the sign) times a power of 10. The astronomical unit, a unit of length close to the distance between the Earth and the Sun, is exactly 149,597,870,700 m ≈ 1.496 × 10¹¹ m (IAU, 2012). A micrometre, one thousandth of a millimetre, is 0.000001 m = 10⁻⁶ m.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Number</span>
+          <input name="num" type="text" inputmode="decimal" value="0.00052" autocomplete="off" spellcheck="false">
+          <small>With a point for the decimals and no thousands separators.</small>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="149597870700">astronomical unit (m)</button>
+        <button type="button" data-exemplo="0.000001">micrometre (m)</button>
+        <button type="button" data-exemplo="6020000">6020000</button>
+        <button type="button" data-exemplo="3.7">3.7</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <!-- 7. Worked example: data, formula, substitution, calculation, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. In a storage system, at each level the capacity <strong>doubles</strong> and the price per unit is <strong>cut in half</strong>. Level 1 has 1 unit at R$ 1,024. How much do the first 5 levels cost together?</p>
+      <p><strong>Data</strong> (from the problem): the capacity of level 1 is <i>C</i><sub>1</sub> = 1 unit; the price per unit at level 1 is <i>P</i><sub>1</sub> = R$ 1,024; at each level, the capacity is multiplied by 2 and the price is divided by 2.</p>
+      <p><strong>Formulas.</strong> From level 1 to level <i>n</i> there are <i>n</i> − 1 steps. At each step, the capacity is multiplied by 2 and the price by 2⁻¹ = ½:</p>
+      <span class="tex-block" data-tex="C_n = 2^{\,n-1} \qquad P_n = 1024 \cdot 2^{\,1-n}"></span>
+      <p>The cost of level <i>n</i> is the capacity times the price per unit: <i>C</i><sub><i>n</i></sub> · <i>P</i><sub><i>n</i></sub>.</p>
+      <p><strong>Substitution and calculation.</strong> By the product rule for the same base, the exponents add:</p>
+      <span class="tex-block" data-tex="C_n \cdot P_n = 2^{\,n-1} \cdot 1024 \cdot 2^{\,1-n}"></span>
+      <span class="tex-block" data-tex="C_n \cdot P_n = 1024 \cdot 2^{(n-1)+(1-n)}"></span>
+      <span class="tex-block" data-tex="(n-1)+(1-n) = n - 1 + 1 - n = 0"></span>
+      <span class="tex-block" data-tex="C_n \cdot P_n = 1024 \cdot 2^{0} = 1024 \cdot 1 = 1024"></span>
+      <p>The table checks it level by level, with capacity 2<sup><i>n</i>−1</sup> and price 1024 · 2<sup>1−<i>n</i></sup>:</p>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>Level</th><th>Capacity (units)</th><th>Price per unit (R$)</th><th>Cost of the level (R$)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>1</td><td>1,024</td><td>1 × 1,024 = 1,024</td></tr>
+            <tr><td>2</td><td>2</td><td>512</td><td>2 × 512 = 1,024</td></tr>
+            <tr><td>3</td><td>4</td><td>256</td><td>4 × 256 = 1,024</td></tr>
+            <tr><td>4</td><td>8</td><td>128</td><td>8 × 128 = 1,024</td></tr>
+            <tr><td>5</td><td>16</td><td>64</td><td>16 × 64 = 1,024</td></tr>
+            <tr><td colspan="3"><strong>Total</strong></td><td>5 × 1,024 = <strong>5,120</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Result:</strong> the first 5 levels cost, together, <strong>R$ 5,120</strong> (exact value, no rounding).</p>
+      <p><strong>Interpretation.</strong> Every level costs R$ 1,024, whatever <i>n</i> is: doubling the capacity exactly offsets halving the price. That is why the total grows by R$ 1,024 at a time, like a sum of equal installments, and does not shoot up like the capacity. The power rules show this all at once, without having to multiply 1 × 1,024, 2 × 512, 4 × 256… before noticing the pattern.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Compute 2³ · 2⁴.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Same base: you add the exponents. 2³ · 2⁴ = 2⁷ = <strong>128</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> What is (−2)⁴? And −2⁴?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>(−2)⁴ = (−2)·(−2)·(−2)·(−2) = <strong>16</strong>: even exponent, positive result.</p>
+            <p>−2⁴ = −(2⁴) = <strong>−16</strong>: without parentheses, the sign stays outside the power.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Write 5⁻² as a fraction and as a decimal.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>5⁻² = 1/5² = <strong>1/25 = 0.04</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Simplify (3²)³ and compute it.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Power of a power: you multiply the exponents. (3²)³ = 3⁶ = <strong>729</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> What is (2/3)⁻²?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Flip the fraction, and the exponent becomes positive: (3/2)² = <strong>9/4 = 2.25</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Explain, without memorizing, why 7⁰ = 1.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>7³ ÷ 7³ = 1, because any nonzero number divided by itself is 1 (and 7³ = 343 is not zero). By the quotient rule, 7³ ÷ 7³ = 7³⁻³ = 7⁰. Both are the same division, so <strong>7⁰ = 1</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Write 0.00052 in scientific notation.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>The decimal point moves 4 places to the right to reach 5.2, so the exponent is −4: <strong>5.2 × 10⁻⁴</strong>.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Section 1.2, “Exponents and Scientific Notation”: the exponent rules, with their hypotheses, and the definition of scientific notation. <a href="https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation">openstax.org</a></li>
+        <li>International Astronomical Union (2012). <i>Resolution B2 on the re-definition of the astronomical unit of length</i>. XXVIII General Assembly of the IAU: fixes the astronomical unit at exactly 149,597,870,700 m.</li>
+        <li>Microsoft. <i>Calculation operators and precedence in Excel</i>. Microsoft Support, accessed November 30, 2026: the precedence table puts negation before exponentiation. <a href="https://support.microsoft.com/en-us/office/calculation-operators-and-precedence-in-excel-48be406d-4975-4d31-b2b8-7af9e0e2878a">support.microsoft.com</a></li>
+      </ul>
+      <p>The rules on this page are proved in the Lean proof assistant, with the same hypotheses as the text (<code>provas/Provas/Potencias.lean</code>, in the site’s repository). The calculators were checked by computer against exact fraction arithmetic, for every combination of the controls.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/porcentagem.html" rel="prev"><span>Previous</span>Percentages (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/raizes.html" rel="next"><span>Next</span>Roots (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

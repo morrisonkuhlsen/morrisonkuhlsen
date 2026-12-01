@@ -1346,6 +1346,22 @@ pt:
     veja:
       - { t: "Triângulo de Pascal", u: "/triangulo-de-pascal/" }
 
+  - termo: "Potência"
+    slug: potencia
+    ordem: "potencia"
+    tambem: ["potências", "potenciação", "expoente", "expoentes"]
+    auto: false
+    def: "Multiplicação repetida de um número por ele mesmo: aⁿ é a base a multiplicada n vezes, e o expoente n conta os fatores. Com expoente zero ou negativo, a⁰ = 1 e a⁻ⁿ = 1/aⁿ (com a ≠ 0)."
+    veja:
+      - { t: "Potências — Regras de Potenciação", u: "/matematica-basica/potencias.html" }
+
+  - termo: "Notação científica"
+    slug: notacao-cientifica
+    ordem: "notacao cientifica"
+    def: "Forma de escrever um número como m × 10ᵏ, com 1 ≤ |m| < 10 e k inteiro. Serve para números muito grandes ou muito pequenos: 0,00052 = 5,2 × 10⁻⁴."
+    veja:
+      - { t: "Potências — Notação científica", u: "/matematica-basica/potencias.html#cientifica" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2675,3 +2691,19 @@ en:
     def: "A property of Pascal's triangle stating that the sum of consecutive entries along a diagonal starting at an edge equals the entry directly below it in the opposite direction."
     veja:
       - { t: "Pascal's triangle", u: "/pascals-triangle/" }
+
+  - termo: "Power"
+    slug: power
+    ordem: "power"
+    tambem: ["powers", "exponent", "exponents"]
+    auto: false
+    def: "Repeated multiplication of a number by itself: aⁿ is the base a multiplied n times, and the exponent n counts the factors. With zero or negative exponents, a⁰ = 1 and a⁻ⁿ = 1/aⁿ (with a ≠ 0)."
+    veja:
+      - { t: "Exponents — Rules of Powers", u: "/en/elementary-math/exponents.html" }
+
+  - termo: "Scientific notation"
+    slug: scientific-notation
+    ordem: "scientific notation"
+    def: "A way of writing a number as m × 10ᵏ, with 1 ≤ |m| < 10 and k an integer. It is used for very large or very small numbers: 0.00052 = 5.2 × 10⁻⁴."
+    veja:
+      - { t: "Exponents — Scientific notation", u: "/en/elementary-math/exponents.html#cientifica" }

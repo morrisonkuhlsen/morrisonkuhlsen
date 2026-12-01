@@ -1505,3 +1505,9 @@
   description: "Cálculo aplicado à estatística, de forma intuitiva: a densidade como derivada da probabilidade acumulada, a média como integral e ponto de equilíbrio, e a máxima verossimilhança como um máximo, com gráficos interativos e exercícios."
   tags: "cálculo estatística densidade acumulada média integral máxima verossimilhança cálculo"
   lang: pt
+
+- title: "Exponents — Rules of Powers"
+  url: "/en/elementary-math/exponents.html"
+  description: "Exponents from scratch: why a⁰ = 1 and a negative exponent becomes a fraction, the rules tested with your own numbers, negative bases, common traps and scientific notation."
+  tags: "power powers exponent exponents negative exponent zero exponent scientific notation negative base"
+  lang: en

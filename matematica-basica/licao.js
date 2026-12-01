@@ -1,5 +1,6 @@
-/* O que as lições de matemática elementar dividem: números em pt-BR, KaTeX,
- * SVG e os cards de regra.
+/* O que as lições de matemática elementar dividem: números no formato da
+ * língua da página (pt-BR ou inglês, pelo lang do <html>), KaTeX, SVG e os
+ * cards de regra.
  *
  * Um card de regra é um <div class="rule-try" data-rule="nome" data-vars="a b">.
  * Licao.regras(VARS, RULES) monta os controles de cada um e liga todos a um
@@ -18,8 +19,11 @@
  * lado direito), como “pela definição” e “pela regra” no cálculo.
  */
 window.Licao = (() => {
+  // A mesma lição serve às duas línguas: a página em inglês tem <html lang="en">.
+  const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+  const t = (pt, en) => (EN ? en : pt);
   // Negativo com o sinal tipográfico − (U+2212), no texto e no KaTeX.
-  const fmt = (v, d = 4) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: d }).format(Math.abs(v) < 5e-13 ? 0 : v).replace("-", "−");
+  const fmt = (v, d = 4) => new Intl.NumberFormat(EN ? "en-US" : "pt-BR", { maximumFractionDigits: d }).format(Math.abs(v) < 5e-13 ? 0 : v).replace("-", "−");
   // Para frases: números muito grandes ou muito pequenos em notação
   // científica, para 10⁻¹⁸ não virar "0" no veredito.
   const sup = v => String(v).replace(/[-\d]/g, c => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
@@ -28,6 +32,15 @@ window.Licao = (() => {
     if (a === 0 || (a >= 1e-4 && a < 1e12)) return fmt(v);
     const k = Math.floor(Math.log10(a)), m = v / 10 ** k;
     return Math.abs(Math.abs(m) - 1) < 1e-9 ? `${m < 0 ? "−" : ""}10${sup(k)}` : `${fmt(m, 3)} × 10${sup(k)}`;
+  }
+  // fmtNum arredonda (4 casas, ou 3 na mantissa): diz se o número mostrado
+  // é o valor inteiro ou só uma aproximação dele.
+  function fmtExato(v) {
+    const a = Math.abs(v);
+    const perto = (x, y) => Math.abs(x - y) <= 1e-12 * Math.max(1, Math.abs(y));
+    if (a === 0 || (a >= 1e-4 && a < 1e12)) return perto(Math.round(v * 1e4) / 1e4, v);
+    const k = Math.floor(Math.log10(a)), m = v / 10 ** k;
+    return perto(Math.round(m * 1e3) / 1e3, m);
   }
   // No KaTeX, vírgula e ponto entre chaves não ganham espaço de pontuação.
   const texNum = (v, d) => fmt(v, d).replace(/[.,]/g, c => `{${c}}`);
@@ -71,7 +84,7 @@ window.Licao = (() => {
   }
 
   function regras(VARS, RULES, panels = [], opts = {}) {
-    const sides = opts.sides || ["Lado esquerdo", "Lado direito"];
+    const sides = opts.sides || [t("Lado esquerdo", "Left side"), t("Lado direito", "Right side")];
     const state = {};
     const params = new URLSearchParams(location.search);
     for (const [v, cfg] of Object.entries(VARS)) {
@@ -85,7 +98,7 @@ window.Licao = (() => {
       const label = el("label", "var");
       const input = el("input");
       Object.assign(input, { type: "range", min: cfg.min, max: cfg.max, step: 1, value: state[v] });
-      input.setAttribute("aria-label", `Valor de ${v}`);
+      input.setAttribute("aria-label", t(`Valor de ${v}`, `Value of ${v}`));
       const out = el("output", null, fmt(state[v]));
       label.append(el("i", null, v), input, out);
       sliders.push([v, input, out]);
@@ -145,9 +158,12 @@ window.Licao = (() => {
         const L = out.lhs[1], R = out.rhs[1];
         const ok = same(L, R);
         c.verdict.className = `rule-verdict ${ok ? "is-ok" : "is-diff"}`;
+        // "cerca de" quando o número da frase foi arredondado (1/3 dá 0,3333…).
+        const cerca = v => (fmtExato(v) ? "" : t("cerca de ", "about "));
         c.verdict.textContent = ok
-          ? `✓ Os dois lados dão ${fmtNum(L)}.`
-          : `✗ Os lados dão resultados diferentes: ${fmtNum(L)} e ${fmtNum(R)}.`;
+          ? t(`✓ Os dois lados dão ${cerca(L)}${fmtNum(L)}.`, `✓ Both sides give ${cerca(L)}${fmtNum(L)}.`)
+          : t(`✗ Os lados dão resultados diferentes: ${cerca(L)}${fmtNum(L)} e ${cerca(R)}${fmtNum(R)}.`,
+              `✗ The sides give different results: ${cerca(L)}${fmtNum(L)} and ${cerca(R)}${fmtNum(R)}.`);
         c.note.textContent = out.note || "";
       });
     }
@@ -160,5 +176,5 @@ window.Licao = (() => {
     document.querySelectorAll("[data-tex]").forEach(e => math(e, "\\displaystyle " + e.dataset.tex));
   }
 
-  return { fmt, fmtNum, sup, texNum, tone, isInt, sgn, paren, same, math, el, svg, factor, saveParams, regras, renderTex };
+  return { EN, t, fmt, fmtNum, fmtExato, sup, texNum, tone, isInt, sgn, paren, same, math, el, svg, factor, saveParams, regras, renderTex };
 })();
