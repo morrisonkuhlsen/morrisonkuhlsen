@@ -6,6 +6,9 @@
   <title>Raízes — Regras de Radiciação</title>
   <meta name="description" content="Raízes explicadas do zero: o que é uma raiz, as regras de radiciação testadas com os seus números, as armadilhas mais comuns e uma calculadora que simplifica radicais passo a passo.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/raizes.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/raizes.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/roots.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/raizes.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
@@ -43,9 +46,10 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/roots.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Raízes — Regras de Radiciação</h1>
-    <p class="page-lede">A raiz desfaz a potência: <strong>√a é o número que, multiplicado por ele mesmo, dá a</strong>. Aqui você vê o que isso significa, testa cada regra com os seus próprios números e aprende a reconhecer as que <em>parecem</em> valer, mas não valem.</p>
+    <p class="page-lede">A raiz desfaz a potência: <strong>√a é o número não negativo que, multiplicado por ele mesmo, dá a</strong> (com <i>a</i> ≥ 0). O “não negativo” importa: 3 · 3 = 9 e (−3) · (−3) = 9, mas √9 é só o 3. Aqui você vê o que isso significa, testa cada regra com os seus próprios números e aprende a reconhecer as que <em>parecem</em> valer, mas não valem.</p>
 
     <nav class="toc" aria-label="Nesta página">
       <a href="#o-que-e">O que é</a>
@@ -53,7 +57,9 @@
       <a href="#indice-n">Raiz de índice n</a>
       <a href="#armadilhas">Armadilhas</a>
       <a href="#simplificar">Simplificar</a>
+      <a href="#exemplo">Exemplo resolvido</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <!-- 1. A figura: área → lado (√) e volume → aresta (∛). -->
@@ -77,25 +83,26 @@
     <section class="lesson" id="regras" aria-labelledby="regras-title">
       <h2 id="regras-title">Regras da raiz quadrada</h2>
       <p>Cada regra vem com controles. Arraste os valores e veja os dois lados da igualdade darem o mesmo número. Os valores são os mesmos na página inteira: mudar <i>a</i> aqui muda em todas as regras.</p>
+      <p><strong>Para que as regras valham:</strong> nesta seção, os números dentro da raiz quadrada não podem ser negativos, porque a raiz quadrada de um número negativo não existe nos reais. Cada regra diz a sua condição ao lado da fórmula.</p>
 
       <article class="rule">
         <header><h3>Produto</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}"></span>
+        <span class="rule-tex" data-tex="\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b} \quad (a, b \ge 0)"></span>
         <p>A raiz de um produto é o produto das raízes. É a regra que permite quebrar um número difícil em pedaços fáceis: √36 = √4 · √9 = 2 · 3. Vale para <i>a</i> ≥ 0 e <i>b</i> ≥ 0.</p>
         <div class="rule-try" data-rule="produto" data-vars="a b"></div>
       </article>
 
       <article class="rule">
         <header><h3>Quociente</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}"></span>
+        <span class="rule-tex" data-tex="\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}} \quad (a \ge 0,\ b > 0)"></span>
         <p>O mesmo vale para a divisão: √(9/4) = 3/2. Precisa de <i>a</i> ≥ 0 e <i>b</i> &gt; 0 — não dá para dividir por zero.</p>
         <div class="rule-try" data-rule="quociente" data-vars="a b"></div>
       </article>
 
       <article class="rule">
         <header><h3>Tirar um fator de dentro da raiz</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt{k^2 \cdot a} = k\sqrt{a}"></span>
-        <p>Um fator que está ao quadrado dentro da raiz sai dela sem o quadrado. É a regra do produto aplicada: √(k²a) = √k² · √a = k√a, para <i>k</i> ≥ 0. É assim que se simplifica √12 = √(2² · 3) = 2√3.</p>
+        <span class="rule-tex" data-tex="\sqrt{k^2 \cdot a} = k\sqrt{a} \quad (k, a \ge 0)"></span>
+        <p>Um fator que está ao quadrado dentro da raiz sai dela sem o quadrado. É a regra do produto aplicada: √(k²a) = √k² · √a = k√a, para <i>k</i> ≥ 0 e <i>a</i> ≥ 0. É assim que você simplifica √12 = √(2² · 3) = 2√3.</p>
         <div class="rule-try" data-rule="fator" data-vars="k a"></div>
       </article>
 
@@ -108,8 +115,8 @@
 
       <article class="rule">
         <header><h3>Quadrado da raiz</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\left(\sqrt{a}\right)^2 = a"></span>
-        <p>Na ordem contrária não há surpresa: primeiro a raiz, depois o quadrado, e volta-se ao ponto de partida. Aqui <i>a</i> ≥ 0 é exigido logo de saída, porque √<i>a</i> precisa existir.</p>
+        <span class="rule-tex" data-tex="\left(\sqrt{a}\right)^2 = a \quad (a \ge 0)"></span>
+        <p>Na ordem contrária não há surpresa: primeiro a raiz, depois o quadrado, e você volta ao ponto de partida. Aqui <i>a</i> ≥ 0 é exigido logo de saída, porque √<i>a</i> precisa existir.</p>
         <div class="rule-try" data-rule="quadrado" data-vars="a"></div>
       </article>
     </section>
@@ -117,33 +124,38 @@
     <!-- 3. Índice n e expoentes fracionários. -->
     <section class="lesson" id="indice-n" aria-labelledby="indice-title">
       <h2 id="indice-title">Raiz de índice n</h2>
-      <p>A raiz <i>n</i>-ésima <span class="tex-inline" data-tex="\sqrt[n]{a}"></span> é o número que, multiplicado <i>n</i> vezes por ele mesmo, dá <i>a</i>. A raiz quadrada é o caso <i>n</i> = 2 (e o 2 não se escreve). Toda raiz pode ser escrita como potência de expoente fracionário — e daí saem as outras regras.</p>
+      <p>A raiz <i>n</i>-ésima <span class="tex-inline" data-tex="\sqrt[n]{a}"></span> é o número que, usado <i>n</i> vezes como fator, dá <i>a</i>. A raiz quadrada é o caso <i>n</i> = 2 (e o 2 não se escreve).</p>
+      <ul>
+        <li><strong>Índice par</strong> (2, 4, 6…): <i>a</i> precisa ser ≥ 0, e a raiz é o resultado não negativo, como na raiz quadrada (<span class="tex-inline" data-tex="\sqrt[4]{16} = 2"></span>, não −2).</li>
+        <li><strong>Índice ímpar</strong> (3, 5, 7…): <i>a</i> pode ser negativo, e há um único resultado, com o mesmo sinal de <i>a</i> (<span class="tex-inline" data-tex="\sqrt[3]{-8} = -2"></span>).</li>
+      </ul>
+      <p>Com <i>a</i> ≥ 0, toda raiz pode ser escrita como potência de expoente fracionário — e daí saem as outras regras. Por isso as regras abaixo pedem <i>a</i> ≥ 0 e <i>b</i> ≥ 0.</p>
 
       <article class="rule">
         <header><h3>Raiz como potência</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt[n]{a} = a^{1/n}"></span>
+        <span class="rule-tex" data-tex="\sqrt[n]{a} = a^{1/n} \quad (a \ge 0)"></span>
         <p>Por que 1/<i>n</i>? Porque (<i>a</i><sup>1/n</sup>)<sup>n</sup> = <i>a</i><sup>n/n</sup> = <i>a</i><sup>1</sup> = <i>a</i> — exatamente o que a raiz tem que fazer.</p>
         <div class="rule-try" data-rule="potencia" data-vars="a n"></div>
       </article>
 
       <article class="rule">
         <header><h3>Potência dentro da raiz (expoente racional)</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt[n]{a^m} = a^{m/n}"></span>
+        <span class="rule-tex" data-tex="\sqrt[n]{a^m} = a^{m/n} \quad (a \ge 0)"></span>
         <p>O expoente de dentro vai para o numerador, o índice para o denominador. Lida ao contrário, é a definição de expoente fracionário: 8<sup>2/3</sup> = ∛(8²) = ∛64 = 4.</p>
         <div class="rule-try" data-rule="potenciaM" data-vars="a m n"></div>
       </article>
 
       <article class="rule">
         <header><h3>Produto e quociente com índice n</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt[n]{a \cdot b} = \sqrt[n]{a} \cdot \sqrt[n]{b} \qquad \sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}}"></span>
-        <p>As regras da raiz quadrada valem para qualquer índice, desde que seja o mesmo dos dois lados.</p>
+        <span class="rule-tex" data-tex="\sqrt[n]{a \cdot b} = \sqrt[n]{a} \cdot \sqrt[n]{b} \quad (a, b \ge 0) \qquad \sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}} \quad (a \ge 0,\ b > 0)"></span>
+        <p>As regras da raiz quadrada valem para qualquer índice, desde que seja o mesmo dos dois lados. Com índice ímpar, valem também com números negativos: ∛(−8 · 27) = ∛(−216) = −6, e ∛(−8) · ∛27 = −2 · 3 = −6.</p>
         <div class="rule-try" data-rule="produtoN" data-vars="a b n"></div>
         <div class="rule-try" data-rule="quocienteN" data-vars="a b n"></div>
       </article>
 
       <article class="rule">
         <header><h3>Raiz de raiz</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\sqrt{\sqrt{a}} = \sqrt[4]{a} = a^{1/4}"></span>
+        <span class="rule-tex" data-tex="\sqrt{\sqrt{a}} = \sqrt[4]{a} = a^{1/4} \quad (a \ge 0)"></span>
         <p>Os índices se multiplicam: (<i>a</i><sup>1/2</sup>)<sup>1/2</sup> = <i>a</i><sup>1/4</sup>. Em geral, <span class="tex-inline" data-tex="\sqrt[p]{\sqrt[q]{a}} = \sqrt[pq]{a}"></span>.</p>
         <div class="rule-try" data-rule="raizDeRaiz" data-vars="a"></div>
       </article>
@@ -159,7 +171,7 @@
     <!-- 4. O que não vale. -->
     <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
       <h2 id="armadilhas-title">Armadilhas: o que não vale</h2>
-      <p>A raiz se distribui sobre multiplicação e divisão, mas <strong>não sobre soma e subtração</strong>. É o erro mais comum com raízes. Tente achar valores em que os dois lados fiquem iguais.</p>
+      <p>A raiz se distribui sobre multiplicação e divisão, mas <strong>não sobre soma e subtração</strong>. É o erro mais comum com raízes. Arraste os valores e tente fazer os dois lados ficarem iguais: com <i>a</i> e <i>b</i> positivos, na raiz da soma isso nunca acontece; na raiz da diferença, só quando <i>a</i> = <i>b</i>.</p>
 
       <article class="rule">
         <header><h3>Raiz da soma</h3><span class="badge is-bad">não vale</span></header>
@@ -218,6 +230,28 @@
       <p class="calc-note"></p>
     </section>
 
+    <!-- 6. Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Os números deste exemplo são inventados para a conta ficar simples. Um terreno quadrado tem 50 m² de área. Quanto mede cada lado? E quantos metros de cerca são precisos para contorná-lo?</p>
+      <p><strong>Dados</strong> (do enunciado): área do terreno, <i>A</i> = 50 m²; o terreno é quadrado.</p>
+      <p><strong>Fórmula.</strong> A área de um quadrado de lado ℓ é ℓ · ℓ = ℓ². Então ℓ é o número que, ao quadrado, dá <i>A</i>, e como um comprimento não é negativo, é a raiz quadrada:</p>
+      <span class="tex-block" data-tex="A = \ell^2 \qquad\Rightarrow\qquad \ell = \sqrt{A}"></span>
+      <p>O perímetro, que é o comprimento da cerca, são os 4 lados: <i>P</i> = 4ℓ.</p>
+      <p><strong>Substituição.</strong> Com <i>A</i> = 50 m²:</p>
+      <span class="tex-block" data-tex="\ell = \sqrt{50}"></span>
+      <p><strong>Conta.</strong> Primeiro, simplifique o radical com a regra do fator: 50 = 25 · 2 = 5² · 2.</p>
+      <span class="tex-block" data-tex="\sqrt{50} = \sqrt{5^2 \cdot 2} = 5\sqrt{2}"></span>
+      <p>Agora o valor decimal, com √2 = 1,41421356… (a raiz quadrada de 2, que não é um decimal exato):</p>
+      <span class="tex-block" data-tex="\ell = 5\sqrt{2} \approx 5 \cdot 1{,}41421356 = 7{,}0710678"></span>
+      <span class="tex-block" data-tex="\ell \approx 7{,}07\ \text{m}"></span>
+      <p>Confira pelos quadrados: 7,07² = 49,9849 e 7,08² = 50,1264. Os 50 m² ficam entre os dois, mais perto de 7,07².</p>
+      <p>Para a cerca, use o valor exato e arredonde só no fim:</p>
+      <span class="tex-block" data-tex="P = 4\ell = 4 \cdot 5\sqrt{2} = 20\sqrt{2} \approx 28{,}28\ \text{m}"></span>
+      <p><strong>Resultado:</strong> cada lado mede 5√2 m ≈ <strong>7,07 m</strong>, e a cerca tem 20√2 m ≈ <strong>28,28 m</strong> (os dois arredondados a duas casas, ou seja, ao centímetro).</p>
+      <p><strong>Interpretação.</strong> Um quadrado de 50 m² tem lado pouco maior que 7 m, porque 7 × 7 = 49 já quase dá 50. O lado não é um número “redondo”: 5√2 é o valor exato, e 7,07 m é uma aproximação boa o bastante para medir com uma trena. Repare também que ℓ² = 50 tem outra solução, ℓ = −√50, mas um lado não tem comprimento negativo; é exatamente por isso que a raiz quadrada é definida como o resultado não negativo.</p>
+    </section>
+
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
       <h2 id="ex-title">Teste você mesmo</h2>
 
@@ -248,7 +282,7 @@
           <summary>Ver resposta</summary>
           <div>
             <p>√((−5)²) = √25 = <strong>5</strong> = |−5| — não −5.</p>
-            <p>(√5)² = <strong>5</strong>: primeiro a raiz, depois o quadrado, volta-se ao 5.</p>
+            <p>(√5)² = <strong>5</strong>: primeiro a raiz, depois o quadrado, e você volta ao 5.</p>
           </div>
         </details>
       </div>
@@ -283,6 +317,14 @@
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Seção 1.3, “Radicals and Rational Exponents” (em inglês): a raiz quadrada principal como o resultado não negativo, as regras do produto e do quociente, a raiz de índice <i>n</i> e os expoentes racionais. <a href="https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents">openstax.org</a></li>
+      </ul>
+      <p>As regras desta página, inclusive √(<i>x</i>²) = |<i>x</i>|, as desigualdades das armadilhas e a regra de simplificação da calculadora, estão provadas no assistente de provas Lean, com as mesmas hipóteses do texto (<code>provas/Provas/Raizes.lean</code>, no repositório do site). Os cards e a calculadora foram conferidos por computador contra a conta exata, em todas as combinações dos controles.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

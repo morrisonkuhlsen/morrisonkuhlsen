@@ -1362,6 +1362,22 @@ pt:
     veja:
       - { t: "Potências — Notação científica", u: "/matematica-basica/potencias.html#cientifica" }
 
+  - termo: "Raiz quadrada"
+    slug: raiz-quadrada
+    ordem: "raiz quadrada"
+    tambem: ["raízes quadradas"]
+    def: "O número não negativo que, multiplicado por ele mesmo, dá a (com a ≥ 0); escreve-se √a. Assim √9 = 3, embora (−3)² também seja 9."
+    veja:
+      - { t: "Raízes — Regras de Radiciação", u: "/matematica-basica/raizes.html" }
+
+  - termo: "Valor absoluto"
+    slug: valor-absoluto
+    ordem: "valor absoluto"
+    def: "A distância de um número até o zero na reta, sem o sinal: |−3| = |3| = 3. É por isso que √(x²) = |x|, e não x."
+    veja:
+      - { t: "Módulo e Valor Absoluto", u: "/matematica-basica/modulo.html" }
+      - { t: "Raízes — Raiz do quadrado", u: "/matematica-basica/raizes.html#regras" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2707,3 +2723,18 @@ en:
     def: "A way of writing a number as m × 10ᵏ, with 1 ≤ |m| < 10 and k an integer. It is used for very large or very small numbers: 0.00052 = 5.2 × 10⁻⁴."
     veja:
       - { t: "Exponents — Scientific notation", u: "/en/elementary-math/exponents.html#cientifica" }
+
+  - termo: "Square root"
+    slug: square-root
+    ordem: "square root"
+    tambem: ["square roots"]
+    def: "The nonnegative number that, multiplied by itself, gives a (with a ≥ 0); written √a. So √9 = 3, even though (−3)² is also 9."
+    veja:
+      - { t: "Roots — Rules of Radicals", u: "/en/elementary-math/roots.html" }
+
+  - termo: "Absolute value"
+    slug: absolute-value
+    ordem: "absolute value"
+    def: "The distance from a number to zero on the number line, without the sign: |−3| = |3| = 3. That is why √(x²) = |x|, not x."
+    veja:
+      - { t: "Roots — Root of a square", u: "/en/elementary-math/roots.html#regras" }

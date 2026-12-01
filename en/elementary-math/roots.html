@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Roots — Rules of Radicals</title>
+  <meta name="description" content="Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/roots.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/raizes.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/roots.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/raizes.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/roots.html">
+  <meta property="og:title" content="Roots — Rules of Radicals">
+  <meta property="og:description" content="Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Roots — Rules of Radicals">
+  <meta name="twitter:description" content="Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/raizes.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/raizes.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Roots — Rules of Radicals</h1>
+    <p class="page-lede">A root undoes a power: <strong>√a is the nonnegative number that, multiplied by itself, gives a</strong> (with <i>a</i> ≥ 0). The “nonnegative” matters: 3 · 3 = 9 and (−3) · (−3) = 9, but √9 is only 3. Here you will see what that means, test each rule with your own numbers and learn to spot the ones that <em>look</em> right but are not.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#o-que-e">What it is</a>
+      <a href="#regras">Square root rules</a>
+      <a href="#indice-n">Root of index n</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#simplificar">Simplify</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- 1. The figure: area → side (√) and volume → edge (∛). -->
+    <section class="calc intro" id="o-que-e" aria-labelledby="intro-title">
+      <h2 id="intro-title">What a root is</h2>
+      <div class="seg" role="group" aria-label="Kind of root">
+        <button type="button" data-indice="2" aria-pressed="true">Square root √</button>
+        <button type="button" data-indice="3" aria-pressed="false">Cube root ∛</button>
+      </div>
+      <label class="var var-wide">
+        <i>a</i>
+        <input name="area" type="range" min="1" max="144" step="1" value="12" aria-label="Number inside the root">
+        <output class="intro-value">12</output>
+      </label>
+      <div class="intro-figure"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Square root rules. -->
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">Square root rules</h2>
+      <p>Each rule comes with controls. Drag the values and watch both sides of the equation give the same number. The values are shared across the whole page: changing <i>a</i> here changes it in every rule.</p>
+      <p><strong>When the rules hold:</strong> in this section, the numbers inside a square root cannot be negative, because the square root of a negative number does not exist in the real numbers. Each rule states its condition next to the formula.</p>
+
+      <article class="rule">
+        <header><h3>Product</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b} \quad (a, b \ge 0)"></span>
+        <p>The root of a product is the product of the roots. This is the rule that lets you break a hard number into easy pieces: √36 = √4 · √9 = 2 · 3. It holds for <i>a</i> ≥ 0 and <i>b</i> ≥ 0.</p>
+        <div class="rule-try" data-rule="produto" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Quotient</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}} \quad (a \ge 0,\ b > 0)"></span>
+        <p>The same works for division: √(9/4) = 3/2. It needs <i>a</i> ≥ 0 and <i>b</i> &gt; 0 — you cannot divide by zero.</p>
+        <div class="rule-try" data-rule="quociente" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Taking a factor out of the root</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt{k^2 \cdot a} = k\sqrt{a} \quad (k, a \ge 0)"></span>
+        <p>A factor that is squared inside the root comes out without the square. It is the product rule applied: √(k²a) = √k² · √a = k√a, for <i>k</i> ≥ 0 and <i>a</i> ≥ 0. That is how you simplify √12 = √(2² · 3) = 2√3.</p>
+        <div class="rule-try" data-rule="fator" data-vars="k a"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Root of a square</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt{x^2} = |x|"></span>
+        <p>And <strong>not</strong> simply <i>x</i>. The square root is always positive (or zero), but <i>x</i> may be negative: (−3)² = 9, and √9 = 3. The absolute value |<i>x</i>| removes the sign.</p>
+        <div class="rule-try" data-rule="modulo" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Square of a root</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\left(\sqrt{a}\right)^2 = a \quad (a \ge 0)"></span>
+        <p>In the opposite order there is no surprise: first the root, then the square, and you are back where you started. Here <i>a</i> ≥ 0 is required from the start, because √<i>a</i> has to exist.</p>
+        <div class="rule-try" data-rule="quadrado" data-vars="a"></div>
+      </article>
+    </section>
+
+    <!-- 3. Index n and fractional exponents. -->
+    <section class="lesson" id="indice-n" aria-labelledby="indice-title">
+      <h2 id="indice-title">Root of index n</h2>
+      <p>The <i>n</i>th root <span class="tex-inline" data-tex="\sqrt[n]{a}"></span> is the number that, used <i>n</i> times as a factor, gives <i>a</i>. The square root is the case <i>n</i> = 2 (and the 2 is not written).</p>
+      <ul>
+        <li><strong>Even index</strong> (2, 4, 6…): <i>a</i> must be ≥ 0, and the root is the nonnegative result, as with the square root (<span class="tex-inline" data-tex="\sqrt[4]{16} = 2"></span>, not −2).</li>
+        <li><strong>Odd index</strong> (3, 5, 7…): <i>a</i> may be negative, and there is a single result, with the same sign as <i>a</i> (<span class="tex-inline" data-tex="\sqrt[3]{-8} = -2"></span>).</li>
+      </ul>
+      <p>With <i>a</i> ≥ 0, every root can be written as a power with a fractional exponent — and the other rules follow from that. That is why the rules below require <i>a</i> ≥ 0 and <i>b</i> ≥ 0.</p>
+
+      <article class="rule">
+        <header><h3>Root as a power</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt[n]{a} = a^{1/n} \quad (a \ge 0)"></span>
+        <p>Why 1/<i>n</i>? Because (<i>a</i><sup>1/n</sup>)<sup>n</sup> = <i>a</i><sup>n/n</sup> = <i>a</i><sup>1</sup> = <i>a</i> — exactly what the root has to do.</p>
+        <div class="rule-try" data-rule="potencia" data-vars="a n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Power inside the root (rational exponent)</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt[n]{a^m} = a^{m/n} \quad (a \ge 0)"></span>
+        <p>The exponent inside goes to the numerator, the index to the denominator. Read backwards, this is the definition of a fractional exponent: 8<sup>2/3</sup> = ∛(8²) = ∛64 = 4.</p>
+        <div class="rule-try" data-rule="potenciaM" data-vars="a m n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Product and quotient with index n</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt[n]{a \cdot b} = \sqrt[n]{a} \cdot \sqrt[n]{b} \quad (a, b \ge 0) \qquad \sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}} \quad (a \ge 0,\ b > 0)"></span>
+        <p>The square root rules hold for any index, as long as it is the same on both sides. With an odd index, they also hold for negative numbers: ∛(−8 · 27) = ∛(−216) = −6, and ∛(−8) · ∛27 = −2 · 3 = −6.</p>
+        <div class="rule-try" data-rule="produtoN" data-vars="a b n"></div>
+        <div class="rule-try" data-rule="quocienteN" data-vars="a b n"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Root of a root</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\sqrt{\sqrt{a}} = \sqrt[4]{a} = a^{1/4} \quad (a \ge 0)"></span>
+        <p>The indices multiply: (<i>a</i><sup>1/2</sup>)<sup>1/2</sup> = <i>a</i><sup>1/4</sup>. In general, <span class="tex-inline" data-tex="\sqrt[p]{\sqrt[q]{a}} = \sqrt[pq]{a}"></span>.</p>
+        <div class="rule-try" data-rule="raizDeRaiz" data-vars="a"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>When the index cancels the exponent</h3><span class="badge is-warn">depends</span></header>
+        <span class="rule-tex" data-tex="\sqrt[n]{x^n} = \begin{cases} x & n \text{ odd} \\ |x| & n \text{ even} \end{cases}"></span>
+        <p>This generalizes √<i>x</i>² = |<i>x</i>|. With an odd index the root of a negative number exists (∛−8 = −2) and the sign comes back; with an even index, the power erases the sign and it does not come back. Try a negative <i>x</i> and switch <i>n</i> between even and odd.</p>
+        <div class="rule-try" data-rule="indice" data-vars="x n"></div>
+      </article>
+    </section>
+
+    <!-- 4. What does not hold. -->
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps: what does not hold</h2>
+      <p>A root distributes over multiplication and division, but <strong>not over addition and subtraction</strong>. This is the most common mistake with roots. Drag the values and try to make both sides equal: with <i>a</i> and <i>b</i> positive, the root of a sum never manages it; the root of a difference only does when <i>a</i> = <i>b</i>.</p>
+
+      <article class="rule">
+        <header><h3>Root of a sum</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\sqrt{a + b} \ne \sqrt{a} + \sqrt{b}"></span>
+        <div class="rule-try" data-rule="soma" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Root of a difference</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\sqrt{a - b} \ne \sqrt{a} - \sqrt{b}"></span>
+        <div class="rule-try" data-rule="diferenca" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>The classic example: Pythagoras</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="c = \sqrt{a^2 + b^2} \ne a + b"></span>
+        <p>The hypotenuse of a right triangle is √(<i>a</i>² + <i>b</i>²). If the root “cancelled” the squares, it would be <i>a</i> + <i>b</i> — the path along both legs, which is longer. With <i>a</i> = 3 and <i>b</i> = 4, the hypotenuse is 5, not 7.</p>
+        <div class="rule-try" data-rule="pitagoras" data-vars="a b"></div>
+      </article>
+    </section>
+
+    <!-- 5. Simplification calculator; state in ?N=&indice=. -->
+    <section class="calc" id="simplificar" data-calc="simplificar" aria-labelledby="simp-title">
+      <h2 id="simp-title">Simplify a radical</h2>
+      <p class="calc-lede">Simplifying means taking out of the root everything that can come out, using the factor rule: √72 = √(6² · 2) = 6√2. Type a number and see how.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Number inside the root</span>
+          <input name="N" type="text" inputmode="numeric" value="72" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="3">
+          <span>Index</span>
+          <select name="indice">
+            <option value="2" selected>2 — square root</option>
+            <option value="3">3 — cube root</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="12:2">√12</button>
+        <button type="button" data-exemplo="180:2">√180</button>
+        <button type="button" data-exemplo="54:3">∛54</button>
+        <button type="button" data-exemplo="144:2">√144</button>
+        <button type="button" data-exemplo="30:2">√30</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <!-- 6. Worked example: data, formula, substitution, calculation, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. A square plot of land has an area of 50 m². How long is each side? And how many metres of fence are needed to go around it?</p>
+      <p><strong>Data</strong> (from the problem): area of the plot, <i>A</i> = 50 m²; the plot is square.</p>
+      <p><strong>Formula.</strong> The area of a square of side ℓ is ℓ · ℓ = ℓ². So ℓ is the number whose square is <i>A</i>, and since a length is not negative, it is the square root:</p>
+      <span class="tex-block" data-tex="A = \ell^2 \qquad\Rightarrow\qquad \ell = \sqrt{A}"></span>
+      <p>The perimeter, which is the length of the fence, is the 4 sides: <i>P</i> = 4ℓ.</p>
+      <p><strong>Substitution.</strong> With <i>A</i> = 50 m²:</p>
+      <span class="tex-block" data-tex="\ell = \sqrt{50}"></span>
+      <p><strong>Calculation.</strong> First, simplify the radical with the factor rule: 50 = 25 · 2 = 5² · 2.</p>
+      <span class="tex-block" data-tex="\sqrt{50} = \sqrt{5^2 \cdot 2} = 5\sqrt{2}"></span>
+      <p>Now the decimal value, with √2 = 1.41421356… (the square root of 2, which is not an exact decimal):</p>
+      <span class="tex-block" data-tex="\ell = 5\sqrt{2} \approx 5 \cdot 1.41421356 = 7.0710678"></span>
+      <span class="tex-block" data-tex="\ell \approx 7.07\ \text{m}"></span>
+      <p>Check with the squares: 7.07² = 49.9849 and 7.08² = 50.1264. The 50 m² falls between them, closer to 7.07².</p>
+      <p>For the fence, use the exact value and round only at the end:</p>
+      <span class="tex-block" data-tex="P = 4\ell = 4 \cdot 5\sqrt{2} = 20\sqrt{2} \approx 28.28\ \text{m}"></span>
+      <p><strong>Result:</strong> each side measures 5√2 m ≈ <strong>7.07 m</strong>, and the fence is 20√2 m ≈ <strong>28.28 m</strong> long (both rounded to two decimal places, that is, to the centimetre).</p>
+      <p><strong>Interpretation.</strong> A 50 m² square has a side just over 7 m, because 7 × 7 = 49 is already almost 50. The side is not a “round” number: 5√2 is the exact value, and 7.07 m is an approximation good enough to measure with a tape. Notice also that ℓ² = 50 has another solution, ℓ = −√50, but a side cannot have a negative length; that is exactly why the square root is defined as the nonnegative result.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Between which consecutive whole numbers does √50 lie? No calculator.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>49 = 7² and 64 = 8², and 50 lies between them. So √50 lies between <strong>7 and 8</strong>, very close to 7 (√50 ≈ 7.07).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Simplify √72.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>72 = 2³ × 3² = 2² × 3² × 2 = 6² × 2.</p>
+            <p>√72 = √(6² × 2) = <strong>6√2</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> What is √((−5)²)? And (√5)²?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>√((−5)²) = √25 = <strong>5</strong> = |−5| — not −5.</p>
+            <p>(√5)² = <strong>5</strong>: first the root, then the square, and you are back at 5.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> A classmate wrote √(9 + 16) = √9 + √16 = 7. Where is the mistake?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>A root does not distribute over a sum. The right way is to add first: √(9 + 16) = √25 = <strong>5</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Write ∛(<i>a</i>²) as a power and compute it for <i>a</i> = 8.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>∛(<i>a</i>²) = <i>a</i><sup>2/3</sup>. With <i>a</i> = 8: 8<sup>2/3</sup> = (∛8)² = 2² = <strong>4</strong>.</p>
+            <p>Taking the root first keeps the numbers small: ∛8 = 2 is easier than ∛64.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Simplify ∛54.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>54 = 2 × 3³ = 3³ × 2. The 3³ is a complete cube and comes out of the root: ∛54 = <strong>3∛2</strong>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Section 1.3, “Radicals and Rational Exponents”: the principal square root as the nonnegative result, the product and quotient rules, the root of index <i>n</i> and rational exponents. <a href="https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents">openstax.org</a></li>
+      </ul>
+      <p>The rules on this page, including √(<i>x</i>²) = |<i>x</i>|, the inequalities in the traps and the calculator’s simplification rule, are proved in the Lean proof assistant, with the same hypotheses as the text (<code>provas/Provas/Raizes.lean</code>, in the site’s repository). The cards and the calculator were checked by computer against the exact calculation, for every combination of the controls.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/en/elementary-math/exponents.html" rel="prev"><span>Previous</span>Exponents — Rules of Powers</a>
+      <a class="pager-next" href="/matematica-basica/logaritmos.html" rel="next"><span>Next</span>Logarithms (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

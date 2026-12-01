@@ -37,7 +37,8 @@ window.Licao = (() => {
   // é o valor inteiro ou só uma aproximação dele.
   function fmtExato(v) {
     const a = Math.abs(v);
-    const perto = (x, y) => Math.abs(x - y) <= 1e-12 * Math.max(1, Math.abs(y));
+    // Folga de poucas unidades da precisão do ponto flutuante.
+    const perto = (x, y) => Math.abs(x - y) <= 8 * Number.EPSILON * Math.max(1, Math.abs(y));
     if (a === 0 || (a >= 1e-4 && a < 1e12)) return perto(Math.round(v * 1e4) / 1e4, v);
     const k = Math.floor(Math.log10(a)), m = v / 10 ** k;
     return perto(Math.round(m * 1e3) / 1e3, m);

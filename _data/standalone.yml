@@ -1511,3 +1511,9 @@
   description: "Exponents from scratch: why a⁰ = 1 and a negative exponent becomes a fraction, the rules tested with your own numbers, negative bases, common traps and scientific notation."
   tags: "power powers exponent exponents negative exponent zero exponent scientific notation negative base"
   lang: en
+
+- title: "Roots — Rules of Radicals"
+  url: "/en/elementary-math/roots.html"
+  description: "Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step."
+  tags: "root roots square root cube root radical radicals simplify radicals fractional exponent rational exponent"
+  lang: en

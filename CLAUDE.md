@@ -672,6 +672,8 @@ mesmo commit, sem esperar pedido:
 | identidade do taco de hóquei | hockey-stick identity |
 | potência / expoente | power / exponent |
 | notação científica | scientific notation |
+| raiz quadrada | square root |
+| valor absoluto (módulo) | absolute value |
 
 ---
 
