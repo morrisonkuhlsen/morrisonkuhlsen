@@ -1404,6 +1404,47 @@ pt:
       - { t: "Módulo e Valor Absoluto", u: "/matematica-basica/modulo.html" }
       - { t: "Raízes — Raiz do quadrado", u: "/matematica-basica/raizes.html#regras" }
 
+  - termo: "Cálculo mental"
+    slug: calculo-mental
+    ordem: "calculo mental"
+    tambem: ["conta de cabeça", "contas de cabeça"]
+    def: "Fazer uma conta de cabeça trocando-a por outra mais fácil, com o mesmo resultado: por partes, arredondando e compensando, contando para cima. Não é a conta armada feita de olhos fechados."
+    veja:
+      - { t: "Subtração de Cabeça", u: "/matematica-basica/subtracao-mental.html" }
+
+  - termo: "Complemento (até 10, 100, 1.000)"
+    slug: complemento-ate-o-redondo
+    ordem: "complemento (ate 10, 100, 1.000)"
+    auto: false
+    def: "O quanto falta de um número até 10, 100, 1.000: o complemento de 368 até 1.000 é 632. Sai casa por casa, sem empréstimo: todos os algarismos do 9 e o último que não é zero do 10."
+    veja:
+      - { t: "Subtração de Cabeça — Complementos", u: "/matematica-basica/subtracao-mental.html#complementos" }
+
+  - termo: "Arredondar e compensar"
+    slug: arredondar-e-compensar
+    ordem: "arredondar e compensar"
+    auto: false
+    def: "Técnica de cálculo mental: troca-se um número da conta por um redondo próximo e corrige-se a diferença no fim. 83 − 29 = 83 − 30 + 1 = 54: quem tirou a mais devolve."
+    veja:
+      - { t: "Subtração de Cabeça", u: "/matematica-basica/subtracao-mental.html#tecnicas" }
+
+  - termo: "Mesma diferença"
+    slug: mesma-diferenca
+    ordem: "mesma diferenca"
+    auto: false
+    def: "Somar (ou tirar) o mesmo número dos dois termos de uma subtração não muda o resultado: 83 − 27 = 86 − 30. Serve para deixar o subtraendo redondo."
+    veja:
+      - { t: "Subtração de Cabeça", u: "/matematica-basica/subtracao-mental.html#tecnicas" }
+
+  - termo: "Contar para cima"
+    slug: contar-para-cima
+    ordem: "contar para cima"
+    auto: false
+    tambem: ["adição indireta"]
+    def: "Resolver a − b perguntando quanto falta de b até a e somando os saltos, parando nos números redondos: 1.003 − 997 = 3 + 3 = 6. Também se chama adição indireta."
+    veja:
+      - { t: "Subtração de Cabeça", u: "/matematica-basica/subtracao-mental.html#tecnicas" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2790,3 +2831,44 @@ en:
     def: "The distance from a number to zero on the number line, without the sign: |−3| = |3| = 3. That is why √(x²) = |x|, not x."
     veja:
       - { t: "Roots — Root of a square", u: "/en/elementary-math/roots.html#regras" }
+
+  - termo: "Mental arithmetic"
+    slug: mental-arithmetic
+    ordem: "mental arithmetic"
+    tambem: ["mental math", "mental calculation"]
+    def: "Working a calculation out in your head by swapping it for an easier one with the same answer: in parts, rounding and compensating, counting up. It is not the written method done with your eyes closed."
+    veja:
+      - { t: "Mental Subtraction", u: "/en/elementary-math/mental-subtraction.html" }
+
+  - termo: "Complement (to 10, 100, 1,000)"
+    slug: complement-to-a-round-number
+    ordem: "complement (to 10, 100, 1,000)"
+    auto: false
+    def: "How far a number is from 10, 100, 1,000: the complement of 368 to 1,000 is 632. It comes out column by column, with no borrowing: every digit from 9 and the last nonzero one from 10."
+    veja:
+      - { t: "Mental Subtraction — Complements", u: "/en/elementary-math/mental-subtraction.html#complementos" }
+
+  - termo: "Round and compensate"
+    slug: round-and-compensate
+    ordem: "round and compensate"
+    auto: false
+    def: "A mental arithmetic technique: swap a number in the problem for a nearby round one and correct the difference at the end. 83 − 29 = 83 − 30 + 1 = 54: if you took too many, give them back."
+    veja:
+      - { t: "Mental Subtraction", u: "/en/elementary-math/mental-subtraction.html#tecnicas" }
+
+  - termo: "Same difference"
+    slug: same-difference
+    ordem: "same difference"
+    auto: false
+    def: "Adding (or taking away) the same number to both terms of a subtraction does not change the answer: 83 − 27 = 86 − 30. It is used to make the subtrahend round."
+    veja:
+      - { t: "Mental Subtraction", u: "/en/elementary-math/mental-subtraction.html#tecnicas" }
+
+  - termo: "Counting up"
+    slug: counting-up
+    ordem: "counting up"
+    auto: false
+    tambem: ["indirect addition"]
+    def: "Solving a − b by asking how far it is from b to a and adding the jumps, stopping at round numbers: 1,003 − 997 = 3 + 3 = 6. Also called indirect addition."
+    veja:
+      - { t: "Mental Subtraction", u: "/en/elementary-math/mental-subtraction.html#tecnicas" }

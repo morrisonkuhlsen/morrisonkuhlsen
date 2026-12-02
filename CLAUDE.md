@@ -677,6 +677,13 @@ mesmo commit, sem esperar pedido:
 | notação científica | scientific notation |
 | raiz quadrada | square root |
 | valor absoluto (módulo) | absolute value |
+| cálculo mental | mental arithmetic |
+| complemento (até 10, 100, 1.000) | complement (to 10, 100, 1,000) |
+| arredondar e compensar | round and compensate |
+| mesma diferença | same difference |
+| contar para cima (adição indireta) | counting up (indirect addition) |
+| ponte pelo 10 | bridging through 10 |
+| minuendo / subtraendo | minuend / subtrahend |
 
 ---
 

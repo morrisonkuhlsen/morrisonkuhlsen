@@ -3071,3 +3071,81 @@
 .pn-eq {
   margin-top: .4rem;
 }
+
+/* ================================================================ subtração de cabeça */
+
+/* A reta dos saltos usa .reta-jump e .reta-head dos negativos. Tirar (para a
+   esquerda) fica na cor do subtraendo; somar (para a direita, contar para
+   cima, devolver na compensação), na cor do resultado. */
+.reta-jump.is-mais { stroke: var(--tone-1); }
+.reta-head.is-mais { fill: var(--tone-1); }
+
+.mt-salto {
+  font-weight: 700;
+  fill: var(--tone-5);
+}
+
+.mt-salto.is-mais { fill: var(--tone-1); }
+
+.plot-dot.mt-meio { fill: var(--text-muted); }
+
+/* Mesma diferença: as duas distâncias, a de antes e a de depois. */
+.mt-dist {
+  stroke: var(--tone-5);
+  stroke-width: 2.5;
+}
+
+.mt-dist.is-nova { stroke: var(--tone-1); }
+
+.mt-sug {
+  margin: .8rem 0 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.mt-tecnicas {
+  justify-content: center;
+}
+
+/* O complemento casa por casa. */
+.mt-comp {
+  margin-top: .6rem;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Treino: o campo da resposta e os botões numa linha só, quando cabe. */
+.mt-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: .8rem;
+  margin-top: .8rem;
+}
+
+.mt-form .calc-field {
+  flex: 0 1 220px;
+}
+
+.mt-form .ld-nav {
+  margin-top: 0;
+}
+
+.mt-feedback {
+  margin-top: .8rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.mt-feedback p {
+  margin: .3rem 0;
+}
+
+.mt-feedback .is-ok { color: var(--tone-3); font-weight: 600; }
+.mt-feedback .is-diff { color: var(--tone-4); font-weight: 600; }
+
+.mt-feedback a {
+  color: var(--tone-1);
+}

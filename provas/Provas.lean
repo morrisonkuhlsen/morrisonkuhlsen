@@ -32,3 +32,4 @@ import Provas.TrianguloPascal
 import Provas.Potencias
 import Provas.Raizes
 import Provas.FuncaoElementar
+import Provas.SubtracaoMental

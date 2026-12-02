@@ -1226,7 +1226,7 @@
 
 - title: "Matemática Elementar"
   url: "/matematica-basica/"
-  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, subtração, multiplicação, divisão, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, constantes, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
+  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, subtração, subtração de cabeça, multiplicação, divisão, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, constantes, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
   tags: "matemática elementar matemática básica aritmética exercícios"
   lang: pt
 
@@ -1240,6 +1240,12 @@
   url: "/matematica-basica/subtracao.html"
   description: "Subtração explicada do zero: tirar com blocos de dezena e unidade, o que são minuendo, subtraendo e diferença, por que se pede emprestado e uma calculadora que faz a conta à mão, passo a passo, com o nome de cada parte a um clique."
   tags: "subtração conta armada empréstimo pedir emprestado minuendo subtraendo diferença resto prova real troco"
+  lang: pt
+
+- title: "Subtração de Cabeça — Técnicas de Cálculo Mental"
+  url: "/matematica-basica/subtracao-mental.html"
+  description: "Subtração de cabeça, do 17 − 9 aos milhões: complementos, por partes, arredondar e compensar, contar para cima e mesma diferença, com calculadora e treino."
+  tags: "subtração de cabeça cálculo mental conta de cabeça complemento arredondar e compensar compensação contar para cima mesma diferença ponte pelo 10 troco subtrair de 1000 números grandes treino"
   lang: pt
 
 - title: "Multiplicação — Tabuada, Vai Um e a Conta Armada"
@@ -1522,6 +1528,12 @@
   url: "/en/elementary-math/function.html"
   description: "Functions from scratch: the input-output machine, domain and range, the vertical line test, how to read a graph and an f(x) calculator that shows every step."
   tags: "function functions what is a function f(x) domain codomain range vertical line test interval notation reading graphs evaluate"
+  lang: en
+
+- title: "Mental Subtraction — Techniques for Subtracting in Your Head"
+  url: "/en/elementary-math/mental-subtraction.html"
+  description: "Subtracting in your head, from 17 − 9 to millions: complements, in parts, round and compensate, counting up and same difference, with a calculator and practice."
+  tags: "mental subtraction mental math mental arithmetic subtract in your head complement compensation round and compensate counting up indirect addition same difference bridging through ten giving change practice"
   lang: en
 
 - title: "Roots — Rules of Radicals"
