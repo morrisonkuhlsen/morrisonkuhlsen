@@ -31,3 +31,4 @@ import Provas.Funcoes
 import Provas.TrianguloPascal
 import Provas.Potencias
 import Provas.Raizes
+import Provas.FuncaoElementar

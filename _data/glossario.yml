@@ -1186,12 +1186,36 @@ pt:
     veja:
       - { t: "Mistérios do cara ou coroa", u: "/cara-ou-coroa/" }
 
+  - termo: "Função"
+    slug: funcao
+    ordem: "funcao"
+    auto: false
+    def: "Regra que associa a cada entrada x do domínio exatamente uma saída, f(x). Duas entradas podem ter a mesma saída; uma entrada nunca tem duas."
+    veja:
+      - { t: "O que é uma Função", u: "/matematica-basica/funcao.html" }
+      - { t: "Funções no Cálculo", u: "/funcoes/" }
+
+  - termo: "Teste da reta vertical"
+    slug: teste-da-reta-vertical
+    ordem: "teste da reta vertical"
+    def: "Uma curva no plano é gráfico de uma função y = f(x) quando nenhuma reta vertical a corta mais de uma vez. Se alguma corta duas vezes, aquele x teria duas saídas."
+    veja:
+      - { t: "O que é uma Função", u: "/matematica-basica/funcao.html#reta-vertical" }
+
+  - termo: "Notação de intervalo"
+    slug: notacao-de-intervalo
+    ordem: "notacao de intervalo"
+    def: "Forma de escrever um trecho da reta pelos extremos: colchete quando a ponta entra, parêntese quando não entra, como [0, 5) ou [2, +∞). O infinito leva sempre parêntese."
+    veja:
+      - { t: "O que é uma Função", u: "/matematica-basica/funcao.html#definicao" }
+
   - termo: "Domínio (de uma função)"
     slug: dominio-de-uma-funcao
     ordem: "dominio de uma funcao"
     auto: false
     def: "Conjunto de todas as entradas x em que a função f está definida. Fora do domínio, a expressão f(x) não tem valor (como divisão por zero ou raiz quadrada real de número negativo)."
     veja:
+      - { t: "O que é uma Função", u: "/matematica-basica/funcao.html" }
       - { t: "Funções no Cálculo", u: "/funcoes/" }
 
   - termo: "Contradomínio"
@@ -1199,6 +1223,7 @@ pt:
     ordem: "contradominio"
     def: "Conjunto de saídas possíveis declarado na definição de uma função f: A → B. Nem todo elemento do contradomínio precisa ser atingido por algum x do domínio."
     veja:
+      - { t: "O que é uma Função", u: "/matematica-basica/funcao.html" }
       - { t: "Funções no Cálculo", u: "/funcoes/" }
 
   - termo: "Imagem (de uma função)"
@@ -1207,6 +1232,7 @@ pt:
     auto: false
     def: "Conjunto de todos os valores f(x) realmente produzidos quando x percorre o domínio. A imagem é sempre um subconjunto do contradomínio."
     veja:
+      - { t: "O que é uma Função", u: "/matematica-basica/funcao.html" }
       - { t: "Funções no Cálculo", u: "/funcoes/" }
 
   - termo: "Composição de funções"
@@ -2550,12 +2576,36 @@ en:
     veja:
       - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }
 
+  - termo: "Function"
+    slug: function
+    ordem: "function"
+    auto: false
+    def: "A rule that assigns to each input x in the domain exactly one output, f(x). Two inputs may share an output; one input never has two."
+    veja:
+      - { t: "What Is a Function", u: "/en/elementary-math/function.html" }
+      - { t: "Functions in Calculus", u: "/functions/" }
+
+  - termo: "Vertical line test"
+    slug: vertical-line-test
+    ordem: "vertical line test"
+    def: "A curve in the plane is the graph of a function y = f(x) when no vertical line crosses it more than once. If some line crosses twice, that x would have two outputs."
+    veja:
+      - { t: "What Is a Function", u: "/en/elementary-math/function.html#reta-vertical" }
+
+  - termo: "Interval notation"
+    slug: interval-notation
+    ordem: "interval notation"
+    def: "Writing a stretch of the number line by its endpoints: a bracket if the endpoint is included, a parenthesis if not, as in [0, 5) or [2, +∞). Infinity always takes a parenthesis."
+    veja:
+      - { t: "What Is a Function", u: "/en/elementary-math/function.html#definicao" }
+
   - termo: "Domain (of a function)"
     slug: domain-of-a-function
     ordem: "domain of a function"
     auto: false
     def: "The set of all inputs x for which the function f is defined. Outside the domain, f(x) has no value (such as division by zero or a real square root of a negative number)."
     veja:
+      - { t: "What Is a Function", u: "/en/elementary-math/function.html" }
       - { t: "Functions in Calculus", u: "/functions/" }
 
   - termo: "Codomain"
@@ -2563,6 +2613,7 @@ en:
     ordem: "codomain"
     def: "The set of allowed outputs declared in the definition of a function f: A → B. Not every element of the codomain has to be reached by some x in the domain."
     veja:
+      - { t: "What Is a Function", u: "/en/elementary-math/function.html" }
       - { t: "Functions in Calculus", u: "/functions/" }
 
   - termo: "Range (of a function)"
@@ -2571,6 +2622,7 @@ en:
     auto: false
     def: "The set of all values f(x) actually produced as x runs through the domain. The range (or image) is always a subset of the codomain."
     veja:
+      - { t: "What Is a Function", u: "/en/elementary-math/function.html" }
       - { t: "Functions in Calculus", u: "/functions/" }
 
   - termo: "Function composition"

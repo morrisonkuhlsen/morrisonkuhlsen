@@ -2628,6 +2628,176 @@
   #produto .mat-conta { font-size: 1rem; }
 }
 
+/* ================================================================ o que é uma função */
+
+.fn-plot {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* O gráfico da temperatura é mais largo que alto. */
+#leitura .fn-plot {
+  max-width: 520px;
+}
+
+/* Gráficos em que se arrasta: o toque não rola a página. */
+.fn-plot.is-drag {
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.fn-eixo {
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* A máquina: entrada → regra → saída. */
+.maq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin: .8rem 0 .2rem;
+}
+
+.maq-io {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.5rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.maq-io small {
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+
+.maq-io b {
+  font-size: 1.15rem;
+  color: var(--text-strong);
+}
+
+.maq-io.is-out b { color: var(--tone-1); }
+.maq-io.is-erro b { color: var(--tone-4); }
+
+.maq-caixa {
+  padding: .45rem .9rem;
+  border: 2px solid var(--tone-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone-2) 10%, transparent);
+}
+
+.maq-seta {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+/* A reta vertical: azul quando corta no máximo uma vez, vermelha quando corta duas. */
+.fn-vertical {
+  stroke: var(--tone-1);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.fn-vertical.is-bad { stroke: var(--tone-4); }
+.plot-dot.is-bad { fill: var(--tone-4); }
+.plot-dot.is-fn { fill: var(--tone-1); }
+.plot-dot.fn-medida { fill: var(--tone-1); stroke-width: 1; }
+
+/* Entrada fora do domínio: a vertical que não encontra a curva. */
+.fn-fora {
+  stroke: var(--tone-4);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.plot-label.is-erro { fill: var(--tone-4); font-weight: 500; }
+
+.fn-ok { color: var(--tone-3); }
+.fn-bad { color: var(--tone-4); }
+
+/* Domínio (verde) sobre o eixo x, imagem (roxo) sobre o eixo y. */
+.fn-faixa-dom, .fn-faixa-img {
+  stroke-width: 6;
+  stroke-linecap: butt;
+  opacity: .55;
+}
+
+.fn-faixa-dom { stroke: var(--tone-3); }
+.fn-faixa-img { stroke: var(--tone-5); }
+
+.fn-ponta { stroke-width: 2.5; }
+.fn-ponta.fn-faixa-dom { stroke: var(--tone-3); opacity: 1; }
+.fn-ponta.fn-faixa-img { stroke: var(--tone-5); opacity: 1; }
+.fn-ponta.is-cheia.fn-faixa-dom { fill: var(--tone-3); }
+.fn-ponta.is-cheia.fn-faixa-img { fill: var(--tone-5); }
+.fn-ponta.is-vazia { fill: var(--surface); }
+
+.fn-assintota {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.fn-regra {
+  text-align: center;
+  margin-top: .6rem;
+}
+
+/* Domínio e imagem lado a lado, nas cores das faixas do gráfico. */
+.fn-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: .6rem 0;
+}
+
+.fn-resumo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: .35rem .9rem;
+  border-left: 3px solid;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.fn-resumo-item small { color: var(--text-muted); font-size: .75rem; }
+.fn-resumo-item.is-dom { border-color: var(--tone-3); }
+.fn-resumo-item.is-img { border-color: var(--tone-5); }
+
+.calc-result.is-error {
+  color: var(--tone-4);
+  font-size: 1rem;
+}
+
+.facts .badge {
+  margin-right: .3rem;
+}
+
+/* No celular, a máquina e a conta cabem numa linha cada. */
+@media (max-width: 520px) {
+  .maq { gap: .3rem; flex-wrap: nowrap; }
+  .maq-io { min-width: 3.2rem; padding: .3rem .45rem; }
+  .maq-caixa { padding: .35rem .5rem; font-size: .9rem; white-space: nowrap; }
+  .maq-seta { font-size: 1rem; }
+  #maquina .calc-result,
+  #calculadora .calc-result,
+  #leitura .calc-result {
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+  #calculadora .calc-math { font-size: .95rem; }
+}
+
 /* ================================================================ função do 1º grau */
 
 .reta-plot {

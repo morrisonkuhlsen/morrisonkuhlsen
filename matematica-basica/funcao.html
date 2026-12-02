@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>O que é uma Função — Domínio, Imagem e Gráfico</title>
+  <meta name="description" content="Função explicada do zero: a máquina de entrada e saída, domínio e imagem, o teste da reta vertical, como ler um gráfico e uma calculadora de f(x) passo a passo.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/funcao.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/funcao.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/function.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/funcao.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/funcao.html">
+  <meta property="og:title" content="O que é uma Função — Domínio, Imagem e Gráfico">
+  <meta property="og:description" content="Função explicada do zero: a máquina de entrada e saída, domínio e imagem, o teste da reta vertical, como ler um gráfico e uma calculadora de f(x) passo a passo.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="O que é uma Função — Domínio, Imagem e Gráfico">
+  <meta name="twitter:description" content="Função explicada do zero: a máquina de entrada e saída, domínio e imagem, o teste da reta vertical, como ler um gráfico e uma calculadora de f(x) passo a passo.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="licao.js"></script>
+  <script defer src="funcao.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/function.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">O que é uma Função — Domínio, Imagem e Gráfico</h1>
+    <p class="page-lede">Uma função é uma regra que pega um número e devolve <strong>exatamente um</strong> número. Você põe a entrada <i>x</i>, a regra trabalha e sai <i>f</i>(<i>x</i>). Aqui você vê o que pode entrar (o domínio), o que pode sair (a imagem), como reconhecer uma função pelo gráfico e como calcular <i>f</i>(<i>x</i>) sem pular passo.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#maquina">A máquina</a>
+      <a href="#definicao">Definição</a>
+      <a href="#reta-vertical">Reta vertical</a>
+      <a href="#calculadora">Calcule f(x)</a>
+      <a href="#leitura">Ler um gráfico</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="x \;\longmapsto\; f(x)"></span>
+
+    <!-- 1. A máquina; estado em ?maq=&mx=. -->
+    <section class="calc intro" id="maquina" aria-labelledby="maq-title">
+      <h2 id="maq-title">Uma máquina de entrada e saída</h2>
+      <p class="calc-lede">Escolha uma regra e mude a entrada. Veja o que sai, onde o ponto cai no gráfico e quando a máquina recusa o número.</p>
+      <div class="seg" role="group" aria-label="Regra da função">
+        <button type="button" data-maq="dobro" aria-pressed="true">2x + 1</button>
+        <button type="button" data-maq="quadrado" aria-pressed="false">x²</button>
+        <button type="button" data-maq="raiz" aria-pressed="false">√x</button>
+        <button type="button" data-maq="inverso" aria-pressed="false">1/x</button>
+      </div>
+      <label class="var var-wide">
+        <i>x</i>
+        <input name="mx" type="range" min="-5" max="5" step="1" value="3" aria-label="Entrada x">
+        <output class="out-mx">3</output>
+      </label>
+      <div class="maq" aria-hidden="true"></div>
+      <div class="calc-result"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" id="definicao" aria-labelledby="def-title">
+      <h2 id="def-title">A definição, com as palavras certas</h2>
+      <p>Uma <strong>função</strong> <i>f</i> de um conjunto <i>A</i> num conjunto <i>B</i> é uma regra que associa a <strong>cada</strong> elemento <i>x</i> de <i>A</i> <strong>um único</strong> elemento de <i>B</i>, chamado <i>f</i>(<i>x</i>). Escreve-se:</p>
+      <span class="tex-block" data-tex="f: A \to B, \qquad x \mapsto f(x)"></span>
+      <p>Lê-se “<i>f</i> de <i>A</i> em <i>B</i>” e “<i>f</i> de <i>x</i>”. O <i>f</i>(<i>x</i>) não é <i>f</i> vezes <i>x</i>: é o nome da saída que a regra dá para a entrada <i>x</i>. Com <i>f</i>(<i>x</i>) = 2<i>x</i> + 1, o <i>f</i>(3) é a saída para a entrada 3: 2 · 3 + 1 = 7.</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="D(f)"></span>
+          <p><strong>Domínio</strong>: o conjunto das entradas permitidas. Na prática, todos os números para os quais a regra faz sentido.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="B"></span>
+          <p><strong>Contradomínio</strong>: onde as saídas moram, o conjunto declarado em <i>f</i>: <i>A</i> → <i>B</i>. Nem todo elemento dele precisa ser atingido.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\operatorname{Im}(f)"></span>
+          <p><strong>Imagem</strong>: as saídas que de fato aparecem. Com <i>f</i>(<i>x</i>) = <i>x</i>² nos reais, o contradomínio é ℝ, mas a imagem é só [0, +∞): nenhum quadrado dá negativo.</p>
+        </div>
+      </div>
+      <p>As duas palavras da definição que mais pesam são “cada” e “único”:</p>
+      <ul>
+        <li><strong>Cada</strong> entrada do domínio tem saída. Não há entrada do domínio sem resposta.</li>
+        <li><strong>Única</strong>: uma entrada nunca tem duas saídas. Já <strong>duas entradas com a mesma saída pode</strong>: <i>x</i>² dá 9 para <i>x</i> = 3 e para <i>x</i> = −3.</li>
+      </ul>
+      <p>Uma função também pode ser dada por uma lista de pares (entrada, saída). Veja duas listas:</p>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\{(1,\ 5),\ (2,\ 5),\ (3,\ 8)\}"></span>
+          <p><span class="badge is-ok">é função</span> Cada entrada (1, 2 e 3) aparece uma vez só. Que 1 e 2 deem os dois 5 não atrapalha.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\{(1,\ 5),\ (1,\ 7),\ (3,\ 8)\}"></span>
+          <p><span class="badge is-bad">não é função</span> A entrada 1 tem duas saídas, 5 e 7. Não dá para dizer quanto vale <i>f</i>(1).</p>
+        </div>
+      </div>
+      <p><strong>Notação de intervalo.</strong> Domínios e imagens costumam ser intervalos. O colchete diz que a ponta entra; o parêntese, que não entra: [2, 5] vai de 2 a 5 com as duas pontas, (2, 5] deixa o 2 de fora, e [0, +∞) é “de 0 em diante”. O infinito leva sempre parêntese, porque não é um número que se alcança. Quando falta um ponto só, usa-se a barra invertida: ℝ ∖ {0} é “todos os reais menos o 0”.</p>
+    </section>
+
+    <!-- 2. Reta vertical; estado em ?curva=&rv=. -->
+    <section class="calc" id="reta-vertical" aria-labelledby="rv-title">
+      <h2 id="rv-title">O teste da reta vertical</h2>
+      <p class="calc-lede">No gráfico, cada entrada <i>x</i> é uma reta vertical. Se alguma reta vertical corta a curva <strong>mais de uma vez</strong>, aquele <i>x</i> teria duas saídas, e a curva não é gráfico de função. Escolha uma curva e arraste a reta.</p>
+      <div class="seg" role="group" aria-label="Curva">
+        <button type="button" data-curva="parabola" aria-pressed="false">parábola</button>
+        <button type="button" data-curva="circulo" aria-pressed="true">círculo</button>
+        <button type="button" data-curva="deitada" aria-pressed="false">parábola deitada</button>
+        <button type="button" data-curva="raiz" aria-pressed="false">raiz</button>
+      </div>
+      <label class="var var-wide">
+        <i>x</i>
+        <input name="rv" type="range" min="-6" max="6" step="0.5" value="0" aria-label="Posição da reta vertical">
+        <output class="out-rv">0</output>
+      </label>
+      <div class="calc-result"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Calculadora; estado em ?f=&fa=&fb=&fc=&fx=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">Calcule f(x), o domínio e a imagem</h2>
+      <p class="calc-lede">Escolha o tipo de regra, os coeficientes (inteiros de −20 a 20) e a entrada <i>x</i> (até duas casas decimais, de −100 a 100). A calculadora troca o <i>x</i> pelo número, faz a conta uma operação por vez e mostra o domínio e a imagem no gráfico: o domínio em verde sobre o eixo <i>x</i>, a imagem em roxo sobre o eixo <i>y</i>.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Tipo de regra</span>
+          <select name="f">
+            <option value="afim">ax + b</option>
+            <option value="quad" selected>ax² + bx + c</option>
+            <option value="raiz">√(ax + b)</option>
+            <option value="racional">a / (x − b)</option>
+          </select>
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>a</span>
+          <input name="fa" type="text" inputmode="numeric" value="1" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>b</span>
+          <input name="fb" type="text" inputmode="numeric" value="-2" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>c</span>
+          <input name="fc" type="text" inputmode="numeric" value="-3" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="1">
+          <span>Entrada x</span>
+          <input name="fx" type="text" inputmode="decimal" value="-1,5" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Exemplos:
+        <button type="button" data-exemplo="afim;3;-4;0;2.5">3x − 4</button>
+        <button type="button" data-exemplo="quad;1;-2;-3;-1.5">x² − 2x − 3</button>
+        <button type="button" data-exemplo="raiz;-2;6;0;5">√(6 − 2x), fora do domínio</button>
+        <button type="button" data-exemplo="racional;1;3;0;3">1/(x − 3), x = 3</button>
+        <button type="button" data-exemplo="racional;2;1;0;4">2/(x − 1)</button>
+      </div>
+
+      <div class="fn-regra"></div>
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="fn-resumo"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <p class="calc-note"></p>
+
+      <h3>Passo a passo de f(x)</h3>
+      <ol class="calc-steps is-fx"></ol>
+      <h3>Domínio e imagem</h3>
+      <ol class="calc-steps is-dom"></ol>
+    </section>
+
+    <!-- 4. Leitura de gráfico; estado em ?h=. -->
+    <section class="calc" id="leitura" aria-labelledby="leitura-title">
+      <h2 id="leitura-title">Ler uma função no gráfico</h2>
+      <p class="calc-lede">Muitas funções chegam como gráfico, não como fórmula. Este mostra a temperatura de uma cidade a cada hora de um dia (números inventados para o exemplo). A entrada é a hora; a saída, a temperatura. Arraste no gráfico ou use o controle.</p>
+      <label class="var var-wide">
+        <i>h</i>
+        <input name="h" type="range" min="0" max="24" step="1" value="14" aria-label="Hora do dia">
+        <output class="out-h">14 h</output>
+      </label>
+      <div class="calc-result"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="ler-title">
+      <h2 id="ler-title">O que o gráfico conta</h2>
+      <p>Para <strong>ler <i>T</i>(<i>h</i>)</strong>, ache <i>h</i> no eixo de baixo, suba até a curva e olhe a altura. Às 14 h, a curva está na altura 28: <i>T</i>(14) = 28 °C.</p>
+      <ul>
+        <li><strong>Domínio</strong>: as horas que o gráfico cobre, de 0 h a 24 h, ou seja, [0, 24]. É a “sombra” da curva no eixo de baixo.</li>
+        <li><strong>Imagem</strong>: as temperaturas que aparecem, da menor à maior: [14, 28], em °C. É a “sombra” da curva no eixo vertical.</li>
+        <li><strong>Mínimo e máximo</strong>: o ponto mais baixo é (5, 14), a menor temperatura, 14 °C, às 5 h; o mais alto é (14, 28), 28 °C às 14 h.</li>
+        <li><strong>Onde cresce e onde decresce</strong>: a temperatura cai de 0 h a 5 h, sobe de 5 h a 14 h e cai de 14 h a 24 h.</li>
+        <li><strong>Resolver <i>T</i>(<i>h</i>) = 18</strong> é o caminho contrário: ache 18 no eixo vertical, ande na horizontal e veja onde a reta encontra a curva. Nas horas cheias, isso acontece às 1 h e às 23 h. Duas entradas com a mesma saída: é permitido.</li>
+      </ul>
+      <p><strong>O que o gráfico não diz.</strong> A temperatura foi medida de hora em hora; entre duas medidas, as retas são só um jeito de ligar os pontos. Pela reta entre 7 h (17 °C) e 8 h (19 °C), por exemplo, a temperatura teria passado por 18 °C às 7 h 30, mas isso é uma suposição, não uma medida.</p>
+    </section>
+
+    <!-- 5. Armadilhas: cards com as mesmas variáveis em toda a página. -->
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Armadilhas</h2>
+      <p>Os parênteses de <i>f</i>(…) parecem os de uma multiplicação, e isso leva a “passar o <i>f</i> para dentro”. Com <i>f</i>(<i>x</i>) = <i>x</i>², teste com os seus números: os valores são os mesmos em todos os cards.</p>
+
+      <article class="rule">
+        <header><h3>A função da soma</h3><span class="badge is-bad">não vale</span></header>
+        <span class="rule-tex" data-tex="f(a + b) \ne f(a) + f(b) \quad \text{com } f(x) = x^2"></span>
+        <p>(<i>a</i> + <i>b</i>)² = <i>a</i>² + 2<i>ab</i> + <i>b</i>², e o 2<i>ab</i> some quando se distribui o <i>f</i>. Os lados só empatam quando <i>a</i> = 0 ou <i>b</i> = 0.</p>
+        <div class="rule-try" data-rule="soma" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>A função do dobro</h3><span class="badge is-bad">não vale</span></header>
+        <span class="rule-tex" data-tex="f(2x) \ne 2f(x) \quad \text{com } f(x) = x^2"></span>
+        <p><i>f</i>(2<i>x</i>) é a regra aplicada ao número 2<i>x</i>; 2<i>f</i>(<i>x</i>) é o dobro da saída. Com <i>x</i>², o primeiro dá 4<i>x</i>² e o segundo, 2<i>x</i>². Só empatam em <i>x</i> = 0.</p>
+        <div class="rule-try" data-rule="dobro" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Quando a soma passa: g(x) = 3x</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="g(a + b) = g(a) + g(b) \quad \text{com } g(x) = 3x"></span>
+        <p>Para uma regra do tipo “multiplicar por um número fixo”, a soma passa, pela propriedade distributiva: 3(<i>a</i> + <i>b</i>) = 3<i>a</i> + 3<i>b</i>. É a exceção, não a regra: já com 3<i>x</i> + 1 deixa de valer.</p>
+        <div class="rule-try" data-rule="linear" data-vars="a b"></div>
+      </article>
+
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="f(x) \ne f \cdot x"></span>
+          <p><strong><i>f</i>(<i>x</i>) não é multiplicação.</strong> <i>f</i> é o nome da regra; <i>f</i>(<i>x</i>), a saída para a entrada <i>x</i>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="f(x)^2 \ne f(x^2)"></span>
+          <p><strong>A ordem muda tudo.</strong> Com <i>f</i>(<i>x</i>) = <i>x</i> + 1 e <i>x</i> = 3: <i>f</i>(3)² = 4² = 16, mas <i>f</i>(3²) = <i>f</i>(9) = 10.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\operatorname{Im}(f) \subseteq B"></span>
+          <p><strong>Imagem não é contradomínio.</strong> A imagem é o que sai de verdade; o contradomínio é onde a saída pode estar.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(-3)^2 \ne -3^2"></span>
+          <p><strong>Negativo entra entre parênteses.</strong> Com <i>f</i>(<i>x</i>) = <i>x</i>², <i>f</i>(−3) = (−3)² = 9, e não −3² = −9.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Os números deste exemplo são inventados para a conta ficar simples. Uma corrida de táxi custa R$ 5,00 de bandeirada (o valor fixo de quem entra no carro) mais R$ 2,50 por quilômetro rodado. (a) Quanto custa uma corrida de 12 km? (b) Com R$ 50,00, quantos quilômetros dá para rodar? (c) Quais são o domínio e a imagem dessa função?</p>
+      <p><strong>Dados</strong> (do enunciado): bandeirada, R$ 5,00; preço por quilômetro, R$ 2,50; distância da corrida (a), <i>d</i> = 12 km; dinheiro disponível (b), R$ 50,00.</p>
+      <p><strong>Fórmula.</strong> O preço <i>P</i>, em reais, depende da distância <i>d</i>, em quilômetros: é a bandeirada mais 2,50 para cada quilômetro.</p>
+      <span class="tex-block" data-tex="P(d) = 5 + 2{,}5 \cdot d"></span>
+      <p>Cada distância dá um único preço, então <i>P</i> é uma função: a entrada é <i>d</i>, a saída é <i>P</i>(<i>d</i>).</p>
+      <p><strong>(a) Substituição.</strong> Troque o <i>d</i> por 12:</p>
+      <span class="tex-block" data-tex="P(12) = 5 + 2{,}5 \cdot 12"></span>
+      <p><strong>Conta.</strong> Primeiro a multiplicação, depois a soma:</p>
+      <span class="tex-block" data-tex="2{,}5 \cdot 12 = 30"></span>
+      <span class="tex-block" data-tex="P(12) = 5 + 30 = 35"></span>
+      <p><strong>Resultado:</strong> a corrida de 12 km custa <strong>R$ 35,00</strong> (valor exato, sem arredondamento).</p>
+      <p><strong>(b) O caminho contrário.</strong> Agora a saída é conhecida, <i>P</i>(<i>d</i>) = 50, e a entrada é que falta. Escreva a equação e isole <i>d</i>:</p>
+      <span class="tex-block" data-tex="5 + 2{,}5 \cdot d = 50"></span>
+      <p>Subtraia 5 dos dois lados:</p>
+      <span class="tex-block" data-tex="2{,}5 \cdot d = 45"></span>
+      <p>Divida os dois lados por 2,5:</p>
+      <span class="tex-block" data-tex="d = \frac{45}{2{,}5} = \frac{450}{25} = 18"></span>
+      <p>Confira: <i>P</i>(18) = 5 + 2,5 · 18 = 5 + 45 = 50. <strong>Resultado:</strong> com R$ 50,00 dá para rodar <strong>18 km</strong>.</p>
+      <p><strong>(c) Domínio e imagem.</strong> A fórmula aceitaria qualquer número, mas a distância de uma corrida não é negativa: o domínio, <strong>neste contexto</strong>, é <i>d</i> ≥ 0, ou [0, +∞). O menor preço é o de <i>d</i> = 0, <i>P</i>(0) = 5, e cada quilômetro a mais só aumenta o preço; qualquer valor a partir de 5 é atingido por alguma distância (<i>d</i> = (<i>P</i> − 5)/2,5). A imagem é [5, +∞), em reais.</p>
+      <p><strong>Interpretação.</strong> Uma corrida de 12 km custa R$ 35,00, e R$ 50,00 pagam 18 km. Nenhuma corrida sai por menos de R$ 5,00, mesmo que o carro não ande: é isso que a imagem começar em 5 quer dizer. O exemplo também mostra que o domínio não vem só da fórmula: aqui ele foi cortado pelo significado de <i>d</i>.</p>
+      <p><strong>O que o modelo não diz.</strong> Um táxi de verdade também cobra pelo tempo parado e muda a tarifa por horário. A função <i>P</i>(<i>d</i>) = 5 + 2,5<i>d</i> é uma simplificação; para outros preços, mudam os números, não o raciocínio.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Para onde a função leva</h2>
+      <p><strong>As próximas lições</strong> estudam famílias de funções: a <a href="funcao-1grau.html">função do 1º grau</a>, cujo gráfico é uma reta, e a parábola da <a href="equacao-2grau.html">equação do 2º grau</a>. O <a href="/funcoes/">post sobre funções no Cálculo</a> vai além: composição, função inversa, funções pares e ímpares e funções por partes.</p>
+      <p><strong>Na estatística</strong>, uma <a href="/formulas/distribuicao-normal.html">distribuição de probabilidade</a> é uma função: a entrada é um valor possível; a saída, uma probabilidade ou uma densidade. Uma reta de regressão é uma função que dá, para cada <i>x</i>, um <i>y</i> previsto.</p>
+      <p><strong>Dados nem sempre formam uma função.</strong> Num grupo de alunos, dois podem estudar as mesmas 4 horas e tirar notas diferentes: o par (horas, nota) aparece com a mesma entrada e duas saídas. Por isso a <a href="/formulas/regressao-linear.html">regressão</a> não liga todos os pontos: ela procura a função que passa mais perto deles.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Qual destas listas de pares (entrada, saída) é uma função? {(1, 3), (2, 3), (3, 3)} e {(2, 1), (2, 4), (5, 0)}.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>A primeira <strong>é</strong>: cada entrada aparece uma vez, e todas dão 3 (é uma função constante). A segunda <strong>não é</strong>: a entrada 2 tem duas saídas, 1 e 4.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Com <i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i>, calcule <i>f</i>(−2).</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p><i>f</i>(−2) = (−2)² − 3 · (−2) = 4 − (−6) = 4 + 6 = <strong>10</strong>.</p>
+            <p><a href="?f=quad&amp;fa=1&amp;fb=-3&amp;fc=0&amp;fx=-2#calculadora">Veja passo a passo →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Qual é o domínio de <i>g</i>(<i>x</i>) = √(6 − 2<i>x</i>)?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O que está dentro da raiz não pode ser negativo: 6 − 2<i>x</i> ≥ 0, então −2<i>x</i> ≥ −6. Dividindo por −2, que é negativo, a desigualdade inverte: <i>x</i> ≤ 3. Domínio: <strong>(−∞, 3]</strong>.</p>
+            <p><a href="?f=raiz&amp;fa=-2&amp;fb=6&amp;fx=1#calculadora">Veja na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Dê o domínio e a imagem de <i>h</i>(<i>x</i>) = 5/(<i>x</i> − 2) e calcule <i>h</i>(4).</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O denominador zera em <i>x</i> = 2: domínio <strong>ℝ ∖ {2}</strong>. Uma fração com 5 em cima nunca dá zero, e qualquer outro valor é atingido: imagem <strong>ℝ ∖ {0}</strong>. <i>h</i>(4) = 5/(4 − 2) = 5/2 = <strong>2,5</strong>.</p>
+            <p><a href="?f=racional&amp;fa=5&amp;fb=2&amp;fx=4#calculadora">Veja na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Qual é a imagem de <i>f</i>(<i>x</i>) = −<i>x</i>² + 4<i>x</i>?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Com <i>a</i> = −1 &lt; 0, a parábola abre para baixo e o vértice é o ponto mais alto. <i>x</i><sub>v</sub> = −4/(2 · (−1)) = 2 e <i>f</i>(2) = −4 + 8 = 4. Imagem: <strong>(−∞, 4]</strong>.</p>
+            <p><a href="?f=quad&amp;fa=-1&amp;fb=4&amp;fc=0&amp;fx=2#calculadora">Veja na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> No gráfico da temperatura, quanto vale <i>T</i>(9)? Em que horas cheias a temperatura foi de 23 °C?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p><i>T</i>(9) = <strong>21 °C</strong>. A temperatura foi de 23 °C às <strong>10 h e às 18 h</strong>: subindo de manhã e descendo à noite.</p>
+            <p><a href="?h=10#leitura">Veja no gráfico →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> O círculo <i>x</i>² + <i>y</i>² = 25 é o gráfico de uma função <i>y</i> = <i>f</i>(<i>x</i>)?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p><strong>Não.</strong> A reta vertical <i>x</i> = 0 corta o círculo em (0, 5) e (0, −5): a entrada 0 teria duas saídas.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Seção 3.1, “Functions and Function Notation” (em inglês): função como relação em que cada entrada leva a exatamente uma saída, domínio e imagem, a notação <i>f</i>(<i>x</i>), como calcular uma função dada por fórmula (substituir e calcular) e o teste da reta vertical. <a href="https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation">openstax.org</a></li>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Seção 3.2, “Domain and Range” (em inglês): como achar o domínio excluindo os valores que zeram um denominador e os que deixam negativo o radicando de uma raiz de índice par, e a notação de intervalo. <a href="https://openstax.org/books/college-algebra-2e/pages/3-2-domain-and-range">openstax.org</a></li>
+      </ul>
+      <p>O que a página afirma valer sempre (o círculo e a parábola deitada não serem funções, as armadilhas com <i>x</i>², o domínio e a imagem das quatro regras da calculadora e as contas do táxi) está provado no assistente de provas Lean, com as mesmas hipóteses do texto (<code>provas/Provas/FuncaoElementar.lean</code>, no repositório do site). A calculadora foi conferida por computador contra a conta exata em frações.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="plano-cartesiano.html" rel="prev"><span>Anterior</span>Plano Cartesiano — Pontos, Distância e Ponto Médio</a>
+      <a class="pager-next" href="funcao-1grau.html" rel="next"><span>Próximo</span>Função do 1º Grau — A Reta y = ax + b</a>
+    </nav>
+  </main>
+</body>
+</html>

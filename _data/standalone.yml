@@ -1226,7 +1226,7 @@
 
 - title: "Matemática Elementar"
   url: "/matematica-basica/"
-  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, subtração, multiplicação, divisão, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, constantes, somatório, fatorial, contagem, plano cartesiano e função do 1º grau."
+  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, subtração, multiplicação, divisão, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, constantes, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
   tags: "matemática elementar matemática básica aritmética exercícios"
   lang: pt
 
@@ -1434,6 +1434,12 @@
   tags: "plano cartesiano par ordenado coordenadas abscissa ordenada eixo x eixo y origem quadrantes distância entre dois pontos ponto médio pitágoras gráfico de dispersão"
   lang: pt
 
+- title: "O que é uma Função — Domínio, Imagem e Gráfico"
+  url: "/matematica-basica/funcao.html"
+  description: "Função explicada do zero: a máquina de entrada e saída, domínio e imagem, o teste da reta vertical, como ler um gráfico e uma calculadora de f(x) passo a passo."
+  tags: "função funções o que é uma função f(x) domínio contradomínio imagem teste da reta vertical notação de intervalo leitura de gráfico valor numérico"
+  lang: pt
+
 - title: "Função do 1º Grau — A Reta y = ax + b"
   url: "/matematica-basica/funcao-1grau.html"
   description: "Função do 1º grau explicada do zero: o gráfico de y = ax + b com a inclinação e o corte no eixo y nos seus controles, a reta que passa por dois pontos passo a passo, a taxa constante e a ligação com a regressão linear."
@@ -1510,6 +1516,12 @@
   url: "/en/elementary-math/exponents.html"
   description: "Exponents from scratch: why a⁰ = 1 and a negative exponent becomes a fraction, the rules tested with your own numbers, negative bases, common traps and scientific notation."
   tags: "power powers exponent exponents negative exponent zero exponent scientific notation negative base"
+  lang: en
+
+- title: "What Is a Function — Domain, Range and Graph"
+  url: "/en/elementary-math/function.html"
+  description: "Functions from scratch: the input-output machine, domain and range, the vertical line test, how to read a graph and an f(x) calculator that shows every step."
+  tags: "function functions what is a function f(x) domain codomain range vertical line test interval notation reading graphs evaluate"
   lang: en
 
 - title: "Roots — Rules of Radicals"

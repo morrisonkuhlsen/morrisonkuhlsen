@@ -650,6 +650,9 @@ mesmo commit, sem esperar pedido:
 | estado estacionário | steady state |
 | passeio aleatório | random walk |
 | lei do arco-seno | arcsine law |
+| função | function |
+| teste da reta vertical | vertical line test |
+| notação de intervalo | interval notation |
 | domínio (de uma função) | domain (of a function) |
 | contradomínio | codomain |
 | imagem (de uma função) | range (of a function) |

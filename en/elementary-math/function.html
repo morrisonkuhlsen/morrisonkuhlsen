@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What Is a Function — Domain, Range and Graph</title>
+  <meta name="description" content="Functions from scratch: the input-output machine, domain and range, the vertical line test, how to read a graph and an f(x) calculator that shows every step.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/function.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/funcao.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/function.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/funcao.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/function.html">
+  <meta property="og:title" content="What Is a Function — Domain, Range and Graph">
+  <meta property="og:description" content="Functions from scratch: the input-output machine, domain and range, the vertical line test, how to read a graph and an f(x) calculator that shows every step.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="What Is a Function — Domain, Range and Graph">
+  <meta name="twitter:description" content="Functions from scratch: the input-output machine, domain and range, the vertical line test, how to read a graph and an f(x) calculator that shows every step.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, saved in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/funcao.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/funcao.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">What Is a Function — Domain, Range and Graph</h1>
+    <p class="page-lede">A function is a rule that takes a number and returns <strong>exactly one</strong> number. You put in the input <i>x</i>, the rule does its work and out comes <i>f</i>(<i>x</i>). Here you will see what can go in (the domain), what can come out (the range), how to recognize a function from its graph and how to compute <i>f</i>(<i>x</i>) without skipping steps.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#maquina">The machine</a>
+      <a href="#definicao">Definition</a>
+      <a href="#reta-vertical">Vertical line</a>
+      <a href="#calculadora">Compute f(x)</a>
+      <a href="#leitura">Reading a graph</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="x \;\longmapsto\; f(x)"></span>
+
+    <!-- 1. The machine; state in ?maq=&mx=. -->
+    <section class="calc intro" id="maquina" aria-labelledby="maq-title">
+      <h2 id="maq-title">An input-output machine</h2>
+      <p class="calc-lede">Pick a rule and change the input. See what comes out, where the point lands on the graph and when the machine refuses the number.</p>
+      <div class="seg" role="group" aria-label="Function rule">
+        <button type="button" data-maq="dobro" aria-pressed="true">2x + 1</button>
+        <button type="button" data-maq="quadrado" aria-pressed="false">x²</button>
+        <button type="button" data-maq="raiz" aria-pressed="false">√x</button>
+        <button type="button" data-maq="inverso" aria-pressed="false">1/x</button>
+      </div>
+      <label class="var var-wide">
+        <i>x</i>
+        <input name="mx" type="range" min="-5" max="5" step="1" value="3" aria-label="Input x">
+        <output class="out-mx">3</output>
+      </label>
+      <div class="maq" aria-hidden="true"></div>
+      <div class="calc-result"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" id="definicao" aria-labelledby="def-title">
+      <h2 id="def-title">The definition, with the right words</h2>
+      <p>A <strong>function</strong> <i>f</i> from a set <i>A</i> to a set <i>B</i> is a rule that assigns to <strong>each</strong> element <i>x</i> of <i>A</i> <strong>exactly one</strong> element of <i>B</i>, called <i>f</i>(<i>x</i>). You write:</p>
+      <span class="tex-block" data-tex="f: A \to B, \qquad x \mapsto f(x)"></span>
+      <p>Read it as “<i>f</i> from <i>A</i> to <i>B</i>” and “<i>f</i> of <i>x</i>”. <i>f</i>(<i>x</i>) is not <i>f</i> times <i>x</i>: it is the name of the output the rule gives for the input <i>x</i>. With <i>f</i>(<i>x</i>) = 2<i>x</i> + 1, <i>f</i>(3) is the output for the input 3: 2 · 3 + 1 = 7.</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="D(f)"></span>
+          <p><strong>Domain</strong>: the set of allowed inputs. In practice, every number for which the rule makes sense.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="B"></span>
+          <p><strong>Codomain</strong>: where the outputs live, the set declared in <i>f</i>: <i>A</i> → <i>B</i>. Not every element of it has to be reached.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\operatorname{Im}(f)"></span>
+          <p><strong>Range</strong>: the outputs that actually show up. With <i>f</i>(<i>x</i>) = <i>x</i>² on the reals, the codomain is ℝ, but the range is only [0, +∞): no square is negative.</p>
+        </div>
+      </div>
+      <p>The two words that carry the definition are “each” and “exactly one”:</p>
+      <ul>
+        <li><strong>Each</strong> input in the domain has an output. No input in the domain is left without an answer.</li>
+        <li><strong>Exactly one</strong>: an input never has two outputs. But <strong>two inputs with the same output is fine</strong>: <i>x</i>² gives 9 for <i>x</i> = 3 and for <i>x</i> = −3.</li>
+      </ul>
+      <p>A function can also be given as a list of (input, output) pairs. Here are two lists:</p>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\{(1,\ 5),\ (2,\ 5),\ (3,\ 8)\}"></span>
+          <p><span class="badge is-ok">function</span> Each input (1, 2 and 3) appears only once. That 1 and 2 both give 5 is no problem.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\{(1,\ 5),\ (1,\ 7),\ (3,\ 8)\}"></span>
+          <p><span class="badge is-bad">not a function</span> The input 1 has two outputs, 5 and 7. There is no way to say what <i>f</i>(1) is.</p>
+        </div>
+      </div>
+      <p><strong>Interval notation.</strong> Domains and ranges are often intervals. A bracket says the endpoint is included; a parenthesis, that it is not: [2, 5] runs from 2 to 5 with both ends, (2, 5] leaves 2 out, and [0, +∞) means “from 0 on”. Infinity always takes a parenthesis, because it is not a number you reach. When a single point is missing, use a backslash: ℝ ∖ {0} means “every real number except 0”.</p>
+    </section>
+
+    <!-- 2. Vertical line; state in ?curva=&rv=. -->
+    <section class="calc" id="reta-vertical" aria-labelledby="rv-title">
+      <h2 id="rv-title">The vertical line test</h2>
+      <p class="calc-lede">On a graph, each input <i>x</i> is a vertical line. If some vertical line crosses the curve <strong>more than once</strong>, that <i>x</i> would have two outputs, and the curve is not the graph of a function. Pick a curve and drag the line.</p>
+      <div class="seg" role="group" aria-label="Curve">
+        <button type="button" data-curva="parabola" aria-pressed="false">parabola</button>
+        <button type="button" data-curva="circulo" aria-pressed="true">circle</button>
+        <button type="button" data-curva="deitada" aria-pressed="false">sideways parabola</button>
+        <button type="button" data-curva="raiz" aria-pressed="false">square root</button>
+      </div>
+      <label class="var var-wide">
+        <i>x</i>
+        <input name="rv" type="range" min="-6" max="6" step="0.5" value="0" aria-label="Position of the vertical line">
+        <output class="out-rv">0</output>
+      </label>
+      <div class="calc-result"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Calculator; state in ?f=&fa=&fb=&fc=&fx=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">Compute f(x), the domain and the range</h2>
+      <p class="calc-lede">Pick the kind of rule, the coefficients (whole numbers from −20 to 20) and the input <i>x</i> (up to two decimal places, from −100 to 100). The calculator replaces <i>x</i> with the number, does one operation at a time and shows the domain and range on the graph: the domain in green on the <i>x</i>-axis, the range in purple on the <i>y</i>-axis.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Kind of rule</span>
+          <select name="f">
+            <option value="afim">ax + b</option>
+            <option value="quad" selected>ax² + bx + c</option>
+            <option value="raiz">√(ax + b)</option>
+            <option value="racional">a / (x − b)</option>
+          </select>
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>a</span>
+          <input name="fa" type="text" inputmode="numeric" value="1" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>b</span>
+          <input name="fb" type="text" inputmode="numeric" value="-2" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>c</span>
+          <input name="fc" type="text" inputmode="numeric" value="-3" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="1">
+          <span>Input x</span>
+          <input name="fx" type="text" inputmode="decimal" value="-1.5" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="afim;3;-4;0;2.5">3x − 4</button>
+        <button type="button" data-exemplo="quad;1;-2;-3;-1.5">x² − 2x − 3</button>
+        <button type="button" data-exemplo="raiz;-2;6;0;5">√(6 − 2x), outside the domain</button>
+        <button type="button" data-exemplo="racional;1;3;0;3">1/(x − 3), x = 3</button>
+        <button type="button" data-exemplo="racional;2;1;0;4">2/(x − 1)</button>
+      </div>
+
+      <div class="fn-regra"></div>
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="fn-resumo"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <p class="calc-note"></p>
+
+      <h3>f(x) step by step</h3>
+      <ol class="calc-steps is-fx"></ol>
+      <h3>Domain and range</h3>
+      <ol class="calc-steps is-dom"></ol>
+    </section>
+
+    <!-- 4. Reading a graph; state in ?h=. -->
+    <section class="calc" id="leitura" aria-labelledby="leitura-title">
+      <h2 id="leitura-title">Reading a function from its graph</h2>
+      <p class="calc-lede">Many functions come as a graph, not a formula. This one shows a city's temperature every hour of one day (made-up numbers for the example). The input is the hour; the output, the temperature. Drag on the graph or use the slider.</p>
+      <label class="var var-wide">
+        <i>h</i>
+        <input name="h" type="range" min="0" max="24" step="1" value="14" aria-label="Hour of the day">
+        <output class="out-h">14 h</output>
+      </label>
+      <div class="calc-result"></div>
+      <div class="intro-figure" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="ler-title">
+      <h2 id="ler-title">What the graph tells you</h2>
+      <p>To <strong>read <i>T</i>(<i>h</i>)</strong>, find <i>h</i> on the bottom axis, go up to the curve and look at the height. At 14 h, the curve is at height 28: <i>T</i>(14) = 28 °C.</p>
+      <ul>
+        <li><strong>Domain</strong>: the hours the graph covers, from 0 h to 24 h, that is, [0, 24]. It is the curve's “shadow” on the bottom axis.</li>
+        <li><strong>Range</strong>: the temperatures that show up, from lowest to highest: [14, 28], in °C. It is the curve's “shadow” on the vertical axis.</li>
+        <li><strong>Minimum and maximum</strong>: the lowest point is (5, 14), the lowest temperature, 14 °C, at 5 h; the highest is (14, 28), 28 °C at 14 h.</li>
+        <li><strong>Where it increases and decreases</strong>: the temperature falls from 0 h to 5 h, rises from 5 h to 14 h and falls from 14 h to 24 h.</li>
+        <li><strong>Solving <i>T</i>(<i>h</i>) = 18</strong> is the reverse path: find 18 on the vertical axis, move horizontally and see where that line meets the curve. On the hour, this happens at 1 h and at 23 h. Two inputs with the same output: allowed.</li>
+      </ul>
+      <p><strong>What the graph does not say.</strong> The temperature was measured every hour; between two measurements, the straight segments are just one way of joining the points. Following the segment from 7 h (17 °C) to 8 h (19 °C), for example, the temperature would have passed 18 °C at 7:30, but that is an assumption, not a measurement.</p>
+    </section>
+
+    <!-- 5. Traps: cards share the same variables across the page. -->
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <p>The parentheses in <i>f</i>(…) look like those of a multiplication, and that tempts you to “distribute <i>f</i>”. With <i>f</i>(<i>x</i>) = <i>x</i>², test it with your own numbers: the values are the same in every card.</p>
+
+      <article class="rule">
+        <header><h3>Function of a sum</h3><span class="badge is-bad">false</span></header>
+        <span class="rule-tex" data-tex="f(a + b) \ne f(a) + f(b) \quad \text{with } f(x) = x^2"></span>
+        <p>(<i>a</i> + <i>b</i>)² = <i>a</i>² + 2<i>ab</i> + <i>b</i>², and the 2<i>ab</i> disappears when you distribute <i>f</i>. The sides only match when <i>a</i> = 0 or <i>b</i> = 0.</p>
+        <div class="rule-try" data-rule="soma" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Function of a double</h3><span class="badge is-bad">false</span></header>
+        <span class="rule-tex" data-tex="f(2x) \ne 2f(x) \quad \text{with } f(x) = x^2"></span>
+        <p><i>f</i>(2<i>x</i>) is the rule applied to the number 2<i>x</i>; 2<i>f</i>(<i>x</i>) is twice the output. With <i>x</i>², the first gives 4<i>x</i>² and the second, 2<i>x</i>². They only match at <i>x</i> = 0.</p>
+        <div class="rule-try" data-rule="dobro" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>When the sum goes through: g(x) = 3x</h3><span class="badge is-ok">true</span></header>
+        <span class="rule-tex" data-tex="g(a + b) = g(a) + g(b) \quad \text{with } g(x) = 3x"></span>
+        <p>For a rule of the kind “multiply by a fixed number”, the sum goes through, by the distributive property: 3(<i>a</i> + <i>b</i>) = 3<i>a</i> + 3<i>b</i>. It is the exception, not the rule: with 3<i>x</i> + 1 it already fails.</p>
+        <div class="rule-try" data-rule="linear" data-vars="a b"></div>
+      </article>
+
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="f(x) \ne f \cdot x"></span>
+          <p><strong><i>f</i>(<i>x</i>) is not multiplication.</strong> <i>f</i> is the name of the rule; <i>f</i>(<i>x</i>), the output for the input <i>x</i>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="f(x)^2 \ne f(x^2)"></span>
+          <p><strong>Order changes everything.</strong> With <i>f</i>(<i>x</i>) = <i>x</i> + 1 and <i>x</i> = 3: <i>f</i>(3)² = 4² = 16, but <i>f</i>(3²) = <i>f</i>(9) = 10.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\operatorname{Im}(f) \subseteq B"></span>
+          <p><strong>Range is not codomain.</strong> The range is what actually comes out; the codomain is where the output may be.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(-3)^2 \ne -3^2"></span>
+          <p><strong>A negative input goes in parentheses.</strong> With <i>f</i>(<i>x</i>) = <i>x</i>², <i>f</i>(−3) = (−3)² = 9, not −3² = −9.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. A taxi ride costs a flag fare of R$ 5.00 (the fixed amount for getting in) plus R$ 2.50 per kilometer driven (prices in Brazilian reais). (a) How much does a 12 km ride cost? (b) With R$ 50.00, how many kilometers can you ride? (c) What are the domain and range of this function?</p>
+      <p><strong>Data</strong> (from the problem): flag fare, R$ 5.00; price per kilometer, R$ 2.50; ride distance in (a), <i>d</i> = 12 km; money available in (b), R$ 50.00.</p>
+      <p><strong>Formula.</strong> The price <i>P</i>, in reais, depends on the distance <i>d</i>, in kilometers: it is the flag fare plus 2.50 for each kilometer.</p>
+      <span class="tex-block" data-tex="P(d) = 5 + 2.5 \cdot d"></span>
+      <p>Each distance gives exactly one price, so <i>P</i> is a function: the input is <i>d</i>, the output is <i>P</i>(<i>d</i>).</p>
+      <p><strong>(a) Substitution.</strong> Replace <i>d</i> with 12:</p>
+      <span class="tex-block" data-tex="P(12) = 5 + 2.5 \cdot 12"></span>
+      <p><strong>Arithmetic.</strong> Multiplication first, then addition:</p>
+      <span class="tex-block" data-tex="2.5 \cdot 12 = 30"></span>
+      <span class="tex-block" data-tex="P(12) = 5 + 30 = 35"></span>
+      <p><strong>Result:</strong> the 12 km ride costs <strong>R$ 35.00</strong> (exact, no rounding).</p>
+      <p><strong>(b) The reverse path.</strong> Now the output is known, <i>P</i>(<i>d</i>) = 50, and the input is missing. Write the equation and isolate <i>d</i>:</p>
+      <span class="tex-block" data-tex="5 + 2.5 \cdot d = 50"></span>
+      <p>Subtract 5 from both sides:</p>
+      <span class="tex-block" data-tex="2.5 \cdot d = 45"></span>
+      <p>Divide both sides by 2.5:</p>
+      <span class="tex-block" data-tex="d = \frac{45}{2.5} = \frac{450}{25} = 18"></span>
+      <p>Check: <i>P</i>(18) = 5 + 2.5 · 18 = 5 + 45 = 50. <strong>Result:</strong> R$ 50.00 pays for <strong>18 km</strong>.</p>
+      <p><strong>(c) Domain and range.</strong> The formula would accept any number, but a ride's distance is not negative: the domain, <strong>in this context</strong>, is <i>d</i> ≥ 0, or [0, +∞). The lowest price is the one for <i>d</i> = 0, <i>P</i>(0) = 5, and each extra kilometer only raises the price; every value from 5 up is reached by some distance (<i>d</i> = (<i>P</i> − 5)/2.5). The range is [5, +∞), in reais.</p>
+      <p><strong>Interpretation.</strong> A 12 km ride costs R$ 35.00, and R$ 50.00 pays for 18 km. No ride costs less than R$ 5.00, even if the car does not move: that is what a range starting at 5 means. The example also shows that the domain does not come only from the formula: here it was cut down by what <i>d</i> means.</p>
+      <p><strong>What the model does not say.</strong> A real taxi also charges for waiting time and changes the fare by time of day. The function <i>P</i>(<i>d</i>) = 5 + 2.5<i>d</i> is a simplification; with other prices, the numbers change, not the reasoning.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where functions lead</h2>
+      <p><strong>The next lessons</strong> study families of functions: <a href="/matematica-basica/funcao-1grau.html">linear functions</a> (in Portuguese), whose graph is a straight line, and the parabola of the <a href="/matematica-basica/equacao-2grau.html">quadratic equation</a> (in Portuguese). The <a href="/functions/">post on functions in calculus</a> goes further: composition, inverse functions, even and odd functions and piecewise functions.</p>
+      <p><strong>In statistics</strong>, a <a href="/formulas/distribuicao-normal.html">probability distribution</a> (in Portuguese) is a function: the input is a possible value; the output, a probability or a density. A regression line is a function that gives, for each <i>x</i>, a predicted <i>y</i>.</p>
+      <p><strong>Data do not always form a function.</strong> In a group of students, two can study the same 4 hours and get different grades: the pair (hours, grade) shows up with the same input and two outputs. That is why <a href="/formulas/regressao-linear.html">regression</a> (in Portuguese) does not connect all the points: it looks for the function that passes closest to them.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Which of these lists of (input, output) pairs is a function? {(1, 3), (2, 3), (3, 3)} and {(2, 1), (2, 4), (5, 0)}.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The first one <strong>is</strong>: each input appears once, and all of them give 3 (it is a constant function). The second one <strong>is not</strong>: the input 2 has two outputs, 1 and 4.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> With <i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i>, compute <i>f</i>(−2).</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p><i>f</i>(−2) = (−2)² − 3 · (−2) = 4 − (−6) = 4 + 6 = <strong>10</strong>.</p>
+            <p><a href="?f=quad&amp;fa=1&amp;fb=-3&amp;fc=0&amp;fx=-2#calculadora">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> What is the domain of <i>g</i>(<i>x</i>) = √(6 − 2<i>x</i>)?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>What is inside the root cannot be negative: 6 − 2<i>x</i> ≥ 0, so −2<i>x</i> ≥ −6. Dividing by −2, which is negative, flips the inequality: <i>x</i> ≤ 3. Domain: <strong>(−∞, 3]</strong>.</p>
+            <p><a href="?f=raiz&amp;fa=-2&amp;fb=6&amp;fx=1#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Give the domain and range of <i>h</i>(<i>x</i>) = 5/(<i>x</i> − 2) and compute <i>h</i>(4).</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The denominator is zero at <i>x</i> = 2: domain <strong>ℝ ∖ {2}</strong>. A fraction with 5 on top is never zero, and every other value is reached: range <strong>ℝ ∖ {0}</strong>. <i>h</i>(4) = 5/(4 − 2) = 5/2 = <strong>2.5</strong>.</p>
+            <p><a href="?f=racional&amp;fa=5&amp;fb=2&amp;fx=4#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> What is the range of <i>f</i>(<i>x</i>) = −<i>x</i>² + 4<i>x</i>?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>With <i>a</i> = −1 &lt; 0, the parabola opens downward and the vertex is its highest point. <i>x</i><sub>v</sub> = −4/(2 · (−1)) = 2 and <i>f</i>(2) = −4 + 8 = 4. Range: <strong>(−∞, 4]</strong>.</p>
+            <p><a href="?f=quad&amp;fa=-1&amp;fb=4&amp;fc=0&amp;fx=2#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> On the temperature graph, what is <i>T</i>(9)? At which whole hours was the temperature 23 °C?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p><i>T</i>(9) = <strong>21 °C</strong>. The temperature was 23 °C at <strong>10 h and at 18 h</strong>: rising in the morning and falling in the evening.</p>
+            <p><a href="?h=10#leitura">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Is the circle <i>x</i>² + <i>y</i>² = 25 the graph of a function <i>y</i> = <i>f</i>(<i>x</i>)?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p><strong>No.</strong> The vertical line <i>x</i> = 0 crosses the circle at (0, 5) and (0, −5): the input 0 would have two outputs.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Section 3.1, “Functions and Function Notation”: a function as a relation in which each input leads to exactly one output, domain and range, <i>f</i>(<i>x</i>) notation, how to evaluate a function given by a formula (substitute, then calculate) and the vertical line test. <a href="https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation">openstax.org</a></li>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Section 3.2, “Domain and Range”: how to find the domain by excluding the values that make a denominator zero and those that make the radicand of an even root negative, and interval notation. <a href="https://openstax.org/books/college-algebra-2e/pages/3-2-domain-and-range">openstax.org</a></li>
+      </ul>
+      <p>What the page claims always holds (the circle and the sideways parabola not being functions, the traps with <i>x</i>², the domain and range of the calculator's four rules, and the taxi arithmetic) is proved in the Lean proof assistant, with the same hypotheses as the text (<code>provas/Provas/FuncaoElementar.lean</code>, in the site's repository). The calculator was checked by computer against exact fraction arithmetic.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/plano-cartesiano.html" rel="prev"><span>Previous</span>Cartesian Plane (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/funcao-1grau.html" rel="next"><span>Next</span>Linear Functions (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>
