@@ -56,6 +56,7 @@
       <a href="#calculadora">Calculadora</a>
       <a href="#tecnicas">As técnicas</a>
       <a href="#grandes">Números grandes</a>
+      <a href="#idade">Idade</a>
       <a href="#conferir">Conferir</a>
       <a href="#treino">Treino</a>
       <a href="#armadilhas">Armadilhas</a>
@@ -177,6 +178,66 @@
       <p><strong>Com vírgula, como no dinheiro,</strong> conte em centavos (R$ 50,00 − R$ 23,75 são 5.000 − 2.375 centavos) ou conte para cima, como no exemplo resolvido abaixo.</p>
     </section>
 
+    <section class="lesson" id="idade" aria-labelledby="idade-title">
+      <h2 id="idade-title">Idade: quantos anos tem quem nasceu em 1956?</h2>
+      <p>A idade é uma subtração de anos: o ano de agora menos o ano em que a pessoa nasceu. Os exemplos desta seção usam o ano de 2026; a calculadora logo abaixo usa a data de hoje.</p>
+      <p><strong>Passe pelo ano redondo.</strong> Para quem nasceu em 1956, conte para cima: de 1956 até 2000 são 44 (o complemento de 56 até 100: 9 − 5 = 4 e 10 − 6 = 4); de 2000 até 2026 são mais 26.</p>
+      <span class="tex-block" data-tex="2026 - 1956 = 44 + 26 = 70"></span>
+      <p><strong>O aniversário decide.</strong> A conta diz quantos anos a pessoa <em>faz</em> no ano. Ela só tem 70 anos depois do aniversário; antes dele, ainda tem 69. Quem nasceu em 10 de março de 1956 tinha 69 anos em 1º de fevereiro de 2026 e tem 70 em 2 de dezembro de 2026.</p>
+      <span class="tex-block" data-tex="\text{idade} = \begin{cases} \text{ano atual} - \text{ano de nascimento}, & \text{se o aniversário já passou} \\ \text{ano atual} - \text{ano de nascimento} - 1, & \text{se ainda não} \end{cases}"></span>
+      <p><strong>Outros caminhos.</strong> Pela mesma diferença, some 4 aos dois anos: 2030 − 1960 = 70. No mesmo século, basta olhar os dois últimos algarismos: quem nasceu em 2009 faz, em 2026, 26 − 9 = 17 anos.</p>
+      <p><strong>O caminho contrário.</strong> Quem faz 45 anos em 2026 nasceu em 2026 − 45. Pela ponte, tire 26 e chegue a 2000; faltam 19, e 2000 − 19 = 1981. Cuidado com o aniversário aqui também: quem tem 45 anos completos e ainda não fez aniversário em 2026 vai fazer 46, então nasceu em 2026 − 46 = 1980.</p>
+      <p><strong>Qualquer tempo em anos.</strong> A mesma conta diz há quanto tempo algo aconteceu: uma casa construída em 1978 completa, em 2026, 22 + 26 = 48 anos.</p>
+    </section>
+
+    <!-- Idade; estado em ?nasc=&dia=&mes=. A data de hoje vem do aparelho. -->
+    <section class="calc" id="idade-calc" aria-labelledby="idade-calc-title">
+      <h2 id="idade-calc-title">Calcule uma idade</h2>
+      <p class="calc-lede">Digite o ano de nascimento e, se souber, o dia e o mês do aniversário. A conta usa a data de hoje do seu aparelho e mostra os saltos até o ano atual.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="5">
+          <span>Ano de nascimento</span>
+          <input name="nasc" type="text" inputmode="numeric" value="1956" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="3">
+          <span>Dia (opcional)</span>
+          <input name="dia" type="text" inputmode="numeric" value="" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="3">
+          <span>Mês (opcional)</span>
+          <select name="mes">
+            <option value="">—</option>
+            <option value="1">janeiro</option>
+            <option value="2">fevereiro</option>
+            <option value="3">março</option>
+            <option value="4">abril</option>
+            <option value="5">maio</option>
+            <option value="6">junho</option>
+            <option value="7">julho</option>
+            <option value="8">agosto</option>
+            <option value="9">setembro</option>
+            <option value="10">outubro</option>
+            <option value="11">novembro</option>
+            <option value="12">dezembro</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Exemplos:
+        <button type="button" data-exemplo="1956">1956</button>
+        <button type="button" data-exemplo="1956;10;3">10 de março de 1956</button>
+        <button type="button" data-exemplo="1987;25;12">25 de dezembro de 1987</button>
+        <button type="button" data-exemplo="1999">1999</button>
+        <button type="button" data-exemplo="2009">2009</button>
+      </div>
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="mt-sug"></p>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Passo a passo</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
     <section class="lesson" id="conferir" aria-labelledby="conferir-title">
       <h2 id="conferir-title">Como conferir de cabeça</h2>
       <p><strong>Prova real.</strong> Some a diferença com o subtraendo: tem de voltar ao minuendo. 56 + 27 = 83, então 83 − 27 = 56 está certo.</p>
@@ -240,6 +301,10 @@
         <div class="fact">
           <span class="rule-tex" data-tex="27 \to 30 \to 80 \to 83"></span>
           <p><strong>Contar para cima soma os saltos.</strong> A resposta de 83 − 27 é 3 + 50 + 3 = 56, não o 83 onde você chegou.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2026 - 1956 = 70"></span>
+          <p><strong>A idade depende do aniversário.</strong> Em 2026, quem nasceu em 1956 faz 70 anos; até o dia do aniversário, ainda tem 69.</p>
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="27 - 83 = -56"></span>
@@ -363,6 +428,27 @@
           <div>
             <p>Conte para cima: de 64,30 até 65,00 são 0,70; de 65,00 até 100,00 são 35,00. Troco: 35,00 + 0,70 = <strong>R$ 35,70</strong>. Prova real: 35,70 + 64,30 = 100,00.</p>
             <p><a href="?a=10000&amp;b=6430&amp;t=cima#calculadora">Ver em centavos na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Quem nasceu em 1987 faz quantos anos em 2026?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Passe pelo 2000. De 1987 até 2000 são 13 (9 − 8 = 1 e 10 − 7 = 3); de 2000 até 2026, mais 26. 13 + 26 = <strong>39</strong>. A pessoa faz 39 anos em 2026: tem 39 depois do aniversário e 38 antes dele.</p>
+            <p><a href="?nasc=1987#idade-calc">Ver na calculadora de idade →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Uma pessoa tem 45 anos completos e ainda não fez aniversário em 2026. Em que ano ela nasceu?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Como o aniversário ainda não chegou, ela vai fazer 46 em 2026. 2026 − 46: tire 26 e chegue a 2000; tire mais 20: <strong>1980</strong>. Confira: de 1980 até 2026 são 20 + 26 = 46 anos, e antes do aniversário ela tem 45.</p>
           </div>
         </details>
       </div>

@@ -57,6 +57,7 @@
       <a href="#calculadora">Calculator</a>
       <a href="#tecnicas">The techniques</a>
       <a href="#grandes">Big numbers</a>
+      <a href="#idade">Age</a>
       <a href="#conferir">Checking</a>
       <a href="#treino">Practice</a>
       <a href="#armadilhas">Traps</a>
@@ -178,6 +179,66 @@
       <p><strong>With decimals, as with money,</strong> count in cents (R$ 50.00 − R$ 23.75 is 5,000 − 2,375 cents) or count up, as in the worked example below.</p>
     </section>
 
+    <section class="lesson" id="idade" aria-labelledby="idade-title">
+      <h2 id="idade-title">Age: how old is someone born in 1956?</h2>
+      <p>Age is a subtraction of years: the current year minus the year the person was born. The examples in this section use the year 2026; the calculator just below uses today’s date.</p>
+      <p><strong>Go through the round year.</strong> For someone born in 1956, count up: from 1956 to 2000 is 44 (the complement of 56 to 100: 9 − 5 = 4 and 10 − 6 = 4); from 2000 to 2026 is 26 more.</p>
+      <span class="tex-block" data-tex="2026 - 1956 = 44 + 26 = 70"></span>
+      <p><strong>The birthday decides.</strong> The subtraction tells you the age the person <em>turns</em> that year. They are only 70 after their birthday; before it, they are still 69. Someone born on March 10, 1956 was 69 on February 1, 2026 and is 70 on December 2, 2026.</p>
+      <span class="tex-block" data-tex="\text{age} = \begin{cases} \text{current year} - \text{birth year}, & \text{if the birthday has passed} \\ \text{current year} - \text{birth year} - 1, & \text{if not yet} \end{cases}"></span>
+      <p><strong>Other routes.</strong> With the same difference, add 4 to both years: 2030 − 1960 = 70. Within the same century, just look at the last two digits: someone born in 2009 turns 26 − 9 = 17 in 2026.</p>
+      <p><strong>The other way round.</strong> Someone who turns 45 in 2026 was born in 2026 − 45. Bridging, take away 26 to reach 2000; 19 are left, and 2000 − 19 = 1981. Mind the birthday here too: someone who is 45 and has not had their birthday yet in 2026 will turn 46, so they were born in 2026 − 46 = 1980.</p>
+      <p><strong>Any span of years.</strong> The same subtraction tells how long ago something happened: a house built in 1978 turns 22 + 26 = 48 years old in 2026.</p>
+    </section>
+
+    <!-- Age; state in ?nasc=&dia=&mes=. Today's date comes from the device. -->
+    <section class="calc" id="idade-calc" aria-labelledby="idade-calc-title">
+      <h2 id="idade-calc-title">Work out an age</h2>
+      <p class="calc-lede">Type the year of birth and, if you know them, the day and month of the birthday. The calculation uses today’s date on your device and shows the jumps up to the current year.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="5">
+          <span>Year of birth</span>
+          <input name="nasc" type="text" inputmode="numeric" value="1956" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="3">
+          <span>Day (optional)</span>
+          <input name="dia" type="text" inputmode="numeric" value="" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="3">
+          <span>Month (optional)</span>
+          <select name="mes">
+            <option value="">—</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="1956">1956</button>
+        <button type="button" data-exemplo="1956;10;3">March 10, 1956</button>
+        <button type="button" data-exemplo="1987;25;12">December 25, 1987</button>
+        <button type="button" data-exemplo="1999">1999</button>
+        <button type="button" data-exemplo="2009">2009</button>
+      </div>
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="mt-sug"></p>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
     <section class="lesson" id="conferir" aria-labelledby="conferir-title">
       <h2 id="conferir-title">How to check in your head</h2>
       <p><strong>Check by adding.</strong> Add the difference and the subtrahend: you must get the minuend back. 56 + 27 = 83, so 83 − 27 = 56 is right.</p>
@@ -241,6 +302,10 @@
         <div class="fact">
           <span class="rule-tex" data-tex="27 \to 30 \to 80 \to 83"></span>
           <p><strong>Counting up adds the jumps.</strong> The answer to 83 − 27 is 3 + 50 + 3 = 56, not the 83 where you arrived.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2026 - 1956 = 70"></span>
+          <p><strong>Age depends on the birthday.</strong> In 2026, someone born in 1956 turns 70; until the birthday, they are still 69.</p>
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="27 - 83 = -56"></span>
@@ -364,6 +429,27 @@
           <div>
             <p>Count up: from 64.30 to 65.00 is 0.70; from 65.00 to 100.00 is 35.00. Change: 35.00 + 0.70 = <strong>R$ 35.70</strong>. Check: 35.70 + 64.30 = 100.00.</p>
             <p><a href="?a=10000&amp;b=6430&amp;t=cima#calculadora">See it in cents in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> How old does someone born in 1987 turn in 2026?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Go through 2000. From 1987 to 2000 is 13 (9 − 8 = 1 and 10 − 7 = 3); from 2000 to 2026, 26 more. 13 + 26 = <strong>39</strong>. The person turns 39 in 2026: they are 39 after the birthday and 38 before it.</p>
+            <p><a href="?nasc=1987#idade-calc">See it in the age calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Someone is 45 and has not had their birthday yet in 2026. In what year were they born?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Since the birthday has not come yet, they will turn 46 in 2026. 2026 − 46: take away 26 to reach 2000; take away 20 more: <strong>1980</strong>. Check: from 1980 to 2026 is 20 + 26 = 46 years, and before the birthday they are 45.</p>
           </div>
         </details>
       </div>

@@ -240,8 +240,9 @@ if (typeof document !== "undefined") (() => {
    * cresce com o número de algarismos do salto), para um salto de 3 e um de
    * 5.000 caberem no mesmo desenho. Saltos para a esquerda (tirar) passam por
    * cima; para a direita (somar), por baixo, a não ser que todos sejam para a
-   * direita (contar para cima). */
-  function reta(box, saltos, ini, fim, rotulo) {
+   * direita (contar para cima). Anos levam rotulaPonto = String, sem o
+   * ponto de milhar (1956, não 1.956). */
+  function reta(box, saltos, ini, fim, rotulo, rotulaPonto = n) {
     const vals = [...new Set(saltos.flatMap(j => [j.de, j.para]))].sort((x, y) => x - y);
     if (vals.length > 9) {
       box.replaceChildren(el("p", "calc-note", t("São saltos demais para desenhar: siga a lista abaixo.", "Too many jumps to draw: follow the list below.")));
@@ -281,7 +282,7 @@ if (typeof document !== "undefined") (() => {
       svg("circle", { cx: x, cy: Y, r: v === ini || v === fim ? 6 : 4.5, class: `plot-dot${cls}` }, g);
       const yl = (temBaixo ? Y + 68 : Y + 24) + linha * 16;
       const tx = svg("text", { x, y: yl, class: "plot-tick", "text-anchor": "middle" }, g);
-      tx.textContent = n(v);
+      tx.textContent = rotulaPonto(v);
     });
     box.replaceChildren(g);
   }
@@ -617,7 +618,108 @@ if (typeof document !== "undefined") (() => {
     nova();
   }
 
+  /* ---------------------------------------------------------------- idade */
+
+  const MESES = t(
+    ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
+  // Dias de cada mês; fevereiro aceita 29 (quem nasceu num ano bissexto).
+  const DIAS_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const dataExtenso = (d, m, y) => t(`${d} de ${MESES[m - 1]} de ${y}`, `${MESES[m - 1]} ${d}, ${y}`);
+  const diaMes = a => t(`${a.d} de ${MESES[a.m - 1]}`, `${MESES[a.m - 1]} ${a.d}`);
+
+  /* A idade é o ano de agora menos o de nascimento, se o aniversário deste ano
+   * já passou; senão, um a menos. A conta de cabeça é a de contar para cima,
+   * passando pelo ano redondo (1956 → 2000 → 2026). */
+  function idade(nasc, hoje, aniv) {
+    const dif = hoje.y - nasc;
+    const passou = aniv ? hoje.m > aniv.m || (hoje.m === aniv.m && hoje.d >= aniv.d) : null;
+    return { dif, passou, anos: passou === null ? null : passou ? dif : dif - 1, saltos: dif > 0 ? Mental.cima(hoje.y, nasc).saltos : [] };
+  }
+
+  function initIdade(section) {
+    const inAno = section.querySelector("input[name=nasc]");
+    const inDia = section.querySelector("input[name=dia]");
+    const selMes = section.querySelector("select[name=mes]");
+    const out = section.querySelector(".calc-result");
+    const info = section.querySelector(".mt-sug");
+    const fig = section.querySelector(".reta-box");
+    const ol = section.querySelector(".calc-steps");
+    const note = section.querySelector(".calc-note");
+    const agora = new Date();
+    const hoje = { d: agora.getDate(), m: agora.getMonth() + 1, y: agora.getFullYear() };
+    const q = new URLSearchParams(location.search);
+    if (q.has("nasc")) inAno.value = q.get("nasc");
+    if (q.has("dia")) inDia.value = q.get("dia");
+    if (/^([1-9]|1[0-2])$/.test(q.get("mes") || "")) selMes.value = q.get("mes");
+
+    function erro(msg, campo) {
+      out.classList.add("is-error");
+      out.textContent = msg;
+      [inAno, inDia, selMes].forEach(i => (i === campo ? i.setAttribute("aria-invalid", "true") : i.removeAttribute("aria-invalid")));
+      [fig, ol].forEach(e => e.replaceChildren());
+      note.textContent = "";
+    }
+
+    function draw() {
+      info.textContent = t(`Hoje é ${dataExtenso(hoje.d, hoje.m, hoje.y)} (a data do seu aparelho).`, `Today is ${dataExtenso(hoje.d, hoje.m, hoje.y)} (your device's date).`);
+      const txt = inAno.value.trim();
+      const nasc = /^\d{1,4}$/.test(txt) ? Number(txt) : NaN;
+      if (Number.isNaN(nasc) || nasc < 1 || nasc > hoje.y) return erro(t(`Digite o ano de nascimento com até 4 algarismos, de 1 a ${hoje.y}.`, `Enter the year of birth, up to 4 digits, from 1 to ${hoje.y}.`), inAno);
+      const dTxt = inDia.value.trim(), mes = selMes.value ? Number(selMes.value) : null;
+      let aniv = null;
+      if (dTxt !== "" || mes !== null) {
+        const dia = /^\d{1,2}$/.test(dTxt) ? Number(dTxt) : NaN;
+        if (mes === null) return erro(t("Escolha também o mês (ou apague o dia).", "Choose the month too (or clear the day)."), selMes);
+        if (Number.isNaN(dia) || dia < 1 || dia > DIAS_MES[mes - 1]) return erro(t(`Digite um dia de 1 a ${DIAS_MES[mes - 1]} (ou apague o dia e o mês).`, `Enter a day from 1 to ${DIAS_MES[mes - 1]} (or clear the day and month).`), inDia);
+        const bissexto = nasc % 4 === 0 && (nasc % 100 !== 0 || nasc % 400 === 0);
+        if (mes === 2 && dia === 29 && !bissexto) return erro(t(`${nasc} não foi bissexto: fevereiro teve 28 dias.`, `${nasc} was not a leap year: February had 28 days.`), inDia);
+        aniv = { d: dia, m: mes };
+        if (nasc === hoje.y && (mes > hoje.m || (mes === hoje.m && dia > hoje.d))) return erro(t("Essa data ainda não chegou.", "That date has not come yet."), inDia);
+      }
+      [inAno, inDia, selMes].forEach(i => i.removeAttribute("aria-invalid"));
+      out.classList.remove("is-error");
+      const r = idade(nasc, hoje, aniv);
+      const anos = v => t(`${v} ${v === 1 ? "ano" : "anos"}`, `${v} ${v === 1 ? "year" : "years"} old`);
+
+      if (r.anos !== null) math(out, `\\displaystyle \\text{${anos(r.anos)}}`);
+      else if (r.dif === 0) math(out, `\\displaystyle \\text{${anos(0)}}`);
+      else math(out, `\\displaystyle \\text{${t(`${r.dif - 1} ou ${r.dif} anos`, `${r.dif - 1} or ${r.dif} years old`)}}`);
+
+      const L = [];
+      L.push({ html: t("A conta é o ano de hoje menos o ano em que a pessoa nasceu.", "The subtraction is this year minus the year of birth."), tex: `${hoje.y} - ${nasc} = ${r.dif}` });
+      if (r.dif > 0) {
+        L.push({ html: t(`De cabeça, conte para cima, de ${nasc} até ${hoje.y}, parando nos anos redondos:`, `In your head, count up from ${nasc} to ${hoje.y}, stopping at round years:`) });
+        r.saltos.forEach(j => L.push({ html: t(`De ${j.de} até ${j.para}: ${j.val}.`, `From ${j.de} to ${j.para}: ${j.val}.`), tex: `${j.de} + ${j.val} = ${j.para}` }));
+        if (r.saltos.length > 1) L.push({ html: t("Some os saltos.", "Add up the jumps."), tex: `${r.saltos.map(j => j.val).join(" + ")} = ${r.dif}` });
+        if (Math.floor(nasc / 100) === Math.floor(hoje.y / 100)) {
+          const a2 = hoje.y % 100, b2 = nasc % 100;
+          L.push({ html: t(`Os dois anos são do mesmo século: dá para olhar só os dois últimos algarismos, ${a2} − ${b2} = ${a2 - b2}.`, `Both years are in the same century: you can look at just the last two digits, ${a2} − ${b2} = ${a2 - b2}.`) });
+        }
+      }
+      if (r.passou === true) L.push({ html: t(`O aniversário (${diaMes(aniv)}) já passou este ano: a pessoa já fez ${r.dif}.`, `The birthday (${diaMes(aniv)}) has already passed this year: the person has turned ${r.dif}.`), tex: `\\text{${t("idade", "age")}} = ${r.dif}` });
+      else if (r.passou === false) L.push({ html: t(`O aniversário (${diaMes(aniv)}) ainda não chegou este ano: a pessoa vai fazer ${r.dif} e, por enquanto, tem um ano a menos.`, `The birthday (${diaMes(aniv)}) has not come yet this year: the person will turn ${r.dif} and, for now, is one year younger.`), tex: `\\text{${t("idade", "age")}} = ${r.dif} - 1 = ${r.dif - 1}` });
+      else if (r.dif > 0) L.push({ html: t(`Sem o dia do aniversário, sobram duas respostas: ${r.dif} anos se ele já passou este ano, ${r.dif - 1} se ainda não. Escolha o dia e o mês para decidir.`, `Without the birthday, there are two answers: ${r.dif} if it has passed this year, ${r.dif - 1} if not. Choose the day and month to decide.`) });
+      passos(ol, L);
+      if (r.saltos.length) reta(fig, r.saltos, nasc, hoje.y, t(`Reta numérica de ${nasc} até ${hoje.y}`, `Number line from ${nasc} to ${hoje.y}`), String);
+      else fig.replaceChildren();
+      note.textContent = r.saltos.length ? t("A reta não está em escala.", "The number line is not to scale.") : "";
+      saveParams({ nasc, dia: dTxt, mes: selMes.value });
+    }
+
+    section.addEventListener("input", draw);
+    section.addEventListener("change", draw);
+    section.querySelectorAll("[data-exemplo]").forEach(btn => btn.addEventListener("click", () => {
+      const [a, d, m] = btn.dataset.exemplo.split(";");
+      inAno.value = a; inDia.value = d || ""; selMes.value = m || "";
+      draw();
+    }));
+    draw();
+  }
+
   Licao.renderTex();
+  const idadeCalc = document.querySelector("#idade-calc");
+  if (idadeCalc) initIdade(idadeCalc);
   const comp = document.querySelector("#complementos");
   if (comp) initComplementos(comp);
   const calc = document.querySelector("#calculadora");
