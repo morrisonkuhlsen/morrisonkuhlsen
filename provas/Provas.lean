@@ -33,3 +33,5 @@ import Provas.Potencias
 import Provas.Raizes
 import Provas.FuncaoElementar
 import Provas.SubtracaoMental
+import Provas.AdicaoMental
+import Provas.MultiplicacaoMental

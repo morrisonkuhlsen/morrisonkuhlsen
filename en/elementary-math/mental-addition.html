@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mental Addition — Techniques for Adding in Your Head</title>
+  <meta name="description" content="Adding in your head, from 8 + 5 to millions: bridging through 10, in parts, round and compensate, near doubles and pairs making 10, with a calculator.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/mental-addition.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/adicao-mental.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/mental-addition.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/adicao-mental.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/mental-addition.html">
+  <meta property="og:title" content="Mental Addition — Techniques for Adding in Your Head">
+  <meta property="og:description" content="Adding in your head, from 8 + 5 to millions: bridging through 10, in parts, round and compensate, near doubles and pairs making 10, with a calculator.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Mental Addition — Techniques for Adding in Your Head">
+  <meta name="twitter:description" content="Adding in your head, from 8 + 5 to millions: bridging through 10, in parts, round and compensate, near doubles and pairs making 10, with a calculator.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, saved in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/adicao-mental.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/adicao-mental.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Mental Addition — Techniques for Adding in Your Head</h1>
+    <p class="page-lede">Adding in your head is not doing the written method with your eyes closed. It is <strong>swapping the problem for an easier one</strong> with the same answer: going through a round number, adding the round number and correcting, using a double you already know. Here are the techniques, from facts up to 20 to millions: why each one works, when to use it, a calculator that applies all of them to your numbers, and practice.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#lista">Pairs that make 10</a>
+      <a href="#calculadora">Calculator</a>
+      <a href="#tecnicas">The techniques</a>
+      <a href="#grandes">Big numbers</a>
+      <a href="#conferir">Checking</a>
+      <a href="#treino">Practice</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="a + b = (a - k) + (b + k)"></span>
+
+    <!-- 1. Adding a list by pairing what makes ten; state in ?lista=. -->
+    <section class="calc intro" id="lista" aria-labelledby="lista-title">
+      <h2 id="lista-title">Look for the pairs that make 10</h2>
+      <p class="calc-lede">Almost every mental technique goes through a round number. The first one is knowing by heart the five pairs that add up to 10: <strong>1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5</strong>. In a list of numbers, first put together the ones with those ones digits: each pair gives a round number, and round numbers are easy to add. Type a list separated by +.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Numbers to add</span>
+          <input name="lista" type="text" inputmode="text" value="17 + 25 + 3 + 45 + 8" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="17;25;3;45;8">17 + 25 + 3 + 45 + 8</button>
+        <button type="button" data-exemplo="14;39;16;25;21">14 + 39 + 16 + 25 + 21</button>
+        <button type="button" data-exemplo="6;8;4;7;2;3">6 + 8 + 4 + 7 + 2 + 3</button>
+        <button type="button" data-exemplo="1290;750;410;250">1,290 + 750 + 410 + 250</button>
+      </div>
+      <output class="calc-result" aria-live="polite"></output>
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Technique calculator; state in ?a=&b=&t=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">The techniques applied to your sum</h2>
+      <p class="calc-lede">Enter an addition of two numbers (whole numbers up to 12 digits). The calculator suggests the technique that makes the work shortest, marked with ★, but you can open each one: it shows the jumps on the number line and the arithmetic, one step per line.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Addend</span>
+          <input name="a" type="text" inputmode="numeric" value="47" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>Addend</span>
+          <input name="b" type="text" inputmode="numeric" value="38" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="8;5">8 + 5</button>
+        <button type="button" data-exemplo="6;7">6 + 7</button>
+        <button type="button" data-exemplo="47;38">47 + 38</button>
+        <button type="button" data-exemplo="64;29">64 + 29</button>
+        <button type="button" data-exemplo="75;76">75 + 76</button>
+        <button type="button" data-exemplo="998;457">998 + 457</button>
+        <button type="button" data-exemplo="4700;3800">4,700 + 3,800</button>
+        <button type="button" data-exemplo="2400000;870000">2,400,000 + 870,000</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="mt-sug" aria-live="polite"></p>
+      <div class="calc-examples mt-tecnicas" role="group" aria-label="Techniques"></div>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" id="tecnicas" aria-labelledby="tec-title">
+      <h2 id="tec-title">The techniques, one by one</h2>
+      <p>They all rely on two properties of addition. The order of the numbers does not change the sum (8 + 5 = 5 + 8), and neither does the way you group them ((8 + 2) + 3 = 8 + (2 + 3)). That is why you can break numbers into pieces and add the pieces in whatever order is easiest.</p>
+
+      <h3>1. Bridging through 10</h3>
+      <p>When two digits add up to more than 10, make 10 first and add the rest afterwards:</p>
+      <span class="tex-block" data-tex="8 + 5 = (8 + 2) + 3 = 10 + 3 = 13"></span>
+      <p>The 5 was split into 2 + 3 because 2 is what takes 8 to 10. This is where the pairs that make 10 do their work. The same bridge works in any decade: 77 + 8 = 77 + 3 + 5 = 80 + 5 = 85.</p>
+      <p><strong>When to use it:</strong> the ones digits add up to more than 10. It is the basis of the other techniques.</p>
+
+      <h3>2. In parts, from left to right</h3>
+      <p>Start with the larger number and add the other one in pieces, first the tens (or hundreds, thousands…), then the ones:</p>
+      <span class="tex-block" data-tex="47 + 38 = (47 + 30) + 8 = 77 + 8 = 85"></span>
+      <p>The 77 + 8 at the end is bridging through 10. Another way to split is to add place to place and combine at the end: tens with tens, ones with ones.</p>
+      <span class="tex-block" data-tex="47 + 38 = (40 + 30) + (7 + 8) = 70 + 15 = 85"></span>
+      <p>Starting with the largest place has an advantage: after the first step you already know the size of the answer (more than 70), and the rest is adjustment.</p>
+      <p><strong>When to use it:</strong> it always works; it is the everyday technique. <strong>When another one is better:</strong> when one of the numbers is almost round (techniques 3 and 4) or the two are close together (technique 5).</p>
+
+      <h3>3. Round and compensate</h3>
+      <p>Adding 29 is almost adding 30, and adding 30 is easy. So add 30 and <strong>take away</strong> the 1 you added too many:</p>
+      <span class="tex-block" data-tex="64 + 29 = (64 + 30) - 1 = 94 - 1 = 93"></span>
+      <p>With bigger numbers the gain is bigger: 548 + 199 = 548 + 200 − 1 = 747, and 3,250 + 1,998 = 3,250 + 2,000 − 2 = 5,248.</p>
+      <p><strong>When to use it:</strong> one of the numbers ends in 8 or 9 (or 98, 99, 998…), so the correction is small. <strong>Watch the sign:</strong> you added <em>too many</em>, so the correction is to <em>take away</em>. It is the opposite of subtraction, where whoever took away too many gives them back.</p>
+
+      <h3>4. Move from one to the other</h3>
+      <p>If one number gives a little to the other, the total does not change: it is like moving two coins from one pocket to the other. Use it to make one of the numbers round:</p>
+      <span class="tex-block" data-tex="47 + 38 = (47 - 2) + (38 + 2) = 45 + 40 = 85"></span>
+      <p>It works very well when a number is one step away from round: 998 + 457 = 1,000 + 455 = 1,455.</p>
+      <p><strong>When to use it:</strong> one number is almost round and the other has something to spare. <strong>Watch out:</strong> what goes into one number has to <em>come out</em> of the other; adding to both changes the total.</p>
+
+      <h3>5. Near doubles</h3>
+      <p>Doubles (6 + 6, 25 + 25, 75 + 75) tend to be the easiest sums to remember. When the two numbers are close, use double the smaller one and add the difference:</p>
+      <span class="tex-block" data-tex="6 + 7 = (6 + 6) + 1 = 12 + 1 = 13"></span>
+      <p>And with bigger numbers: 25 + 26 = 50 + 1 = 51, and 75 + 76 = 150 + 1 = 151. You can also start from double the larger one and take away: 6 + 7 = 14 − 1.</p>
+      <p><strong>When to use it:</strong> the two numbers are 1 or 2 apart (or close in proportion: 160 + 170 = 320 + 10 = 330).</p>
+
+      <h3>6. Many numbers: pair up what makes 10</h3>
+      <p>In a long list, change the order and pair up the numbers whose ones digits make 10, as in the first section of this page:</p>
+      <span class="tex-block" data-tex="17 + 25 + 3 + 45 + 8 = (17 + 3) + (25 + 45) + 8 = 20 + 70 + 8 = 98"></span>
+      <p>When all the numbers are close to the same round value, add that value as many times as there are numbers, and then the differences. In 48 + 51 + 49 + 52, all four are close to 50:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 48 + 51 + 49 + 52 &= 4 \times 50 + (-2 + 1 - 1 + 2) \\ &= 200 + 0 = 200 \end{aligned}"></span>
+      <p><strong>When to use it:</strong> three or more numbers, as in a grocery bill or a column of data.</p>
+    </section>
+
+    <section class="lesson" id="grandes" aria-labelledby="grandes-title">
+      <h2 id="grandes-title">Big numbers: thousands and millions</h2>
+      <p><strong>Common zeros.</strong> If both numbers end in zeros, count in hundreds, thousands or millions and forget those zeros until the end. 4,700 + 3,800 is 47 hundreds plus 38 hundreds:</p>
+      <span class="tex-block" data-tex="4{,}700 + 3{,}800 \;\to\; 47 + 38 = 85 \;\to\; 8{,}500"></span>
+      <p>Only the zeros that <strong>both</strong> numbers have can go. In 4,700 + 3,850, the second number has just one zero at the end, so the sum stays in tens: 470 + 385 = 855 tens, that is, 8,550.</p>
+      <p><strong>Millions and thousands.</strong> Write both in the same unit. 2.4 million + 870 thousand = 2,400 thousand + 870 thousand = 3,270 thousand = 3.27 million.</p>
+      <p><strong>Estimate first.</strong> Round both numbers to get the size of the answer: 3,480 + 2,750 is close to 3,500 + 2,800 = 6,300. The right answer, 6,230, is close to that; if yours came out as 5,230 or 62,300, the estimate would warn you.</p>
+      <p><strong>With decimals, as with money,</strong> count in cents (R$ 29.90 + R$ 15.50 is 2,990 + 1,550 cents) or round and compensate: 29.90 + 15.50 = 30.00 + 15.50 − 0.10 = 45.40.</p>
+    </section>
+
+    <section class="lesson" id="conferir" aria-labelledby="conferir-title">
+      <h2 id="conferir-title">How to check in your head</h2>
+      <p><strong>Check by subtracting.</strong> Take one of the numbers away from the sum: the other one must be left. 85 − 38 = 47, so 47 + 38 = 85 is right.</p>
+      <p><strong>The last digit.</strong> The ones digit of the sum depends only on the ones digits of the two numbers. In 47 + 38, the ones digits are 7 and 8, and 7 + 8 = 15: the answer <strong>must end in 5</strong>. If yours ends in another digit, it is wrong. The converse does not hold: ending in 5 does not guarantee the rest is right (75 also ends in 5).</p>
+      <span class="tex-block" data-tex="(a + b) \bmod 10 = \big((a \bmod 10) + (b \bmod 10)\big) \bmod 10"></span>
+      <p>Here, <i>x</i> mod 10 is the remainder of <i>x</i> divided by 10 (the last digit), always from 0 to 9.</p>
+      <p><strong>Casting out nines.</strong> Add the digits of each number until a single digit is left, counting 9 as 0 (that is the remainder after dividing by 9). The results for the two numbers, added and reduced the same way, must match the result for the sum. In 47 + 38 = 85:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 47 &\to 4 + 7 = 11 \to 1 + 1 = 2 \\ 38 &\to 3 + 8 = 11 \to 1 + 1 = 2 \\ 2 + 2 &= 4 \\ 85 &\to 8 + 5 = 13 \to 1 + 3 = 4 \end{aligned}"></span>
+      <p>Both sides give 4: the sum passes the test. It works because a number and the sum of its digits leave the same remainder when divided by 9 (every power of 10 is a multiple of 9 plus 1: 10 = 9 + 1, 100 = 99 + 1, 1,000 = 999 + 1). But the test <strong>does not catch every error</strong>: writing 58 instead of 85 also gives 4, because swapping digits does not change their sum. An error that changes the answer by 9, 18, 27… also passes. If the two sides do not match, the sum is wrong; if they match, it is probably right.</p>
+      <p><strong>Estimate.</strong> Round and see if the size fits (previous section).</p>
+    </section>
+
+    <!-- 3. Practice; random numbers, nothing saved. -->
+    <section class="calc" id="treino" aria-labelledby="treino-title">
+      <h2 id="treino-title">Practice</h2>
+      <p class="calc-lede">Choose a level, work it out in your head and type the answer. Got it wrong? Open the problem in the calculator with the suggested technique. Nothing is saved: the score resets when you leave the page.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Level</span>
+          <select name="nivel">
+            <option value="1">Up to 20, past 10</option>
+            <option value="2" selected>Two digits</option>
+            <option value="3">One number almost round</option>
+            <option value="4">Near doubles</option>
+            <option value="5">Three digits</option>
+            <option value="6">List of four numbers</option>
+            <option value="7">Big, with zeros at the end</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result mt-pergunta" aria-live="polite"></div>
+      <form class="mt-form">
+        <label class="calc-field" data-tone="1">
+          <span>Your answer</span>
+          <input name="resposta" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ld-nav">
+          <button type="submit" class="is-main">Check</button>
+          <button type="button" data-nova>New problem</button>
+        </div>
+      </form>
+      <div class="mt-feedback" aria-live="polite"></div>
+      <p class="calc-note mt-placar" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="64 + 29 = 64 + 30 - 1"></span>
+          <p><strong>Compensate the right way.</strong> You added 30, which is 1 too many: take 1 away. Doing 64 + 30 + 1 gives 95, not 93.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="47 + 38 \ne 45 + 38"></span>
+          <p><strong>What leaves one goes into the other.</strong> Taking 2 from 47 without giving it to 38 makes the sum 2 smaller. It is 45 + 40, not 45 + 38.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="70 + 15 = 85"></span>
+          <p><strong>Do not lose the ten from the ones.</strong> In 47 + 38 place by place, 7 + 8 = 15 contains a ten. Writing only the 5 gives 75.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2.4 \text{ M} + 870 \text{ k} = 3.27 \text{ M}"></span>
+          <p><strong>Same unit before adding.</strong> Adding 2.4 to 870, or 24 to 87, mixes millions with thousands. Put both in thousands: 2,400 + 870 = 3,270 thousand.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="47 + 38 \ne 58"></span>
+          <p><strong>Casting out nines does not catch everything.</strong> 58 and 85 have the same digit sum, so the test passes both. Check the last digit and the size too.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example: the grocery bill</h2>
+      <p>The prices in this example are made up (in Brazilian reais, R$). At the checkout there are four items: R$ 12.90, R$ 7.50, R$ 4.10 and R$ 2.50. What is the total?</p>
+      <p><strong>Data</strong> (from the problem): the prices of the four items, R$ 12.90, R$ 7.50, R$ 4.10 and R$ 2.50.</p>
+      <p><strong>Formula.</strong> The total is the sum of the prices:</p>
+      <span class="tex-block" data-tex="\text{total} = \text{price}_1 + \text{price}_2 + \text{price}_3 + \text{price}_4"></span>
+      <p><strong>Substitution:</strong></p>
+      <span class="tex-block" data-tex="\text{total} = 12.90 + 7.50 + 4.10 + 2.50"></span>
+      <p><strong>Arithmetic, pairing what fits.</strong> The cents of 12.90 and 4.10 add up to 90 + 10 = 100, one whole real; so do those of 7.50 and 2.50, 50 + 50 = 100. Pair those up first (the order does not change the sum):</p>
+      <span class="tex-block" data-tex="12.90 + 4.10 = 17.00"></span>
+      <span class="tex-block" data-tex="7.50 + 2.50 = 10.00"></span>
+      <span class="tex-block" data-tex="17.00 + 10.00 = 27.00"></span>
+      <p><strong>Result:</strong> the total is <strong>R$ 27.00</strong> (exact, no rounding).</p>
+      <p><strong>The other way,</strong> adding in checkout order: 12.90 + 7.50 = 20.40; 20.40 + 4.10 = 24.50; 24.50 + 2.50 = 27.00. The same total, with more work in the cents. <a href="?lista=1290+750+410+250#lista">See it in cents in the list →</a></p>
+      <p><strong>Interpretation.</strong> Whoever is in line knows the total before the cashier and can check what the machine charged. Paying with R$ 30.00, the change is R$ 3.00, which <a href="/en/elementary-math/mental-subtraction.html">mental subtraction</a> solves by counting up from 27 to 30.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where mental addition leads</h2>
+      <p><strong>The written method still counts.</strong> For long numbers, on paper, the <a href="/matematica-basica/adicao.html">written method with carrying</a> (in Portuguese) is the safe route. Mental arithmetic is for short sums, or for checking the written one by estimation.</p>
+      <p><strong>Subtraction and multiplication.</strong> Counting up, in <a href="/en/elementary-math/mental-subtraction.html">mental subtraction</a>, is an addition. And multiplying is adding equal numbers: the techniques of <a href="/en/elementary-math/mental-multiplication.html">mental multiplication</a> (in parts, round and compensate) are the same ideas, with products instead of sums.</p>
+      <p><strong>Statistics.</strong> The mean starts with a sum. The idea of technique 6 works for it too: the mean of numbers close to a reference value is that value plus the mean of the differences. For 48, 51, 49 and 52, it is 50 + 0 ÷ 4 = 50.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Work out 7 + 6 by bridging through 10.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The 6 becomes 3 + 3, because 3 is what takes 7 to 10: 7 + 3 = 10 and 10 + 3 = <strong>13</strong>.</p>
+            <p><a href="?a=7&amp;b=6&amp;t=partes#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Work out 58 + 27 in parts.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Start from 58 and add the tens of 27: 58 + 20 = 78. There are 7 left, and the bridge goes through 80: 78 + 2 = 80 and 80 + 5 = <strong>85</strong>. Check: 85 − 27 = 58.</p>
+            <p><a href="?a=58&amp;b=27&amp;t=partes#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Work out 64 + 29 by rounding and compensating.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>29 is 1 away from 30. 64 + 30 = 94; you added 1 too many, take it away: 94 − 1 = <strong>93</strong>.</p>
+            <p><a href="?a=64&amp;b=29&amp;t=compensar#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Work out 398 + 245 by moving from one to the other.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>398 needs 2 more to become 400. Take 2 from 245 and give them to 398: 400 + 243 = <strong>643</strong>. Check: 643 − 245 = 398.</p>
+            <p><a href="?a=398&amp;b=245&amp;t=passar#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Work out 35 + 36 with a double.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Double 35 is 70, and 36 is 35 + 1: 70 + 1 = <strong>71</strong>.</p>
+            <p><a href="?a=35&amp;b=36&amp;t=dobro#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Work out 13 + 28 + 7 + 12.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Pair up what makes 10: 13 + 7 = 20 and 28 + 12 = 40. Then 20 + 40 = <strong>60</strong>.</p>
+            <p><a href="?lista=13+28+7+12#lista">See it in the list →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Work out 4,700 + 3,800.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Both end in two zeros: count in hundreds, 47 + 38 = 85. Put the zeros back: <strong>8,500</strong>.</p>
+            <p><a href="?a=4700&amp;b=3800#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>8.</strong> What is 3.6 million + 750 thousand?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Put both in thousands: 3,600 thousand + 750 thousand. 3,600 + 750 = 4,350, so it is 4,350 thousand, or <strong>4.35 million</strong> (4,350,000).</p>
+            <p><a href="?a=3600000&amp;b=750000#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Someone worked out 356 + 478 = 824. Use casting out nines to check.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>356 → 3 + 5 + 6 = 14 → 1 + 4 = 5. 478 → 4 + 7 + 8 = 19 → 1 + 9 = 10 → 1 + 0 = 1. The two numbers: 5 + 1 = 6. The answer: 824 → 8 + 2 + 4 = 14 → 1 + 4 = 5. Since 5 ≠ 6, <strong>the sum is wrong</strong>. The right answer is 834 (8 + 3 + 4 = 15 → 6, which matches). The last digit would not have caught this error: both end in 4.</p>
+            <p><a href="?a=356&amp;b=478#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> One purchase of R$ 29.90 and another of R$ 15.50. How much together?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>29.90 is 0.10 away from 30.00. 30.00 + 15.50 = 45.50; take away the extra 0.10: <strong>R$ 45.40</strong>.</p>
+            <p><a href="?a=2990&amp;b=1550&amp;t=compensar#calculadora">See it in cents in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>The National Strategies (2010). <i>Teaching children to calculate mentally</i> (Ref. 00365-2010PDF-EN-01). Department for Education. Chapter 3, “Addition and subtraction strategies”: the order of the numbers and the associative law (p. 26), reordering and looking for pairs that make 10 or multiples of 10 (pp. 31–32), partitioning into tens and ones (p. 34), bridging through multiples of 10, as in 8 + 7 = 8 + 2 + 5 (pp. 36–38), compensating, as in 34 + 9 = 34 + 10 − 1 (p. 40), and near doubles, as in 6 + 7 = double 6 plus 1 (p. 43). <a href="https://dera.ioe.ac.uk/id/eprint/778/">dera.ioe.ac.uk</a></li>
+        <li>Brasil. Ministério da Educação (2018). <i>Base Nacional Comum Curricular</i> (Brazil’s national curriculum, in Portuguese). Skills EF03MA03 (building and using basic addition and multiplication facts for mental or written calculation) and EF03MA05 (different mental and written procedures for addition and subtraction). <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">basenacionalcomum.mec.gov.br</a></li>
+      </ul>
+      <p>What the page states always holds (bridging through 10, adding in parts, rounding and compensating, moving from one to the other, near doubles, reordering and grouping, adding around a reference value, common zeros, checking by subtracting, the last digit, casting out nines and its limits, and the arithmetic in the examples) is proved in the Lean proof assistant (<code>provas/Provas/AdicaoMental.lean</code>, in the site’s repository). The calculator and the list were checked by computer against direct addition on more than 4 million problems.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/adicao.html" rel="prev"><span>Previous</span>Addition — Carrying and the Written Method (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/subtracao.html" rel="next"><span>Next</span>Subtraction — Borrowing and the Written Method (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

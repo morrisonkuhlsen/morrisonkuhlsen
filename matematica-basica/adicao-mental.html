@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Adição de Cabeça — Técnicas de Cálculo Mental</title>
+  <meta name="description" content="Adição de cabeça, do 8 + 5 aos milhões: ponte pelo 10, por partes, arredondar e compensar, quase dobros e pares que fecham 10, com calculadora e treino.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/adicao-mental.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/adicao-mental.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/mental-addition.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/adicao-mental.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/adicao-mental.html">
+  <meta property="og:title" content="Adição de Cabeça — Técnicas de Cálculo Mental">
+  <meta property="og:description" content="Adição de cabeça, do 8 + 5 aos milhões: ponte pelo 10, por partes, arredondar e compensar, quase dobros e pares que fecham 10, com calculadora e treino.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Adição de Cabeça — Técnicas de Cálculo Mental">
+  <meta name="twitter:description" content="Adição de cabeça, do 8 + 5 aos milhões: ponte pelo 10, por partes, arredondar e compensar, quase dobros e pares que fecham 10, com calculadora e treino.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="licao.js"></script>
+  <script defer src="adicao-mental.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/mental-addition.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Adição de Cabeça — Técnicas de Cálculo Mental</h1>
+    <p class="page-lede">Somar de cabeça não é armar a conta de olhos fechados. É <strong>trocar a conta por outra mais fácil</strong>, que dá o mesmo resultado: passar por um número redondo, somar o redondo e corrigir, usar um dobro que você já sabe. Aqui estão as técnicas, das contas até 20 às de milhões: o porquê de cada uma, quando usar, uma calculadora que aplica todas aos seus números e um treino.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#lista">Pares que fecham 10</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#tecnicas">As técnicas</a>
+      <a href="#grandes">Números grandes</a>
+      <a href="#conferir">Conferir</a>
+      <a href="#treino">Treino</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="a + b = (a - k) + (b + k)"></span>
+
+    <!-- 1. Somar uma lista juntando o que fecha dezena; estado em ?lista=. -->
+    <section class="calc intro" id="lista" aria-labelledby="lista-title">
+      <h2 id="lista-title">Procure os pares que fecham 10</h2>
+      <p class="calc-lede">Quase toda técnica de cabeça passa por um número redondo. A primeira é saber de cor os cinco pares que somam 10: <strong>1 e 9, 2 e 8, 3 e 7, 4 e 6, 5 e 5</strong>. Numa lista de números, junte primeiro os que têm esses algarismos nas unidades: cada par dá um número redondo, e somar redondos é fácil. Digite uma lista separada por +.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Números para somar</span>
+          <input name="lista" type="text" inputmode="text" value="17 + 25 + 3 + 45 + 8" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Exemplos:
+        <button type="button" data-exemplo="17;25;3;45;8">17 + 25 + 3 + 45 + 8</button>
+        <button type="button" data-exemplo="14;39;16;25;21">14 + 39 + 16 + 25 + 21</button>
+        <button type="button" data-exemplo="6;8;4;7;2;3">6 + 8 + 4 + 7 + 2 + 3</button>
+        <button type="button" data-exemplo="1290;750;410;250">1.290 + 750 + 410 + 250</button>
+      </div>
+      <output class="calc-result" aria-live="polite"></output>
+      <h3>Passo a passo</h3>
+      <ol class="calc-steps"></ol>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Calculadora das técnicas; estado em ?a=&b=&t=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">As técnicas aplicadas à sua conta</h2>
+      <p class="calc-lede">Digite uma adição de duas parcelas (inteiros de até 12 algarismos). A calculadora sugere a técnica que deixa a conta mais curta, marcada com ★, mas você pode abrir cada uma: ela mostra os saltos na reta numérica e as contas, uma por linha.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Parcela</span>
+          <input name="a" type="text" inputmode="numeric" value="47" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>Parcela</span>
+          <input name="b" type="text" inputmode="numeric" value="38" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Exemplos:
+        <button type="button" data-exemplo="8;5">8 + 5</button>
+        <button type="button" data-exemplo="6;7">6 + 7</button>
+        <button type="button" data-exemplo="47;38">47 + 38</button>
+        <button type="button" data-exemplo="64;29">64 + 29</button>
+        <button type="button" data-exemplo="75;76">75 + 76</button>
+        <button type="button" data-exemplo="998;457">998 + 457</button>
+        <button type="button" data-exemplo="4700;3800">4.700 + 3.800</button>
+        <button type="button" data-exemplo="2400000;870000">2.400.000 + 870.000</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="mt-sug" aria-live="polite"></p>
+      <div class="calc-examples mt-tecnicas" role="group" aria-label="Técnicas"></div>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Passo a passo</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" id="tecnicas" aria-labelledby="tec-title">
+      <h2 id="tec-title">As técnicas, uma a uma</h2>
+      <p>Todas usam duas propriedades da adição. A ordem das parcelas não muda a soma (8 + 5 = 5 + 8), e o jeito de agrupá-las também não ((8 + 2) + 3 = 8 + (2 + 3)). Por isso dá para quebrar os números em pedaços e somar os pedaços na ordem que for mais fácil.</p>
+
+      <h3>1. A ponte pelo 10</h3>
+      <p>Quando a soma de dois algarismos passa de 10, complete o 10 primeiro e some o resto depois:</p>
+      <span class="tex-block" data-tex="8 + 5 = (8 + 2) + 3 = 10 + 3 = 13"></span>
+      <p>O 5 foi partido em 2 + 3 porque 2 é o que falta para o 8 chegar a 10. É aqui que os pares que fecham 10 trabalham. A mesma ponte serve em qualquer dezena: 77 + 8 = 77 + 3 + 5 = 80 + 5 = 85.</p>
+      <p><strong>Quando usar:</strong> as unidades somam mais de 10. É a base das outras técnicas.</p>
+
+      <h3>2. Por partes, da esquerda para a direita</h3>
+      <p>Comece pelo número maior e some o outro em pedaços, primeiro as dezenas (ou centenas, milhares…), depois as unidades:</p>
+      <span class="tex-block" data-tex="47 + 38 = (47 + 30) + 8 = 77 + 8 = 85"></span>
+      <p>O 77 + 8 do fim é a ponte pelo 10. Outra forma de partir é somar casa com casa e juntar no fim: dezenas com dezenas, unidades com unidades.</p>
+      <span class="tex-block" data-tex="47 + 38 = (40 + 30) + (7 + 8) = 70 + 15 = 85"></span>
+      <p>Começar pela casa maior tem uma vantagem: logo no primeiro passo você sabe o tamanho do resultado (passa de 70) e o resto é ajuste.</p>
+      <p><strong>Quando usar:</strong> sempre funciona, é a técnica de todos os dias. <strong>Quando outra é melhor:</strong> quando um dos números está quase redondo (técnicas 3 e 4) ou os dois estão perto um do outro (técnica 5).</p>
+
+      <h3>3. Arredondar e compensar</h3>
+      <p>Somar 29 é quase somar 30, e somar 30 é fácil. Então some 30 e <strong>tire</strong> o 1 que somou a mais:</p>
+      <span class="tex-block" data-tex="64 + 29 = (64 + 30) - 1 = 94 - 1 = 93"></span>
+      <p>Com números maiores, o ganho é maior: 548 + 199 = 548 + 200 − 1 = 747, e 3.250 + 1.998 = 3.250 + 2.000 − 2 = 5.248.</p>
+      <p><strong>Quando usar:</strong> uma das parcelas termina em 8 ou 9 (ou 98, 99, 998…), e a correção fica pequena. <strong>Cuidado com o sinal:</strong> você somou <em>a mais</em>, então a correção é <em>tirar</em>. É o contrário da subtração, onde quem tirou a mais devolve.</p>
+
+      <h3>4. Passar de um para o outro</h3>
+      <p>Se um número dá um pouco ao outro, o total não muda: é como passar duas moedas de um bolso para o outro. Use isso para deixar uma das parcelas redonda:</p>
+      <span class="tex-block" data-tex="47 + 38 = (47 - 2) + (38 + 2) = 45 + 40 = 85"></span>
+      <p>Funciona muito bem quando um número está a um passo do redondo: 998 + 457 = 1.000 + 455 = 1.455.</p>
+      <p><strong>Quando usar:</strong> uma parcela está quase redonda e a outra tem de onde tirar. <strong>Cuidado:</strong> o que entra num número tem de <em>sair</em> do outro; somar aos dois muda o total.</p>
+
+      <h3>5. Quase dobros</h3>
+      <p>Os dobros (6 + 6, 25 + 25, 75 + 75) costumam ser as somas mais fáceis de lembrar. Quando os dois números estão perto um do outro, use o dobro do menor e some a diferença:</p>
+      <span class="tex-block" data-tex="6 + 7 = (6 + 6) + 1 = 12 + 1 = 13"></span>
+      <p>E com números maiores: 25 + 26 = 50 + 1 = 51, e 75 + 76 = 150 + 1 = 151. Também vale partir do dobro do maior e tirar: 6 + 7 = 14 − 1.</p>
+      <p><strong>Quando usar:</strong> as duas parcelas estão a 1 ou 2 de distância (ou perto, em proporção: 160 + 170 = 320 + 10 = 330).</p>
+
+      <h3>6. Muitos números: junte o que fecha 10</h3>
+      <p>Numa lista longa, mude a ordem e junte os pares cujas unidades fecham 10, como na primeira seção desta página:</p>
+      <span class="tex-block" data-tex="17 + 25 + 3 + 45 + 8 = (17 + 3) + (25 + 45) + 8 = 20 + 70 + 8 = 98"></span>
+      <p>Quando todos os números estão perto de um mesmo valor redondo, some esse valor tantas vezes quantos são os números, e depois as diferenças. Em 48 + 51 + 49 + 52, os quatro estão perto de 50:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 48 + 51 + 49 + 52 &= 4 \times 50 + (-2 + 1 - 1 + 2) \\ &= 200 + 0 = 200 \end{aligned}"></span>
+      <p><strong>Quando usar:</strong> três ou mais números, como numa conta de mercado ou numa coluna de dados.</p>
+    </section>
+
+    <section class="lesson" id="grandes" aria-labelledby="grandes-title">
+      <h2 id="grandes-title">Números grandes: milhares e milhões</h2>
+      <p><strong>Zeros em comum.</strong> Se os dois números terminam em zeros, conte em centenas, milhares ou milhões e esqueça esses zeros até o fim. 4.700 + 3.800 são 47 centenas mais 38 centenas:</p>
+      <span class="tex-block" data-tex="4{.}700 + 3{.}800 \;\to\; 47 + 38 = 85 \;\to\; 8{.}500"></span>
+      <p>Só os zeros que <strong>os dois</strong> têm podem sair. Em 4.700 + 3.850, o segundo número só tem um zero no fim, então a conta fica em dezenas: 470 + 385 = 855 dezenas, ou seja, 8.550.</p>
+      <p><strong>Milhões e mil.</strong> Escreva os dois na mesma unidade. 2,4 milhões + 870 mil = 2.400 mil + 870 mil = 3.270 mil = 3,27 milhões.</p>
+      <p><strong>Estime antes.</strong> Arredonde os dois para ter o tamanho do resultado: 3.480 + 2.750 fica perto de 3.500 + 2.800 = 6.300. A resposta certa, 6.230, está perto disso; se a sua desse 5.230 ou 62.300, a estimativa avisaria.</p>
+      <p><strong>Com vírgula, como no dinheiro,</strong> conte em centavos (R$ 29,90 + R$ 15,50 são 2.990 + 1.550 centavos) ou arredonde e compense: 29,90 + 15,50 = 30,00 + 15,50 − 0,10 = 45,40.</p>
+    </section>
+
+    <section class="lesson" id="conferir" aria-labelledby="conferir-title">
+      <h2 id="conferir-title">Como conferir de cabeça</h2>
+      <p><strong>Prova real.</strong> Tire uma das parcelas da soma: tem de sobrar a outra. 85 − 38 = 47, então 47 + 38 = 85 está certo.</p>
+      <p><strong>O último algarismo.</strong> O algarismo das unidades da soma depende só das unidades das parcelas. Em 47 + 38, as unidades são 7 e 8, e 7 + 8 = 15: o resultado <strong>tem de terminar em 5</strong>. Se a sua resposta termina em outro algarismo, está errada. O contrário não vale: terminar em 5 não garante que o resto esteja certo (75 também termina em 5).</p>
+      <span class="tex-block" data-tex="(a + b) \bmod 10 = \big((a \bmod 10) + (b \bmod 10)\big) \bmod 10"></span>
+      <p>Aqui, <i>x</i> mod 10 é o resto da divisão de <i>x</i> por 10 (o último algarismo), sempre de 0 a 9.</p>
+      <p><strong>Noves fora.</strong> Some os algarismos de cada número até sobrar um algarismo só, trocando 9 por 0 (é o resto da divisão por 9). O resultado das parcelas, somado e reduzido do mesmo jeito, tem de bater com o da soma. Em 47 + 38 = 85:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 47 &\to 4 + 7 = 11 \to 1 + 1 = 2 \\ 38 &\to 3 + 8 = 11 \to 1 + 1 = 2 \\ 2 + 2 &= 4 \\ 85 &\to 8 + 5 = 13 \to 1 + 3 = 4 \end{aligned}"></span>
+      <p>Os dois lados dão 4: a conta passa no teste. Funciona porque um número e a soma dos seus algarismos deixam o mesmo resto na divisão por 9 (cada potência de 10 é um múltiplo de 9 mais 1: 10 = 9 + 1, 100 = 99 + 1, 1.000 = 999 + 1). Mas o teste <strong>não pega todo erro</strong>: quem escreve 58 em vez de 85 também chega em 4, porque trocar algarismos de lugar não muda a soma deles. Um erro que diferencia o resultado em 9, 18, 27… também passa. Se os dois lados não batem, a conta está errada; se batem, ela provavelmente está certa.</p>
+      <p><strong>Estimativa.</strong> Arredonde e veja se o tamanho bate (seção anterior).</p>
+    </section>
+
+    <!-- 3. Treino; números sorteados, nada guardado. -->
+    <section class="calc" id="treino" aria-labelledby="treino-title">
+      <h2 id="treino-title">Treino</h2>
+      <p class="calc-lede">Escolha o nível, faça a conta de cabeça e digite a resposta. Errou? Abra a conta na calculadora com a técnica sugerida. Nada é guardado: o placar zera quando você sai da página.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Nível</span>
+          <select name="nivel">
+            <option value="1">Até 20, passando do 10</option>
+            <option value="2" selected>Dois algarismos</option>
+            <option value="3">Uma parcela quase redonda</option>
+            <option value="4">Quase dobros</option>
+            <option value="5">Três algarismos</option>
+            <option value="6">Lista de quatro números</option>
+            <option value="7">Grandes, com zeros no fim</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result mt-pergunta" aria-live="polite"></div>
+      <form class="mt-form">
+        <label class="calc-field" data-tone="1">
+          <span>Sua resposta</span>
+          <input name="resposta" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ld-nav">
+          <button type="submit" class="is-main">Conferir</button>
+          <button type="button" data-nova>Nova conta</button>
+        </div>
+      </form>
+      <div class="mt-feedback" aria-live="polite"></div>
+      <p class="calc-note mt-placar" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Armadilhas</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="64 + 29 = 64 + 30 - 1"></span>
+          <p><strong>Compensar para o lado certo.</strong> Somou 30, que é 1 a mais: tire 1. Quem faz 64 + 30 + 1 chega em 95, e não em 93.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="47 + 38 \ne 45 + 38"></span>
+          <p><strong>O que sai de um entra no outro.</strong> Tirar 2 do 47 sem dar ao 38 diminui a soma em 2. São 45 + 40, não 45 + 38.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="70 + 15 = 85"></span>
+          <p><strong>Não perca o 10 das unidades.</strong> Em 47 + 38 casa por casa, 7 + 8 = 15 tem uma dezena. Quem escreve só o 5 chega em 75.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2{,}4 \text{ mi} + 870 \text{ mil} = 3{,}27 \text{ mi}"></span>
+          <p><strong>Mesma unidade antes de somar.</strong> Somar 2,4 com 870, ou 24 com 87, mistura milhões com milhares. Passe os dois para mil: 2.400 + 870 = 3.270 mil.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="47 + 38 \ne 58"></span>
+          <p><strong>Noves fora não pega tudo.</strong> 58 e 85 têm a mesma soma de algarismos, então a prova dos nove aprova os dois. Confira também o último algarismo e o tamanho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido: a conta do mercado</h2>
+      <p>Os preços deste exemplo são inventados. No caixa, a compra tem quatro itens: R$ 12,90, R$ 7,50, R$ 4,10 e R$ 2,50. Quanto dá o total?</p>
+      <p><strong>Dados</strong> (do enunciado): os preços dos quatro itens, R$ 12,90; R$ 7,50; R$ 4,10 e R$ 2,50.</p>
+      <p><strong>Fórmula.</strong> O total é a soma dos preços:</p>
+      <span class="tex-block" data-tex="\text{total} = \text{preço}_1 + \text{preço}_2 + \text{preço}_3 + \text{preço}_4"></span>
+      <p><strong>Substituição:</strong></p>
+      <span class="tex-block" data-tex="\text{total} = 12{,}90 + 7{,}50 + 4{,}10 + 2{,}50"></span>
+      <p><strong>Conta, juntando o que fecha.</strong> Os centavos de 12,90 e 4,10 somam 90 + 10 = 100, um real inteiro; os de 7,50 e 2,50 também, 50 + 50 = 100. Junte esses pares primeiro (a ordem das parcelas não muda a soma):</p>
+      <span class="tex-block" data-tex="12{,}90 + 4{,}10 = 17{,}00"></span>
+      <span class="tex-block" data-tex="7{,}50 + 2{,}50 = 10{,}00"></span>
+      <span class="tex-block" data-tex="17{,}00 + 10{,}00 = 27{,}00"></span>
+      <p><strong>Resultado:</strong> o total é <strong>R$ 27,00</strong> (valor exato, sem arredondamento).</p>
+      <p><strong>Pelo outro caminho,</strong> somando na ordem do caixa: 12,90 + 7,50 = 20,40; 20,40 + 4,10 = 24,50; 24,50 + 2,50 = 27,00. O mesmo total, com mais trabalho nos centavos. <a href="?lista=1290+750+410+250#lista">Veja a conta em centavos na lista →</a></p>
+      <p><strong>Interpretação.</strong> Quem está na fila sabe o total antes do caixa e pode conferir o que a máquina cobrou. Pagando com R$ 30,00, o troco é de R$ 3,00, conta que a <a href="subtracao-mental.html">subtração de cabeça</a> resolve contando para cima de 27 até 30.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Para onde a adição de cabeça leva</h2>
+      <p><strong>A conta armada continua valendo.</strong> Para números longos, no papel, a <a href="adicao.html">conta armada com vai um</a> é o caminho seguro. O cálculo mental é para quando a conta é curta, ou para conferir a armada por estimativa.</p>
+      <p><strong>Subtração e multiplicação.</strong> Contar para cima, na <a href="subtracao-mental.html">subtração de cabeça</a>, é uma adição. E multiplicar é somar parcelas iguais: as técnicas da <a href="multiplicacao-mental.html">multiplicação de cabeça</a> (por partes, arredondar e compensar) são as mesmas ideias, com produtos no lugar de somas.</p>
+      <p><strong>Estatística.</strong> A média começa por uma soma. A ideia da técnica 6 também vale para ela: a média de números perto de um valor de referência é esse valor mais a média das diferenças. Para 48, 51, 49 e 52, é 50 + 0 ÷ 4 = 50.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Calcule 7 + 6 com a ponte pelo 10.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O 6 vira 3 + 3, porque 3 é o que leva o 7 até o 10: 7 + 3 = 10 e 10 + 3 = <strong>13</strong>.</p>
+            <p><a href="?a=7&amp;b=6&amp;t=partes#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Calcule 58 + 27 por partes.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Comece pelo 58 e some as dezenas do 27: 58 + 20 = 78. Faltam 7, e a ponte passa pelo 80: 78 + 2 = 80 e 80 + 5 = <strong>85</strong>. Prova real: 85 − 27 = 58.</p>
+            <p><a href="?a=58&amp;b=27&amp;t=partes#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Calcule 64 + 29 arredondando e compensando.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>29 está a 1 do 30. 64 + 30 = 94; somou 1 a mais, tire: 94 − 1 = <strong>93</strong>.</p>
+            <p><a href="?a=64&amp;b=29&amp;t=compensar#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Calcule 398 + 245 passando de um para o outro.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Faltam 2 para o 398 virar 400. Tire 2 do 245 e dê ao 398: 400 + 243 = <strong>643</strong>. Prova real: 643 − 245 = 398.</p>
+            <p><a href="?a=398&amp;b=245&amp;t=passar#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Calcule 35 + 36 com um dobro.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O dobro de 35 é 70, e 36 é 35 + 1: 70 + 1 = <strong>71</strong>.</p>
+            <p><a href="?a=35&amp;b=36&amp;t=dobro#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Calcule 13 + 28 + 7 + 12.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Junte os pares que fecham 10: 13 + 7 = 20 e 28 + 12 = 40. Depois, 20 + 40 = <strong>60</strong>.</p>
+            <p><a href="?lista=13+28+7+12#lista">Ver na lista →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Calcule 4.700 + 3.800.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Os dois terminam em dois zeros: conte em centenas, 47 + 38 = 85. Devolva os zeros: <strong>8.500</strong>.</p>
+            <p><a href="?a=4700&amp;b=3800#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>8.</strong> Quanto é 3,6 milhões + 750 mil?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Passe os dois para mil: 3.600 mil + 750 mil. 3.600 + 750 = 4.350, então são 4.350 mil, ou <strong>4,35 milhões</strong> (4.350.000).</p>
+            <p><a href="?a=3600000&amp;b=750000#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Alguém fez 356 + 478 = 824. Use os noves fora para conferir.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>356 → 3 + 5 + 6 = 14 → 1 + 4 = 5. 478 → 4 + 7 + 8 = 19 → 1 + 9 = 10 → 1 + 0 = 1. Parcelas: 5 + 1 = 6. Resultado: 824 → 8 + 2 + 4 = 14 → 1 + 4 = 5. Como 5 ≠ 6, <strong>a conta está errada</strong>. O certo é 834 (8 + 3 + 4 = 15 → 6, que bate). O último algarismo não teria pegado este erro: os dois terminam em 4.</p>
+            <p><a href="?a=356&amp;b=478#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Uma compra de R$ 29,90 e outra de R$ 15,50. Quanto dão juntas?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>29,90 está a 0,10 de 30,00. 30,00 + 15,50 = 45,50; tire os 0,10 a mais: <strong>R$ 45,40</strong>.</p>
+            <p><a href="?a=2990&amp;b=1550&amp;t=compensar#calculadora">Ver em centavos na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>The National Strategies (2010). <i>Teaching children to calculate mentally</i> (Ref. 00365-2010PDF-EN-01). Department for Education (em inglês). Capítulo 3, “Addition and subtraction strategies”: a ordem das parcelas e a associatividade (p. 26), mudar a ordem e procurar pares que fecham 10 ou múltiplos de 10 (p. 31–32), partir em dezenas e unidades (p. 34), a ponte pelos múltiplos de 10, como 8 + 7 = 8 + 2 + 5 (p. 36–38), compensar, como 34 + 9 = 34 + 10 − 1 (p. 40), e os quase dobros, como 6 + 7 = dobro de 6 mais 1 (p. 43). <a href="https://dera.ioe.ac.uk/id/eprint/778/">dera.ioe.ac.uk</a></li>
+        <li>Brasil. Ministério da Educação (2018). <i>Base Nacional Comum Curricular</i>. Habilidades EF03MA03 (construir e utilizar fatos básicos da adição e da multiplicação para o cálculo mental ou escrito) e EF03MA05 (diferentes procedimentos de cálculo mental e escrito para adição e subtração). <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">basenacionalcomum.mec.gov.br</a></li>
+      </ul>
+      <p>O que a página afirma valer sempre (a ponte pelo 10, somar por partes, arredondar e compensar, passar de um para o outro, quase dobros, mudar a ordem e agrupar, somar em torno de um valor, os zeros em comum, a prova real, o último algarismo, os noves fora e seus limites, e as contas dos exemplos) está provado no assistente de provas Lean (<code>provas/Provas/AdicaoMental.lean</code>, no repositório do site). A calculadora e a lista foram conferidas por computador contra a conta direta em mais de 4 milhões de adições.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="adicao.html" rel="prev"><span>Anterior</span>Adição — Vai Um e a Conta Armada</a>
+      <a class="pager-next" href="subtracao.html" rel="next"><span>Próximo</span>Subtração — Empréstimo e a Conta Armada</a>
+    </nav>
+  </main>
+</body>
+</html>

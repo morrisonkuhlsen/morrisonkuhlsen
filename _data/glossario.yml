@@ -1445,6 +1445,57 @@ pt:
     veja:
       - { t: "Subtração de Cabeça", u: "/matematica-basica/subtracao-mental.html#tecnicas" }
 
+  - termo: "Ponte pelo 10"
+    slug: ponte-pelo-10
+    ordem: "ponte pelo 10"
+    auto: false
+    def: "Técnica de cálculo mental: quando a conta passa de um número redondo, pare nele primeiro e some (ou tire) o resto depois. 8 + 5 = 8 + 2 + 3 = 13; 63 − 7 = 63 − 3 − 4 = 56."
+    veja:
+      - { t: "Adição de Cabeça", u: "/matematica-basica/adicao-mental.html#tecnicas" }
+      - { t: "Subtração de Cabeça", u: "/matematica-basica/subtracao-mental.html#tecnicas" }
+
+  - termo: "Quase dobro"
+    slug: quase-dobro
+    ordem: "quase dobro"
+    auto: false
+    tambem: ["quase dobros"]
+    def: "Técnica de cálculo mental para somar dois números próximos: dobre o menor e some a diferença. 6 + 7 = 6 + 6 + 1 = 13; 75 + 76 = 150 + 1 = 151."
+    veja:
+      - { t: "Adição de Cabeça", u: "/matematica-basica/adicao-mental.html#tecnicas" }
+
+  - termo: "Noves fora"
+    slug: noves-fora
+    ordem: "noves fora"
+    tambem: ["prova dos nove", "prova dos noves"]
+    def: "Teste de uma conta pelo resto na divisão por 9, que é o da soma dos algarismos. Se os restos não batem, a conta está errada; se batem, ela provavelmente está certa, porque algarismos trocados passam."
+    veja:
+      - { t: "Adição de Cabeça — Conferir", u: "/matematica-basica/adicao-mental.html#conferir" }
+      - { t: "Multiplicação de Cabeça — Conferir", u: "/matematica-basica/multiplicacao-mental.html#conferir" }
+
+  - termo: "Propriedade distributiva"
+    slug: propriedade-distributiva
+    ordem: "propriedade distributiva"
+    tambem: ["distributiva"]
+    def: "Multiplicar uma soma é multiplicar cada parcela e somar: a × (b + c) = a × b + a × c. É o que permite multiplicar por partes: 7 × 48 = 7 × 40 + 7 × 8."
+    veja:
+      - { t: "Multiplicação de Cabeça", u: "/matematica-basica/multiplicacao-mental.html#tecnicas" }
+
+  - termo: "Dobrar e dividir pela metade"
+    slug: dobrar-e-dividir-pela-metade
+    ordem: "dobrar e dividir pela metade"
+    auto: false
+    def: "Técnica de cálculo mental: dobrar um fator e dividir o outro por 2 não muda o produto. 25 × 16 = 50 × 8 = 100 × 4 = 400."
+    veja:
+      - { t: "Multiplicação de Cabeça", u: "/matematica-basica/multiplicacao-mental.html#tecnicas" }
+
+  - termo: "Modelo de área"
+    slug: modelo-de-area
+    ordem: "modelo de area"
+    auto: false
+    def: "Desenho de um produto como a área de um retângulo cortado pelas casas dos fatores: 23 × 14 vira quatro pedaços, 200 + 80 + 30 + 12 = 322."
+    veja:
+      - { t: "Multiplicação de Cabeça — O retângulo", u: "/matematica-basica/multiplicacao-mental.html#retangulo" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2872,3 +2923,53 @@ en:
     def: "Solving a − b by asking how far it is from b to a and adding the jumps, stopping at round numbers: 1,003 − 997 = 3 + 3 = 6. Also called indirect addition."
     veja:
       - { t: "Mental Subtraction", u: "/en/elementary-math/mental-subtraction.html#tecnicas" }
+
+  - termo: "Bridging through 10"
+    slug: bridging-through-10
+    ordem: "bridging through 10"
+    auto: false
+    def: "A mental arithmetic technique: when a sum goes past a round number, stop there first and add (or take away) the rest afterwards. 8 + 5 = 8 + 2 + 3 = 13; 63 − 7 = 63 − 3 − 4 = 56."
+    veja:
+      - { t: "Mental Addition", u: "/en/elementary-math/mental-addition.html#tecnicas" }
+      - { t: "Mental Subtraction", u: "/en/elementary-math/mental-subtraction.html#tecnicas" }
+
+  - termo: "Near double"
+    slug: near-double
+    ordem: "near double"
+    auto: false
+    tambem: ["near doubles"]
+    def: "A mental arithmetic technique for adding two close numbers: double the smaller one and add the difference. 6 + 7 = 6 + 6 + 1 = 13; 75 + 76 = 150 + 1 = 151."
+    veja:
+      - { t: "Mental Addition", u: "/en/elementary-math/mental-addition.html#tecnicas" }
+
+  - termo: "Casting out nines"
+    slug: casting-out-nines
+    ordem: "casting out nines"
+    def: "A check of a calculation by the remainder after dividing by 9, which equals that of the digit sum. If the remainders differ, the answer is wrong; if they match, it is probably right, since swapped digits pass."
+    veja:
+      - { t: "Mental Addition — Checking", u: "/en/elementary-math/mental-addition.html#conferir" }
+      - { t: "Mental Multiplication — Checking", u: "/en/elementary-math/mental-multiplication.html#conferir" }
+
+  - termo: "Distributive property"
+    slug: distributive-property
+    ordem: "distributive property"
+    tambem: ["distributive law"]
+    def: "Multiplying a sum means multiplying each part and adding: a × (b + c) = a × b + a × c. It is what lets you multiply in parts: 7 × 48 = 7 × 40 + 7 × 8."
+    veja:
+      - { t: "Mental Multiplication", u: "/en/elementary-math/mental-multiplication.html#tecnicas" }
+
+  - termo: "Doubling and halving"
+    slug: doubling-and-halving
+    ordem: "doubling and halving"
+    auto: false
+    def: "A mental arithmetic technique: doubling one factor and halving the other does not change the product. 25 × 16 = 50 × 8 = 100 × 4 = 400."
+    veja:
+      - { t: "Mental Multiplication", u: "/en/elementary-math/mental-multiplication.html#tecnicas" }
+
+  - termo: "Area model"
+    slug: area-model
+    ordem: "area model"
+    auto: false
+    def: "A drawing of a product as the area of a rectangle cut along the place values of the factors: 23 × 14 becomes four pieces, 200 + 80 + 30 + 12 = 322."
+    veja:
+      - { t: "Mental Multiplication — The rectangle", u: "/en/elementary-math/mental-multiplication.html#retangulo" }

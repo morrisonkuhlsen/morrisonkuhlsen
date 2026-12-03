@@ -3149,3 +3149,38 @@
 .mt-feedback a {
   color: var(--tone-1);
 }
+
+/* ================================================================ adição de cabeça */
+
+/* Passar de um para o outro: duas barras do mesmo comprimento; o pedaço que
+   muda de lugar fica na cor do resultado. */
+.ma-barras {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: .6rem auto 0;
+}
+
+.ma-seg { stroke: var(--bg, #fff); stroke-width: 1.5; }
+.ma-seg.is-a { fill: var(--tone-2); opacity: .55; }
+.ma-seg.is-b { fill: var(--tone-5); opacity: .55; }
+.ma-seg.is-c { fill: var(--tone-1); }
+
+/* ================================================================ multiplicação de cabeça */
+
+/* O retângulo cortado pelas casas: os pedaços alternam dois tons claros, e
+   o produto de cada um fica escrito dentro. */
+.mm-area {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: .6rem auto 0;
+}
+
+.mm-peca { stroke: var(--text-muted); stroke-width: 1; }
+.mm-peca.is-impar { fill: var(--tone-1); fill-opacity: .16; }
+.mm-peca.is-par { fill: var(--tone-1); fill-opacity: .30; }
+.mm-prod { font-weight: 700; fill: var(--text-strong); }
+.mm-fator { font-weight: 700; }
+.mm-fator.is-a { fill: var(--tone-2); }
+.mm-fator.is-b { fill: var(--tone-5); }

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mental Multiplication — Techniques for Multiplying in Your Head</title>
+  <meta name="description" content="Multiplying in your head: in parts, round and compensate, double and halve, ×5, ×25, ×11 and zeros at the end, with the area model, a calculator and practice.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/mental-multiplication.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/multiplicacao-mental.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/mental-multiplication.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/multiplicacao-mental.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/mental-multiplication.html">
+  <meta property="og:title" content="Mental Multiplication — Techniques for Multiplying in Your Head">
+  <meta property="og:description" content="Multiplying in your head: in parts, round and compensate, double and halve, ×5, ×25, ×11 and zeros at the end, with the area model, a calculator and practice.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Mental Multiplication — Techniques for Multiplying in Your Head">
+  <meta name="twitter:description" content="Multiplying in your head: in parts, round and compensate, double and halve, ×5, ×25, ×11 and zeros at the end, with the area model, a calculator and practice.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, saved in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/multiplicacao-mental.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/multiplicacao-mental.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Mental Multiplication — Techniques for Multiplying in Your Head</h1>
+    <p class="page-lede">Multiplying in your head is <strong>swapping the problem for pieces of the times table</strong>: splitting a number by place value, using a nearby round number, doubling one factor and halving the other. Here are the techniques, from two-digit problems to millions: why each one works, when to use it, a calculator that applies all of them to your numbers, and practice. The times table up to 9 × 9 is the starting point: the techniques use those facts, they do not replace them.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#retangulo">The rectangle</a>
+      <a href="#calculadora">Calculator</a>
+      <a href="#tecnicas">The techniques</a>
+      <a href="#atalhos">Special cases</a>
+      <a href="#grandes">Big numbers</a>
+      <a href="#conferir">Checking</a>
+      <a href="#treino">Practice</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="a \times (b + c) = a \times b + a \times c"></span>
+
+    <!-- 1. The rectangle cut by place value; state in ?ra=&rb=. -->
+    <section class="calc intro" id="retangulo" aria-labelledby="ret-title">
+      <h2 id="ret-title">Multiplying in parts is cutting a rectangle</h2>
+      <p class="calc-lede">A product is the area of a rectangle: 24 × 7 is 7 rows of 24 small squares. Cut 24 into 20 + 4 and the rectangle becomes two pieces, 20 × 7 and 4 × 7, which the times table handles. Change the sides and look at the pieces.</p>
+      <div class="vars share-vars">
+        <label class="var">
+          <i>side</i>
+          <input name="ra" type="range" min="11" max="99" step="1" value="24" aria-label="First side of the rectangle">
+          <output class="out-ra">24</output>
+        </label>
+        <label class="var">
+          <i>side</i>
+          <input name="rb" type="range" min="2" max="99" step="1" value="7" aria-label="Second side of the rectangle">
+          <output class="out-rb">7</output>
+        </label>
+      </div>
+      <div class="reta-box"></div>
+      <div class="calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Technique calculator; state in ?a=&b=&t=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">The techniques applied to your problem</h2>
+      <p class="calc-lede">Enter a multiplication (whole numbers up to 9 digits). The calculator suggests the technique that makes the work shortest, marked with ★, but you can open each one: it shows the arithmetic, one step per line, and the rectangle cut into pieces when the technique is in parts.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Factor</span>
+          <input name="a" type="text" inputmode="numeric" value="7" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="5">
+          <span>Factor</span>
+          <input name="b" type="text" inputmode="numeric" value="48" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="7;48">7 × 48</button>
+        <button type="button" data-exemplo="23;14">23 × 14</button>
+        <button type="button" data-exemplo="23;99">23 × 99</button>
+        <button type="button" data-exemplo="25;16">25 × 16</button>
+        <button type="button" data-exemplo="48;25">48 × 25</button>
+        <button type="button" data-exemplo="7;12">7 × 12</button>
+        <button type="button" data-exemplo="87;11">87 × 11</button>
+        <button type="button" data-exemplo="35;35">35 × 35</button>
+        <button type="button" data-exemplo="31;29">31 × 29</button>
+        <button type="button" data-exemplo="300;4000">300 × 4,000</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="mt-sug" aria-live="polite"></p>
+      <div class="calc-examples mt-tecnicas" role="group" aria-label="Techniques"></div>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" id="tecnicas" aria-labelledby="tec-title">
+      <h2 id="tec-title">The techniques, one by one</h2>
+      <p>They all rely on three properties of multiplication. The order of the factors does not change the product (7 × 48 = 48 × 7). Neither does the way you group them ((25 × 4) × 3 = 25 × (4 × 3)). And multiplying a sum means multiplying each part and adding (the distributive property, in the formula at the top of the page), which also works with subtraction: a × (b − c) = a × b − a × c.</p>
+
+      <h3>1. In parts</h3>
+      <p>Split the larger number by place value, multiply each part and add the pieces:</p>
+      <span class="tex-block" data-tex="7 \times 48 = 7 \times 40 + 7 \times 8 = 280 + 56 = 336"></span>
+      <p>Each piece is a times-table fact followed by zeros: 7 × 40 is 7 × 4 = 28 plus one zero. With two two-digit numbers, split both. The rectangle becomes four pieces, and none can be left out:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 23 \times 14 &= 20 \times 10 + 20 \times 4 + 3 \times 10 + 3 \times 4 \\ &= 200 + 80 + 30 + 12 = 322 \end{aligned}"></span>
+      <p><strong>When to use it:</strong> it always works; it is the everyday technique. It pays off most when one of the factors has a single digit.</p>
+
+      <h3>2. Round and compensate</h3>
+      <p>Multiplying by 49 is almost multiplying by 50. Multiply by 50 and <strong>take away</strong> the extra group:</p>
+      <span class="tex-block" data-tex="7 \times 49 = 7 \times 50 - 7 \times 1 = 350 - 7 = 343"></span>
+      <p>The correction is the <em>other factor</em> times the amount you rounded by, not just the amount you rounded by: in 7 × 49, you counted 50 groups of 7 instead of 49, one group of 7 too many. That is why ×9, ×99 and ×999 are easy: 23 × 99 = 2,300 − 23 = 2,277.</p>
+      <p><strong>When to use it:</strong> a factor ends in 8 or 9 (or 98, 99…). With 8, the correction is doubled: 6 × 48 = 6 × 50 − 6 × 2 = 300 − 12 = 288.</p>
+
+      <h3>3. Double and halve</h3>
+      <p>If one factor doubles and the other is halved, the product does not change: the rectangle is twice as wide and half as tall, the same area. Repeat until one of the factors is round:</p>
+      <span class="tex-block" data-tex="25 \times 16 = 50 \times 8 = 100 \times 4 = 400"></span>
+      <p>It also solves 15 × 14 = 30 × 7 = 210 and 35 × 12 = 70 × 6 = 420.</p>
+      <p><strong>When to use it:</strong> one factor ends in 5 (or 25, 50) and the other is even. <strong>Watch out:</strong> double <em>one</em> and halve the <em>other</em>; doubling both multiplies the product by four.</p>
+
+      <h3>4. Factors: doubling several times</h3>
+      <p>Multiplying by 4 is doubling twice; by 8, three times; by 16, four times. And a factor like 12 becomes 3 × 2 × 2:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 16 \times 4 &: \quad 16 \to 32 \to 64 \\ 12 \times 8 &: \quad 12 \to 24 \to 48 \to 96 \\ 7 \times 12 = 7 \times 3 \times 2 \times 2 &: \quad 21 \to 42 \to 84 \end{aligned}"></span>
+      <p><strong>When to use it:</strong> a factor is 4, 8, 16 or a small number that breaks into easy factors (6 = 3 × 2, 12 = 3 × 4). Doubling tends to be the easiest thing to do in your head.</p>
+
+      <h3>5. Through 10, 100 and 1,000</h3>
+      <p>5 is half of 10; 50 is half of 100; 25 is a quarter of 100; 125 is an eighth of 1,000. Multiply by the round number and divide:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 18 \times 5 &= 180 \div 2 = 90 \\ 32 \times 50 &= 3{,}200 \div 2 = 1{,}600 \\ 48 \times 25 &= 4{,}800 \div 4 = 1{,}200 \\ 7 \times 125 &= 7{,}000 \div 8 = 875 \end{aligned}"></span>
+      <p>Dividing by 4 is halving twice (4,800 → 2,400 → 1,200); by 8, three times (7,000 → 3,500 → 1,750 → 875).</p>
+      <p><strong>When to use it:</strong> one of the factors is 5, 25, 50 or 125.</p>
+    </section>
+
+    <section class="lesson" id="atalhos" aria-labelledby="atalhos-title">
+      <h2 id="atalhos-title">Special cases</h2>
+
+      <h3>Times 10, 100, 1,000</h3>
+      <p>Multiplying by 10 moves every digit one place to the left: ones become tens, tens become hundreds. In a whole number, that shows up as an extra zero at the end (46 × 10 = 460; 46 × 100 = 4,600). With decimals, it is the decimal point that moves: 2.5 × 10 = 25, not 2.50.</p>
+
+      <h3>Times 11</h3>
+      <p>11 = 10 + 1, so 43 × 11 = 430 + 43. When you add them, a pattern appears: the first and last digits come down, and in the middle goes the sum of the neighbours.</p>
+      <span class="tex-block" data-tex="43 \times 11:\quad 4,\; 4 + 3,\; 3 \;\Rightarrow\; 473"></span>
+      <p>If the sum of the neighbours goes past 9, carry one to the left: in 87 × 11, the middle is 8 + 7 = 15; the 5 stays and the 1 goes to the 8, which becomes 9. Answer: 957.</p>
+
+      <h3>Square of a number ending in 5</h3>
+      <p>Drop the 5, multiply what is left by the next number and write 25 at the end:</p>
+      <span class="tex-block" data-tex="35^2:\quad 3 \times 4 = 12 \;\Rightarrow\; 1{,}225 \qquad 65^2:\quad 6 \times 7 = 42 \;\Rightarrow\; 4{,}225"></span>
+      <p>It works because (10<i>q</i> + 5)² = 100 · <i>q</i>(<i>q</i> + 1) + 25, for every natural number <i>q</i>.</p>
+
+      <h3>Sum times difference</h3>
+      <p>When the two factors are the same distance from a round number, one is “round plus <i>d</i>” and the other “round minus <i>d</i>”. The product is the square of the round number minus the square of <i>d</i>:</p>
+      <span class="tex-block" data-tex="31 \times 29 = (30 + 1)(30 - 1) = 900 - 1 = 899 \qquad 47 \times 53 = 2{,}500 - 9 = 2{,}491"></span>
+      <p>It is one of the <a href="/matematica-basica/produtos-notaveis.html">special products</a> (in Portuguese): (<i>c</i> + <i>d</i>)(<i>c</i> − <i>d</i>) = <i>c</i>² − <i>d</i>².</p>
+    </section>
+
+    <section class="lesson" id="grandes" aria-labelledby="grandes-title">
+      <h2 id="grandes-title">Big numbers: the zeros at the end</h2>
+      <p><strong>Remove the zeros, multiply, put them all back.</strong> Unlike addition, in multiplication the zeros of <em>both</em> factors go into the answer:</p>
+      <span class="tex-block" data-tex="300 \times 4{,}000:\quad 3 \times 4 = 12,\ \text{and } 2 + 3 = 5 \text{ zeros} \;\Rightarrow\; 1{,}200{,}000"></span>
+      <p>Why: 300 × 4,000 = 3 × 100 × 4 × 1,000 = (3 × 4) × (100 × 1,000), and 100 × 1,000 = 100,000, with 5 zeros.</p>
+      <p><strong>Zeros from the times table count too.</strong> In 60 × 50, 6 × 5 = 30, plus two zeros: 3,000. The zero in 30 is not one of the two you put back; it comes from the product.</p>
+      <p><strong>Estimate first.</strong> Round each factor to a number with a single nonzero digit: 38 × 52 is close to 40 × 50 = 2,000. The right answer, 1,976, is close to that; if yours came out as 197 or 19,760, the estimate would warn you.</p>
+      <p><strong>With decimals, as with money,</strong> count in cents or round and compensate, as in the worked example below.</p>
+    </section>
+
+    <section class="lesson" id="conferir" aria-labelledby="conferir-title">
+      <h2 id="conferir-title">How to check in your head</h2>
+      <p><strong>The last digit.</strong> The ones digit of the product depends only on the ones digits of the factors. In 7 × 48, 7 × 8 = 56: the product <strong>must end in 6</strong>. 336 ends in 6. An answer ending in another digit is wrong; ending in 6 does not guarantee the rest is right.</p>
+      <span class="tex-block" data-tex="(a \times b) \bmod 10 = \big((a \bmod 10) \times (b \bmod 10)\big) \bmod 10"></span>
+      <p><strong>Odd or even.</strong> If one factor is even, the product is even. 7 × 48 must be even.</p>
+      <p><strong>Casting out nines.</strong> Reduce each factor to the sum of its digits, until a single digit is left (9 counts as 0). Multiply the two and reduce again: it must match the reduced product. In 23 × 14 = 322:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 23 &\to 2 + 3 = 5 \\ 14 &\to 1 + 4 = 5 \\ 5 \times 5 &= 25 \to 2 + 5 = 7 \\ 322 &\to 3 + 2 + 2 = 7 \end{aligned}"></span>
+      <p>Both sides give 7: the product passes. It works because a number and the sum of its digits leave the same remainder when divided by 9, and the remainder of a product is the product of the remainders (reduced again). The test <strong>does not catch every error</strong>: swapped digits (232 instead of 322) and errors that change the answer by 9, 18, 27… pass. If the two sides do not match, the product is wrong; if they match, it is probably right.</p>
+      <p><strong>Estimate.</strong> Round the factors and see if the size fits (previous section).</p>
+    </section>
+
+    <!-- 3. Practice; random numbers, nothing saved. -->
+    <section class="calc" id="treino" aria-labelledby="treino-title">
+      <h2 id="treino-title">Practice</h2>
+      <p class="calc-lede">Choose a level, work it out in your head and type the answer. Got it wrong? Open the problem in the calculator with the suggested technique. Nothing is saved: the score resets when you leave the page.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Level</span>
+          <select name="nivel">
+            <option value="1">Times table</option>
+            <option value="2" selected>Two digits × one</option>
+            <option value="3">×5, ×25, ×50 and ×11</option>
+            <option value="4">One factor almost round</option>
+            <option value="5">Double and halve</option>
+            <option value="6">With zeros at the end</option>
+            <option value="7">Two digits × two</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result mt-pergunta" aria-live="polite"></div>
+      <form class="mt-form">
+        <label class="calc-field" data-tone="1">
+          <span>Your answer</span>
+          <input name="resposta" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ld-nav">
+          <button type="submit" class="is-main">Check</button>
+          <button type="button" data-nova>New problem</button>
+        </div>
+      </form>
+      <div class="mt-feedback" aria-live="polite"></div>
+      <p class="calc-note mt-placar" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="7 \times 49 = 350 - 7"></span>
+          <p><strong>Compensate with the other factor.</strong> You counted one group of 7 too many: take away 7. Doing 350 − 1 gives 349, not 343.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="23 \times 14 \ne 20 \times 10 + 3 \times 4"></span>
+          <p><strong>No piece is left out.</strong> Multiplying only tens by tens and ones by ones gives 212. The pieces 20 × 4 and 3 × 10 are missing: the right answer is 322.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="25 \times 16 \ne 50 \times 32"></span>
+          <p><strong>Double one, halve the other.</strong> Doubling both multiplies the product by 4: 50 × 32 = 1,600, not 400.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="60 \times 50 = 3{,}000"></span>
+          <p><strong>Zeros from the times table count.</strong> 6 × 5 = 30 already has a zero; with the two from the factors, that makes three. It is not 300.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2.5 \times 10 = 25"></span>
+          <p><strong>Times 10 is not “add a zero”.</strong> With decimals, the decimal point moves one place. 2.50 is the same number as 2.5.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="87 \times 11 = 957"></span>
+          <p><strong>The carry in ×11.</strong> 8 + 7 = 15 does not go whole into the middle: the 5 stays and the 1 goes to the 8. It is not 8,157.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example: six notebooks</h2>
+      <p>The price in this example is made up (in Brazilian reais, R$). A notebook costs R$ 14.90. How much do 6 notebooks cost?</p>
+      <p><strong>Data</strong> (from the problem): quantity, 6 notebooks; price of each, R$ 14.90.</p>
+      <p><strong>Formula.</strong> The total is the quantity times the price of each:</p>
+      <span class="tex-block" data-tex="\text{total} = \text{quantity} \times \text{price}"></span>
+      <p><strong>Substitution:</strong></p>
+      <span class="tex-block" data-tex="\text{total} = 6 \times 14.90"></span>
+      <p><strong>Arithmetic, rounding and compensating.</strong> R$ 14.90 is R$ 0.10 away from R$ 15.00:</p>
+      <span class="tex-block" data-tex="14.90 = 15.00 - 0.10"></span>
+      <p>Multiply 6 by the round price:</p>
+      <span class="tex-block" data-tex="6 \times 15.00 = 90.00"></span>
+      <p>Each notebook was counted R$ 0.10 too expensive; there are 6 notebooks:</p>
+      <span class="tex-block" data-tex="6 \times 0.10 = 0.60"></span>
+      <p>Take away what was counted too many:</p>
+      <span class="tex-block" data-tex="90.00 - 0.60 = 89.40"></span>
+      <p><strong>Result:</strong> the 6 notebooks cost <strong>R$ 89.40</strong> (exact, no rounding).</p>
+      <p><strong>The other way,</strong> in parts: 6 × 14.00 = 84.00 and 6 × 0.90 = 5.40; 84.00 + 5.40 = 89.40. <a href="?a=6&amp;b=1490#calculadora">See it in cents in the calculator →</a></p>
+      <p><strong>Interpretation.</strong> Six notebooks cost R$ 89.40, R$ 0.60 less than the R$ 90.00 of the rounded calculation. With prices ending in 90 or 99 cents, rounding up already gives, in your head, a ceiling for the spending; the compensation tells you how far below it you are.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where mental multiplication leads</h2>
+      <p><strong>The written method still counts.</strong> The <a href="/matematica-basica/multiplicacao.html">written method</a> (in Portuguese) is the in-parts technique written in columns: each line is a piece of the rectangle. For long numbers, on paper, it is the safe route.</p>
+      <p><strong>Percentages.</strong> 10% is dividing by 10, 5% is half of that, 20% is double: these are the techniques on this page. The lesson on <a href="/matematica-basica/porcentagem.html">percentages</a> (in Portuguese) uses all of them.</p>
+      <p><strong>Statistics.</strong> Expected value, variance and areas under curves start with products. Being able to estimate a product in your head helps you notice when a number in a table makes no sense.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Work out 8 × 37 in parts.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>37 = 30 + 7. 8 × 30 = 240 and 8 × 7 = 56. 240 + 56 = <strong>296</strong>.</p>
+            <p><a href="?a=8&amp;b=37&amp;t=partes#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Work out 6 × 99.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>99 is 1 away from 100. 6 × 100 = 600; you counted one group of 6 too many: 600 − 6 = <strong>594</strong>.</p>
+            <p><a href="?a=6&amp;b=99&amp;t=compensar#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Work out 35 × 12 by doubling and halving.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Double 35 and halve 12: 70 × 6 = <strong>420</strong>.</p>
+            <p><a href="?a=35&amp;b=12&amp;t=metade#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Work out 64 × 25.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>25 is 100 divided by 4. 64 × 100 = 6,400; half, 3,200; half again, <strong>1,600</strong>.</p>
+            <p><a href="?a=64&amp;b=25&amp;t=pordez#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Work out 23 × 11 and 68 × 11.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>23 × 11: 2, 2 + 3 = 5, 3 → <strong>253</strong>. 68 × 11: 6 + 8 = 14 goes past 9; the 4 stays and the 1 goes to the 6, which becomes 7: <strong>748</strong>.</p>
+            <p><a href="?a=68&amp;b=11&amp;t=onze#calculadora">See 68 × 11 in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Work out 45².</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Drop the 5: 4 is left. 4 × 5 = 20, and 25 at the end: <strong>2,025</strong>.</p>
+            <p><a href="?a=45&amp;b=45&amp;t=quadrado5#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Work out 41 × 39.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Both are 1 away from 40: 40² − 1² = 1,600 − 1 = <strong>1,599</strong>.</p>
+            <p><a href="?a=41&amp;b=39&amp;t=somadif#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>8.</strong> Work out 400 × 30.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>4 × 3 = 12, and the 2 + 1 = 3 zeros: <strong>12,000</strong>.</p>
+            <p><a href="?a=400&amp;b=30#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Someone worked out 7 × 48 = 326. Without redoing it, how can you tell it is wrong?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>By the last digit: 7 × 8 = 56, so the product must end in 6, and 326 ends in 6. That test passes. By casting out nines: 7 → 7; 48 → 4 + 8 = 12 → 3; 7 × 3 = 21 → 3. And 326 → 3 + 2 + 6 = 11 → 2. Since 2 ≠ 3, <strong>it is wrong</strong>. The right answer is 336 (3 + 3 + 6 = 12 → 3, which matches).</p>
+            <p><a href="?a=7&amp;b=48#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Nine packs at R$ 4.99. How much is that?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>4.99 is 0.01 away from 5.00. 9 × 5.00 = 45.00; each pack was counted 0.01 too expensive, 9 × 0.01 = 0.09. 45.00 − 0.09 = <strong>R$ 44.91</strong>.</p>
+            <p><a href="?a=9&amp;b=499&amp;t=compensar#calculadora">See it in cents in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>The National Strategies (2010). <i>Teaching children to calculate mentally</i> (Ref. 00365-2010PDF-EN-01). Department for Education. Chapter 4, “Multiplication and division strategies”: the order of the factors and the distributive law (p. 51), partitioning a factor and using factors, as in 7 × 6 = 7 × 3 × 2, and “nine eights are ten eights minus one eight” (pp. 56 and 66), doubling and halving, ×4 as doubling twice, ×8 as three times, ×5 as ×10 then halving, ×50 and ×25 through 100 (p. 60), multiplying by 10, 100 and multiples of 10 (pp. 63–64) and the area model, as in 17 × 3 = 10 × 3 + 7 × 3 (p. 67). <a href="https://dera.ioe.ac.uk/id/eprint/778/">dera.ioe.ac.uk</a></li>
+        <li>Brasil. Ministério da Educação (2018). <i>Base Nacional Comum Curricular</i> (Brazil’s national curriculum, in Portuguese). Skills EF04MA05 (using the properties of operations to develop calculation strategies) and EF04MA06 (multiplication problems with various strategies, such as estimation, mental calculation and algorithms). <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">basenacionalcomum.mec.gov.br</a></li>
+      </ul>
+      <p>What the page states always holds (in parts, rounding and compensating, doubling and halving, factors, ×5, ×25, ×50 and ×125 through 10, 100 and 1,000, ×11, the square of numbers ending in 5, sum times difference, the zeros at the end, the last digit, casting out nines and its limits, and the arithmetic in the examples) is proved in the Lean proof assistant (<code>provas/Provas/MultiplicacaoMental.lean</code>, in the site’s repository). The calculator was checked by computer against direct multiplication on more than 2 million problems.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/multiplicacao.html" rel="prev"><span>Previous</span>Multiplication — Times Tables and the Written Method (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/divisao.html" rel="next"><span>Next</span>Division — Quotient, Remainder and the Written Method (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

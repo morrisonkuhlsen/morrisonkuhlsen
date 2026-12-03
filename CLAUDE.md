@@ -684,6 +684,11 @@ mesmo commit, sem esperar pedido:
 | contar para cima (adição indireta) | counting up (indirect addition) |
 | ponte pelo 10 | bridging through 10 |
 | minuendo / subtraendo | minuend / subtrahend |
+| quase dobro | near double |
+| noves fora | casting out nines |
+| propriedade distributiva | distributive property |
+| dobrar e dividir pela metade | doubling and halving |
+| modelo de área | area model |
 
 ---
 

@@ -86,7 +86,7 @@ theorem todos_do_nove (L : List ℕ) (h : ∀ d ∈ L, d ≤ 9) :
   | cons d t ih =>
     have hd : d ≤ 9 := h d (by simp)
     have ht := ih (fun x hx => h x (by simp [hx]))
-    simp only [List.map_cons, Nat.ofDigits_cons, Nat.cast_id, List.length_cons, pow_succ]
+    simp only [List.map_cons, Nat.ofDigits_cons, List.length_cons, pow_succ]
     omega
 
 /-- O complemento até 10ⁿ é o "todos do 9" mais 1. -/
@@ -103,7 +103,7 @@ theorem ultimo_do_dez (d : ℕ) (t : List ℕ) (hd : 1 ≤ d) (h : ∀ x ∈ d :
       Nat.ofDigits 10 ((10 - d) :: t.map (9 - ·)) := by
   have hd9 : d ≤ 9 := h d (by simp)
   have := todos_do_nove (d :: t) h
-  simp only [List.map_cons, Nat.ofDigits_cons, Nat.cast_id, List.length_cons] at this ⊢
+  simp only [List.map_cons, Nat.ofDigits_cons, List.length_cons] at this ⊢
   omega
 
 /-- Os zeros do fim ficam zero: se o subtraendo é y seguido de z zeros, o

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Multiplicação de Cabeça — Técnicas de Cálculo Mental</title>
+  <meta name="description" content="Multiplicação de cabeça: por partes, arredondar e compensar, dobrar e dividir pela metade, ×5, ×25, ×11 e zeros no fim, com o retângulo, calculadora e treino.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/multiplicacao-mental.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/multiplicacao-mental.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/mental-multiplication.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/multiplicacao-mental.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/multiplicacao-mental.html">
+  <meta property="og:title" content="Multiplicação de Cabeça — Técnicas de Cálculo Mental">
+  <meta property="og:description" content="Multiplicação de cabeça: por partes, arredondar e compensar, dobrar e dividir pela metade, ×5, ×25, ×11 e zeros no fim, com o retângulo, calculadora e treino.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Multiplicação de Cabeça — Técnicas de Cálculo Mental">
+  <meta name="twitter:description" content="Multiplicação de cabeça: por partes, arredondar e compensar, dobrar e dividir pela metade, ×5, ×25, ×11 e zeros no fim, com o retângulo, calculadora e treino.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="licao.js"></script>
+  <script defer src="multiplicacao-mental.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/mental-multiplication.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Multiplicação de Cabeça — Técnicas de Cálculo Mental</h1>
+    <p class="page-lede">Multiplicar de cabeça é <strong>trocar a conta por pedaços da tabuada</strong>: cortar um número pelas casas, usar um número redondo vizinho, dobrar um fator e dividir o outro. Aqui estão as técnicas, das contas de dois algarismos às de milhões: o porquê de cada uma, quando usar, uma calculadora que aplica todas aos seus números e um treino. A tabuada até 9 × 9 é o ponto de partida: as técnicas usam esses fatos, não os substituem.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#retangulo">O retângulo</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#tecnicas">As técnicas</a>
+      <a href="#atalhos">Casos especiais</a>
+      <a href="#grandes">Números grandes</a>
+      <a href="#conferir">Conferir</a>
+      <a href="#treino">Treino</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="a \times (b + c) = a \times b + a \times c"></span>
+
+    <!-- 1. O retângulo cortado pelas casas; estado em ?ra=&rb=. -->
+    <section class="calc intro" id="retangulo" aria-labelledby="ret-title">
+      <h2 id="ret-title">Multiplicar por partes é cortar um retângulo</h2>
+      <p class="calc-lede">Um produto é a área de um retângulo: 24 × 7 são 7 fileiras de 24 quadradinhos. Corte o 24 em 20 + 4 e o retângulo vira dois pedaços, 20 × 7 e 4 × 7, que a tabuada resolve. Mude os lados e veja os pedaços.</p>
+      <div class="vars share-vars">
+        <label class="var">
+          <i>lado</i>
+          <input name="ra" type="range" min="11" max="99" step="1" value="24" aria-label="Primeiro lado do retângulo">
+          <output class="out-ra">24</output>
+        </label>
+        <label class="var">
+          <i>lado</i>
+          <input name="rb" type="range" min="2" max="99" step="1" value="7" aria-label="Segundo lado do retângulo">
+          <output class="out-rb">7</output>
+        </label>
+      </div>
+      <div class="reta-box"></div>
+      <div class="calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Calculadora das técnicas; estado em ?a=&b=&t=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">As técnicas aplicadas à sua conta</h2>
+      <p class="calc-lede">Digite uma multiplicação (inteiros de até 9 algarismos). A calculadora sugere a técnica que deixa a conta mais curta, marcada com ★, mas você pode abrir cada uma: ela mostra as contas, uma por linha, e o retângulo cortado quando a técnica é por partes.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Fator</span>
+          <input name="a" type="text" inputmode="numeric" value="7" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="5">
+          <span>Fator</span>
+          <input name="b" type="text" inputmode="numeric" value="48" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Exemplos:
+        <button type="button" data-exemplo="7;48">7 × 48</button>
+        <button type="button" data-exemplo="23;14">23 × 14</button>
+        <button type="button" data-exemplo="23;99">23 × 99</button>
+        <button type="button" data-exemplo="25;16">25 × 16</button>
+        <button type="button" data-exemplo="48;25">48 × 25</button>
+        <button type="button" data-exemplo="7;12">7 × 12</button>
+        <button type="button" data-exemplo="87;11">87 × 11</button>
+        <button type="button" data-exemplo="35;35">35 × 35</button>
+        <button type="button" data-exemplo="31;29">31 × 29</button>
+        <button type="button" data-exemplo="300;4000">300 × 4.000</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="mt-sug" aria-live="polite"></p>
+      <div class="calc-examples mt-tecnicas" role="group" aria-label="Técnicas"></div>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Passo a passo</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" id="tecnicas" aria-labelledby="tec-title">
+      <h2 id="tec-title">As técnicas, uma a uma</h2>
+      <p>Todas usam três propriedades da multiplicação. A ordem dos fatores não muda o produto (7 × 48 = 48 × 7). O jeito de agrupá-los também não ((25 × 4) × 3 = 25 × (4 × 3)). E multiplicar uma soma é multiplicar cada parcela e somar (a propriedade distributiva, na fórmula do topo da página), que também vale com subtração: a × (b − c) = a × b − a × c.</p>
+
+      <h3>1. Por partes</h3>
+      <p>Corte o número maior pelas casas, multiplique cada parte e some os pedaços:</p>
+      <span class="tex-block" data-tex="7 \times 48 = 7 \times 40 + 7 \times 8 = 280 + 56 = 336"></span>
+      <p>Cada pedaço é um fato da tabuada seguido de zeros: 7 × 40 é 7 × 4 = 28 e mais um zero. Com dois números de dois algarismos, corte os dois. O retângulo vira quatro pedaços, e nenhum pode ficar de fora:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 23 \times 14 &= 20 \times 10 + 20 \times 4 + 3 \times 10 + 3 \times 4 \\ &= 200 + 80 + 30 + 12 = 322 \end{aligned}"></span>
+      <p><strong>Quando usar:</strong> sempre funciona, é a técnica de todos os dias. Rende mais quando um dos fatores tem um algarismo só.</p>
+
+      <h3>2. Arredondar e compensar</h3>
+      <p>Multiplicar por 49 é quase multiplicar por 50. Multiplique por 50 e <strong>tire</strong> a vez a mais:</p>
+      <span class="tex-block" data-tex="7 \times 49 = 7 \times 50 - 7 \times 1 = 350 - 7 = 343"></span>
+      <p>A correção é o <em>outro fator</em> vezes o quanto se arredondou, não só o quanto se arredondou: em 7 × 49, você contou 50 grupos de 7 em vez de 49, um grupo de 7 a mais. Por isso ×9, ×99 e ×999 são fáceis: 23 × 99 = 2.300 − 23 = 2.277.</p>
+      <p><strong>Quando usar:</strong> um fator termina em 8 ou 9 (ou 98, 99…). Com 8, a correção é dobrada: 6 × 48 = 6 × 50 − 6 × 2 = 300 − 12 = 288.</p>
+
+      <h3>3. Dobrar e dividir pela metade</h3>
+      <p>Se um fator dobra e o outro cai pela metade, o produto não muda: o retângulo fica com o dobro da largura e metade da altura, a mesma área. Repita até um dos fatores ficar redondo:</p>
+      <span class="tex-block" data-tex="25 \times 16 = 50 \times 8 = 100 \times 4 = 400"></span>
+      <p>Também resolve 15 × 14 = 30 × 7 = 210 e 35 × 12 = 70 × 6 = 420.</p>
+      <p><strong>Quando usar:</strong> um fator termina em 5 (ou 25, 50) e o outro é par. <strong>Cuidado:</strong> é dobrar <em>um</em> e dividir o <em>outro</em>; dobrar os dois quadruplica o produto.</p>
+
+      <h3>4. Fatores: dobrar várias vezes</h3>
+      <p>Multiplicar por 4 é dobrar duas vezes; por 8, três vezes; por 16, quatro vezes. E um fator como 12 vira 3 × 2 × 2:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 16 \times 4 &: \quad 16 \to 32 \to 64 \\ 12 \times 8 &: \quad 12 \to 24 \to 48 \to 96 \\ 7 \times 12 = 7 \times 3 \times 2 \times 2 &: \quad 21 \to 42 \to 84 \end{aligned}"></span>
+      <p><strong>Quando usar:</strong> um fator é 4, 8, 16 ou um número pequeno que se quebra em fatores fáceis (6 = 3 × 2, 12 = 3 × 4). Dobrar costuma ser a conta mais fácil de fazer de cabeça.</p>
+
+      <h3>5. Pelo 10, pelo 100 e pelo 1.000</h3>
+      <p>5 é a metade de 10; 50 é a metade de 100; 25 é a quarta parte de 100; 125 é a oitava parte de 1.000. Multiplique pelo número redondo e divida:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 18 \times 5 &= 180 \div 2 = 90 \\ 32 \times 50 &= 3{.}200 \div 2 = 1{.}600 \\ 48 \times 25 &= 4{.}800 \div 4 = 1{.}200 \\ 7 \times 125 &= 7{.}000 \div 8 = 875 \end{aligned}"></span>
+      <p>Dividir por 4 é tirar a metade duas vezes (4.800 → 2.400 → 1.200); por 8, três vezes (7.000 → 3.500 → 1.750 → 875).</p>
+      <p><strong>Quando usar:</strong> um dos fatores é 5, 25, 50 ou 125.</p>
+    </section>
+
+    <section class="lesson" id="atalhos" aria-labelledby="atalhos-title">
+      <h2 id="atalhos-title">Casos especiais</h2>
+
+      <h3>Vezes 10, 100, 1.000</h3>
+      <p>Multiplicar por 10 faz cada algarismo andar uma casa para a esquerda: as unidades viram dezenas, as dezenas viram centenas. Num número inteiro, isso aparece como um zero a mais no fim (46 × 10 = 460; 46 × 100 = 4.600). Com vírgula, quem anda é a vírgula: 2,5 × 10 = 25, e não 2,50.</p>
+
+      <h3>Vezes 11</h3>
+      <p>11 = 10 + 1, então 43 × 11 = 430 + 43. Somando, aparece um padrão: o primeiro e o último algarismos descem, e no meio fica a soma dos vizinhos.</p>
+      <span class="tex-block" data-tex="43 \times 11:\quad 4,\; 4 + 3,\; 3 \;\Rightarrow\; 473"></span>
+      <p>Se a soma dos vizinhos passa de 9, vai um para a esquerda: em 87 × 11, o meio é 8 + 7 = 15; fica o 5 e o 1 vai para o 8, que vira 9. Resultado: 957.</p>
+
+      <h3>Quadrado de um número terminado em 5</h3>
+      <p>Tire o 5, multiplique o que sobra pelo número seguinte e escreva 25 no fim:</p>
+      <span class="tex-block" data-tex="35^2:\quad 3 \times 4 = 12 \;\Rightarrow\; 1{.}225 \qquad 65^2:\quad 6 \times 7 = 42 \;\Rightarrow\; 4{.}225"></span>
+      <p>Funciona porque (10<i>q</i> + 5)² = 100 · <i>q</i>(<i>q</i> + 1) + 25, para todo número natural <i>q</i>.</p>
+
+      <h3>Soma pela diferença</h3>
+      <p>Quando os dois fatores estão à mesma distância de um número redondo, um é “redondo mais <i>d</i>” e o outro, “redondo menos <i>d</i>”. O produto é o quadrado do redondo menos o quadrado de <i>d</i>:</p>
+      <span class="tex-block" data-tex="31 \times 29 = (30 + 1)(30 - 1) = 900 - 1 = 899 \qquad 47 \times 53 = 2{.}500 - 9 = 2{.}491"></span>
+      <p>É um dos <a href="produtos-notaveis.html">produtos notáveis</a>: (<i>c</i> + <i>d</i>)(<i>c</i> − <i>d</i>) = <i>c</i>² − <i>d</i>².</p>
+    </section>
+
+    <section class="lesson" id="grandes" aria-labelledby="grandes-title">
+      <h2 id="grandes-title">Números grandes: os zeros do fim</h2>
+      <p><strong>Tire os zeros, multiplique, devolva todos.</strong> Ao contrário da soma, na multiplicação os zeros dos <em>dois</em> fatores entram no resultado:</p>
+      <span class="tex-block" data-tex="300 \times 4{.}000:\quad 3 \times 4 = 12,\ \text{e } 2 + 3 = 5 \text{ zeros} \;\Rightarrow\; 1{.}200{.}000"></span>
+      <p>Por quê: 300 × 4.000 = 3 × 100 × 4 × 1.000 = (3 × 4) × (100 × 1.000), e 100 × 1.000 = 100.000, com 5 zeros.</p>
+      <p><strong>Os zeros da tabuada contam também.</strong> Em 60 × 50, 6 × 5 = 30, e mais dois zeros: 3.000. O zero do 30 não é um dos dois que se devolvem; ele vem da conta.</p>
+      <p><strong>Estime antes.</strong> Arredonde cada fator para um número com um algarismo só diferente de zero: 38 × 52 fica perto de 40 × 50 = 2.000. A resposta certa, 1.976, está perto disso; se a sua desse 197 ou 19.760, a estimativa avisaria.</p>
+      <p><strong>Com vírgula, como no dinheiro,</strong> conte em centavos ou arredonde e compense, como no exemplo resolvido abaixo.</p>
+    </section>
+
+    <section class="lesson" id="conferir" aria-labelledby="conferir-title">
+      <h2 id="conferir-title">Como conferir de cabeça</h2>
+      <p><strong>O último algarismo.</strong> O algarismo das unidades do produto depende só das unidades dos fatores. Em 7 × 48, 7 × 8 = 56: o produto <strong>tem de terminar em 6</strong>. 336 termina em 6. Um resultado terminado em outro algarismo está errado; terminar em 6 não garante que o resto esteja certo.</p>
+      <span class="tex-block" data-tex="(a \times b) \bmod 10 = \big((a \bmod 10) \times (b \bmod 10)\big) \bmod 10"></span>
+      <p><strong>Par ou ímpar.</strong> Se um dos fatores é par, o produto é par. 7 × 48 tem de ser par.</p>
+      <p><strong>Noves fora.</strong> Reduza cada fator à soma dos seus algarismos, até sobrar um só (9 vira 0). Multiplique os dois e reduza de novo: tem de bater com o produto reduzido. Em 23 × 14 = 322:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 23 &\to 2 + 3 = 5 \\ 14 &\to 1 + 4 = 5 \\ 5 \times 5 &= 25 \to 2 + 5 = 7 \\ 322 &\to 3 + 2 + 2 = 7 \end{aligned}"></span>
+      <p>Os dois lados dão 7: a conta passa. Funciona porque um número e a soma dos seus algarismos deixam o mesmo resto na divisão por 9, e o resto de um produto é o produto dos restos (reduzido de novo). O teste <strong>não pega todo erro</strong>: algarismos trocados de lugar (232 em vez de 322) e erros que mudam o resultado em 9, 18, 27… passam. Se os dois lados não batem, a conta está errada; se batem, ela provavelmente está certa.</p>
+      <p><strong>Estimativa.</strong> Arredonde os fatores e veja se o tamanho bate (seção anterior).</p>
+    </section>
+
+    <!-- 3. Treino; números sorteados, nada guardado. -->
+    <section class="calc" id="treino" aria-labelledby="treino-title">
+      <h2 id="treino-title">Treino</h2>
+      <p class="calc-lede">Escolha o nível, faça a conta de cabeça e digite a resposta. Errou? Abra a conta na calculadora com a técnica sugerida. Nada é guardado: o placar zera quando você sai da página.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Nível</span>
+          <select name="nivel">
+            <option value="1">Tabuada</option>
+            <option value="2" selected>Dois algarismos × um</option>
+            <option value="3">×5, ×25, ×50 e ×11</option>
+            <option value="4">Um fator quase redondo</option>
+            <option value="5">Dobrar e dividir pela metade</option>
+            <option value="6">Com zeros no fim</option>
+            <option value="7">Dois algarismos × dois</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result mt-pergunta" aria-live="polite"></div>
+      <form class="mt-form">
+        <label class="calc-field" data-tone="1">
+          <span>Sua resposta</span>
+          <input name="resposta" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ld-nav">
+          <button type="submit" class="is-main">Conferir</button>
+          <button type="button" data-nova>Nova conta</button>
+        </div>
+      </form>
+      <div class="mt-feedback" aria-live="polite"></div>
+      <p class="calc-note mt-placar" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Armadilhas</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="7 \times 49 = 350 - 7"></span>
+          <p><strong>Compense com o outro fator.</strong> Você contou um grupo de 7 a mais: tire 7. Quem faz 350 − 1 chega em 349, e não em 343.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="23 \times 14 \ne 20 \times 10 + 3 \times 4"></span>
+          <p><strong>Nenhum pedaço fica de fora.</strong> Multiplicar só dezenas com dezenas e unidades com unidades dá 212. Faltam os pedaços 20 × 4 e 3 × 10: o certo é 322.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="25 \times 16 \ne 50 \times 32"></span>
+          <p><strong>Dobrar um, dividir o outro.</strong> Dobrar os dois multiplica o produto por 4: 50 × 32 = 1.600, não 400.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="60 \times 50 = 3{.}000"></span>
+          <p><strong>Os zeros da tabuada contam.</strong> 6 × 5 = 30 já tem um zero; com os dois dos fatores, são três. Não é 300.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2{,}5 \times 10 = 25"></span>
+          <p><strong>Vezes 10 não é “pôr um zero”.</strong> Com vírgula, a vírgula anda uma casa. 2,50 é o mesmo número que 2,5.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="87 \times 11 = 957"></span>
+          <p><strong>O vai um do ×11.</strong> 8 + 7 = 15 não entra inteiro no meio: fica o 5, e o 1 vai para o 8. Não é 8.157.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido: seis cadernos</h2>
+      <p>O preço deste exemplo é inventado. Um caderno custa R$ 14,90. Quanto custam 6 cadernos?</p>
+      <p><strong>Dados</strong> (do enunciado): quantidade, 6 cadernos; preço de cada um, R$ 14,90.</p>
+      <p><strong>Fórmula.</strong> O total é a quantidade vezes o preço de cada um:</p>
+      <span class="tex-block" data-tex="\text{total} = \text{quantidade} \times \text{preço}"></span>
+      <p><strong>Substituição:</strong></p>
+      <span class="tex-block" data-tex="\text{total} = 6 \times 14{,}90"></span>
+      <p><strong>Conta, arredondando e compensando.</strong> R$ 14,90 está a R$ 0,10 de R$ 15,00:</p>
+      <span class="tex-block" data-tex="14{,}90 = 15{,}00 - 0{,}10"></span>
+      <p>Multiplique 6 pelo valor redondo:</p>
+      <span class="tex-block" data-tex="6 \times 15{,}00 = 90{,}00"></span>
+      <p>Cada caderno foi contado R$ 0,10 mais caro; são 6 cadernos:</p>
+      <span class="tex-block" data-tex="6 \times 0{,}10 = 0{,}60"></span>
+      <p>Tire o que foi contado a mais:</p>
+      <span class="tex-block" data-tex="90{,}00 - 0{,}60 = 89{,}40"></span>
+      <p><strong>Resultado:</strong> os 6 cadernos custam <strong>R$ 89,40</strong> (valor exato, sem arredondamento).</p>
+      <p><strong>Pelo outro caminho,</strong> por partes: 6 × 14,00 = 84,00 e 6 × 0,90 = 5,40; 84,00 + 5,40 = 89,40. <a href="?a=6&amp;b=1490#calculadora">Veja a conta em centavos na calculadora →</a></p>
+      <p><strong>Interpretação.</strong> Seis cadernos custam R$ 89,40, R$ 0,60 a menos que os R$ 90,00 da conta arredondada. Com preços que terminam em 90 ou 99 centavos, arredondar para cima já dá, de cabeça, um teto para o gasto; a compensação diz quanto fica abaixo dele.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Para onde a multiplicação de cabeça leva</h2>
+      <p><strong>A conta armada continua valendo.</strong> A <a href="multiplicacao.html">conta armada</a> é a técnica por partes escrita em colunas: cada linha é um pedaço do retângulo. Para números longos, no papel, ela é o caminho seguro.</p>
+      <p><strong>Porcentagem.</strong> 10% é dividir por 10, 5% é a metade disso, 20% é o dobro: são as técnicas desta página. A lição de <a href="porcentagem.html">porcentagem</a> usa todas.</p>
+      <p><strong>Estatística.</strong> Valor esperado, variância e áreas sob curvas começam por produtos. Saber estimar um produto de cabeça ajuda a perceber quando um número de uma tabela não faz sentido.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Calcule 8 × 37 por partes.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>37 = 30 + 7. 8 × 30 = 240 e 8 × 7 = 56. 240 + 56 = <strong>296</strong>.</p>
+            <p><a href="?a=8&amp;b=37&amp;t=partes#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Calcule 6 × 99.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>99 está a 1 do 100. 6 × 100 = 600; você contou um grupo de 6 a mais: 600 − 6 = <strong>594</strong>.</p>
+            <p><a href="?a=6&amp;b=99&amp;t=compensar#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Calcule 35 × 12 dobrando e dividindo pela metade.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Dobre o 35 e divida o 12: 70 × 6 = <strong>420</strong>.</p>
+            <p><a href="?a=35&amp;b=12&amp;t=metade#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Calcule 64 × 25.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>25 é 100 dividido por 4. 64 × 100 = 6.400; metade, 3.200; metade de novo, <strong>1.600</strong>.</p>
+            <p><a href="?a=64&amp;b=25&amp;t=pordez#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Calcule 23 × 11 e 68 × 11.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>23 × 11: 2, 2 + 3 = 5, 3 → <strong>253</strong>. 68 × 11: 6 + 8 = 14 passa de 9; fica o 4 e o 1 vai para o 6, que vira 7: <strong>748</strong>.</p>
+            <p><a href="?a=68&amp;b=11&amp;t=onze#calculadora">Ver 68 × 11 na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Calcule 45².</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Tire o 5: sobra 4. 4 × 5 = 20, e 25 no fim: <strong>2.025</strong>.</p>
+            <p><a href="?a=45&amp;b=45&amp;t=quadrado5#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Calcule 41 × 39.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Os dois estão a 1 do 40: 40² − 1² = 1.600 − 1 = <strong>1.599</strong>.</p>
+            <p><a href="?a=41&amp;b=39&amp;t=somadif#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>8.</strong> Calcule 400 × 30.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>4 × 3 = 12, e os 2 + 1 = 3 zeros: <strong>12.000</strong>.</p>
+            <p><a href="?a=400&amp;b=30#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Alguém fez 7 × 48 = 326. Sem refazer a conta, como saber que está errado?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Pelo último algarismo: 7 × 8 = 56, então o produto tem de terminar em 6, e 326 termina em 6. Esse teste passa. Pelos noves fora: 7 → 7; 48 → 4 + 8 = 12 → 3; 7 × 3 = 21 → 3. E 326 → 3 + 2 + 6 = 11 → 2. Como 2 ≠ 3, <strong>está errado</strong>. O certo é 336 (3 + 3 + 6 = 12 → 3, que bate).</p>
+            <p><a href="?a=7&amp;b=48#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Nove pacotes de R$ 4,99. Quanto dá?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>4,99 está a 0,01 de 5,00. 9 × 5,00 = 45,00; cada pacote foi contado 0,01 mais caro, 9 × 0,01 = 0,09. 45,00 − 0,09 = <strong>R$ 44,91</strong>.</p>
+            <p><a href="?a=9&amp;b=499&amp;t=compensar#calculadora">Ver em centavos na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>The National Strategies (2010). <i>Teaching children to calculate mentally</i> (Ref. 00365-2010PDF-EN-01). Department for Education (em inglês). Capítulo 4, “Multiplication and division strategies”: a ordem dos fatores e a propriedade distributiva (p. 51), partir um fator e usar fatores, como 7 × 6 = 7 × 3 × 2, e “nove oitos são dez oitos menos um oito” (p. 56 e 66), dobrar e dividir pela metade, ×4 como dobrar duas vezes, ×8 como três vezes, ×5 como ×10 e metade, ×50 e ×25 pelo 100 (p. 60), multiplicar por 10, 100 e múltiplos de 10 (p. 63–64) e o modelo de área, como 17 × 3 = 10 × 3 + 7 × 3 (p. 67). <a href="https://dera.ioe.ac.uk/id/eprint/778/">dera.ioe.ac.uk</a></li>
+        <li>Brasil. Ministério da Educação (2018). <i>Base Nacional Comum Curricular</i>. Habilidades EF04MA05 (utilizar as propriedades das operações para desenvolver estratégias de cálculo) e EF04MA06 (problemas de multiplicação com estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos). <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">basenacionalcomum.mec.gov.br</a></li>
+      </ul>
+      <p>O que a página afirma valer sempre (por partes, arredondar e compensar, dobrar e dividir pela metade, os fatores, ×5, ×25, ×50 e ×125 pelo 10, 100 e 1.000, ×11, o quadrado dos terminados em 5, a soma pela diferença, os zeros do fim, o último algarismo, os noves fora e seus limites, e as contas dos exemplos) está provado no assistente de provas Lean (<code>provas/Provas/MultiplicacaoMental.lean</code>, no repositório do site). A calculadora foi conferida por computador contra a conta direta em mais de 2 milhões de multiplicações.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="multiplicacao.html" rel="prev"><span>Anterior</span>Multiplicação — Tabuada, Vai Um e a Conta Armada</a>
+      <a class="pager-next" href="divisao.html" rel="next"><span>Próximo</span>Divisão — Quociente, Resto e a Conta Armada</a>
+    </nav>
+  </main>
+</body>
+</html>
