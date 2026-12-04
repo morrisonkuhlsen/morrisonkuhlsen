@@ -677,6 +677,10 @@ mesmo commit, sem esperar pedido:
 | notação científica | scientific notation |
 | raiz quadrada | square root |
 | valor absoluto (módulo) | absolute value |
+| logaritmo | logarithm |
+| logaritmo natural / logaritmo decimal | natural logarithm / common logarithm |
+| escala logarítmica | logarithmic scale |
+| mudança de base | change of base |
 | cálculo mental | mental arithmetic |
 | complemento (até 10, 100, 1.000) | complement (to 10, 100, 1,000) |
 | arredondar e compensar | round and compensate |

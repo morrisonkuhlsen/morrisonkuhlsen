@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Logarithms — The Missing Exponent</title>
+  <meta name="description" content="Logarithms from scratch: the reverse question of the power, the logarithmic scale, the rules tested with your own numbers, the traps and doubling time.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/logarithms.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/logaritmos.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/logarithms.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/logaritmos.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/logarithms.html">
+  <meta property="og:title" content="Logarithms — The Missing Exponent">
+  <meta property="og:description" content="Logarithms from scratch: the reverse question of the power, the logarithmic scale, the rules tested with your own numbers, the traps and doubling time.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Logarithms — The Missing Exponent">
+  <meta name="twitter:description" content="Logarithms from scratch: the reverse question of the power, the logarithmic scale, the rules tested with your own numbers, the traps and doubling time.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/logaritmos.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/logaritmos.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Logarithms — The Missing Exponent</h1>
+    <p class="page-lede">A power answers “what is 2 to the power 3?”. The logarithm asks the question the other way round: <strong>“2 to what power gives 8?”</strong>. The answer, 3, is the logarithm of 8 in base 2. A logarithm is an exponent, and every rule follows from that. The base <i>b</i> is a positive number other than 1, and only positive numbers have a logarithm (the <a href="#especiais">Special cases</a> section explains why).</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#pergunta">The question</a>
+      <a href="#regua">Logarithmic scale</a>
+      <a href="#regras">Rules</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#especiais">Special cases</a>
+      <a href="#dobrar">Doubling time</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\log_b x = y \iff b^y = x \quad (b > 0,\ b \ne 1,\ x > 0)"></span>
+
+    <!-- 1. The ladder read backwards; state in ?base=&valor=. -->
+    <section class="calc intro log-question" id="pergunta" aria-labelledby="q-title">
+      <h2 id="q-title">The logarithm question</h2>
+      <div class="seg" role="group" aria-label="Base">
+        <button type="button" data-base="2" aria-pressed="true">base 2</button>
+        <button type="button" data-base="3" aria-pressed="false">base 3</button>
+        <button type="button" data-base="10" aria-pressed="false">base 10</button>
+        <button type="button" data-base="e" aria-pressed="false">base e (ln)</button>
+      </div>
+      <label class="var var-wide">
+        <i>x</i>
+        <input name="x" type="range" min="0" max="20" step="1" value="11" aria-label="Number x">
+        <output class="out-x">20</output>
+      </label>
+      <div class="q-head calc-result" aria-live="polite"></div>
+      <h3>The powers of the base</h3>
+      <ol class="ladder-steps" aria-label="Powers of the base around x"></ol>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Ruler. -->
+    <section class="calc log-ruler" id="regua" aria-labelledby="regua-title">
+      <h2 id="regua-title">Logarithmic scale</h2>
+      <p class="calc-lede">On a logarithmic scale, each step of the same size <em>multiplies</em> instead of adding. That is how things that vary by orders of magnitude are measured, such as earthquake magnitude on the Richter scale and acidity on the pH scale, and it is the scale of many data charts, such as GDP, prices or cases in an epidemic.</p>
+      <label class="var var-wide">
+        <i>x</i>
+        <input name="regua" type="range" min="0" max="3" step="0.01" value="1.3" aria-label="Value marked on the rulers">
+        <output class="out-regua">20</output>
+      </label>
+      <div class="ruler-figure"></div>
+      <p class="ruler-text intro-text" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Rules. -->
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">Rules</h2>
+      <p>Since a logarithm is an exponent, each rule is a <a href="/en/elementary-math/exponents.html#regras">rule of exponents</a> read backwards: the product becomes a sum, the quotient becomes a difference, the power becomes a multiplication. The controls below (base <i>b</i>, numbers <i>x</i> and <i>y</i>, exponent <i>k</i>) apply to every card.</p>
+      <p><strong>For the rules to hold:</strong> the bases are positive and other than 1, and the numbers whose logarithm is taken (<i>x</i> and <i>y</i>) are positive. The exponent <i>k</i> can be any real number, negative included. The controls only offer values that meet these conditions.</p>
+
+      <article class="rule">
+        <header><h3>Logarithm of a product</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\log_b (x \cdot y) = \log_b x + \log_b y \quad (x, y > 0)"></span>
+        <p>This is the idea behind the invention of logarithms. John Napier published them in 1614, in the book <i>Mirifici logarithmorum canonis descriptio</i>, to spare people who did long calculations: with a table of logarithms, a hard multiplication turns into a sum. In 1620, Edmund Gunter marked a logarithmic scale on a ruler, and in 1630 William Oughtred created a circular slide rule, one of the first: sliding logarithmic scales adds the logarithms and therefore multiplies the numbers.</p>
+        <div class="rule-try" data-rule="produto" data-vars="b x y"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Logarithm of a quotient</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\log_b \frac{x}{y} = \log_b x - \log_b y \quad (x, y > 0)"></span>
+        <div class="rule-try" data-rule="quociente" data-vars="b x y"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Logarithm of a power</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\log_b \left(x^k\right) = k \cdot \log_b x \quad (x > 0,\ k \text{ real})"></span>
+        <div class="rule-try" data-rule="potencia" data-vars="b x k"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Change of base</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\log_b x = \frac{\ln x}{\ln b} = \frac{\log_{10} x}{\log_{10} b} \quad (x > 0)"></span>
+        <p>It works with any other base in place of e or 10, as long as it is positive and other than 1: <span class="tex-inline" data-tex="\log_b x = \frac{\log_c x}{\log_c b}"></span>. The denominator is never zero, because <i>b</i> ≠ 1.</p>
+        <div class="rule-try" data-rule="mudanca" data-vars="b x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Logarithm and power undo each other</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="b^{\log_b x} = x \quad (x > 0) \qquad \log_b \left(b^k\right) = k \quad (k \text{ real})"></span>
+        <div class="rule-try" data-rule="inverso" data-vars="b x"></div>
+      </article>
+    </section>
+
+    <!-- 4. What does not hold. -->
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps: what does not hold</h2>
+      <p>The logarithm turns a product into a sum, but <strong>there is no rule for a sum</strong>, and dividing logarithms is not the same as dividing the numbers. Drag the values and try to make both sides equal: with the whole numbers of the controls, the sum only matches at <i>x</i> = <i>y</i> = 2 (because 2 + 2 = 2 · 2), and the division in two isolated cases.</p>
+
+      <article class="rule">
+        <header><h3>Logarithm of a sum</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\log_b (x + y) \ne \log_b x + \log_b y"></span>
+        <div class="rule-try" data-rule="somaErrada" data-vars="b x y"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Dividing logarithms</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\frac{\log_b x}{\log_b y} \ne \log_b \frac{x}{y}"></span>
+        <div class="rule-try" data-rule="divisaoErrada" data-vars="b x y"></div>
+      </article>
+    </section>
+
+    <!-- 5. Special cases. -->
+    <section class="lesson" id="especiais" aria-labelledby="especiais-title">
+      <h2 id="especiais-title">Special cases and notation</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\log_b 1 = 0"></span>
+          <p>Because b⁰ = 1 in every base.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\log_b b = 1"></span>
+          <p>Because b¹ = b.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\log_b 0,\ \log_b(-4)\ \text{?}"></span>
+          <p>They do not exist in the real numbers: no power of a positive base gives zero or a negative number. The domain of the logarithm is the positive numbers.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\log x = \log_{10} x"></span>
+          <p>On calculators and in high-school books, log without a base is base 10, the <strong>common logarithm</strong>. For a positive whole number, the whole part of log₁₀ is the number of digits minus one: log 500 ≈ 2.699, and 500 has 3 digits. Careful: in Julia, R and Python, <code>log(x)</code> is the natural logarithm (ln), and base 10 is <code>log10(x)</code>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\ln x = \log_e x"></span>
+          <p>The <strong>natural logarithm</strong>, in base <a href="/matematica-basica/constantes.html#e">e ≈ 2.718</a> (in Portuguese). It is the standard in calculus and statistics.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\log_2 x"></span>
+          <p>In computing, base 2 is the most common. log₂ 8 = 3: 8 can be halved 3 times before reaching 1, and 3 bits number 8 possibilities. For 1,000 possibilities, log₂ 1000 ≈ 9.97, and 10 bits are needed (round up).</p>
+        </div>
+      </div>
+      <div class="tip">
+        <strong>What about the base?</strong> It must be positive and other than 1. Other than 1 because 1 to any power is 1, so log₁ 5 would have no answer. Positive because, with a negative base, many powers do not even exist in the reals: (−2)<sup>1/2</sup> would be √−2.
+      </div>
+    </section>
+
+    <!-- 6. Calculator; state in ?taxa=&meta=. -->
+    <section class="calc" id="dobrar" data-calc="dobrar" aria-labelledby="dobrar-title">
+      <h2 id="dobrar-title">How long until it doubles?</h2>
+      <p class="calc-lede">When the unknown is in the exponent (“in how many years does the investment double?”, “when does the population reach a million?”), only the logarithm can bring it down.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Rate per period (%)</span>
+          <input name="taxa" type="text" inputmode="decimal" value="6" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="3">
+          <span>Multiply by</span>
+          <input name="meta" type="text" inputmode="decimal" value="2" autocomplete="off" spellcheck="false">
+          <small>2 = double, 3 = triple…</small>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="6;2">6% a year, double</button>
+        <button type="button" data-exemplo="1;2">1% a month, double</button>
+        <button type="button" data-exemplo="10;10">10%, ×10</button>
+        <button type="button" data-exemplo="100;1000">100%, ×1000</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" aria-labelledby="est-title">
+      <h2 id="est-title">Logarithms in statistics</h2>
+      <p><strong>Skewed data.</strong> Income, prices and times often have a long right tail: many small values and a few huge ones. Taking the logarithm pulls the tail in, and the data often become more symmetric, sometimes close to the <a href="/en/formulas/normal-distribution.html">normal</a> that many methods assume. It is not guaranteed: when the logarithm of the data follows the normal, the data follow the <a href="/en/formulas/lognormal-distribution.html">log-normal</a> distribution.</p>
+      <p><strong>Products become sums.</strong> The probability of several independent observations is the product of the probabilities of each one, and the product of many small numbers soon gets so small that the computer rounds it to zero. The logarithm turns the product into a sum of reasonably sized numbers. This is the <em>log-likelihood</em>, used to estimate parameters by maximum likelihood.</p>
+      <p><strong>Relative changes.</strong> On a log-scale chart, growing 10% is always the same distance, whether the quantity is 100 or 1 million. That is why a series that grows at a constant percentage rate becomes a straight line.</p>
+    </section>
+
+    <!-- 7. Worked example: data, formula, substitution, calculation, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. A town has 50,000 inhabitants, and the population grows 2% a year. If that pace holds, in how many years will it reach 80,000 inhabitants?</p>
+      <p><strong>Data</strong> (from the problem): initial population <i>P</i>₀ = 50,000 inhabitants; growth rate <i>r</i> = 2% a year = 0.02; target population <i>P</i> = 80,000 inhabitants.</p>
+      <p><strong>Formula.</strong> Growing 2% a year means multiplying by 1 + 0.02 = 1.02 every year. After <i>t</i> years, the population is</p>
+      <span class="tex-block" data-tex="P = P_0 \cdot (1 + r)^t"></span>
+      <p>where <i>P</i>₀ is the initial population, <i>r</i> the yearly rate (as a decimal) and <i>t</i> the number of years.</p>
+      <p><strong>Substitution.</strong></p>
+      <span class="tex-block" data-tex="80{,}000 = 50{,}000 \cdot 1.02^{\,t}"></span>
+      <p><strong>Calculation.</strong> Divide both sides by 50,000:</p>
+      <span class="tex-block" data-tex="1.02^{\,t} = \frac{80{,}000}{50{,}000} = 1.6"></span>
+      <p>The <i>t</i> is in the exponent. Take the natural logarithm of both sides and use the power rule, which brings the exponent down:</p>
+      <span class="tex-block" data-tex="\ln\left(1.02^{\,t}\right) = \ln 1.6 \quad\Longrightarrow\quad t \cdot \ln 1.02 = \ln 1.6"></span>
+      <p>Divide both sides by ln 1.02 and read both logarithms on a calculator (ln key):</p>
+      <span class="tex-block" data-tex="t = \frac{\ln 1.6}{\ln 1.02} \approx \frac{0.4700036}{0.0198026} \approx 23.73"></span>
+      <p>Check with the neighbouring whole years: 50,000 · 1.02²³ ≈ 78,845 and 50,000 · 1.02²⁴ ≈ 80,422. The 80,000 falls between them.</p>
+      <p><strong>Result:</strong> <i>t</i> ≈ <strong>23.73 years</strong> (rounded to two decimal places). Counting whole years, the population passes 80,000 during the 24th year.</p>
+      <p><strong>Interpretation.</strong> At 2% a year, the town takes almost 24 years to grow 60%: the population is multiplied by 1.6, and the logarithm counts how many multiplications by 1.02 that takes. The answer only holds while the model holds: the calculation assumes the same rate every year, and a real population changes pace (migration, birth rate). Notice also that adding 2% of 50,000 (1,000 people) each year would take 30 years; the difference comes from the 2% applying to an ever larger population.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Find log₂ 32 and log₃ 81.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>2⁵ = 32, so log₂ 32 = <strong>5</strong>. 3⁴ = 81, so log₃ 81 = <strong>4</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> What is log₁₀ 0.001?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>0.001 = 1/1000 = 10⁻³, so the logarithm is <strong>−3</strong>. A negative logarithm means a number between 0 and 1.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Without a calculator: log 2 + log 5.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>By the product rule, log 2 + log 5 = log (2 · 5) = log 10 = <strong>1</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Solve 2ˣ = 50.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Taking the logarithm of both sides: x · log 2 = log 50, so x = log 50 / log 2 ≈ 1.699 / 0.301 ≈ <strong>5.64</strong> (with all decimal places, 5.6439). Check: 50 lies between 2⁵ = 32 and 2⁶ = 64.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> An investment earns 6% a year. In how many years does it double?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>With interest compounded once a year, 1.06<sup>t</sup> = 2, and t = ln 2 / ln 1.06 ≈ 0.6931 / 0.0583 ≈ <strong>11.9 years</strong>. Since the interest is added at the end of each year, the value doubles at the end of the 12th year. The rule of 72 gives 72 ÷ 6 = 12.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> How many digits does 2¹⁰⁰ have?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>log 2¹⁰⁰ = 100 · log 2 ≈ 100 × 0.30103 = 30.103. A number whose log lies between 30 and 31 is between 10³⁰ and 10³¹, so it has <strong>31 digits</strong>.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Sections 6.3, “Logarithmic Functions” (definition with <i>b</i> &gt; 0, <i>b</i> ≠ 1 and <i>x</i> &gt; 0; common and natural logarithm; the Richter scale), 6.5, “Logarithmic Properties” (product, quotient and power rules, change of base; pH) and 6.6, “Exponential and Logarithmic Equations” (solving equations by taking the logarithm of both sides). <a href="https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions">openstax.org</a></li>
+        <li>O’Connor, J. J. and Robertson, E. F. John Napier. <i>MacTutor History of Mathematics Archive</i>, University of St Andrews (last updated April 1998): the publication of logarithms in 1614 and the aim of replacing multiplication and division with addition and subtraction. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Napier/">mathshistory.st-andrews.ac.uk</a></li>
+        <li>O’Connor, J. J. and Robertson, E. F. William Oughtred. <i>MacTutor History of Mathematics Archive</i>, University of St Andrews (last updated February 2017): Gunter’s logarithmic scale on a ruler (1620) and Oughtred’s circular slide rule (1630). <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Oughtred/">mathshistory.st-andrews.ac.uk</a></li>
+      </ul>
+      <p>The rules on this page, with the same hypotheses as the text, the traps and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Logaritmos.lean</code>, in the site’s repository). The cards were checked by computer against high-precision arithmetic, for every combination of the controls.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/en/elementary-math/roots.html" rel="prev"><span>Previous</span>Roots — Rules of Radicals</a>
+      <a class="pager-next" href="/matematica-basica/exponencial.html" rel="next"><span>Next</span>Exponential Growth (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

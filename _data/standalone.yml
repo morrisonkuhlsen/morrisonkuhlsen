@@ -1430,7 +1430,7 @@
 
 - title: "Logaritmos — O Expoente que Falta"
   url: "/matematica-basica/logaritmos.html"
-  description: "Logaritmos explicados do zero: a pergunta inversa da potência, a escala logarítmica, as regras testadas com os seus números, as armadilhas e uma calculadora de tempo para dobrar um valor."
+  description: "Logaritmos do zero: a pergunta inversa da potência, a escala logarítmica, as regras testadas com os seus números, as armadilhas e o tempo para dobrar."
   tags: "logaritmo logaritmos log ln logaritmo natural escala logarítmica mudança de base tempo para dobrar regra do 72"
   lang: pt
 
@@ -1576,4 +1576,10 @@
   url: "/en/elementary-math/roots.html"
   description: "Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step."
   tags: "root roots square root cube root radical radicals simplify radicals fractional exponent rational exponent"
+  lang: en
+
+- title: "Logarithms — The Missing Exponent"
+  url: "/en/elementary-math/logarithms.html"
+  description: "Logarithms from scratch: the reverse question of the power, the logarithmic scale, the rules tested with your own numbers, the traps and doubling time."
+  tags: "logarithm logarithms log ln natural logarithm common logarithm logarithmic scale change of base doubling time rule of 72"
   lang: en

@@ -1,16 +1,21 @@
 /* Logaritmos: a escada das potências lida ao contrário, a régua em escala
  * logarítmica, as regras (licao.js) e a calculadora de tempo para dobrar.
+ * Serve às duas línguas: a página em inglês tem <html lang="en">.
  */
 (() => {
-  const { fmt, texNum, tone, isInt, math, el, svg, saveParams } = Licao;
+  const { t, fmt, texNum, tone, isInt, math, el, svg, saveParams } = Licao;
 
   const log = (x, b) => Math.log(x) / Math.log(b);
   // "2", "10" ou "e" no índice do log.
   const baseTex = b => (b === Math.E ? "e" : texNum(b));
   const logTex = (b, x) => (b === Math.E ? `\\ln ${x}` : `\\log_{${baseTex(b)}} ${x}`);
-  // = para valores exatos (com folga para o ponto flutuante), ≈ para os outros.
-  const eq = v => (Math.abs(v - Math.round(v * 1e4) / 1e4) < 1e-9 ? "=" : "\\approx");
-  const val = v => `${eq(v)} ${texNum(v)}`;
+  // Um valor é "exato" quando as 4 casas mostradas por texNum o escrevem
+  // inteiro: 3, 0,5 ou 0,125. A folga cobre só o ruído do ponto flutuante:
+  // com 1e-9, 0,91679999978 (que não é exato) passava por "= 0,9168".
+  const exato = v => Math.abs(v - Math.round(v * 1e4) / 1e4) < 1e-11 * Math.max(1, Math.abs(v));
+  // "=" só quando todos os números da cadeia até aqui são exatos; depois de
+  // um decimal arredondado, a cadeia segue com "≈".
+  const rel = (...vs) => (vs.every(exato) ? "=" : "\\approx");
 
   /* ---------------------------------------------------------------- a pergunta */
 
@@ -29,7 +34,7 @@
       const x = X_VALUES[Number(inX.value)];
       outX.textContent = fmt(x);
       const y = log(x, b);
-      math(head, `${b === Math.E ? "e" : b}^{\\,${tone("?", 1)}} = ${texNum(x)} \\quad\\Longrightarrow\\quad ${logTex(b, texNum(x))} ${eq(y)} ${tone(texNum(y), 1)}`);
+      math(head, `${baseTex(b)}^{\\,${tone("?", 1)}} = ${texNum(x)} \\quad\\Longrightarrow\\quad ${logTex(b, texNum(x))} ${rel(y)} ${tone(texNum(y), 1)}`);
 
       // Os degraus bᵏ em volta de x; o de x (ou os dois vizinhos) em destaque.
       const lo = Math.floor(y + 1e-9), exact = Math.abs(y - Math.round(y)) < 1e-9;
@@ -42,7 +47,10 @@
         math(top, `${baseTex(b)}^{${k}}`);
         const bottom = el("span", "ladder-val");
         const v = b ** k;
-        math(bottom, isInt(v) ? texNum(v) : k < 0 && Number.isInteger(b) ? `\\tfrac{1}{${texNum(b ** -k)}}` : texNum(v, 3));
+        // Inteiro, 1 sobre inteiro (2⁻³ = 1/8) ou, na base e, o decimal com "≈".
+        math(bottom, isInt(v) ? texNum(v)
+          : k < 0 && Number.isInteger(b) ? `\\tfrac{1}{${texNum(b ** -k)}}`
+          : `${rel(v)} ${texNum(v, 3)}`);
         li.append(top, bottom);
         ladder.appendChild(li);
       }
@@ -50,24 +58,39 @@
       if (on) ladder.scrollLeft = on.offsetLeft - (ladder.clientWidth - on.offsetWidth) / 2;
 
       const bs = b === Math.E ? "e" : fmt(b);
-      text.innerHTML = exact
-        ? `<p>${fmt(x)} é exatamente ${bs}<sup>${fmt(Math.round(y))}</sup>: ${Math.round(y) === 0 ? `todo número elevado a 0 dá 1, então o logaritmo de 1 é 0 em qualquer base` : Math.round(y) > 0 ? `é preciso multiplicar ${Math.round(y)} ${Math.round(y) === 1 ? "vez" : "vezes"} por ${bs}, partindo do 1` : `partindo do 1, é preciso <strong>dividir</strong> ${-Math.round(y)} ${Math.round(y) === -1 ? "vez" : "vezes"} por ${bs} — por isso o logaritmo é negativo`}.</p>`
-        : `<p>${fmt(x)} não é uma potência inteira de ${bs}: fica entre ${fmt(b ** lo, 4)} = ${bs}<sup>${fmt(lo)}</sup> e ${fmt(b ** (lo + 1), 4)} = ${bs}<sup>${fmt(lo + 1)}</sup>. Então o logaritmo fica entre <strong>${fmt(lo)} e ${fmt(lo + 1)}</strong> — é ${fmt(y)}.</p>`;
-      text.innerHTML += `<p>O logaritmo responde: <strong>a que expoente é preciso elevar ${bs} para chegar em ${fmt(x)}?</strong> É a pergunta inversa da potência.</p>`;
+      // b^k escrito com "=" quando é exato e com "≈" na base e.
+      const pot = k => { const v = b ** k; return `${fmt(v, 4)} ${exato(v) ? "=" : "≈"} ${bs}<sup>${fmt(k)}</sup>`; };
+      const n = Math.round(y);
+      if (exact) {
+        const por = n === 0
+          ? t("todo número (diferente de 0) elevado a 0 dá 1, então o logaritmo de 1 é 0 em qualquer base",
+              "any nonzero number to the power 0 is 1, so the logarithm of 1 is 0 in every base")
+          : n > 0
+            ? t(`é preciso multiplicar por ${bs} ${n} ${n === 1 ? "vez" : "vezes"}, partindo do 1`,
+                `you multiply by ${bs} ${n} ${n === 1 ? "time" : "times"}, starting from 1`)
+            : t(`partindo do 1, é preciso <strong>dividir</strong> por ${bs} ${-n} ${n === -1 ? "vez" : "vezes"}, e por isso o logaritmo é negativo`,
+                `starting from 1, you <strong>divide</strong> by ${bs} ${-n} ${n === -1 ? "time" : "times"}, which is why the logarithm is negative`);
+        text.innerHTML = t(`<p>${fmt(x)} é exatamente ${bs}<sup>${fmt(n)}</sup>: ${por}.</p>`,
+          `<p>${fmt(x)} is exactly ${bs}<sup>${fmt(n)}</sup>: ${por}.</p>`);
+      } else {
+        text.innerHTML = t(
+          `<p>${fmt(x)} não é uma potência inteira de ${bs}: fica entre ${pot(lo)} e ${pot(lo + 1)}. Então o logaritmo fica entre <strong>${fmt(lo)} e ${fmt(lo + 1)}</strong>: é cerca de ${fmt(y)}.</p>`,
+          `<p>${fmt(x)} is not a whole-number power of ${bs}: it lies between ${pot(lo)} and ${pot(lo + 1)}. So the logarithm lies between <strong>${fmt(lo)} and ${fmt(lo + 1)}</strong>: it is about ${fmt(y)}.</p>`);
+      }
+      text.innerHTML += t(
+        `<p>O logaritmo responde: <strong>a que expoente é preciso elevar ${bs} para chegar em ${fmt(x)}?</strong> É a pergunta inversa da potência.</p>`,
+        `<p>The logarithm answers: <strong>to what exponent must ${bs} be raised to reach ${fmt(x)}?</strong> It is the reverse question of the power.</p>`);
       saveParams({ base: b === Math.E ? "e" : b, valor: x }); // "x" é dos cards de regra
     }
 
     const q = new URLSearchParams(location.search);
     if (q.has("valor")) { const i = X_VALUES.indexOf(Number(q.get("valor"))); if (i >= 0) inX.value = i; }
-    if (q.has("base")) {
-      const t = tabs.find(u => u.dataset.base === q.get("base"));
-      if (t) { b = t.dataset.base === "e" ? Math.E : Number(t.dataset.base); tabs.forEach(u => u.setAttribute("aria-pressed", String(u === t))); }
-    }
-    tabs.forEach(t => t.addEventListener("click", () => {
-      b = t.dataset.base === "e" ? Math.E : Number(t.dataset.base);
-      tabs.forEach(u => u.setAttribute("aria-pressed", String(u === t)));
-      draw();
-    }));
+    const pick = tab => {
+      b = tab.dataset.base === "e" ? Math.E : Number(tab.dataset.base);
+      tabs.forEach(u => u.setAttribute("aria-pressed", String(u === tab)));
+    };
+    if (q.has("base")) { const tab = tabs.find(u => u.dataset.base === q.get("base")); if (tab) pick(tab); }
+    tabs.forEach(tab => tab.addEventListener("click", () => { pick(tab); draw(); }));
     inX.addEventListener("input", draw);
     draw();
   }
@@ -86,8 +109,8 @@
     const lg = x => L + Math.log10(x) / 3 * (W - L - R);
 
     function axis(g, y, title, pos, ticks, minor) {
-      const t = svg("text", { x: L, y: y - 26, class: "ruler-title" }, g);
-      t.textContent = title;
+      const tt = svg("text", { x: L, y: y - 26, class: "ruler-title" }, g);
+      tt.textContent = title;
       svg("line", { x1: L, x2: W - R, y1: y, y2: y, class: "ruler-axis" }, g);
       minor.forEach(v => svg("line", { x1: pos(v), x2: pos(v), y1: y - 4, y2: y + 4, class: "ruler-minor" }, g));
       ticks.forEach(v => {
@@ -101,17 +124,24 @@
       const x = Math.round(10 ** Number(input.value) * 100) / 100;
       out.textContent = fmt(x, 2);
       const g = svg("svg", { viewBox: `0 0 ${W} 210`, class: "ruler", role: "img",
-        "aria-label": `O valor ${fmt(x, 2)} numa régua linear e numa régua logarítmica, de 1 a 1000` });
+        "aria-label": t(`O valor ${fmt(x, 2)} numa régua linear e numa régua logarítmica, de 1 a 1000`,
+          `The value ${fmt(x, 2)} on a linear ruler and on a logarithmic ruler, from 1 to 1,000`) });
       const minorLog = [];
       for (const d of [1, 10, 100]) for (let k = 2; k <= 9; k++) minorLog.push(k * d);
-      axis(g, 60, "Escala linear", lin, [1, 200, 400, 600, 800, 1000], [100, 300, 500, 700, 900]);
-      axis(g, 160, "Escala logarítmica", lg, [1, 10, 100, 1000], minorLog);
+      axis(g, 60, t("Escala linear", "Linear scale"), lin, [1, 200, 400, 600, 800, 1000], [100, 300, 500, 700, 900]);
+      axis(g, 160, t("Escala logarítmica", "Logarithmic scale"), lg, [1, 10, 100, 1000], minorLog);
       [[lin, 60], [lg, 160]].forEach(([pos, y]) => {
         svg("circle", { cx: pos(x), cy: y, r: 7, class: "ruler-dot" }, g);
       });
       fig.replaceChildren(g);
-      const where = x < 10 ? "na primeira década (de 1 a 10)" : x < 100 ? "na segunda década (de 10 a 100)" : "na terceira década (de 100 a 1000)";
-      text.innerHTML = `Na régua linear, tudo de 1 a 100 cabe em menos de um décimo do comprimento. Na logarítmica, a posição é o log₁₀: ${fmt(x, 2)} fica em ${fmt(Math.log10(x), 3)}, ${where}. <strong>Multiplicar por 10 é sempre o mesmo passo.</strong>`;
+      const lx = Math.log10(x);
+      const where = x < 10 ? t("na primeira década (de 1 a 10)", "in the first decade (1 to 10)")
+        : x < 100 ? t("na segunda década (de 10 a 100)", "in the second decade (10 to 100)")
+        : t("na terceira década (de 100 a 1000)", "in the third decade (100 to 1,000)");
+      const cerca = exato(lx) ? "" : t("cerca de ", "about ");
+      text.innerHTML = t(
+        `Na régua linear, tudo de 1 a 100 cabe em menos de um décimo do comprimento. Na logarítmica, a posição é o log₁₀: ${fmt(x, 2)} fica em ${cerca}${fmt(lx, 3)}, ${where}. <strong>Multiplicar por 10 é sempre o mesmo passo.</strong>`,
+        `On the linear ruler, everything from 1 to 100 fits in less than a tenth of the length. On the logarithmic one, the position is log₁₀: ${fmt(x, 2)} sits at ${cerca}${fmt(lx, 3)}, ${where}. <strong>Multiplying by 10 is always the same step.</strong>`);
     }
     input.addEventListener("input", draw);
     draw();
@@ -125,7 +155,8 @@
     const result = section.querySelector(".calc-result");
     const steps = section.querySelector(".calc-steps");
     const note = section.querySelector(".calc-note");
-    const parse = s => Number(s.trim().replace(/%$/, "").replace(",", "."));
+    // Aceita vírgula ou ponto decimal e um % no fim; vazio vira NaN.
+    const parse = s => { const u = s.trim().replace(/%$/, "").replace(",", "."); return u === "" ? NaN : Number(u); };
     const q = new URLSearchParams(location.search);
     if (q.has("taxa")) inR.value = q.get("taxa");
     if (q.has("meta")) inM.value = q.get("meta");
@@ -137,30 +168,53 @@
       section.classList.toggle("has-error", bad);
       if (bad) {
         result.textContent = "";
-        note.textContent = "Use uma taxa positiva (em %, até 1000) e um fator maior que 1.";
+        note.textContent = t("Use uma taxa positiva (em %, até 1000) e um fator maior que 1 (até 1.000.000).",
+          "Use a positive rate (in %, up to 1,000) and a factor greater than 1 (up to 1,000,000).");
         return;
       }
       saveParams({ taxa: inR.value.trim(), meta: inM.value.trim() });
-      const g = 1 + r / 100, t = Math.log(M) / Math.log(g);
-      const G = texNum(g, 6), MT = texNum(M);
+      // g = 1 + r/100 tem só as casas que a taxa digitada tem; 12 casas
+      // tiram o ruído do ponto flutuante (1,0007 e não 1,0007000000000001).
+      const g = 1 + r / 100, tt = Math.log(M) / Math.log(g);
+      const lnM = Math.log(M), lnG = Math.log(g);
+      const G = texNum(g, 12), MT = texNum(M, 12);
+      // t só é "exato" se o valor mostrado (4 casas) reproduz a meta: g^t4 = M.
+      // Só a folga de exato() não basta para t grande (13.815.517,4669…).
+      const t4 = Math.round(tt * 1e4) / 1e4;
+      const tExato = exato(tt) && Math.abs(g ** t4 - M) <= 1e-12 * M;
+      const relT = tExato ? "=" : "\\approx";
+      const per = tExato && t4 === 1 ? t("período", "period") : t("períodos", "periods");
       const add = (txt, src) => {
         const li = el("li");
         li.appendChild(el("span", null, txt));
         if (src) { const m = el("span", "calc-math"); math(m, src); li.appendChild(m); }
         steps.appendChild(li);
       };
-      add(`Cada período multiplica o valor por 1 + ${fmt(r)}% = ${fmt(g, 6)}. Depois de t períodos, o fator é ${fmt(g, 6)}ᵗ. Queremos que ele chegue a ${fmt(M)}:`,
+      add(t(`Cada período multiplica o valor por 1 + ${fmt(r, 12)}% = ${fmt(g, 12)}. Depois de t períodos, o fator é ${fmt(g, 12)}ᵗ. Queremos que ele chegue a ${fmt(M, 12)}:`,
+            `Each period multiplies the value by 1 + ${fmt(r, 12)}% = ${fmt(g, 12)}. After t periods, the factor is ${fmt(g, 12)}ᵗ. We want it to reach ${fmt(M, 12)}:`),
         `${G}^{\\,t} = ${MT}`);
-      add("O t está no expoente. Tire o logaritmo dos dois lados — a regra da potência traz o expoente para baixo:",
+      add(t("O t está no expoente. Tire o logaritmo natural (ln) dos dois lados; a regra da potência traz o expoente para baixo:",
+            "The t is in the exponent. Take the natural logarithm (ln) of both sides; the power rule brings the exponent down:"),
         `\\ln\\!\\left(${G}^{\\,t}\\right) = \\ln ${MT} \\quad\\Longrightarrow\\quad t \\cdot \\ln ${G} = \\ln ${MT}`);
-      add("Isole o t:",
-        `t = \\dfrac{\\ln ${MT}}{\\ln ${G}} \\approx \\dfrac{${texNum(Math.log(M))}}{${texNum(Math.log(g), 6)}} ${val(t)}`);
-      add("Confira, elevando:", `${G}^{${texNum(t)}} ${val(g ** t)}`);
-      math(result, `t ${eq(t)} ${tone(`${texNum(t, 2)}\\ \\text{períodos}`, 1)}`);
+      add(t("Isole o t, dividindo os dois lados por ln " + fmt(g, 12) + ":", "Isolate t by dividing both sides by ln " + fmt(g, 12) + ":"),
+        `t = \\dfrac{\\ln ${MT}}{\\ln ${G}} ${rel(lnM, lnG)} \\dfrac{${texNum(lnM, 6)}}{${texNum(lnG, 6)}} \\approx ${texNum(tt)}`);
+      add(tExato ? t("Confira, elevando:", "Check by raising:")
+        : t("Confira, elevando (com o t arredondado, o resultado também sai aproximado):",
+            "Check by raising (with t rounded, the result is approximate too):"),
+        `${G}^{${texNum(t4)}} ${tExato ? "=" : "\\approx"} ${texNum(g ** t4)}`);
+      math(result, `t ${relT} ${tone(`${texNum(tt, tExato ? 4 : 2)}\\ \\text{${per}}`, 1)}`);
 
-      const full = Math.ceil(t - 1e-9);
-      let msg = `Como os juros entram ao fim de cada período, o valor só chega a ${fmt(M)} vezes o inicial no fim do período ${full}.`;
-      if (M === 2) msg += ` A “regra do 72” dá um atalho de cabeça: 72 ÷ ${fmt(r)} ≈ ${fmt(72 / r, 2)} — perto, porque ln 2 ≈ 0,693 e, para taxas pequenas, ln(1 + r) ≈ r.`;
+      const full = Math.ceil(tt - 1e-9);
+      let msg = t(`Com juros compostos que entram ao fim de cada período, o valor só chega a ${fmt(M, 12)} vezes o inicial no fim do período ${fmt(full)}.`,
+        `With compound growth added at the end of each period, the value only reaches ${fmt(M, 12)} times the start at the end of period ${fmt(full)}.`);
+      if (M === 2) {
+        const r72 = 72 / r, erro = Math.abs(r72 / tt - 1);
+        msg += erro <= 0.05
+          ? t(` A “regra do 72” dá um atalho de cabeça: 72 ÷ ${fmt(r)} ≈ ${fmt(r72, 2)}, perto do valor exato. Funciona porque t = ln 2 / ln(1 + r), ln 2 ≈ 0,693 e, para taxas pequenas, ln(1 + r) ≈ r.`,
+              ` The “rule of 72” gives a mental shortcut: 72 ÷ ${fmt(r)} ≈ ${fmt(r72, 2)}, close to the exact value. It works because t = ln 2 / ln(1 + r), ln 2 ≈ 0.693 and, for small rates, ln(1 + r) ≈ r.`)
+          : t(` A “regra do 72” (72 ÷ ${fmt(r)} ≈ ${fmt(r72, 2)}) erra aqui por ${fmt(erro * 100, 0)}%: ela vem da aproximação ln(1 + r) ≈ r, que só é boa para taxas pequenas.`,
+              ` The “rule of 72” (72 ÷ ${fmt(r)} ≈ ${fmt(r72, 2)}) is off by ${fmt(erro * 100, 0)}% here: it comes from the approximation ln(1 + r) ≈ r, which is only good for small rates.`);
+      }
       note.textContent = msg;
     }
     section.addEventListener("input", update);
@@ -173,71 +227,86 @@
 
   /* ---------------------------------------------------------------- regras */
 
+  // Os controles só têm valores em que as regras valem: base b ≥ 2 (positiva
+  // e diferente de 1), x ≥ 1 e y ≥ 2 positivos. y começa em 2 porque log 1 = 0
+  // zeraria o denominador em log x / log y.
   const VARS = {
     b: { min: 2, max: 10, value: 2 },
     x: { min: 1, max: 100, value: 8 },
-    y: { min: 2, max: 100, value: 4 }, // log 1 = 0 zeraria o denominador em log x / log y
+    y: { min: 2, max: 100, value: 4 },
     k: { min: -3, max: 5, value: 3 },
   };
 
   const L = (b, x) => `\\log_{${b}} ${x}`;
+  const n = v => texNum(v);
   const RULES = {
     produto({ b, x, y }) {
       const l = log(x * y, b), a = log(x, b), c = log(y, b);
       return {
-        lhs: [`${L(b, `(${x} \\cdot ${y})`)} = ${L(b, x * y)} ${val(l)}`, l],
-        rhs: [`${L(b, x)} + ${L(b, y)} ${val(a)} + ${texNum(c)} ${val(a + c)}`, a + c],
-        note: "Multiplicar os números soma os expoentes (bᵐ · bⁿ = bᵐ⁺ⁿ) — e o logaritmo é o expoente.",
+        lhs: [`${L(b, `(${x} \\cdot ${y})`)} = ${L(b, n(x * y))} ${rel(l)} ${n(l)}`, l],
+        rhs: [`${L(b, x)} + ${L(b, y)} ${rel(a, c)} ${n(a)} + ${n(c)} ${rel(a, c, a + c)} ${n(a + c)}`, a + c],
+        note: t("Multiplicar os números soma os expoentes (bᵐ · bⁿ = bᵐ⁺ⁿ), e o logaritmo é o expoente.",
+          "Multiplying the numbers adds the exponents (bᵐ · bⁿ = bᵐ⁺ⁿ), and the logarithm is the exponent."),
       };
     },
     quociente({ b, x, y }) {
       const l = log(x / y, b), a = log(x, b), c = log(y, b);
       return {
-        lhs: [`${L(b, `\\dfrac{${x}}{${y}}`)} ${val(l)}`, l],
-        rhs: [`${L(b, x)} - ${L(b, y)} ${val(a)} - ${texNum(c)} ${val(a - c)}`, a - c],
-        note: x < y ? "Com x < y a fração é menor que 1, e o logaritmo dela é negativo." : "",
+        lhs: [`${L(b, `\\dfrac{${x}}{${y}}`)} ${rel(l)} ${n(l)}`, l],
+        rhs: [`${L(b, x)} - ${L(b, y)} ${rel(a, c)} ${n(a)} - ${n(c)} ${rel(a, c, a - c)} ${n(a - c)}`, a - c],
+        note: x < y ? t("Com x < y a fração é menor que 1 e, como a base é maior que 1, o logaritmo dela é negativo.",
+          "With x < y the fraction is less than 1 and, since the base is greater than 1, its logarithm is negative.") : "",
       };
     },
     potencia({ b, x, k }) {
       const l = log(x ** k, b), a = log(x, b);
       return {
-        lhs: [`${L(b, `${x}^{${k}}`)} ${val(l)}`, l],
-        rhs: [`${k} \\cdot ${L(b, x)} = ${k} \\cdot ${texNum(a)} ${val(k * a)}`, k * a],
-        note: "É a regra que resolve equações com a incógnita no expoente: o logaritmo traz o expoente para baixo.",
+        lhs: [`${L(b, `${x}^{${k}}`)} ${rel(l)} ${n(l)}`, l],
+        rhs: [`${k} \\cdot ${L(b, x)} ${rel(a)} ${k} \\cdot ${n(a)} ${rel(a, k * a)} ${n(k * a)}`, k * a],
+        note: t("É a regra que resolve equações com a incógnita no expoente: o logaritmo traz o expoente para baixo.",
+          "This is the rule that solves equations with the unknown in the exponent: the logarithm brings the exponent down."),
       };
     },
     mudanca({ b, x }) {
-      const l = log(x, b);
+      const l = log(x, b), lx = Math.log(x), lb = Math.log(b);
       return {
-        lhs: [`${L(b, x)} ${val(l)}`, l],
-        rhs: [`\\dfrac{\\ln ${x}}{\\ln ${b}} ${val(Math.log(x))} \\div ${texNum(Math.log(b))} ${val(Math.log(x) / Math.log(b))}`, Math.log(x) / Math.log(b)],
-        note: "Calculadoras têm só ln e log₁₀. Com a mudança de base, qualquer logaritmo sai de um deles — dá o mesmo resultado com log₁₀ no lugar de ln.",
+        lhs: [`${L(b, x)} ${rel(l)} ${n(l)}`, l],
+        rhs: [`\\dfrac{\\ln ${x}}{\\ln ${b}} ${rel(lx, lb)} ${n(lx)} \\div ${n(lb)} ${rel(lx, lb, lx / lb)} ${n(lx / lb)}`, lx / lb],
+        note: t("Calculadoras costumam ter só ln e log₁₀. Com a mudança de base, qualquer logaritmo sai de um deles, e dá o mesmo resultado com log₁₀ no lugar de ln.",
+          "Calculators usually have only ln and log₁₀. With the change of base, any logarithm comes from one of them, and log₁₀ in place of ln gives the same result."),
       };
     },
     inverso({ b, x }) {
-      const l = log(x, b);
+      // A conta passa pelo expoente arredondado que aparece na tela.
+      const l = log(x, b), lr = Math.round(l * 1e4) / 1e4;
       return {
-        lhs: [`${b}^{\\log_{${b}} ${x}} = ${b}^{${texNum(l)}} ${val(b ** l)}`, b ** l],
+        lhs: [`${b}^{\\log_{${b}} ${x}} ${rel(l)} ${b}^{${n(l)}} ${rel(l, b ** lr)} ${n(b ** lr)}`, b ** l],
         rhs: [`${x}`, x],
-        note: "Potência e logaritmo na mesma base se desfazem, como raiz e quadrado.",
+        note: t("Potência e logaritmo na mesma base se desfazem, como raiz e quadrado.",
+          "Power and logarithm in the same base undo each other, like square root and square.")
+          + (exato(l) ? "" : t(" Aqui o expoente aparece arredondado, e por isso a conta na tela chega perto de x, mas não exatamente nele.",
+            " Here the exponent is shown rounded, which is why the on-screen calculation gets close to x, but not exactly to it.")),
       };
     },
     somaErrada({ b, x, y }) {
       const l = log(x + y, b), a = log(x, b), c = log(y, b);
       return {
-        lhs: [`${L(b, `(${x} + ${y})`)} = ${L(b, x + y)} ${val(l)}`, l],
-        rhs: [`${L(b, x)} + ${L(b, y)} ${val(a + c)}`, a + c],
-        note: "A soma dos logaritmos é o logaritmo do produto, não da soma. log(x + y) não se simplifica."
-          + (Math.abs(l - (a + c)) < 1e-9 ? " Aqui deu igual porque x + y = x · y (só acontece com x = y = 2)." : ""),
+        lhs: [`${L(b, `(${x} + ${y})`)} = ${L(b, x + y)} ${rel(l)} ${n(l)}`, l],
+        rhs: [`${L(b, x)} + ${L(b, y)} ${rel(a + c)} ${n(a + c)}`, a + c],
+        note: t("A soma dos logaritmos é o logaritmo do produto, não da soma: log(x + y) não se simplifica.",
+          "The sum of the logarithms is the logarithm of the product, not of the sum: log(x + y) does not simplify.")
+          + (x + y === x * y ? t(" Aqui deu igual porque x + y = x · y; com os números inteiros destes controles, isso só acontece com x = y = 2.",
+            " Here it came out equal because x + y = x · y; with the whole numbers of these controls, that only happens with x = y = 2.") : ""),
       };
     },
     divisaoErrada({ b, x, y }) {
       const l = log(x, b) / log(y, b), r = log(x / y, b);
       return {
-        lhs: [`\\dfrac{${L(b, x)}}{${L(b, y)}} ${val(l)}`, l],
-        rhs: [`${L(b, `\\dfrac{${x}}{${y}}`)} ${val(r)}`, r],
-        note: "Dividir logaritmos não é o logaritmo da divisão. log x / log y é, na verdade, a mudança de base: logᵧ x."
-          + (Math.abs(l - r) < 1e-9 ? " Aqui coincidiu por acaso: mude os valores." : ""),
+        lhs: [`\\dfrac{${L(b, x)}}{${L(b, y)}} ${rel(l)} ${n(l)}`, l],
+        rhs: [`${L(b, `\\dfrac{${x}}{${y}}`)} ${rel(r)} ${n(r)}`, r],
+        note: t("Dividir logaritmos não é o logaritmo da divisão. log x / log y é, na verdade, a mudança de base: logᵧ x.",
+          "Dividing logarithms is not the logarithm of the division. log x / log y is in fact the change of base: logᵧ x.")
+          + (Math.abs(l - r) < 1e-9 ? t(" Aqui coincidiu por acaso: mude os valores.", " Here they happen to coincide: change the values.") : ""),
       };
     },
   };

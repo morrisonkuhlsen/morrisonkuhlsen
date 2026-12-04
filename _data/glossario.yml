@@ -1404,6 +1404,36 @@ pt:
       - { t: "Módulo e Valor Absoluto", u: "/matematica-basica/modulo.html" }
       - { t: "Raízes — Raiz do quadrado", u: "/matematica-basica/raizes.html#regras" }
 
+  - termo: "Logaritmo"
+    slug: logaritmo
+    ordem: "logaritmo"
+    tambem: ["logaritmos"]
+    def: "O expoente a que é preciso elevar a base b para chegar a x: log_b x = y quando b^y = x (com b > 0, b ≠ 1 e x > 0). Assim log₂ 8 = 3."
+    veja:
+      - { t: "Logaritmos — O Expoente que Falta", u: "/matematica-basica/logaritmos.html" }
+
+  - termo: "Logaritmo natural"
+    slug: logaritmo-natural
+    ordem: "logaritmo natural"
+    tambem: ["ln"]
+    def: "O logaritmo na base e ≈ 2,718, escrito ln x. É o padrão em cálculo e estatística; em Julia, R e Python, log(x) é o logaritmo natural."
+    veja:
+      - { t: "Logaritmos — Casos especiais", u: "/matematica-basica/logaritmos.html#especiais" }
+
+  - termo: "Escala logarítmica"
+    slug: escala-logaritmica
+    ordem: "escala logaritmica"
+    def: "Escala em que passos do mesmo tamanho multiplicam o valor, em vez de somar: de 1 a 10 é a mesma distância que de 10 a 100. Serve para o que varia por ordens de grandeza."
+    veja:
+      - { t: "Logaritmos — Escala logarítmica", u: "/matematica-basica/logaritmos.html#regua" }
+
+  - termo: "Mudança de base"
+    slug: mudanca-de-base
+    ordem: "mudanca de base"
+    def: "A regra log_b x = ln x / ln b (ou com log₁₀ no lugar de ln), que calcula um logaritmo em qualquer base a partir de outra. Vale para x > 0 e bases positivas diferentes de 1."
+    veja:
+      - { t: "Logaritmos — Regras", u: "/matematica-basica/logaritmos.html#regras" }
+
   - termo: "Cálculo mental"
     slug: calculo-mental
     ordem: "calculo mental"
@@ -2916,6 +2946,36 @@ en:
     def: "The distance from a number to zero on the number line, without the sign: |−3| = |3| = 3. That is why √(x²) = |x|, not x."
     veja:
       - { t: "Roots — Root of a square", u: "/en/elementary-math/roots.html#regras" }
+
+  - termo: "Logarithm"
+    slug: logarithm
+    ordem: "logarithm"
+    tambem: ["logarithms"]
+    def: "The exponent to which the base b must be raised to reach x: log_b x = y when b^y = x (with b > 0, b ≠ 1 and x > 0). So log₂ 8 = 3."
+    veja:
+      - { t: "Logarithms — The Missing Exponent", u: "/en/elementary-math/logarithms.html" }
+
+  - termo: "Natural logarithm"
+    slug: natural-logarithm
+    ordem: "natural logarithm"
+    tambem: ["ln"]
+    def: "The logarithm in base e ≈ 2.718, written ln x. It is the standard in calculus and statistics; in Julia, R and Python, log(x) is the natural logarithm."
+    veja:
+      - { t: "Logarithms — Special cases", u: "/en/elementary-math/logarithms.html#especiais" }
+
+  - termo: "Logarithmic scale"
+    slug: logarithmic-scale
+    ordem: "logarithmic scale"
+    def: "A scale on which steps of the same size multiply the value instead of adding to it: 1 to 10 is the same distance as 10 to 100. It suits things that vary by orders of magnitude."
+    veja:
+      - { t: "Logarithms — Logarithmic scale", u: "/en/elementary-math/logarithms.html#regua" }
+
+  - termo: "Change of base"
+    slug: change-of-base
+    ordem: "change of base"
+    def: "The rule log_b x = ln x / ln b (or with log₁₀ in place of ln), which computes a logarithm in any base from another. It holds for x > 0 and positive bases other than 1."
+    veja:
+      - { t: "Logarithms — Rules", u: "/en/elementary-math/logarithms.html#regras" }
 
   - termo: "Mental arithmetic"
     slug: mental-arithmetic
