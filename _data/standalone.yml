@@ -1226,7 +1226,7 @@
 
 - title: "Matemática Elementar"
   url: "/matematica-basica/"
-  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, adição de cabeça, subtração, subtração de cabeça, multiplicação, multiplicação de cabeça, divisão, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, constantes, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
+  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, adição de cabeça, subtração, subtração de cabeça, multiplicação, multiplicação de cabeça, divisão, divisão de cabeça, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, constantes, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
   tags: "matemática elementar matemática básica aritmética exercícios"
   lang: pt
 
@@ -1270,6 +1270,12 @@
   url: "/matematica-basica/divisao.html"
   description: "Divisão explicada do zero: o que são dividendo, divisor, quociente e resto, por que a conta armada funciona e uma calculadora que faz a conta à mão, um passo de cada vez, com o nome de cada parte a um clique."
   tags: "divisão conta armada divisão longa dividendo divisor quociente resto prova real divisão com vírgula"
+  lang: pt
+
+- title: "Divisão de Cabeça — Técnicas de Cálculo Mental"
+  url: "/matematica-basica/divisao-mental.html"
+  description: "Divisão de cabeça: tabuada ao contrário, por partes, compensar, metades seguidas, ÷5 e ÷25 pelo 10 e pelo 100, zeros e resto, com o retângulo, calculadora e treino."
+  tags: "divisão de cabeça dividir de cabeça cálculo mental tabuada ao contrário por partes arredondar e compensar metades seguidas metade dividir por 4 dividir por 8 dividir por 5 dividir por 25 zeros resto prova real critérios de divisibilidade noves fora dividir a conta treino"
   lang: pt
 
 - title: "Números Negativos — Regra de Sinais"
@@ -1552,6 +1558,12 @@
   url: "/en/elementary-math/mental-multiplication.html"
   description: "Multiplying in your head: in parts, round and compensate, double and halve, ×5, ×25, ×11 and zeros at the end, with the area model, a calculator and practice."
   tags: "mental multiplication mental math mental arithmetic multiply in your head times tables distributive property area model round and compensate doubling and halving times 5 times 25 times 11 squares ending in 5 casting out nines practice"
+  lang: en
+
+- title: "Mental Division — Techniques for Dividing in Your Head"
+  url: "/en/elementary-math/mental-division.html"
+  description: "Dividing in your head: the times table backwards, in parts, round and compensate, repeated halving, ÷5 and ÷25 through 10 and 100, zeros and remainders, with practice."
+  tags: "mental division mental math mental arithmetic divide in your head times table backwards in parts round and compensate repeated halving divide by 4 divide by 8 divide by 5 divide by 25 zeros remainder inverse check divisibility rules casting out nines split the bill practice"
   lang: en
 
 - title: "Mental Subtraction — Techniques for Subtracting in Your Head"

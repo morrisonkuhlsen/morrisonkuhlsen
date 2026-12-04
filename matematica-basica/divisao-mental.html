@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Divisão de Cabeça — Técnicas de Cálculo Mental</title>
+  <meta name="description" content="Divisão de cabeça: tabuada ao contrário, por partes, compensar, metades seguidas, ÷5 e ÷25 pelo 10 e pelo 100, zeros e resto, com o retângulo, calculadora e treino.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/divisao-mental.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/divisao-mental.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/mental-division.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/divisao-mental.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/divisao-mental.html">
+  <meta property="og:title" content="Divisão de Cabeça — Técnicas de Cálculo Mental">
+  <meta property="og:description" content="Divisão de cabeça: tabuada ao contrário, por partes, compensar, metades seguidas, ÷5 e ÷25 pelo 10 e pelo 100, zeros e resto, com o retângulo, calculadora e treino.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Divisão de Cabeça — Técnicas de Cálculo Mental">
+  <meta name="twitter:description" content="Divisão de cabeça: tabuada ao contrário, por partes, compensar, metades seguidas, ÷5 e ÷25 pelo 10 e pelo 100, zeros e resto, com o retângulo, calculadora e treino.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="licao.js"></script>
+  <script defer src="divisao-mental.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/mental-division.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Divisão de Cabeça — Técnicas de Cálculo Mental</h1>
+    <p class="page-lede">Dividir de cabeça é <strong>fazer a multiplicação ao contrário</strong>: 56 ÷ 7 = 8 porque 7 × 8 = 56. Para números maiores, corte o dividendo em pedaços que o divisor divide, tire metades seguidas, use um número redondo vizinho ou troque a conta por outra mais fácil com o mesmo quociente. Aqui estão as técnicas, o porquê de cada uma, quando usar, o que fazer com o resto, uma calculadora que aplica todas aos seus números e um treino. A tabuada até 9 × 9 é o ponto de partida.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#retangulo">O retângulo</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#tecnicas">As técnicas</a>
+      <a href="#grandes">Zeros e números grandes</a>
+      <a href="#resto">Quando sobra resto</a>
+      <a href="#conferir">Conferir</a>
+      <a href="#treino">Treino</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="(x + y) \div b = x \div b + y \div b"></span>
+
+    <!-- 1. O retângulo da divisão; estado em ?ra=&rb=. -->
+    <section class="calc intro" id="retangulo" aria-labelledby="ret-title">
+      <h2 id="ret-title">Dividir por partes é cortar um retângulo</h2>
+      <p class="calc-lede">Arrume 92 quadradinhos em 4 fileiras: quantas colunas cabem? Essa é a pergunta de 92 ÷ 4. Corte o retângulo em pedaços que a tabuada do 4 resolve, 80 (20 colunas) e 12 (3 colunas), e some as colunas: 23. Mude os números e veja os pedaços, e o resto quando ele aparece.</p>
+      <div class="vars share-vars">
+        <label class="var">
+          <i>dividendo</i>
+          <input name="ra" type="range" min="10" max="199" step="1" value="92" aria-label="Dividendo (número de quadradinhos)">
+          <output class="out-ra">92</output>
+        </label>
+        <label class="var">
+          <i>divisor</i>
+          <input name="rb" type="range" min="2" max="9" step="1" value="4" aria-label="Divisor (número de fileiras)">
+          <output class="out-rb">4</output>
+        </label>
+      </div>
+      <div class="reta-box"></div>
+      <div class="calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Calculadora das técnicas; estado em ?a=&b=&t=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">As técnicas aplicadas à sua conta</h2>
+      <p class="calc-lede">Digite uma divisão de inteiros (dividendo com até 12 algarismos, divisor com até 9). A calculadora dá o quociente e o resto, sugere a técnica que deixa a conta mais curta, marcada com ★, e mostra as contas de cada técnica, uma por linha, com a prova real no fim.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Dividendo</span>
+          <input name="a" type="text" inputmode="numeric" value="92" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="5">
+          <span>Divisor</span>
+          <input name="b" type="text" inputmode="numeric" value="4" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Exemplos:
+        <button type="button" data-exemplo="56;7">56 ÷ 7</button>
+        <button type="button" data-exemplo="92;4">92 ÷ 4</button>
+        <button type="button" data-exemplo="618;6">618 ÷ 6</button>
+        <button type="button" data-exemplo="196;4">196 ÷ 4</button>
+        <button type="button" data-exemplo="104;8">104 ÷ 8</button>
+        <button type="button" data-exemplo="180;12">180 ÷ 12</button>
+        <button type="button" data-exemplo="475;25">475 ÷ 25</button>
+        <button type="button" data-exemplo="2100;300">2.100 ÷ 300</button>
+        <button type="button" data-exemplo="7200;9">7.200 ÷ 9</button>
+        <button type="button" data-exemplo="100;7">100 ÷ 7</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="calc-note md-decimal" aria-live="polite"></p>
+      <p class="mt-sug" aria-live="polite"></p>
+      <div class="calc-examples mt-tecnicas" role="group" aria-label="Técnicas"></div>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Passo a passo</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" id="tecnicas" aria-labelledby="tec-title">
+      <h2 id="tec-title">As técnicas, uma a uma</h2>
+      <p>Dividir é perguntar <strong>que número, vezes o divisor, dá o dividendo</strong>. Por isso cada técnica abaixo troca a divisão por multiplicações da tabuada ou por outra divisão, mais fácil, com o mesmo quociente. Elas usam duas propriedades:</p>
+      <ul>
+        <li><strong>Dividir uma soma é dividir cada parcela e somar</strong> (a fórmula do topo da página): (80 + 12) ÷ 4 = 80 ÷ 4 + 12 ÷ 4. Vale também com subtração. De cabeça, só ajuda quando o divisor divide as parcelas. E vale só para o <em>dividendo</em>: dividir por uma soma não é dividir por cada parcela (veja as armadilhas).</li>
+        <li><strong>Multiplicar ou dividir os dois números pelo mesmo número (diferente de zero) não muda o quociente</strong>: 85 ÷ 5 = 170 ÷ 10. Quantos grupos de 5 cabem em 85 é o mesmo que quantos grupos de 10 cabem em 170. O resto, quando há, muda (seção <a href="#resto">Quando sobra resto</a>).</li>
+      </ul>
+
+      <h3>1. A tabuada ao contrário</h3>
+      <p>Para 56 ÷ 7, pergunte: que número vezes 7 dá 56? A tabuada do 7 responde: 7 × 8 = 56.</p>
+      <span class="tex-block" data-tex="56 \div 7 = 8 \quad\text{porque}\quad 7 \times 8 = 56"></span>
+      <p><strong>Quando usar:</strong> o divisor e o quociente estão na tabuada (até 10). É a base de todas as outras técnicas: quem sabe 7 × 8 = 56 sabe 56 ÷ 7 = 8 e 56 ÷ 8 = 7.</p>
+
+      <h3>2. Por partes</h3>
+      <p>Corte o dividendo em pedaços que o divisor divide, divida cada pedaço e some os quocientes:</p>
+      <span class="tex-block" data-tex="92 \div 4 = (80 + 12) \div 4 = 80 \div 4 + 12 \div 4 = 20 + 3 = 23"></span>
+      <p>Os pedaços não são as casas do dividendo: 92 = 90 + 2 não ajuda, porque 4 não divide 90. Procure o maior número redondo de vezes que o divisor cabe (4 × 20 = 80; 4 × 30 = 120 já passa) e repita com o que sobra (92 − 80 = 12, e 4 × 3 = 12). Com divisor de dois algarismos é igual: 391 ÷ 17 = (340 + 51) ÷ 17 = 20 + 3 = 23, porque 17 × 20 = 340 e 17 × 3 = 51.</p>
+      <p>Atenção ao zero no meio do quociente: 618 ÷ 6 = (600 + 18) ÷ 6 = 100 + 3 = <strong>103</strong>. As dezenas não aparecem nos pedaços, e o quociente leva 0 na casa das dezenas.</p>
+      <p><strong>Quando usar:</strong> sempre funciona, com resto ou sem. É a técnica de todos os dias, e a conta armada da <a href="divisao.html">divisão</a> é ela escrita no papel.</p>
+
+      <h3>3. Arredondar e compensar</h3>
+      <p>196 está logo abaixo de 200, que é 4 × 50. Divida o número redondo e tire o que foi contado a mais, dividido também:</p>
+      <span class="tex-block" data-tex="196 \div 4 = (200 - 4) \div 4 = 200 \div 4 - 4 \div 4 = 50 - 1 = 49"></span>
+      <p>A correção é o que faltava <em>dividido pelo divisor</em> (4 ÷ 4 = 1), não o que faltava (4). Do mesmo jeito, 594 ÷ 6 = (600 − 6) ÷ 6 = 100 − 1 = 99.</p>
+      <p><strong>Quando usar:</strong> o dividendo está logo abaixo de um múltiplo redondo do divisor (200 para o 4, 600 para o 6).</p>
+
+      <h3>4. Metades seguidas</h3>
+      <p>Dividir por 2 é tirar a metade. Dividir por 4 é tirar a metade duas vezes, porque 4 = 2 × 2; por 8, três vezes; por 16, quatro vezes:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 104 \div 4 &: \quad 104 \to 52 \to 26 \\ 104 \div 8 &: \quad 104 \to 52 \to 26 \to 13 \end{aligned}"></span>
+      <p><strong>Quando usar:</strong> o divisor é 4, 8 ou 16, e a divisão é exata. Tirar a metade costuma ser a conta mais fácil de fazer de cabeça. Com resto, prefira por partes: as metades dão o quociente certo, mas o resto se perde no caminho.</p>
+
+      <h3>5. Em etapas, pelos fatores do divisor</h3>
+      <p>Dividir por 12 é dividir por 2, por 2 e por 3, um depois do outro, porque 12 = 2 × 2 × 3. Dividir por 45 é dividir por 9 e depois por 5:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 180 \div 12 &: \quad 180 \xrightarrow{\div 2} 90 \xrightarrow{\div 2} 45 \xrightarrow{\div 3} 15 \\ 315 \div 45 &: \quad 315 \xrightarrow{\div 9} 35 \xrightarrow{\div 5} 7 \end{aligned}"></span>
+      <p><strong>Quando usar:</strong> o divisor tem dois algarismos e se quebra em fatores pequenos (12, 15, 18, 24, 36, 45…). Comece pelas metades, que são as etapas mais fáceis.</p>
+
+      <h3>6. Pelo 10, pelo 100 e pelo 1.000</h3>
+      <p>5 vezes 2 é 10; 25 vezes 4 é 100; 50 vezes 2 é 100; 125 vezes 8 é 1.000. Multiplique os <em>dois</em> números pelo mesmo número e a divisão vira tirar zeros:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 85 \div 5 &= 170 \div 10 = 17 \\ 475 \div 25 &= 1{.}900 \div 100 = 19 \\ 3{.}200 \div 50 &= 6{.}400 \div 100 = 64 \\ 3{.}000 \div 125 &= 24{.}000 \div 1{.}000 = 24 \end{aligned}"></span>
+      <p>Na ordem inversa dá o mesmo: divida por 100 e multiplique por 4. Assim aparece a vírgula quando a divisão não é exata: 460 ÷ 25 = 4,6 × 4 = 18,4. E vale com qualquer divisor terminado em 5: dobrando os dois, 360 ÷ 15 = 720 ÷ 30 = 72 ÷ 3 = 24.</p>
+      <p><strong>Quando usar:</strong> o divisor é 5, 25, 50 ou 125 (ou outro terminado em 5).</p>
+    </section>
+
+    <section class="lesson" id="grandes" aria-labelledby="grandes-title">
+      <h2 id="grandes-title">Zeros e números grandes</h2>
+      <p><strong>Dividir por 10, 100, 1.000</strong> faz cada algarismo andar uma, duas ou três casas para a direita. Num número que termina em zeros, é tirar os zeros: 4.600 ÷ 100 = 46. Sem zeros para tirar, quem anda é a vírgula: 25 ÷ 10 = 2,5.</p>
+      <p><strong>Zeros só no dividendo:</strong> divida sem eles e devolva todos no quociente. 7.200 ÷ 9: 72 ÷ 9 = 8, e os dois zeros voltam: 800. São 72 centenas divididas por 9, que dão 8 centenas.</p>
+      <p><strong>Zeros nos dois:</strong> corte o <em>mesmo</em> número de zeros dos dois, e o quociente não muda (é a segunda propriedade, dividindo os dois por 10 ou 100):</p>
+      <span class="tex-block" data-tex="2{.}100 \div 300 = 21 \div 3 = 7 \qquad 600 \div 20 = 60 \div 2 = 30"></span>
+      <p>Ao contrário da <a href="multiplicacao-mental.html#grandes">multiplicação</a>, em que os zeros dos dois fatores se juntam no produto, na divisão os zeros do divisor <strong>cancelam</strong> os do dividendo.</p>
+      <p><strong>Estime antes.</strong> Troque os números por vizinhos que se dividem bem: 3.950 ÷ 8 fica perto de 4.000 ÷ 8 = 500. A resposta certa, 493,75, está perto disso; se a sua desse 49 ou 4.937, a estimativa avisaria. Para ver o tamanho do quociente, multiplique o divisor por números redondos: 7 × 100 = 700 e 7 × 200 = 1.400, então 1.000 ÷ 7 fica entre 100 e 200 (é 142 com resto 6).</p>
+    </section>
+
+    <section class="lesson" id="resto" aria-labelledby="resto-title">
+      <h2 id="resto-title">Quando sobra resto</h2>
+      <p><strong>O resto é o que não completa mais uma vez o divisor.</strong> Em 27 ÷ 4, o maior múltiplo de 4 que cabe em 27 é 24 = 4 × 6 (4 × 7 = 28 já passa). Sobram 27 − 24 = 3:</p>
+      <span class="tex-block" data-tex="27 \div 4 = 6 \text{ resto } 3 \qquad 27 = 4 \times 6 + 3"></span>
+      <p>O resto é sempre menor que o divisor. Se sobrou 4 ou mais, o 4 ainda cabia mais uma vez.</p>
+      <p><strong>Por partes, com resto.</strong> 100 ÷ 7: o pedaço 70 = 7 × 10 cabe, e sobram 30; o pedaço 28 = 7 × 4 cabe, e sobram 2. O quociente é 10 + 4 = 14 e o resto é 2.</p>
+      <p><strong>O resto vira casas decimais.</strong> Para continuar, troque o resto por décimos: em 150 ÷ 4 = 37 resto 2, os 2 inteiros são 20 décimos, e 20 ÷ 4 = 5 décimos. Resultado: 37,5. Algumas divisões nunca acabam: 100 ÷ 7 = 14,285714… repete o 285714 para sempre, como uma <a href="dizimas.html">dízima periódica</a>.</p>
+      <p><strong>Cuidado com os zeros cortados.</strong> Cortar zeros dos dois não muda o quociente, mas o resto volta com os zeros. Em 710 ÷ 300, corte um zero: 71 ÷ 30 = 2 resto 11. O resto da conta original é 110, e não 11:</p>
+      <span class="tex-block" data-tex="710 = 300 \times 2 + 110"></span>
+      <p>O mesmo vale para a segunda propriedade em geral: multiplicando os dois por um número, o resto também sai multiplicado por ele.</p>
+      <p><strong>O que fazer com o resto depende da pergunta.</strong> 150 pessoas em ônibus de 40 lugares: 150 ÷ 40 = 3 resto 30, e são precisos 4 ônibus. A <a href="divisao.html#armadilhas">lição de divisão</a> tem outros casos.</p>
+    </section>
+
+    <section class="lesson" id="conferir" aria-labelledby="conferir-title">
+      <h2 id="conferir-title">Como conferir de cabeça</h2>
+      <p><strong>A prova real.</strong> Multiplique o divisor pelo quociente e some o resto: tem de dar o dividendo. E o resto tem de ser menor que o divisor. Se as duas coisas valem, quociente e resto estão certos, porque só existe um par de números com essas duas propriedades.</p>
+      <span class="tex-block" data-tex="\begin{aligned} 92 \div 4 = 23 &: \quad 4 \times 23 = 92 \\ 100 \div 7 = 14 \text{ resto } 2 &: \quad 7 \times 14 + 2 = 98 + 2 = 100, \quad 2 < 7 \end{aligned}"></span>
+      <p><strong>Antes de dividir: vai dar exato?</strong> Os critérios de divisibilidade respondem sem fazer a conta. Um número é divisível por 2 se termina em algarismo par; por 5, se termina em 0 ou 5; por 10, se termina em 0; por 4, se os dois últimos algarismos formam um múltiplo de 4; por 3 ou por 9, se a soma dos algarismos é divisível por 3 ou por 9. Em 618, a soma é 6 + 1 + 8 = 15, divisível por 3, e 618 é par: 618 é divisível por 6. A lição de <a href="primos.html#criterios">primos e divisibilidade</a> mostra por que os critérios funcionam.</p>
+      <p><strong>Noves fora.</strong> Reduza o divisor, o quociente e o resto à soma dos algarismos, até sobrar um só (9 vira 0). Faça divisor × quociente + resto com os reduzidos e reduza de novo: tem de bater com o dividendo reduzido. Em 100 ÷ 7 = 14 resto 2:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 7 &\to 7 \\ 14 &\to 1 + 4 = 5 \\ 7 \times 5 + 2 &= 37 \to 3 + 7 = 10 \to 1 + 0 = 1 \\ 100 &\to 1 + 0 + 0 = 1 \end{aligned}"></span>
+      <p>Os dois lados dão 1: a conta passa. O teste <strong>não pega todo erro</strong>: algarismos trocados de lugar no quociente passam. Se os dois lados não batem, a conta está errada; se batem, ela provavelmente está certa. A prova real é mais segura.</p>
+      <p><strong>Estimativa.</strong> Arredonde os números e veja se o tamanho do quociente bate (seção <a href="#grandes">Zeros e números grandes</a>).</p>
+    </section>
+
+    <!-- 3. Treino; números sorteados, nada guardado. -->
+    <section class="calc" id="treino" aria-labelledby="treino-title">
+      <h2 id="treino-title">Treino</h2>
+      <p class="calc-lede">Escolha o nível, faça a conta de cabeça e digite o quociente (e o resto, se sobrar; vazio vale 0). Errou? Abra a conta na calculadora com a técnica sugerida. Nada é guardado: o placar zera quando você sai da página.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Nível</span>
+          <select name="nivel">
+            <option value="1">Tabuada ao contrário</option>
+            <option value="2" selected>Dois algarismos ÷ um</option>
+            <option value="3">÷2, ÷4 e ÷8 por metades</option>
+            <option value="4">÷5, ÷25 e ÷50</option>
+            <option value="5">Com zeros no fim</option>
+            <option value="6">Com resto</option>
+            <option value="7">Três algarismos ÷ um</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result mt-pergunta" aria-live="polite"></div>
+      <form class="mt-form">
+        <label class="calc-field" data-tone="1">
+          <span>Quociente</span>
+          <input name="quociente" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="4">
+          <span>Resto</span>
+          <input name="resto" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0">
+        </label>
+        <div class="ld-nav">
+          <button type="submit" class="is-main">Conferir</button>
+          <button type="button" data-nova>Nova conta</button>
+        </div>
+      </form>
+      <div class="mt-feedback" aria-live="polite"></div>
+      <p class="calc-note mt-placar" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Armadilhas</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="120 \div (4 + 2) \ne 120 \div 4 + 120 \div 2"></span>
+          <p><strong>Por partes, só o dividendo.</strong> 120 ÷ 6 = 20. Dividir por cada parcela do divisor dá 30 + 60 = 90, que nem chega perto.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="196 \div 4 = 50 - 1"></span>
+          <p><strong>Divida também a correção.</strong> Faltavam 4 para 200, e 4 ÷ 4 = 1. Quem tira 4 do 50 chega em 46, e não em 49.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="600 \div 20 = 60 \div 2 = 30"></span>
+          <p><strong>O mesmo número de zeros dos dois.</strong> O 20 tem um zero só. Cortar dois zeros do 600 dá 6 ÷ 2 = 3, dez vezes menos.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="618 \div 6 = 103"></span>
+          <p><strong>O zero do meio.</strong> 600 ÷ 6 = 100 e 18 ÷ 6 = 3: as dezenas ficam vazias. Não é 13. Pela prova real, 6 × 13 = 78, longe de 618.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="710 \div 300 = 2 \text{ resto } 110"></span>
+          <p><strong>O resto volta com os zeros.</strong> 71 ÷ 30 = 2 resto 11, mas 300 × 2 + 11 = 611. O resto de 710 ÷ 300 é 110.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="7 \div 0 \ \text{não existe}"></span>
+          <p><strong>Não se divide por zero.</strong> Nenhum número vezes 0 dá 7. Já 0 ÷ 7 = 0, porque 7 × 0 = 0.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido: a conta dividida por quatro</h2>
+      <p>O valor deste exemplo é inventado. Quatro pessoas vão dividir igualmente uma conta de R$ 150,00. Quanto paga cada uma?</p>
+      <p><strong>Dados</strong> (do enunciado): total da conta, R$ 150,00; número de pessoas, 4.</p>
+      <p><strong>Fórmula.</strong> A parte de cada pessoa é o total dividido pelo número de pessoas:</p>
+      <span class="tex-block" data-tex="\text{parte} = \text{total} \div \text{pessoas}"></span>
+      <p><strong>Substituição:</strong></p>
+      <span class="tex-block" data-tex="\text{parte} = 150{,}00 \div 4"></span>
+      <p><strong>Conta, por metades seguidas, em centavos.</strong> R$ 150,00 são 15.000 centavos, e dividir por 4 é tirar a metade duas vezes:</p>
+      <span class="tex-block" data-tex="15{.}000 \div 2 = 7{.}500"></span>
+      <span class="tex-block" data-tex="7{.}500 \div 2 = 3{.}750"></span>
+      <p>São 3.750 centavos, ou seja, R$ 37,50.</p>
+      <p><strong>Resultado:</strong> cada pessoa paga <strong>R$ 37,50</strong> (valor exato, sem arredondamento).</p>
+      <p><strong>Pelo outro caminho,</strong> com resto: 150 ÷ 4 = 37 resto 2, porque 4 × 37 = 148. Os R$ 2,00 que sobram são 200 centavos, e 200 ÷ 4 = 50 centavos. Cada um paga 37 reais e 50 centavos. <strong>Prova real:</strong> 4 × 37,50 = 4 × 37 + 4 × 0,50 = 148 + 2 = 150. <a href="?a=15000&amp;b=4#calculadora">Veja a conta em centavos na calculadora →</a></p>
+      <p><strong>Interpretação.</strong> Cada pessoa paga R$ 37,50, e não sobra nada, porque em centavos a divisão é exata. Nem sempre é assim. Com uma conta de R$ 150,10, são 15.010 centavos, e 15.010 ÷ 4 = 3.752 resto 2. Sobram 2 centavos que não se dividem em 4: duas pessoas pagam R$ 37,53 e duas pagam R$ 37,52. O resto não é erro de conta: é o que a moeda não deixa repartir.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Para onde a divisão de cabeça leva</h2>
+      <p><strong>A conta armada continua valendo.</strong> A <a href="divisao.html">conta armada</a> é a técnica por partes escrita em colunas: cada passo tira o maior pedaço que cabe. Para números longos, no papel, ela é o caminho seguro.</p>
+      <p><strong>Frações e porcentagem.</strong> A <a href="fracoes.html">fração</a> 3/4 é a divisão 3 ÷ 4. E 25% de um valor é a quarta parte dele: são as metades seguidas. A lição de <a href="porcentagem.html">porcentagem</a> usa as duas ideias.</p>
+      <p><strong>Estatística.</strong> A <a href="/media/">média aritmética</a> é uma soma dividida pela quantidade de valores: a média de 4 notas que somam 30 é 30 ÷ 4 = 7,5. Saber dividir de cabeça ajuda a perceber quando uma média de uma tabela não faz sentido.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Calcule 72 ÷ 6 por partes.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>72 = 60 + 12. 60 ÷ 6 = 10 e 12 ÷ 6 = 2. 10 + 2 = <strong>12</strong>. Prova real: 6 × 12 = 72.</p>
+            <p><a href="?a=72&amp;b=6&amp;t=partes#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Calcule 296 ÷ 8 por metades seguidas.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Três metades: 296 → 148 → 74 → <strong>37</strong>. Prova real: 8 × 37 = 296.</p>
+            <p><a href="?a=296&amp;b=8&amp;t=metades#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Calcule 147 ÷ 7.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>147 = 140 + 7. 140 ÷ 7 = 20 e 7 ÷ 7 = 1. 20 + 1 = <strong>21</strong>.</p>
+            <p><a href="?a=147&amp;b=7&amp;t=partes#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Calcule 396 ÷ 4 arredondando e compensando.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>396 = 400 − 4. 400 ÷ 4 = 100 e 4 ÷ 4 = 1. 100 − 1 = <strong>99</strong>.</p>
+            <p><a href="?a=396&amp;b=4&amp;t=compensar#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Calcule 650 ÷ 25.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>25 vezes 4 é 100. Multiplique os dois por 4: 650 × 4 = 2.600, e 2.600 ÷ 100 = <strong>26</strong>.</p>
+            <p><a href="?a=650&amp;b=25&amp;t=pordez#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Calcule 216 ÷ 12 em etapas.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>12 = 2 × 2 × 3. Metade de 216 é 108; metade de 108 é 54; 54 ÷ 3 = <strong>18</strong>.</p>
+            <p><a href="?a=216&amp;b=12&amp;t=fatores#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Calcule 4.800 ÷ 600.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Corte dois zeros dos dois: 48 ÷ 6 = <strong>8</strong>.</p>
+            <p><a href="?a=4800&amp;b=600#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>8.</strong> Calcule 50 ÷ 6, com o resto.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O maior múltiplo de 6 até 50 é 48 = 6 × 8 (6 × 9 = 54 passa). Sobram 50 − 48 = 2: <strong>8 resto 2</strong>. Prova real: 6 × 8 + 2 = 50, e 2 &lt; 6.</p>
+            <p><a href="?a=50&amp;b=6#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Alguém fez 846 ÷ 6 = 131. Sem refazer a divisão, como saber que está errado?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Pela prova real: 6 × 131 = 786, e não 846. <strong>Está errado.</strong> Por partes: 846 = 600 + 240 + 6, e 100 + 40 + 1 = 141. Confira: 6 × 141 = 846.</p>
+            <p><a href="?a=846&amp;b=6&amp;t=partes#calculadora">Ver na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Oito pessoas dividem igualmente R$ 90,00. Quanto paga cada uma?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Em centavos, 9.000 ÷ 8. Dividir por 8 é tirar a metade três vezes: 9.000 → 4.500 → 2.250 → 1.125 centavos, ou seja, <strong>R$ 11,25</strong>. Prova real: 8 × 11,25 = 88 + 2 = 90.</p>
+            <p><a href="?a=9000&amp;b=8&amp;t=metades#calculadora">Ver em centavos na calculadora →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>The National Strategies (2010). <i>Teaching children to calculate mentally</i> (Ref. 00365-2010PDF-EN-01). Department for Education (em inglês). O resto, como em 27 ÷ 4 = 6 resto 3 (p. 10); dividir por partes, como em 92 ÷ 4 = (80 + 12) ÷ 4 = 20 + 3 = 23, e dividir por 25 ou por 50 passando pelo 100 (p. 11); multiplicação e divisão como operações inversas (p. 51) e o retângulo para praticar a divisão (p. 59); dividir por 4 tirando a metade duas vezes e por 8, três vezes, como em 104 ÷ 8 = 13, e os exemplos 460 ÷ 25 = 18,4 e 270 ÷ 50 = 5,4 (p. 60); dividir múltiplos de 100 por múltiplos de 10 ou de 100, como 600 ÷ 20 e 2.100 ÷ 300 (p. 63); dividir por 10 e por 100 (p. 65); e dividir por 2, 4, 8 e 16 por metades (p. 66). <a href="https://dera.ioe.ac.uk/id/eprint/778/">dera.ioe.ac.uk</a></li>
+        <li>Brasil. Ministério da Educação (2018). <i>Base Nacional Comum Curricular</i>. Habilidades EF04MA04 (usar a relação entre multiplicação e divisão para ampliar as estratégias de cálculo), EF04MA07 (problemas de divisão com divisor de até dois algarismos, com estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos) e EF05MA08 (multiplicação e divisão com naturais e decimais, com as mesmas estratégias). <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">basenacionalcomum.mec.gov.br</a></li>
+      </ul>
+      <p>O que a página afirma valer sempre (dividir uma soma ou uma diferença por partes, que só vale no dividendo, arredondar e compensar, as metades seguidas, as etapas pelos fatores, o mesmo quociente ao multiplicar ou dividir os dois números, ÷5, ÷25, ÷50 e ÷125 pelo 10, 100 e 1.000, os zeros cortados e o resto que volta com eles, a prova real e a unicidade de quociente e resto, os critérios de divisibilidade citados, os noves fora e seus limites, e as contas dos exemplos) está provado no assistente de provas Lean (<code>provas/Provas/DivisaoMental.lean</code>, no repositório do site). A calculadora foi conferida por computador contra a conta direta em quase 1 milhão de divisões.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="divisao.html" rel="prev"><span>Anterior</span>Divisão — Quociente, Resto e a Conta Armada</a>
+      <a class="pager-next" href="negativos.html" rel="next"><span>Próximo</span>Números Negativos — Regra de Sinais</a>
+    </nav>
+  </main>
+</body>
+</html>

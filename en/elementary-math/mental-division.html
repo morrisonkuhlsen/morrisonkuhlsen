@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mental Division — Techniques for Dividing in Your Head</title>
+  <meta name="description" content="Dividing in your head: the times table backwards, in parts, round and compensate, repeated halving, ÷5 and ÷25 through 10 and 100, zeros and remainders, with practice.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/mental-division.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/divisao-mental.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/mental-division.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/divisao-mental.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/mental-division.html">
+  <meta property="og:title" content="Mental Division — Techniques for Dividing in Your Head">
+  <meta property="og:description" content="Dividing in your head: the times table backwards, in parts, round and compensate, repeated halving, ÷5 and ÷25 through 10 and 100, zeros and remainders, with practice.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Mental Division — Techniques for Dividing in Your Head">
+  <meta name="twitter:description" content="Dividing in your head: the times table backwards, in parts, round and compensate, repeated halving, ÷5 and ÷25 through 10 and 100, zeros and remainders, with practice.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/divisao-mental.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/divisao-mental.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Mental Division — Techniques for Dividing in Your Head</h1>
+    <p class="page-lede">Dividing in your head is <strong>doing multiplication backwards</strong>: 56 ÷ 7 = 8 because 7 × 8 = 56. For bigger numbers, cut the dividend into pieces the divisor divides, halve again and again, use a nearby round number, or swap the problem for an easier one with the same quotient. Here are the techniques, why each one works, when to use it, what to do with the remainder, a calculator that applies all of them to your numbers, and practice. The times table up to 9 × 9 is the starting point.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#retangulo">The rectangle</a>
+      <a href="#calculadora">Calculator</a>
+      <a href="#tecnicas">The techniques</a>
+      <a href="#grandes">Zeros and big numbers</a>
+      <a href="#resto">When there is a remainder</a>
+      <a href="#conferir">Checking</a>
+      <a href="#treino">Practice</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="(x + y) \div b = x \div b + y \div b"></span>
+
+    <!-- 1. The division rectangle; state in ?ra=&rb=. -->
+    <section class="calc intro" id="retangulo" aria-labelledby="ret-title">
+      <h2 id="ret-title">Dividing in parts is cutting a rectangle</h2>
+      <p class="calc-lede">Arrange 92 small squares in 4 rows: how many columns fit? That is the question 92 ÷ 4 asks. Cut the rectangle into pieces the 4 times table can handle, 80 (20 columns) and 12 (3 columns), and add the columns: 23. Change the numbers and watch the pieces, and the remainder when there is one.</p>
+      <div class="vars share-vars">
+        <label class="var">
+          <i>dividend</i>
+          <input name="ra" type="range" min="10" max="199" step="1" value="92" aria-label="Dividend (number of small squares)">
+          <output class="out-ra">92</output>
+        </label>
+        <label class="var">
+          <i>divisor</i>
+          <input name="rb" type="range" min="2" max="9" step="1" value="4" aria-label="Divisor (number of rows)">
+          <output class="out-rb">4</output>
+        </label>
+      </div>
+      <div class="reta-box"></div>
+      <div class="calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Techniques calculator; state in ?a=&b=&t=. -->
+    <section class="calc" id="calculadora" aria-labelledby="calc-title">
+      <h2 id="calc-title">The techniques applied to your problem</h2>
+      <p class="calc-lede">Enter a division of whole numbers (dividend up to 12 digits, divisor up to 9). The calculator gives the quotient and the remainder, suggests the technique that makes the work shortest, marked with ★, and shows the steps of each technique, one per line, with the check at the end.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Dividend</span>
+          <input name="a" type="text" inputmode="numeric" value="92" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="5">
+          <span>Divisor</span>
+          <input name="b" type="text" inputmode="numeric" value="4" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="56;7">56 ÷ 7</button>
+        <button type="button" data-exemplo="92;4">92 ÷ 4</button>
+        <button type="button" data-exemplo="618;6">618 ÷ 6</button>
+        <button type="button" data-exemplo="196;4">196 ÷ 4</button>
+        <button type="button" data-exemplo="104;8">104 ÷ 8</button>
+        <button type="button" data-exemplo="180;12">180 ÷ 12</button>
+        <button type="button" data-exemplo="475;25">475 ÷ 25</button>
+        <button type="button" data-exemplo="2100;300">2,100 ÷ 300</button>
+        <button type="button" data-exemplo="7200;9">7,200 ÷ 9</button>
+        <button type="button" data-exemplo="100;7">100 ÷ 7</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <p class="calc-note md-decimal" aria-live="polite"></p>
+      <p class="mt-sug" aria-live="polite"></p>
+      <div class="calc-examples mt-tecnicas" role="group" aria-label="Techniques"></div>
+      <div class="reta-box"></div>
+      <p class="calc-note"></p>
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" id="tecnicas" aria-labelledby="tec-title">
+      <h2 id="tec-title">The techniques, one by one</h2>
+      <p>Dividing is asking <strong>what number, times the divisor, makes the dividend</strong>. So each technique below swaps the division for times-table multiplications, or for another, easier division with the same quotient. They rely on two properties:</p>
+      <ul>
+        <li><strong>Dividing a sum is dividing each term and adding</strong> (the formula at the top of the page): (80 + 12) ÷ 4 = 80 ÷ 4 + 12 ÷ 4. It works with subtraction too. In your head, it only helps when the divisor divides the terms. And it works only for the <em>dividend</em>: dividing by a sum is not dividing by each term (see the traps).</li>
+        <li><strong>Multiplying or dividing both numbers by the same number (other than zero) does not change the quotient</strong>: 85 ÷ 5 = 170 ÷ 10. How many groups of 5 fit in 85 is the same as how many groups of 10 fit in 170. The remainder, when there is one, does change (see <a href="#resto">When there is a remainder</a>).</li>
+      </ul>
+
+      <h3>1. The times table backwards</h3>
+      <p>For 56 ÷ 7, ask: what number times 7 makes 56? The 7 times table answers: 7 × 8 = 56.</p>
+      <span class="tex-block" data-tex="56 \div 7 = 8 \quad\text{because}\quad 7 \times 8 = 56"></span>
+      <p><strong>When to use it:</strong> the divisor and the quotient are in the times table (up to 10). It is the basis of all the other techniques: if you know 7 × 8 = 56, you know 56 ÷ 7 = 8 and 56 ÷ 8 = 7.</p>
+
+      <h3>2. In parts</h3>
+      <p>Cut the dividend into pieces the divisor divides, divide each piece and add the quotients:</p>
+      <span class="tex-block" data-tex="92 \div 4 = (80 + 12) \div 4 = 80 \div 4 + 12 \div 4 = 20 + 3 = 23"></span>
+      <p>The pieces are not the place values of the dividend: 92 = 90 + 2 does not help, because 4 does not divide 90. Look for the largest round number of times the divisor fits (4 × 20 = 80; 4 × 30 = 120 is too much) and repeat with what is left (92 − 80 = 12, and 4 × 3 = 12). A two-digit divisor works the same way: 391 ÷ 17 = (340 + 51) ÷ 17 = 20 + 3 = 23, because 17 × 20 = 340 and 17 × 3 = 51.</p>
+      <p>Watch out for a zero in the middle of the quotient: 618 ÷ 6 = (600 + 18) ÷ 6 = 100 + 3 = <strong>103</strong>. No piece gives tens, so the quotient has 0 in the tens place.</p>
+      <p><strong>When to use it:</strong> it always works, with or without a remainder. It is the everyday technique, and the written method of <a href="/matematica-basica/divisao.html">division</a> (in Portuguese) is this same technique on paper.</p>
+
+      <h3>3. Round and compensate</h3>
+      <p>196 is just below 200, which is 4 × 50. Divide the round number and take away what was counted too much, divided as well:</p>
+      <span class="tex-block" data-tex="196 \div 4 = (200 - 4) \div 4 = 200 \div 4 - 4 \div 4 = 50 - 1 = 49"></span>
+      <p>The correction is the shortfall <em>divided by the divisor</em> (4 ÷ 4 = 1), not the shortfall itself (4). In the same way, 594 ÷ 6 = (600 − 6) ÷ 6 = 100 − 1 = 99.</p>
+      <p><strong>When to use it:</strong> the dividend is just below a round multiple of the divisor (200 for 4, 600 for 6).</p>
+
+      <h3>4. Repeated halving</h3>
+      <p>Dividing by 2 is halving. Dividing by 4 is halving twice, because 4 = 2 × 2; by 8, three times; by 16, four times:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 104 \div 4 &: \quad 104 \to 52 \to 26 \\ 104 \div 8 &: \quad 104 \to 52 \to 26 \to 13 \end{aligned}"></span>
+      <p><strong>When to use it:</strong> the divisor is 4, 8 or 16, and the division is exact. Halving is usually the easiest thing to do in your head. With a remainder, prefer working in parts: halving gives the right quotient, but the remainder gets lost along the way.</p>
+
+      <h3>5. In stages, by the factors of the divisor</h3>
+      <p>Dividing by 12 is dividing by 2, by 2 and by 3, one after the other, because 12 = 2 × 2 × 3. Dividing by 45 is dividing by 9 and then by 5:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 180 \div 12 &: \quad 180 \xrightarrow{\div 2} 90 \xrightarrow{\div 2} 45 \xrightarrow{\div 3} 15 \\ 315 \div 45 &: \quad 315 \xrightarrow{\div 9} 35 \xrightarrow{\div 5} 7 \end{aligned}"></span>
+      <p><strong>When to use it:</strong> the divisor has two digits and breaks into small factors (12, 15, 18, 24, 36, 45…). Start with the halvings, which are the easiest stages.</p>
+
+      <h3>6. Through 10, 100 and 1,000</h3>
+      <p>5 times 2 is 10; 25 times 4 is 100; 50 times 2 is 100; 125 times 8 is 1,000. Multiply <em>both</em> numbers by the same number and the division becomes dropping zeros:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 85 \div 5 &= 170 \div 10 = 17 \\ 475 \div 25 &= 1{,}900 \div 100 = 19 \\ 3{,}200 \div 50 &= 6{,}400 \div 100 = 64 \\ 3{,}000 \div 125 &= 24{,}000 \div 1{,}000 = 24 \end{aligned}"></span>
+      <p>The other way round gives the same answer: divide by 100 and multiply by 4. That is how the decimal point shows up when the division is not exact: 460 ÷ 25 = 4.6 × 4 = 18.4. And it works with any divisor ending in 5: doubling both, 360 ÷ 15 = 720 ÷ 30 = 72 ÷ 3 = 24.</p>
+      <p><strong>When to use it:</strong> the divisor is 5, 25, 50 or 125 (or another number ending in 5).</p>
+    </section>
+
+    <section class="lesson" id="grandes" aria-labelledby="grandes-title">
+      <h2 id="grandes-title">Zeros and big numbers</h2>
+      <p><strong>Dividing by 10, 100, 1,000</strong> moves each digit one, two or three places to the right. For a number ending in zeros, that is dropping the zeros: 4,600 ÷ 100 = 46. With no zeros to drop, the decimal point moves instead: 25 ÷ 10 = 2.5.</p>
+      <p><strong>Zeros only in the dividend:</strong> divide without them and put them all back in the quotient. 7,200 ÷ 9: 72 ÷ 9 = 8, and the two zeros come back: 800. That is 72 hundreds divided by 9, which makes 8 hundreds.</p>
+      <p><strong>Zeros in both:</strong> drop the <em>same</em> number of zeros from both, and the quotient does not change (it is the second property, dividing both by 10 or 100):</p>
+      <span class="tex-block" data-tex="2{,}100 \div 300 = 21 \div 3 = 7 \qquad 600 \div 20 = 60 \div 2 = 30"></span>
+      <p>Unlike <a href="/en/elementary-math/mental-multiplication.html#grandes">multiplication</a>, where the zeros of both factors add up in the product, in division the zeros of the divisor <strong>cancel</strong> those of the dividend.</p>
+      <p><strong>Estimate first.</strong> Replace the numbers with neighbours that divide nicely: 3,950 ÷ 8 is close to 4,000 ÷ 8 = 500. The right answer, 493.75, is close to that; if yours came out as 49 or 4,937, the estimate would warn you. To see the size of the quotient, multiply the divisor by round numbers: 7 × 100 = 700 and 7 × 200 = 1,400, so 1,000 ÷ 7 is between 100 and 200 (it is 142 remainder 6).</p>
+    </section>
+
+    <section class="lesson" id="resto" aria-labelledby="resto-title">
+      <h2 id="resto-title">When there is a remainder</h2>
+      <p><strong>The remainder is what is not enough for one more divisor.</strong> In 27 ÷ 4, the largest multiple of 4 that fits in 27 is 24 = 4 × 6 (4 × 7 = 28 is too much). 27 − 24 = 3 is left:</p>
+      <span class="tex-block" data-tex="27 \div 4 = 6 \text{ remainder } 3 \qquad 27 = 4 \times 6 + 3"></span>
+      <p>The remainder is always smaller than the divisor. If 4 or more were left, 4 would still fit one more time.</p>
+      <p><strong>In parts, with a remainder.</strong> 100 ÷ 7: the piece 70 = 7 × 10 fits, and 30 is left; the piece 28 = 7 × 4 fits, and 2 is left. The quotient is 10 + 4 = 14 and the remainder is 2.</p>
+      <p><strong>The remainder becomes decimal places.</strong> To carry on, change the remainder into tenths: in 150 ÷ 4 = 37 remainder 2, the 2 ones are 20 tenths, and 20 ÷ 4 = 5 tenths. Result: 37.5. Some divisions never end: 100 ÷ 7 = 14.285714… repeats 285714 forever, as a <a href="/matematica-basica/dizimas.html">repeating decimal</a> (in Portuguese).</p>
+      <p><strong>Careful with dropped zeros.</strong> Dropping zeros from both does not change the quotient, but the remainder gets the zeros back. In 710 ÷ 300, drop one zero: 71 ÷ 30 = 2 remainder 11. The remainder of the original division is 110, not 11:</p>
+      <span class="tex-block" data-tex="710 = 300 \times 2 + 110"></span>
+      <p>The same goes for the second property in general: if you multiply both numbers by something, the remainder comes out multiplied by it too.</p>
+      <p><strong>What to do with the remainder depends on the question.</strong> 150 people on 40-seat buses: 150 ÷ 40 = 3 remainder 30, so 4 buses are needed. The <a href="/matematica-basica/divisao.html#armadilhas">division lesson</a> (in Portuguese) has more cases.</p>
+    </section>
+
+    <section class="lesson" id="conferir" aria-labelledby="conferir-title">
+      <h2 id="conferir-title">How to check in your head</h2>
+      <p><strong>The inverse check.</strong> Multiply the divisor by the quotient and add the remainder: you must get the dividend. And the remainder must be smaller than the divisor. If both hold, quotient and remainder are right, because only one pair of numbers has these two properties.</p>
+      <span class="tex-block" data-tex="\begin{aligned} 92 \div 4 = 23 &: \quad 4 \times 23 = 92 \\ 100 \div 7 = 14 \text{ remainder } 2 &: \quad 7 \times 14 + 2 = 98 + 2 = 100, \quad 2 < 7 \end{aligned}"></span>
+      <p><strong>Before dividing: will it be exact?</strong> Divisibility rules answer without doing the division. A number is divisible by 2 if it ends in an even digit; by 5, if it ends in 0 or 5; by 10, if it ends in 0; by 4, if its last two digits form a multiple of 4; by 3 or by 9, if the sum of its digits is divisible by 3 or by 9. For 618, the sum is 6 + 1 + 8 = 15, divisible by 3, and 618 is even: 618 is divisible by 6. The lesson on <a href="/matematica-basica/primos.html#criterios">primes and divisibility</a> (in Portuguese) shows why the rules work.</p>
+      <p><strong>Casting out nines.</strong> Reduce the divisor, the quotient and the remainder to the sum of their digits, until one digit is left (9 becomes 0). Work out divisor × quotient + remainder with the reduced numbers and reduce again: it must match the reduced dividend. For 100 ÷ 7 = 14 remainder 2:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 7 &\to 7 \\ 14 &\to 1 + 4 = 5 \\ 7 \times 5 + 2 &= 37 \to 3 + 7 = 10 \to 1 + 0 = 1 \\ 100 &\to 1 + 0 + 0 = 1 \end{aligned}"></span>
+      <p>Both sides give 1: the answer passes. The test <strong>does not catch every mistake</strong>: swapping digits in the quotient gets through. If the two sides do not match, the answer is wrong; if they match, it is probably right. The inverse check is safer.</p>
+      <p><strong>Estimation.</strong> Round the numbers and see whether the size of the quotient fits (see <a href="#grandes">Zeros and big numbers</a>).</p>
+    </section>
+
+    <!-- 3. Practice; random numbers, nothing stored. -->
+    <section class="calc" id="treino" aria-labelledby="treino-title">
+      <h2 id="treino-title">Practice</h2>
+      <p class="calc-lede">Pick a level, work it out in your head and type the quotient (and the remainder, if any; empty counts as 0). Got it wrong? Open the problem in the calculator with the suggested technique. Nothing is stored: the score resets when you leave the page.</p>
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="3">
+          <span>Level</span>
+          <select name="nivel">
+            <option value="1">Times table backwards</option>
+            <option value="2" selected>Two digits ÷ one</option>
+            <option value="3">÷2, ÷4 and ÷8 by halving</option>
+            <option value="4">÷5, ÷25 and ÷50</option>
+            <option value="5">With zeros at the end</option>
+            <option value="6">With a remainder</option>
+            <option value="7">Three digits ÷ one</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result mt-pergunta" aria-live="polite"></div>
+      <form class="mt-form">
+        <label class="calc-field" data-tone="1">
+          <span>Quotient</span>
+          <input name="quociente" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="4">
+          <span>Remainder</span>
+          <input name="resto" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0">
+        </label>
+        <div class="ld-nav">
+          <button type="submit" class="is-main">Check</button>
+          <button type="button" data-nova>New problem</button>
+        </div>
+      </form>
+      <div class="mt-feedback" aria-live="polite"></div>
+      <p class="calc-note mt-placar" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="120 \div (4 + 2) \ne 120 \div 4 + 120 \div 2"></span>
+          <p><strong>In parts, only the dividend.</strong> 120 ÷ 6 = 20. Dividing by each term of the divisor gives 30 + 60 = 90, nowhere near.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="196 \div 4 = 50 - 1"></span>
+          <p><strong>Divide the correction too.</strong> It was 4 short of 200, and 4 ÷ 4 = 1. Taking 4 away from 50 gives 46, not 49.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="600 \div 20 = 60 \div 2 = 30"></span>
+          <p><strong>The same number of zeros from both.</strong> 20 has only one zero. Dropping two zeros from 600 gives 6 ÷ 2 = 3, ten times too small.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="618 \div 6 = 103"></span>
+          <p><strong>The zero in the middle.</strong> 600 ÷ 6 = 100 and 18 ÷ 6 = 3: the tens place is empty. It is not 13. By the inverse check, 6 × 13 = 78, far from 618.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="710 \div 300 = 2 \text{ remainder } 110"></span>
+          <p><strong>The remainder gets the zeros back.</strong> 71 ÷ 30 = 2 remainder 11, but 300 × 2 + 11 = 611. The remainder of 710 ÷ 300 is 110.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="7 \div 0 \ \text{does not exist}"></span>
+          <p><strong>You cannot divide by zero.</strong> No number times 0 makes 7. But 0 ÷ 7 = 0, because 7 × 0 = 0.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, working, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example: a bill split four ways</h2>
+      <p>The amount in this example is made up. Four people split a bill of R$ 150.00 equally (the currency is the Brazilian real). How much does each one pay?</p>
+      <p><strong>Data</strong> (from the problem): bill total, R$ 150.00; number of people, 4.</p>
+      <p><strong>Formula.</strong> Each person’s share is the total divided by the number of people:</p>
+      <span class="tex-block" data-tex="\text{share} = \text{total} \div \text{people}"></span>
+      <p><strong>Substitution:</strong></p>
+      <span class="tex-block" data-tex="\text{share} = 150.00 \div 4"></span>
+      <p><strong>Working, by repeated halving, in cents.</strong> R$ 150.00 is 15,000 cents, and dividing by 4 is halving twice:</p>
+      <span class="tex-block" data-tex="15{,}000 \div 2 = 7{,}500"></span>
+      <span class="tex-block" data-tex="7{,}500 \div 2 = 3{,}750"></span>
+      <p>That is 3,750 cents, or R$ 37.50.</p>
+      <p><strong>Result:</strong> each person pays <strong>R$ 37.50</strong> (exact, no rounding).</p>
+      <p><strong>The other way,</strong> with a remainder: 150 ÷ 4 = 37 remainder 2, because 4 × 37 = 148. The R$ 2.00 left over is 200 cents, and 200 ÷ 4 = 50 cents. Each one pays 37 reais and 50 cents. <strong>Inverse check:</strong> 4 × 37.50 = 4 × 37 + 4 × 0.50 = 148 + 2 = 150. <a href="?a=15000&amp;b=4#calculadora">See it in cents in the calculator →</a></p>
+      <p><strong>Interpretation.</strong> Each person pays R$ 37.50, and nothing is left over, because in cents the division is exact. That is not always the case. With a bill of R$ 150.10, there are 15,010 cents, and 15,010 ÷ 4 = 3,752 remainder 2. Two cents are left that cannot be split four ways: two people pay R$ 37.53 and two pay R$ 37.52. The remainder is not a mistake: it is what the currency does not let you share out.</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where mental division leads</h2>
+      <p><strong>The written method still counts.</strong> The <a href="/matematica-basica/divisao.html">written method</a> (in Portuguese) is working in parts set out in columns: each step takes away the largest piece that fits. For long numbers, on paper, it is the safe way.</p>
+      <p><strong>Fractions and percentages.</strong> The <a href="/matematica-basica/fracoes.html">fraction</a> (in Portuguese) 3/4 is the division 3 ÷ 4. And 25% of an amount is a quarter of it: that is repeated halving. The <a href="/matematica-basica/porcentagem.html">percentages</a> lesson (in Portuguese) uses both ideas.</p>
+      <p><strong>Statistics.</strong> The <a href="/arithmetic-mean/">arithmetic mean</a> is a sum divided by the number of values: the mean of 4 grades that add up to 30 is 30 ÷ 4 = 7.5. Being able to divide in your head helps you notice when a mean in a table makes no sense.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Work out 72 ÷ 6 in parts.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>72 = 60 + 12. 60 ÷ 6 = 10 and 12 ÷ 6 = 2. 10 + 2 = <strong>12</strong>. Check: 6 × 12 = 72.</p>
+            <p><a href="?a=72&amp;b=6&amp;t=partes#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Work out 296 ÷ 8 by repeated halving.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Three halvings: 296 → 148 → 74 → <strong>37</strong>. Check: 8 × 37 = 296.</p>
+            <p><a href="?a=296&amp;b=8&amp;t=metades#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Work out 147 ÷ 7.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>147 = 140 + 7. 140 ÷ 7 = 20 and 7 ÷ 7 = 1. 20 + 1 = <strong>21</strong>.</p>
+            <p><a href="?a=147&amp;b=7&amp;t=partes#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Work out 396 ÷ 4 by rounding and compensating.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>396 = 400 − 4. 400 ÷ 4 = 100 and 4 ÷ 4 = 1. 100 − 1 = <strong>99</strong>.</p>
+            <p><a href="?a=396&amp;b=4&amp;t=compensar#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Work out 650 ÷ 25.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>25 times 4 is 100. Multiply both by 4: 650 × 4 = 2,600, and 2,600 ÷ 100 = <strong>26</strong>.</p>
+            <p><a href="?a=650&amp;b=25&amp;t=pordez#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Work out 216 ÷ 12 in stages.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>12 = 2 × 2 × 3. Half of 216 is 108; half of 108 is 54; 54 ÷ 3 = <strong>18</strong>.</p>
+            <p><a href="?a=216&amp;b=12&amp;t=fatores#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Work out 4,800 ÷ 600.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Drop two zeros from both: 48 ÷ 6 = <strong>8</strong>.</p>
+            <p><a href="?a=4800&amp;b=600#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>8.</strong> Work out 50 ÷ 6, with the remainder.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The largest multiple of 6 up to 50 is 48 = 6 × 8 (6 × 9 = 54 is too much). 50 − 48 = 2 is left: <strong>8 remainder 2</strong>. Check: 6 × 8 + 2 = 50, and 2 &lt; 6.</p>
+            <p><a href="?a=50&amp;b=6#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>9.</strong> Someone worked out 846 ÷ 6 = 131. Without redoing the division, how can you tell it is wrong?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>By the inverse check: 6 × 131 = 786, not 846. <strong>It is wrong.</strong> In parts: 846 = 600 + 240 + 6, and 100 + 40 + 1 = 141. Check: 6 × 141 = 846.</p>
+            <p><a href="?a=846&amp;b=6&amp;t=partes#calculadora">See it in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>10.</strong> Eight people split R$ 90.00 equally. How much does each one pay?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>In cents, 9,000 ÷ 8. Dividing by 8 is halving three times: 9,000 → 4,500 → 2,250 → 1,125 cents, that is, <strong>R$ 11.25</strong>. Check: 8 × 11.25 = 88 + 2 = 90.</p>
+            <p><a href="?a=9000&amp;b=8&amp;t=metades#calculadora">See it in cents in the calculator →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>The National Strategies (2010). <i>Teaching children to calculate mentally</i> (Ref. 00365-2010PDF-EN-01). Department for Education. The remainder, as in 27 ÷ 4 = 6 R 3 (p. 10); dividing in parts, as in 92 ÷ 4 = (80 + 12) ÷ 4 = 20 + 3 = 23, and dividing by 25 or by 50 through 100 (p. 11); multiplication and division as inverse operations (p. 51) and rectangles to practise division (p. 59); dividing by 4 by halving twice and by 8 by halving three times, as in 104 ÷ 8 = 13, and the examples 460 ÷ 25 = 18.4 and 270 ÷ 50 = 5.4 (p. 60); dividing multiples of 100 by multiples of 10 or 100, such as 600 ÷ 20 and 2100 ÷ 300 (p. 63); dividing by 10 and by 100 (p. 65); and dividing by 2, 4, 8 and 16 by halving (p. 66). <a href="https://dera.ioe.ac.uk/id/eprint/778/">dera.ioe.ac.uk</a></li>
+        <li>Brasil. Ministério da Educação (2018). <i>Base Nacional Comum Curricular</i> (Brazil’s national curriculum, in Portuguese). Skills EF04MA04 (using the relationship between multiplication and division to widen calculation strategies), EF04MA07 (division problems with divisors of up to two digits, using various strategies, such as estimation, mental calculation and algorithms) and EF05MA08 (multiplication and division with whole numbers and decimals, using the same strategies). <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf">basenacionalcomum.mec.gov.br</a></li>
+      </ul>
+      <p>What the page states always holds (dividing a sum or a difference in parts, which works only for the dividend, rounding and compensating, repeated halving, the stages by factors, the same quotient when both numbers are multiplied or divided, ÷5, ÷25, ÷50 and ÷125 through 10, 100 and 1,000, dropped zeros and the remainder that gets them back, the inverse check and the uniqueness of quotient and remainder, the divisibility rules mentioned, casting out nines and its limits, and the arithmetic in the examples) is proved in the Lean proof assistant (<code>provas/Provas/DivisaoMental.lean</code>, in the site’s repository). The calculator was checked by computer against direct division on almost 1 million problems.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/divisao.html" rel="prev"><span>Previous</span>Division — Quotient, Remainder and the Written Method (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/negativos.html" rel="next"><span>Next</span>Negative Numbers — Sign Rules (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

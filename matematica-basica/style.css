@@ -3184,3 +3184,33 @@
 .mm-fator { font-weight: 700; }
 .mm-fator.is-a { fill: var(--tone-2); }
 .mm-fator.is-b { fill: var(--tone-5); }
+
+/* ================================================================ divisão de cabeça */
+
+/* O retângulo da divisão usa .mm-area e .mm-peca da multiplicação. O resto é
+   um pedaço solto no canto, na cor do resto, que não completa uma coluna. */
+.md-resto {
+  fill: var(--tone-4);
+  fill-opacity: .35;
+  stroke: var(--tone-4);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.md-resto-txt {
+  font-weight: 700;
+  fill: var(--tone-4);
+}
+
+.md-decimal {
+  text-align: center;
+}
+
+.md-decimal:empty {
+  display: none;
+}
+
+/* Treino: quociente e resto lado a lado. */
+.mt-form .calc-field + .calc-field {
+  flex-basis: 140px;
+}

@@ -689,6 +689,10 @@ mesmo commit, sem esperar pedido:
 | propriedade distributiva | distributive property |
 | dobrar e dividir pela metade | doubling and halving |
 | modelo de área | area model |
+| divisão com resto | division with remainder |
+| prova real | inverse check |
+| critério de divisibilidade | divisibility rule |
+| metades seguidas | repeated halving |
 
 ---
 

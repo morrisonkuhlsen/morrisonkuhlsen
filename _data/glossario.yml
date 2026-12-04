@@ -1496,6 +1496,40 @@ pt:
     veja:
       - { t: "Multiplicação de Cabeça — O retângulo", u: "/matematica-basica/multiplicacao-mental.html#retangulo" }
 
+  - termo: "Divisão com resto"
+    slug: divisao-com-resto
+    ordem: "divisao com resto"
+    auto: false
+    tambem: ["resto da divisão"]
+    def: "Dividir a por b é achar o quociente q e o resto r, com a = b × q + r e r menor que b. 27 ÷ 4 = 6 resto 3, porque 27 = 4 × 6 + 3."
+    veja:
+      - { t: "Divisão — O nome de cada parte", u: "/matematica-basica/divisao.html#partes" }
+      - { t: "Divisão de Cabeça — Quando sobra resto", u: "/matematica-basica/divisao-mental.html#resto" }
+
+  - termo: "Prova real"
+    slug: prova-real
+    ordem: "prova real"
+    def: "Conferência de uma conta pela operação inversa: numa divisão, divisor × quociente + resto tem de dar o dividendo, com o resto menor que o divisor. 4 × 23 = 92 confirma 92 ÷ 4 = 23."
+    veja:
+      - { t: "Divisão de Cabeça — Conferir", u: "/matematica-basica/divisao-mental.html#conferir" }
+
+  - termo: "Critério de divisibilidade"
+    slug: criterio-de-divisibilidade
+    ordem: "criterio de divisibilidade"
+    tambem: ["critérios de divisibilidade"]
+    def: "Regra que diz se um número é divisível por outro sem fazer a divisão. Por 3: a soma dos algarismos é divisível por 3 (618: 6 + 1 + 8 = 15). Por 5: termina em 0 ou 5."
+    veja:
+      - { t: "Primos e Divisibilidade — Por que os critérios funcionam", u: "/matematica-basica/primos.html#criterios" }
+      - { t: "Divisão de Cabeça — Conferir", u: "/matematica-basica/divisao-mental.html#conferir" }
+
+  - termo: "Metades seguidas"
+    slug: metades-seguidas
+    ordem: "metades seguidas"
+    auto: false
+    def: "Técnica de cálculo mental: dividir por 4 é tirar a metade duas vezes; por 8, três vezes. 104 ÷ 8: 104 → 52 → 26 → 13."
+    veja:
+      - { t: "Divisão de Cabeça", u: "/matematica-basica/divisao-mental.html#tecnicas" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -2973,3 +3007,37 @@ en:
     def: "A drawing of a product as the area of a rectangle cut along the place values of the factors: 23 × 14 becomes four pieces, 200 + 80 + 30 + 12 = 322."
     veja:
       - { t: "Mental Multiplication — The rectangle", u: "/en/elementary-math/mental-multiplication.html#retangulo" }
+
+  - termo: "Division with remainder"
+    slug: division-with-remainder
+    ordem: "division with remainder"
+    auto: false
+    def: "Dividing a by b is finding the quotient q and the remainder r, with a = b × q + r and r smaller than b. 27 ÷ 4 = 6 remainder 3, because 27 = 4 × 6 + 3."
+    veja:
+      - { t: "Mental Division — When there is a remainder", u: "/en/elementary-math/mental-division.html#resto" }
+      - { t: "Division (in Portuguese)", u: "/matematica-basica/divisao.html#partes" }
+
+  - termo: "Inverse check"
+    slug: inverse-check
+    ordem: "inverse check"
+    tambem: ["inverse operation check"]
+    def: "Checking a calculation with the inverse operation: in a division, divisor × quotient + remainder must give the dividend, with the remainder smaller than the divisor. 4 × 23 = 92 confirms 92 ÷ 4 = 23."
+    veja:
+      - { t: "Mental Division — Checking", u: "/en/elementary-math/mental-division.html#conferir" }
+
+  - termo: "Divisibility rule"
+    slug: divisibility-rule
+    ordem: "divisibility rule"
+    tambem: ["divisibility rules"]
+    def: "A rule that tells whether a number is divisible by another without doing the division. By 3: the sum of the digits is divisible by 3 (618: 6 + 1 + 8 = 15). By 5: it ends in 0 or 5."
+    veja:
+      - { t: "Mental Division — Checking", u: "/en/elementary-math/mental-division.html#conferir" }
+      - { t: "Primes and divisibility (in Portuguese)", u: "/matematica-basica/primos.html#criterios" }
+
+  - termo: "Repeated halving"
+    slug: repeated-halving
+    ordem: "repeated halving"
+    auto: false
+    def: "A mental arithmetic technique: dividing by 4 is halving twice; by 8, three times. 104 ÷ 8: 104 → 52 → 26 → 13."
+    veja:
+      - { t: "Mental Division", u: "/en/elementary-math/mental-division.html#tecnicas" }

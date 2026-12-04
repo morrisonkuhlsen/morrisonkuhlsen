@@ -35,3 +35,4 @@ import Provas.FuncaoElementar
 import Provas.SubtracaoMental
 import Provas.AdicaoMental
 import Provas.MultiplicacaoMental
+import Provas.DivisaoMental
