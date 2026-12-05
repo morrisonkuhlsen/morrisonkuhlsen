@@ -677,6 +677,10 @@ mesmo commit, sem esperar pedido:
 | notação científica | scientific notation |
 | raiz quadrada | square root |
 | valor absoluto (módulo) | absolute value |
+| fração / numerador / denominador | fraction / numerator / denominator |
+| fração irredutível | fraction in lowest terms |
+| MDC (máximo divisor comum) | GCD (greatest common divisor) |
+| MMC (mínimo múltiplo comum) | LCM (least common multiple) |
 | logaritmo | logarithm |
 | logaritmo natural / logaritmo decimal | natural logarithm / common logarithm |
 | escala logarítmica | logarithmic scale |

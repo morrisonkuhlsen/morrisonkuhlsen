@@ -1404,6 +1404,41 @@ pt:
       - { t: "Módulo e Valor Absoluto", u: "/matematica-basica/modulo.html" }
       - { t: "Raízes — Raiz do quadrado", u: "/matematica-basica/raizes.html#regras" }
 
+  - termo: "Fração"
+    slug: fracao
+    auto: false
+    ordem: "fracao"
+    tambem: ["frações", "numerador", "denominador"]
+    def: "O número a/b (com b ≠ 0): um inteiro cortado em b pedaços iguais, dos quais se pegam a. O b é o denominador; o a, o numerador."
+    veja:
+      - { t: "Frações — Simplificar, Somar e Converter", u: "/matematica-basica/fracoes.html" }
+
+  - termo: "Fração irredutível"
+    slug: fracao-irredutivel
+    ordem: "fracao irredutivel"
+    tambem: ["frações irredutíveis"]
+    def: "Fração cujo numerador e denominador não têm fator comum além de 1, como 16/23. Chega-se a ela dividindo os dois pelo MDC."
+    veja:
+      - { t: "Frações — Simplificar", u: "/matematica-basica/fracoes.html#simplificar" }
+
+  - termo: "MDC (máximo divisor comum)"
+    slug: mdc
+    ordem: "mdc maximo divisor comum"
+    tambem: ["máximo divisor comum"]
+    def: "O maior número inteiro que divide dois ou mais números ao mesmo tempo: MDC(80, 115) = 5. Serve para simplificar frações de uma vez."
+    veja:
+      - { t: "MDC — Máximo Divisor Comum", u: "/matematica-basica/mdc.html" }
+      - { t: "Frações — Simplificar", u: "/matematica-basica/fracoes.html#simplificar" }
+
+  - termo: "MMC (mínimo múltiplo comum)"
+    slug: mmc
+    ordem: "mmc minimo multiplo comum"
+    tambem: ["mínimo múltiplo comum"]
+    def: "O menor número positivo que é múltiplo de dois ou mais números ao mesmo tempo: MMC(4, 6) = 12. É o menor denominador comum para somar frações."
+    veja:
+      - { t: "MMC — Mínimo Múltiplo Comum", u: "/matematica-basica/mmc.html" }
+      - { t: "Frações — Somar e subtrair", u: "/matematica-basica/fracoes.html#somar" }
+
   - termo: "Logaritmo"
     slug: logaritmo
     ordem: "logaritmo"
@@ -2946,6 +2981,39 @@ en:
     def: "The distance from a number to zero on the number line, without the sign: |−3| = |3| = 3. That is why √(x²) = |x|, not x."
     veja:
       - { t: "Roots — Root of a square", u: "/en/elementary-math/roots.html#regras" }
+
+  - termo: "Fraction"
+    slug: fraction
+    auto: false
+    ordem: "fraction"
+    tambem: ["fractions", "numerator", "denominator"]
+    def: "The number a/b (with b ≠ 0): a whole cut into b equal pieces, of which a are taken. b is the denominator; a, the numerator."
+    veja:
+      - { t: "Fractions — Simplify, Add and Convert", u: "/en/elementary-math/fractions.html" }
+
+  - termo: "Lowest terms"
+    slug: lowest-terms
+    ordem: "lowest terms"
+    tambem: ["simplest form", "irreducible fraction"]
+    def: "A fraction is in lowest terms when its numerator and denominator share no factor other than 1, like 16/23. You get there by dividing both by the GCD."
+    veja:
+      - { t: "Fractions — Simplify", u: "/en/elementary-math/fractions.html#simplificar" }
+
+  - termo: "GCD (greatest common divisor)"
+    slug: gcd
+    ordem: "gcd greatest common divisor"
+    tambem: ["greatest common divisor", "greatest common factor", "GCF"]
+    def: "The largest whole number that divides two or more numbers at once: GCD(80, 115) = 5. It simplifies fractions in one step."
+    veja:
+      - { t: "Fractions — Simplify", u: "/en/elementary-math/fractions.html#simplificar" }
+
+  - termo: "LCM (least common multiple)"
+    slug: lcm
+    ordem: "lcm least common multiple"
+    tambem: ["least common multiple"]
+    def: "The smallest positive number that is a multiple of two or more numbers at once: LCM(4, 6) = 12. It is the least common denominator for adding fractions."
+    veja:
+      - { t: "Fractions — Add and subtract", u: "/en/elementary-math/fractions.html#somar" }
 
   - termo: "Logarithm"
     slug: logarithm

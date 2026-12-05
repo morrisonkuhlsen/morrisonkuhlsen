@@ -215,7 +215,8 @@ theorem exercicio5 :
 theorem exercicio6 : (Nat.digits 10 (2 ^ 100)).length = 31 := by norm_num
 
 /-- 6, pelo logaritmo: 30 ≤ log₁₀ 2¹⁰⁰ < 31. -/
-theorem exercicio6_log : 30 ≤ logb 10 ((2 : ℝ) ^ (100 : ℕ)) ∧ logb 10 ((2 : ℝ) ^ (100 : ℕ)) < 31 := by
+theorem exercicio6_log :
+    30 ≤ logb 10 ((2 : ℝ) ^ (100 : ℕ)) ∧ logb 10 ((2 : ℝ) ^ (100 : ℕ)) < 31 := by
   refine ⟨?_, ?_⟩
   · rw [le_logb_iff_rpow_le (by norm_num) (by norm_num)]; norm_num
   · rw [logb_lt_iff_lt_rpow (by norm_num) (by norm_num)]; norm_num

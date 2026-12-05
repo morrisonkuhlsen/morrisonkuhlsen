@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fractions — Simplify, Add and Convert</title>
+  <meta name="description" content="Fractions from scratch with interactive bars: simplify with the GCD, add with the LCM, multiply and divide, the traps and converting to decimals and percent.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/fractions.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/fracoes.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/fractions.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/fracoes.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/fractions.html">
+  <meta property="og:title" content="Fractions — Simplify, Add and Convert">
+  <meta property="og:description" content="Fractions from scratch with interactive bars: simplify with the GCD, add with the LCM, multiply and divide, the traps and converting to decimals and percent.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Fractions — Simplify, Add and Convert">
+  <meta name="twitter:description" content="Fractions from scratch with interactive bars: simplify with the GCD, add with the LCM, multiply and divide, the traps and converting to decimals and percent.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/fracoes.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/fracoes.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Fractions — Simplify, Add and Convert</h1>
+    <p class="page-lede">A fraction is <strong>a whole cut into equal pieces, of which you take some</strong>. The denominator says how many pieces the whole was cut into; the numerator, how many you took. That is why the denominator is never zero: a whole cannot be cut into 0 pieces. With this picture in mind, every rule has a reason.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#o-que-e">What it is</a>
+      <a href="#simplificar">Simplify</a>
+      <a href="#somar">Add and subtract</a>
+      <a href="#regras">Multiply and divide</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#converter">Decimal and %</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- 1. The bar and equivalent fractions; state in ?num=&den=. -->
+    <section class="calc intro" id="o-que-e" aria-labelledby="intro-title">
+      <h2 id="intro-title">What a fraction is</h2>
+      <div class="vars">
+        <label class="var">
+          <i>n</i>
+          <input name="num" type="range" min="0" max="12" step="1" value="3" aria-label="Numerator">
+          <output class="out-num">3</output>
+        </label>
+        <label class="var">
+          <i>d</i>
+          <input name="den" type="range" min="1" max="12" step="1" value="4" aria-label="Denominator">
+          <output class="out-den">4</output>
+        </label>
+      </div>
+      <div class="intro-figure bars"></div>
+      <h3>Equivalent fractions</h3>
+      <div class="equiv-figure bars"></div>
+      <div class="intro-text lesson-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Simplify; state in ?sn=&sd=. -->
+    <section class="calc" id="simplificar" data-calc="simplificar" aria-labelledby="simp-title">
+      <h2 id="simp-title">Simplify</h2>
+      <p class="calc-lede">Simplifying swaps small pieces for bigger ones without changing the amount. The fastest way is to divide top and bottom by the <a href="/matematica-basica/mdc.html">GCD</a> (greatest common divisor, in Portuguese), all at once. The fraction left over, with no common factor other than 1, is the fraction in <strong>lowest terms</strong>.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Numerator</span>
+          <input name="sn" type="text" inputmode="numeric" value="80" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>Denominator</span>
+          <input name="sd" type="text" inputmode="numeric" value="115" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="6;8">6/8</button>
+        <button type="button" data-exemplo="12;18">12/18</button>
+        <button type="button" data-exemplo="80;115">80/115</button>
+        <button type="button" data-exemplo="7;9">7/9</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="calc-figure bars"></div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <!-- 3. Add and subtract; state in ?fa=&fb=&op=&fc=&fd=. -->
+    <section class="calc" id="somar" data-calc="somar" aria-labelledby="somar-title">
+      <h2 id="somar-title">Add and subtract</h2>
+      <p class="calc-lede">You can only add pieces of the same size. If the denominators differ, first you recut everything to a common size, and the smallest size that works for both comes from the <a href="/matematica-basica/mmc.html">LCM</a> (least common multiple, in Portuguese) of the denominators.</p>
+
+      <div class="frac-inputs">
+        <div class="frac-input">
+          <input name="fa" type="text" inputmode="numeric" value="1" aria-label="Numerator of the first fraction" autocomplete="off">
+          <input name="fb" type="text" inputmode="numeric" value="4" aria-label="Denominator of the first fraction" autocomplete="off">
+        </div>
+        <select name="op" aria-label="Operation">
+          <option value="+" selected>+</option>
+          <option value="-">−</option>
+        </select>
+        <div class="frac-input">
+          <input name="fc" type="text" inputmode="numeric" value="1" aria-label="Numerator of the second fraction" autocomplete="off">
+          <input name="fd" type="text" inputmode="numeric" value="6" aria-label="Denominator of the second fraction" autocomplete="off">
+        </div>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="1;2;+;1;3">1/2 + 1/3</button>
+        <button type="button" data-exemplo="3;4;-;1;6">3/4 − 1/6</button>
+        <button type="button" data-exemplo="2;5;+;3;5">2/5 + 3/5</button>
+        <button type="button" data-exemplo="5;6;+;3;4">5/6 + 3/4</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="calc-figure bars"></div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <!-- 4. Rules. -->
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">Equivalence, multiplication and division</h2>
+      <p>Drag the values and watch both sides give the same number. The values are shared by all the cards.</p>
+      <p><strong>For the rules to hold:</strong> no denominator can be zero. In equivalence, the number <i>k</i> that multiplies top and bottom cannot be zero either; in division, the fraction you divide by cannot be zero (<i>c</i> ≠ 0). Each formula shows its condition.</p>
+
+      <article class="rule">
+        <header><h3>Equivalent fractions</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} = \frac{a \cdot k}{b \cdot k} \quad (b \ne 0,\ k \ne 0)"></span>
+        <p>Multiplying (or dividing) top and bottom by the same nonzero number does not change the fraction. It is what you use to simplify and to find the common denominator.</p>
+        <div class="rule-try" data-rule="equivalente" data-vars="a b k"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiplication</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d} \quad (b, d \ne 0)"></span>
+        <p>Numerator times numerator, denominator times denominator. Unlike addition, there is no common denominator here.</p>
+        <div class="rule-try" data-rule="multiplicacao" data-vars="a b c d"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Division</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} \quad (b, c, d \ne 0)"></span>
+        <p>Dividing by a fraction is multiplying by its reciprocal (the reciprocal of <i>c</i>/<i>d</i> is <i>d</i>/<i>c</i>, which is why <i>c</i> ≠ 0): 3 ÷ 1/2 = 3 · 2 = 6, because half a pizza fits 6 times into 3 pizzas.</p>
+        <div class="rule-try" data-rule="divisao" data-vars="a b c d"></div>
+      </article>
+    </section>
+
+    <!-- 5. What does not hold. -->
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps: what does not hold</h2>
+      <p>Drag the values and try to make both sides equal. With positive numbers, adding top and bottom never gives the right sum: the result is always smaller. And cancelling a term only works by coincidence, when <i>a</i> = <i>b</i>.</p>
+
+      <article class="rule">
+        <header><h3>Adding top and bottom</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} + \frac{c}{d} \ne \frac{a + c}{b + d} \quad (a, b, c, d > 0)"></span>
+        <p>With negative numbers it can even match by accident (1/1 + (−4)/2 = −1 and (1 − 4)/(1 + 2) = −1), but the rule is still wrong: the correct calculation uses the common denominator.</p>
+        <div class="rule-try" data-rule="somaErrada" data-vars="a b c d"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Cancelling a term</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\frac{a + k}{b + k} \ne \frac{a}{b} \quad (k \ne 0,\ a \ne b)"></span>
+        <p>You can only cancel a <strong>factor</strong>, something that multiplies everything. In (2 · 3)/(2 · 5) the 2 cancels; in (2 + 3)/(2 + 5), it does not. With letters the rule is the same: see <a href="/matematica-basica/fracoes-algebricas.html">algebraic fractions</a> (in Portuguese).</p>
+        <div class="rule-try" data-rule="cortarSoma" data-vars="a b k"></div>
+      </article>
+    </section>
+
+    <!-- 6. Conversion; state in ?conv=. -->
+    <section class="calc" id="converter" data-calc="converter" aria-labelledby="conv-title">
+      <h2 id="conv-title">Fraction, decimal and percentage</h2>
+      <p class="calc-lede">They are three ways of writing the same number. Statistics uses all three all the time: a probability of 1/4 is 0.25, or 25%. Type any one of them.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Fraction, decimal or percentage</span>
+          <input name="conv" type="text" value="3/8" autocomplete="off" spellcheck="false">
+          <small>E.g. 3/8, 0.375 or 37.5%. Use a point for decimals.</small>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="1/3">1/3</button>
+        <button type="button" data-exemplo="0.15">0.15</button>
+        <button type="button" data-exemplo="12.5%">12.5%</button>
+        <button type="button" data-exemplo="1/6">1/6</button>
+        <button type="button" data-exemplo="7/40">7/40</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <!-- 7. Worked example: data, formula, substitution, calculation, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. In a class of 30 students, 2/5 go to school by bus and 1/3 walk; each student uses only one way of getting there. What fraction of the class goes some other way? How many students is that?</p>
+      <p><strong>Data</strong> (from the problem): total students, <i>N</i> = 30; fraction by bus, 2/5; fraction on foot, 1/3. The groups do not overlap, because each student uses only one way.</p>
+      <p><strong>Formula.</strong> The whole class is 1. Since the groups do not overlap, the fraction left is the whole minus the sum of the two fractions, and the number of students is that fraction of <i>N</i> (“of” is multiplication):</p>
+      <span class="tex-block" data-tex="\text{others} = 1 - \left(\frac{2}{5} + \frac{1}{3}\right) \qquad \text{students} = \text{others} \cdot N"></span>
+      <p><strong>Calculation.</strong> The denominators 5 and 3 differ. LCM(5, 3) = 15, so rewrite both fractions with denominator 15:</p>
+      <span class="tex-block" data-tex="\frac{2}{5} = \frac{2 \cdot 3}{5 \cdot 3} = \frac{6}{15} \qquad \frac{1}{3} = \frac{1 \cdot 5}{3 \cdot 5} = \frac{5}{15}"></span>
+      <p>Add the numerators:</p>
+      <span class="tex-block" data-tex="\frac{6}{15} + \frac{5}{15} = \frac{11}{15}"></span>
+      <p>The whole, with the same denominator, is 15/15. Subtract:</p>
+      <span class="tex-block" data-tex="\text{others} = \frac{15}{15} - \frac{11}{15} = \frac{4}{15}"></span>
+      <p>Since GCD(4, 15) = 1, the fraction is already in lowest terms. Now the number of students, with <i>N</i> = 30:</p>
+      <span class="tex-block" data-tex="\text{students} = \frac{4}{15} \cdot 30 = \frac{4 \cdot 30}{15} = \frac{120}{15} = 8"></span>
+      <p>Check with the other groups: 2/5 of 30 = 12 students by bus and 1/3 of 30 = 10 on foot. 12 + 10 + 8 = 30.</p>
+      <p><strong>Result:</strong> <strong>4/15</strong> of the class goes some other way, that is, <strong>8 students</strong>. As a decimal, 4/15 = 0.2666… ≈ 0.2667, or about 26.67% (rounded to two decimal places).</p>
+      <p><strong>Interpretation.</strong> A little more than a quarter of the class goes neither by bus nor on foot. The calculation only works because each student uses one way: if someone went part of the way by bus and part on foot, they would be counted in both groups, and subtracting the sum from the whole would give a wrong number. It is the same idea as the <a href="/en/probability/sample-space-events">complement of an event</a> in probability: picking a student at random, the chance that they go some other way is 1 − 11/15 = 4/15.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Simplify 80/115.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>GCD(80, 115) = 5. Dividing both by 5: <strong>16/23</strong>. Since 16 = 2⁴ and 23 is prime, it cannot be simplified further.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Work out 1/4 + 1/6.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>LCM(4, 6) = 12. 1/4 = 3/12 and 1/6 = 2/12, so the sum is <strong>5/12</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> What is 2/3 of 3/4?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>“Of” is multiplication: 2/3 · 3/4 = 6/12 = <strong>1/2</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> A recipe uses 3/4 of a cup of sugar. How many recipes can you make with 6 cups?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>How many times 3/4 fits into 6: 6 ÷ 3/4 = 6 · 4/3 = 24/3 = <strong>8 recipes</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> A classmate wrote 1/2 + 1/3 = 2/5. Show it is wrong without doing the correct calculation.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>1/2 alone is already more than 2/5 (because 2/5 = 0.4 &lt; 0.5). Adding something positive cannot give a smaller result.</p>
+            <p>The correct calculation: 3/6 + 2/6 = <strong>5/6</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Write 0.15 as a fraction in lowest terms and as a percentage.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>0.15 = 15/100 = <strong>3/20</strong> (dividing by 5) = <strong>15%</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Why does 1/3 become a repeating decimal and 1/4 does not?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>A decimal ends when the fraction can be written with denominator 10, 100, 1000… That happens exactly when the denominator of the fraction <strong>in lowest terms</strong> has no prime factor other than 2 and 5, the factors of 10. 4 = 2², so 1/4 = 25/100 = 0.25. But 3 divides no power of 10, and 1/3 = 0.333…</p><p>“Lowest terms” matters: 6/12 has denominator 12 = 2² · 3, yet 6/12 = 1/2 = 0.5 ends. Simplify before looking at the denominator.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Sections 4.1, “Visualize Fractions” (what numerator and denominator mean, nonzero denominator, equivalent fractions with <i>b</i> ≠ 0 and <i>c</i> ≠ 0, improper fractions); 4.2, “Multiply and Divide Fractions” (simplifying, multiplication with <i>b</i>, <i>d</i> ≠ 0, division with <i>b</i>, <i>c</i>, <i>d</i> ≠ 0, reciprocal); 4.5, “Add and Subtract Fractions with Different Denominators” (the common denominator is the LCM of the denominators); 5.3, “Decimals and Fractions” (fraction to decimal by division, repeating decimals with a bar); 6.1, “Understand Percent” (percent means “per hundred”). <a href="https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions">openstax.org</a></li>
+      </ul>
+      <p>The rules on this page, with the same hypotheses as the text, the two traps, the condition for a decimal to end (denominator in lowest terms with only the factors 2 and 5), the worked example and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Fracoes.lean</code>, in the site’s repository). The cards and the three calculators were checked by computer against exact whole-number arithmetic.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/mmc.html" rel="prev"><span>Previous</span>LCM — Least Common Multiple (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/dizimas.html" rel="next"><span>Next</span>Repeating Decimals (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Frações — Simplificar, Somar e Converter</title>
-  <meta name="description" content="Frações explicadas do zero com barras interativas: frações equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, as armadilhas e a conversão entre fração, decimal e porcentagem.">
+  <meta name="description" content="Frações do zero com barras: equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, armadilhas e conversão em decimal e porcentagem.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/fracoes.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/fracoes.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/fractions.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/fracoes.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/fracoes.html">
   <meta property="og:title" content="Frações — Simplificar, Somar e Converter">
-  <meta property="og:description" content="Frações explicadas do zero com barras interativas: frações equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, as armadilhas e a conversão entre fração, decimal e porcentagem.">
+  <meta property="og:description" content="Frações do zero com barras: equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, armadilhas e conversão em decimal e porcentagem.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Frações — Simplificar, Somar e Converter">
-  <meta name="twitter:description" content="Frações explicadas do zero com barras interativas: frações equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, as armadilhas e a conversão entre fração, decimal e porcentagem.">
+  <meta name="twitter:description" content="Frações do zero com barras: equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, armadilhas e conversão em decimal e porcentagem.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -43,9 +46,10 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/fractions.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Frações — Simplificar, Somar e Converter</h1>
-    <p class="page-lede">Uma fração é <strong>um inteiro cortado em pedaços iguais, dos quais pegamos alguns</strong>. O denominador diz em quantos pedaços se cortou; o numerador, quantos se pegou. Com essa imagem na cabeça, cada regra passa a ter um porquê.</p>
+    <p class="page-lede">Uma fração é <strong>um inteiro cortado em pedaços iguais, dos quais você pega alguns</strong>. O denominador diz em quantos pedaços o inteiro foi cortado; o numerador, quantos você pegou. Por isso o denominador nunca é zero: não dá para cortar um inteiro em 0 pedaços. Com essa imagem na cabeça, cada regra passa a ter um porquê.</p>
 
     <nav class="toc" aria-label="Nesta página">
       <a href="#o-que-e">O que é</a>
@@ -54,7 +58,9 @@
       <a href="#regras">Multiplicar e dividir</a>
       <a href="#armadilhas">Armadilhas</a>
       <a href="#converter">Decimal e %</a>
+      <a href="#exemplo">Exemplo resolvido</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <!-- 1. A barra e as frações equivalentes; estado em ?num=&den=. -->
@@ -81,7 +87,7 @@
     <!-- 2. Simplificar; estado em ?sn=&sd=. -->
     <section class="calc" id="simplificar" data-calc="simplificar" aria-labelledby="simp-title">
       <h2 id="simp-title">Simplificar</h2>
-      <p class="calc-lede">Simplificar é trocar os pedaços pequenos por pedaços maiores, sem mudar a quantidade. O jeito mais rápido é dividir em cima e embaixo pelo <a href="mdc.html">MDC</a>, de uma vez só.</p>
+      <p class="calc-lede">Simplificar é trocar os pedaços pequenos por pedaços maiores, sem mudar a quantidade. O jeito mais rápido é dividir em cima e embaixo pelo <a href="mdc.html">MDC</a> (máximo divisor comum), de uma vez só. A fração que sobra, sem nenhum fator comum além de 1, é a <strong>fração irredutível</strong>.</p>
 
       <div class="calc-fields">
         <label class="calc-field" data-tone="2">
@@ -112,7 +118,7 @@
     <!-- 3. Somar e subtrair; estado em ?fa=&fb=&op=&fc=&fd=. -->
     <section class="calc" id="somar" data-calc="somar" aria-labelledby="somar-title">
       <h2 id="somar-title">Somar e subtrair</h2>
-      <p class="calc-lede">Só dá para somar pedaços do mesmo tamanho. Se os denominadores são diferentes, primeiro recorta-se tudo num tamanho comum — e o menor tamanho que serve para os dois vem do <a href="mmc.html">MMC</a>.</p>
+      <p class="calc-lede">Só dá para somar pedaços do mesmo tamanho. Se os denominadores são diferentes, primeiro você recorta tudo num tamanho comum, e o menor tamanho que serve para os dois vem do <a href="mmc.html">MMC</a> (mínimo múltiplo comum) dos denominadores.</p>
 
       <div class="frac-inputs">
         <div class="frac-input">
@@ -148,25 +154,26 @@
     <section class="lesson" id="regras" aria-labelledby="regras-title">
       <h2 id="regras-title">Equivalência, multiplicação e divisão</h2>
       <p>Arraste os valores e veja os dois lados darem o mesmo número. Os valores são os mesmos em todos os cards.</p>
+      <p><strong>Para que as regras valham:</strong> nenhum denominador pode ser zero. Na equivalência, o número <i>k</i> que multiplica em cima e embaixo também não pode ser zero; na divisão, a fração pela qual se divide não pode valer zero (<i>c</i> ≠ 0). Cada fórmula mostra a sua condição.</p>
 
       <article class="rule">
         <header><h3>Frações equivalentes</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\frac{a}{b} = \frac{a \cdot k}{b \cdot k}"></span>
-        <p>Multiplicar (ou dividir) em cima e embaixo pelo mesmo número não muda a fração. É o que se usa para simplificar e para achar o denominador comum.</p>
+        <span class="rule-tex" data-tex="\frac{a}{b} = \frac{a \cdot k}{b \cdot k} \quad (b \ne 0,\ k \ne 0)"></span>
+        <p>Multiplicar (ou dividir) em cima e embaixo pelo mesmo número, diferente de zero, não muda a fração. É o que se usa para simplificar e para achar o denominador comum.</p>
         <div class="rule-try" data-rule="equivalente" data-vars="a b k"></div>
       </article>
 
       <article class="rule">
         <header><h3>Multiplicação</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}"></span>
+        <span class="rule-tex" data-tex="\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d} \quad (b, d \ne 0)"></span>
         <p>Numerador com numerador, denominador com denominador. Ao contrário da soma, aqui não há denominador comum.</p>
         <div class="rule-try" data-rule="multiplicacao" data-vars="a b c d"></div>
       </article>
 
       <article class="rule">
         <header><h3>Divisão</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}"></span>
-        <p>Dividir por uma fração é multiplicar pelo inverso dela: 3 ÷ 1/2 = 3 · 2 = 6, porque meia pizza cabe 6 vezes em 3 pizzas.</p>
+        <span class="rule-tex" data-tex="\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} \quad (b, c, d \ne 0)"></span>
+        <p>Dividir por uma fração é multiplicar pelo inverso dela (o inverso de <i>c</i>/<i>d</i> é <i>d</i>/<i>c</i>, e por isso <i>c</i> ≠ 0): 3 ÷ 1/2 = 3 · 2 = 6, porque meia pizza cabe 6 vezes em 3 pizzas.</p>
         <div class="rule-try" data-rule="divisao" data-vars="a b c d"></div>
       </article>
     </section>
@@ -174,17 +181,19 @@
     <!-- 5. O que não vale. -->
     <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
       <h2 id="armadilhas-title">Armadilhas: o que não vale</h2>
+      <p>Arraste os valores e tente fazer os dois lados ficarem iguais. Com números positivos, somar em cima e embaixo nunca dá a soma certa: o resultado fica sempre menor. E cortar uma parcela só dá certo por coincidência, quando <i>a</i> = <i>b</i>.</p>
 
       <article class="rule">
         <header><h3>Somar em cima e embaixo</h3><span class="badge is-bad">não vale</span></header>
-        <span class="rule-tex" data-tex="\frac{a}{b} + \frac{c}{d} \ne \frac{a + c}{b + d}"></span>
+        <span class="rule-tex" data-tex="\frac{a}{b} + \frac{c}{d} \ne \frac{a + c}{b + d} \quad (a, b, c, d > 0)"></span>
+        <p>Com números negativos pode até coincidir por acaso (1/1 + (−4)/2 = −1 e (1 − 4)/(1 + 2) = −1), mas a regra continua errada: a conta certa usa o denominador comum.</p>
         <div class="rule-try" data-rule="somaErrada" data-vars="a b c d"></div>
       </article>
 
       <article class="rule">
         <header><h3>Cortar uma parcela</h3><span class="badge is-bad">não vale</span></header>
-        <span class="rule-tex" data-tex="\frac{a + k}{b + k} \ne \frac{a}{b}"></span>
-        <p>Só se corta o que é <strong>fator</strong> — o que multiplica tudo. Em (2 · 3)/(2 · 5) o 2 sai; em (2 + 3)/(2 + 5), não. Com letras, a regra é a mesma: veja <a href="fracoes-algebricas.html">frações algébricas</a>.</p>
+        <span class="rule-tex" data-tex="\frac{a + k}{b + k} \ne \frac{a}{b} \quad (k \ne 0,\ a \ne b)"></span>
+        <p>Só se corta o que é <strong>fator</strong>, o que multiplica tudo. Em (2 · 3)/(2 · 5) o 2 sai; em (2 + 3)/(2 + 5), não. Com letras, a regra é a mesma: veja <a href="fracoes-algebricas.html">frações algébricas</a>.</p>
         <div class="rule-try" data-rule="cortarSoma" data-vars="a b k"></div>
       </article>
     </section>
@@ -215,6 +224,26 @@
       <h3>Passo a passo</h3>
       <ol class="calc-steps"></ol>
       <p class="calc-note"></p>
+    </section>
+
+    <!-- 7. Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Os números deste exemplo são inventados para a conta ficar simples. Numa turma de 30 alunos, 2/5 vão à escola de ônibus e 1/3 vão a pé; cada aluno usa um só meio de transporte. Que fração da turma vai de outro jeito? Quantos alunos são?</p>
+      <p><strong>Dados</strong> (do enunciado): total de alunos, <i>N</i> = 30; fração que vai de ônibus, 2/5; fração que vai a pé, 1/3. Os grupos não se sobrepõem, porque cada aluno usa um só meio.</p>
+      <p><strong>Fórmula.</strong> A turma inteira é 1. Como os grupos não se sobrepõem, a fração que sobra é o inteiro menos a soma das duas frações, e o número de alunos é essa fração de <i>N</i> (“de” é multiplicação):</p>
+      <span class="tex-block" data-tex="\text{outros} = 1 - \left(\frac{2}{5} + \frac{1}{3}\right) \qquad \text{alunos} = \text{outros} \cdot N"></span>
+      <p><strong>Conta.</strong> Os denominadores 5 e 3 são diferentes. O MMC(5, 3) = 15, então reescreva as duas frações com denominador 15:</p>
+      <span class="tex-block" data-tex="\frac{2}{5} = \frac{2 \cdot 3}{5 \cdot 3} = \frac{6}{15} \qquad \frac{1}{3} = \frac{1 \cdot 5}{3 \cdot 5} = \frac{5}{15}"></span>
+      <p>Some os numeradores:</p>
+      <span class="tex-block" data-tex="\frac{6}{15} + \frac{5}{15} = \frac{11}{15}"></span>
+      <p>O inteiro, com o mesmo denominador, é 15/15. Subtraia:</p>
+      <span class="tex-block" data-tex="\text{outros} = \frac{15}{15} - \frac{11}{15} = \frac{4}{15}"></span>
+      <p>Como MDC(4, 15) = 1, a fração já é irredutível. Agora o número de alunos, com <i>N</i> = 30:</p>
+      <span class="tex-block" data-tex="\text{alunos} = \frac{4}{15} \cdot 30 = \frac{4 \cdot 30}{15} = \frac{120}{15} = 8"></span>
+      <p>Confira pelos outros grupos: 2/5 de 30 = 12 alunos de ônibus e 1/3 de 30 = 10 a pé. 12 + 10 + 8 = 30.</p>
+      <p><strong>Resultado:</strong> <strong>4/15</strong> da turma vai de outro jeito, ou seja, <strong>8 alunos</strong>. Em decimal, 4/15 = 0,2666… ≈ 0,2667, ou cerca de 26,67% (arredondado a duas casas).</p>
+      <p><strong>Interpretação.</strong> Pouco mais de um quarto da turma não vai nem de ônibus nem a pé. A conta só vale porque cada aluno usa um só meio: se alguém fosse parte do caminho de ônibus e parte a pé, ele seria contado nos dois grupos, e subtrair a soma do inteiro daria um número errado. É a mesma ideia do <a href="/pt/probabilidade/eventos-espaco-amostral">complemento de um evento</a> em probabilidade: sorteando um aluno ao acaso, a chance de ele ir de outro jeito é 1 − 11/15 = 4/15.</p>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -275,9 +304,17 @@
         <p><strong>7.</strong> Por que 1/3 vira dízima periódica e 1/4 não?</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>Um decimal termina quando a fração pode ser escrita com denominador 10, 100, 1000… — e isso só acontece se o denominador tiver apenas os fatores 2 e 5. 4 = 2², então 1/4 = 25/100 = 0,25. Já 3 não divide nenhuma potência de 10, e 1/3 = 0,333…</p></div>
+          <div><p>Um decimal termina quando a fração pode ser escrita com denominador 10, 100, 1000… Isso acontece exatamente quando o denominador da fração <strong>irredutível</strong> não tem fator primo além de 2 e 5, os fatores de 10. 4 = 2², então 1/4 = 25/100 = 0,25. Já 3 não divide nenhuma potência de 10, e 1/3 = 0,333…</p><p>O “irredutível” importa: 6/12 tem denominador 12 = 2² · 3, mas 6/12 = 1/2 = 0,5 termina. Simplifique antes de olhar o denominador.</p></div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Em inglês. Seções 4.1, “Visualize Fractions” (o que são numerador e denominador, denominador diferente de zero, frações equivalentes com <i>b</i> ≠ 0 e <i>c</i> ≠ 0, frações impróprias); 4.2, “Multiply and Divide Fractions” (simplificar, multiplicação com <i>b</i>, <i>d</i> ≠ 0, divisão com <i>b</i>, <i>c</i>, <i>d</i> ≠ 0, inverso); 4.5, “Add and Subtract Fractions with Different Denominators” (o denominador comum é o MMC dos denominadores); 5.3, “Decimals and Fractions” (fração em decimal pela divisão, dízima periódica com barra); 6.1, “Understand Percent” (por cento é “por cem”). <a href="https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions">openstax.org</a></li>
+      </ul>
+      <p>As regras desta página, com as mesmas hipóteses do texto, as duas armadilhas, a condição para o decimal terminar (denominador irredutível só com fatores 2 e 5), o exemplo resolvido e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/Fracoes.lean</code>, no repositório do site). Os cards e as três calculadoras foram conferidos por computador contra a conta exata com inteiros.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

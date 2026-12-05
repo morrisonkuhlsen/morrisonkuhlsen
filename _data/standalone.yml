@@ -1334,7 +1334,7 @@
 
 - title: "Frações — Simplificar, Somar e Converter"
   url: "/matematica-basica/fracoes.html"
-  description: "Frações explicadas do zero com barras interativas: frações equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, as armadilhas e a conversão entre fração, decimal e porcentagem."
+  description: "Frações do zero com barras: equivalentes, simplificar pelo MDC, somar pelo MMC, multiplicar e dividir, armadilhas e conversão em decimal e porcentagem."
   tags: "fração frações simplificar fração somar frações denominador comum dízima periódica decimal porcentagem"
   lang: pt
 
@@ -1576,6 +1576,12 @@
   url: "/en/elementary-math/roots.html"
   description: "Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step."
   tags: "root roots square root cube root radical radicals simplify radicals fractional exponent rational exponent"
+  lang: en
+
+- title: "Fractions — Simplify, Add and Convert"
+  url: "/en/elementary-math/fractions.html"
+  description: "Fractions from scratch with interactive bars: simplify with the GCD, add with the LCM, multiply and divide, the traps and converting to decimals and percent."
+  tags: "fraction fractions numerator denominator equivalent fractions simplify lowest terms gcd lcm common denominator add fractions multiply fractions divide fractions reciprocal decimal percent repeating decimal"
   lang: en
 
 - title: "Logarithms — The Missing Exponent"
