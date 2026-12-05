@@ -1352,7 +1352,7 @@
 
 - title: "Porcentagem — Aumento, Desconto e Pontos Percentuais"
   url: "/matematica-basica/porcentagem.html"
-  description: "Porcentagem explicada do zero: o quadro de 100, o fator de aumento e de desconto, por que aumentos sucessivos não se somam, pontos percentuais e uma calculadora que mostra a conta de parte, aumento, desconto, variação e valor antes do aumento."
+  description: "Porcentagem do zero: o quadro de 100, o fator de aumento e de desconto, aumentos sucessivos, pontos percentuais e uma calculadora com a conta inteira."
   tags: "porcentagem percentual por cento aumento desconto fator variação percentual aumentos sucessivos pontos percentuais calculadora"
   lang: pt
 
@@ -1576,6 +1576,12 @@
   url: "/en/elementary-math/roots.html"
   description: "Roots explained from scratch: what a root is, the rules of radicals tested with your own numbers, the most common traps and a calculator that simplifies radicals step by step."
   tags: "root roots square root cube root radical radicals simplify radicals fractional exponent rational exponent"
+  lang: en
+
+- title: "Percentages — Increase, Discount and Percentage Points"
+  url: "/en/elementary-math/percentages.html"
+  description: "Percentages from scratch: the grid of 100, growth and discount factors, successive increases, percentage points and a calculator that shows every step."
+  tags: "percentage percentages percent per cent increase discount growth factor discount factor percentage change percent increase percent decrease successive increases percentage points calculator"
   lang: en
 
 - title: "Fractions — Simplify, Add and Convert"

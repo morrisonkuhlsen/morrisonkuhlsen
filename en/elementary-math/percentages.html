@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Percentages — Increase, Discount and Percentage Points</title>
+  <meta name="description" content="Percentages from scratch: the grid of 100, growth and discount factors, successive increases, percentage points and a calculator that shows every step.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/percentages.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/porcentagem.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/percentages.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/porcentagem.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/percentages.html">
+  <meta property="og:title" content="Percentages — Increase, Discount and Percentage Points">
+  <meta property="og:description" content="Percentages from scratch: the grid of 100, growth and discount factors, successive increases, percentage points and a calculator that shows every step.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Percentages — Increase, Discount and Percentage Points">
+  <meta name="twitter:description" content="Percentages from scratch: the grid of 100, growth and discount factors, successive increases, percentage points and a calculator that shows every step.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/porcentagem.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/porcentagem.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Percentages — Increase, Discount and Percentage Points</h1>
+    <p class="page-lede">A percentage is a fraction with denominator 100: <strong>15% = 15/100 = 0.15</strong>. With this idea and one multiplication you get the shop discount, the rent increase, inflation and the margin of error of a poll.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#quadro">What it is</a>
+      <a href="#calc">Calculator</a>
+      <a href="#fator">The factor</a>
+      <a href="#sucessivos">Successive changes</a>
+      <a href="#pontos">Percentage points</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="p\% \text{ of } V = \frac{p}{100} \times V"></span>
+
+    <!-- 1. The grid of 100; state in ?pp=&vv=. -->
+    <section class="calc intro" id="quadro" aria-labelledby="quadro-title">
+      <h2 id="quadro-title">Per hundred</h2>
+      <div class="vars">
+        <label class="var">
+          <i>p</i>
+          <input name="pp" type="range" min="0" max="100" step="1" value="15" aria-label="Percentage">
+          <output class="out-pp">15%</output>
+        </label>
+        <label class="var var-b">
+          <i>V</i>
+          <input name="vv" type="range" min="0" max="1000" step="10" value="80" aria-label="Value">
+          <output class="out-vv">80</output>
+        </label>
+      </div>
+      <div class="intro-figure pct-figure" aria-hidden="true"></div>
+      <div class="pct-eq calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Calculator; state in ?modo=&x=&y=. -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Percentage calculator</h2>
+      <p class="calc-lede">Pick the question and type the numbers. The answer comes with the whole calculation.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="4">
+          <span>Question</span>
+          <select name="modo">
+            <option value="parte" selected>What is p% of a value?</option>
+            <option value="aumento">What is it after a p% increase?</option>
+            <option value="desconto">What is it after a p% discount?</option>
+            <option value="quanto">A part is what % of the total?</option>
+            <option value="variacao">What was the percentage change?</option>
+            <option value="antes">What was it before the increase?</option>
+          </select>
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span class="lab-x">Percentage (%)</span>
+          <input name="x" type="text" inputmode="decimal" value="15" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="5">
+          <span class="lab-y">of the value</span>
+          <input name="y" type="text" inputmode="decimal" value="80" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="parte;15;80">15% of 80</button>
+        <button type="button" data-exemplo="aumento;1200;8">rent of 1,200 + 8%</button>
+        <button type="button" data-exemplo="desconto;250;30">250 with 30% off</button>
+        <button type="button" data-exemplo="quanto;18;24">18 out of 24</button>
+        <button type="button" data-exemplo="variacao;80;100">from 80 to 100</button>
+        <button type="button" data-exemplo="variacao;100;80">from 100 to 80</button>
+        <button type="button" data-exemplo="antes;115;15">115 after +15%</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="fator" aria-labelledby="fator-title">
+      <h2 id="fator-title">Increase and discount in one step: the factor</h2>
+      <p>Increasing by 15% means ending up with 100% + 15% = 115% of the value. Instead of working out the 15% and adding it, multiply straight away by <strong>1.15</strong>. A 30% discount means keeping 70%: multiply by <strong>0.70</strong>.</p>
+      <span class="tex-block" data-tex="\text{increase of } p\%: \; V \times \left(1 + \frac{p}{100}\right) \qquad \text{discount of } p\%: \; V \times \left(1 - \frac{p}{100}\right)"></span>
+      <p>The discount works for <i>p</i> from 0 to 100: with more than 100% off, the price would be negative. The increase accepts any <i>p</i> greater than −100; a negative “increase” is a fall.</p>
+      <p>The factor also takes you back: if a price went up 15% and is now 115, the old price is 115 ÷ 1.15 = 100. Taking 15% off 115 would give 97.75, which is wrong: the 15% was worked out on the old price, not the new one.</p>
+      <div class="tip">
+        <strong>In your head.</strong> 10% is dividing by 10; 1%, by 100; 5% is half of 10%. So 15% of 80 = 8 + 4 = 12. And p% of V equals V% of p: 8% of 50 is the same as 50% of 8, which is 4.
+      </div>
+    </section>
+
+    <section class="lesson" id="sucessivos" aria-labelledby="suc-title">
+      <h2 id="suc-title">Successive increases do not add up</h2>
+      <p>Each increase is worked out on the value that has already changed. That is why you <strong>multiply the factors</strong> instead of adding the percentages. Drag the percentages (negative values are falls).</p>
+
+      <article class="rule">
+        <header><h3>Two changes in a row</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="(1 + a\%)(1 + b\%) \ne 1 + (a + b)\% \qquad (a, b \ne 0)"></span>
+        <p>The correct calculation gives 1 + (<i>a</i> + <i>b</i>)% + <i>a</i>% · <i>b</i>%: the extra term <i>a</i>% · <i>b</i>% is left over, and it is zero only when one of the changes is zero. Starting from 100, compare the correct calculation with the sum of the percentages.</p>
+        <div class="rule-try" data-rule="sucessivos" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Up and down by the same percentage</h3><span class="badge is-bad">does not come back</span></header>
+        <span class="rule-tex" data-tex="(1 + p\%)(1 - p\%) = 1 - (p\%)^2 < 1 \qquad (p \ne 0)"></span>
+        <p>A share that rises 50% and then falls 50% does not return to its price: 100 → 150 → 75.</p>
+        <div class="rule-try" data-rule="vaiVolta" data-vars="p"></div>
+      </article>
+
+      <p>This is how <a href="/en/formulas/cumulative-inflation.html">cumulative inflation</a> over several months and <a href="/en/formulas/compound-interest-contributions.html">compound interest</a> are worked out: by multiplying factors.</p>
+    </section>
+
+    <section class="lesson" id="pontos" aria-labelledby="pontos-title">
+      <h2 id="pontos-title">Percentage points are not percentages</h2>
+      <p>When the quantity itself is already a percentage, there are two ways to say that it changed. If the interest rate went from 10% to 12%:</p>
+      <ul>
+        <li>it rose <strong>2 percentage points</strong> (12 − 10 = 2), the simple difference;</li>
+        <li>it rose <strong>20%</strong> (2 ÷ 10 = 0.2), the relative change.</li>
+      </ul>
+      <p>Both sentences are true, and swapping one for the other is an easy way to exaggerate or hide a change. The <a href="/en/formulas/margin-of-error.html">margin of error</a> of an election poll is given in percentage points: a candidate at 30% with a 2-point margin has the interval 28% to 32%, not 29.4% to 30.6% (which would be 2% <em>of</em> 30%). The interval holds at the confidence level the poll states, usually 95%; it does not guarantee that the true figure is inside it.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="80 \to 100: +25\%"></span>
+          <p><strong>The base is the value you start from.</strong> From 100 to 80 is −20%; from 80 to 100 is +25%. The same difference of 20, on different bases.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="+10\%,\ +10\% = +21\%"></span>
+          <p><strong>Not 20%.</strong> 1.1 × 1.1 = 1.21.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="-100\%"></span>
+          <p><strong>A price cannot fall more than 100%.</strong> Falling 100% is going to zero. This holds for quantities that cannot be negative (price, population); a profit that turns into a loss can fall more. An increase, on the other hand, can go past 100%: doubling is +100%; tripling, +200%.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0.5\% \ne 0.5"></span>
+          <p><strong>0.5% is half a percent</strong>: 0.005 as a decimal, not one half.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. A rent of R$ 1,500.00 went up 8% one year and 5% the next year. How much does it cost now? What was the total increase, in percent?</p>
+      <p><strong>Data</strong> (from the problem): starting rent, <i>V</i> = R$ 1,500.00; first increase, <i>a</i> = 8%; second increase, <i>b</i> = 5%. The second increase applies to the rent that has already been raised, as in a lease.</p>
+      <p><strong>Formula.</strong> Each increase multiplies the value by its growth factor, 1 + <i>p</i>/100. The total increase, in percent, compares the final value with the starting one:</p>
+      <span class="tex-block" data-tex="V_{\text{final}} = V \times \left(1 + \frac{a}{100}\right) \times \left(1 + \frac{b}{100}\right) \qquad \text{total increase} = \frac{V_{\text{final}} - V}{V} \times 100"></span>
+      <p><strong>Substitution:</strong></p>
+      <span class="tex-block" data-tex="V_{\text{final}} = 1{,}500 \times \left(1 + \frac{8}{100}\right) \times \left(1 + \frac{5}{100}\right) = 1{,}500 \times 1.08 \times 1.05"></span>
+      <p><strong>Calculation</strong>, one increase at a time:</p>
+      <span class="tex-block" data-tex="1{,}500 \times 1.08 = 1{,}620 \qquad 1{,}620 \times 1.05 = 1{,}701"></span>
+      <p>Now the total increase. First the difference in reais, then the comparison with the starting value:</p>
+      <span class="tex-block" data-tex="1{,}701 - 1{,}500 = 201 \qquad \frac{201}{1{,}500} = 0.134 \qquad 0.134 \times 100 = 13.4\%"></span>
+      <p>Checking with the factors: 1.08 × 1.05 = 1.134, the same 13.4% increase.</p>
+      <p><strong>Result:</strong> the rent now costs <strong>R$ 1,701.00</strong>, a total increase of <strong>13.4%</strong> (exact values, no rounding).</p>
+      <p><strong>Interpretation.</strong> After the two increases, the tenant pays R$ 201.00 more per month than at the start. The total increase is not 8% + 5% = 13%: the extra 0.4 percentage point is 8% of 5% (0.08 × 0.05 = 0.004), because the second increase also applied to the R$ 120.00 from the first. The order of the increases does not change the result (1.05 × 1.08 also gives 1.134). What the calculation does not tell you: whether the rent became expensive or cheap. For that you would compare it with the <a href="/en/formulas/cumulative-inflation.html">cumulative inflation</a> over the same period.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> What is 35% of 240?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>0.35 × 240 = <strong>84</strong>. In your head: 10% = 24, 30% = 72, 5% = 12, total 84.</p>
+            <p><a href="?modo=parte&amp;x=35&amp;y=240#calc">See the calculation →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> A shirt priced at R$ 120 has a 25% discount. How much does it cost?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>You pay 75%: 120 × 0.75 = <strong>R$ 90</strong>.</p>
+            <p><a href="?modo=desconto&amp;x=120&amp;y=25#calc">See the calculation →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> In a class of 32 students, 12 scored above 8. What percentage of the class is that?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>12 ÷ 32 = 0.375 = <strong>37.5%</strong>.</p>
+            <p><a href="?modo=quanto&amp;x=12&amp;y=32#calc">See the calculation →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> A product went up from R$ 40 to R$ 46. By what percentage did it increase?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>It went up by 6, on a base of 40: 6 ÷ 40 = 0.15 = <strong>15%</strong>.</p>
+            <p><a href="?modo=variacao&amp;x=40&amp;y=46#calc">See the calculation →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> A salary rose 10% one year and 5% the following year. What was the total increase?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>1.10 × 1.05 = 1.155: an increase of <strong>15.5%</strong>, not 15%.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> After a 20% increase, a monthly fee now costs R$ 360. How much did it cost before?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>360 ÷ 1.2 = <strong>R$ 300</strong>. (Taking 20% off 360 would give 288, which is wrong.)</p>
+            <p><a href="?modo=antes&amp;x=360&amp;y=20#calc">See the calculation →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> Unemployment fell from 8% to 6%. By how many percentage points? And by what percentage?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>8 − 6 = <strong>2 percentage points</strong>. In relative terms, 2 ÷ 8 = 0.25: a fall of <strong>25%</strong>.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Sections 6.1, “Understand Percent” (percent means “per hundred”; converting between percent, fraction and decimal); 6.2, “Solve General Applications of Percent” (a percent of a number as multiplication; percent increase and decrease worked out on the original amount); 6.3, “Solve Sales Tax, Commission, and Discount Applications” (sale price = original price − discount). <a href="https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent">openstax.org</a></li>
+      </ul>
+      <p>The rules on this page, with the same hypotheses as the text (p% of V = V% of p, the growth and discount factors, the way back, two changes in a row and up-and-down), the worked example and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Porcentagem.lean</code>, in the site’s repository). The calculator was checked by computer against exact calculations with fractions of whole numbers.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/razao-proporcao.html" rel="prev"><span>Previous</span>Ratio and Proportion (in Portuguese)</a>
+      <a class="pager-next" href="/en/elementary-math/exponents.html" rel="next"><span>Next</span>Exponents — Rules of Powers</a>
+    </nav>
+  </main>
+</body>
+</html>

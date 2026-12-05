@@ -681,6 +681,8 @@ mesmo commit, sem esperar pedido:
 | fração irredutível | fraction in lowest terms |
 | MDC (máximo divisor comum) | GCD (greatest common divisor) |
 | MMC (mínimo múltiplo comum) | LCM (least common multiple) |
+| porcentagem | percentage |
+| fator de aumento / fator de desconto | growth factor / discount factor |
 | logaritmo | logarithm |
 | logaritmo natural / logaritmo decimal | natural logarithm / common logarithm |
 | escala logarítmica | logarithmic scale |

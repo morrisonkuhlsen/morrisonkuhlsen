@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Porcentagem — Aumento, Desconto e Pontos Percentuais</title>
-  <meta name="description" content="Porcentagem explicada do zero: o quadro de 100, o fator de aumento e de desconto, por que aumentos sucessivos não se somam, pontos percentuais e uma calculadora que mostra a conta de parte, aumento, desconto, variação e valor antes do aumento.">
+  <meta name="description" content="Porcentagem do zero: o quadro de 100, o fator de aumento e de desconto, aumentos sucessivos, pontos percentuais e uma calculadora com a conta inteira.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/porcentagem.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/porcentagem.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/percentages.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/porcentagem.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/porcentagem.html">
   <meta property="og:title" content="Porcentagem — Aumento, Desconto e Pontos Percentuais">
-  <meta property="og:description" content="Porcentagem explicada do zero: o quadro de 100, o fator de aumento e de desconto, por que aumentos sucessivos não se somam, pontos percentuais e uma calculadora que mostra a conta de parte, aumento, desconto, variação e valor antes do aumento.">
+  <meta property="og:description" content="Porcentagem do zero: o quadro de 100, o fator de aumento e de desconto, aumentos sucessivos, pontos percentuais e uma calculadora com a conta inteira.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Porcentagem — Aumento, Desconto e Pontos Percentuais">
-  <meta name="twitter:description" content="Porcentagem explicada do zero: o quadro de 100, o fator de aumento e de desconto, por que aumentos sucessivos não se somam, pontos percentuais e uma calculadora que mostra a conta de parte, aumento, desconto, variação e valor antes do aumento.">
+  <meta name="twitter:description" content="Porcentagem do zero: o quadro de 100, o fator de aumento e de desconto, aumentos sucessivos, pontos percentuais e uma calculadora com a conta inteira.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -43,6 +46,7 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/percentages.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Porcentagem — Aumento, Desconto e Pontos Percentuais</h1>
     <p class="page-lede">Porcentagem é uma fração com denominador 100: <strong>15% = 15/100 = 0,15</strong>. Com essa ideia e uma multiplicação, saem o desconto da loja, o reajuste do aluguel, a inflação e a margem de erro da pesquisa.</p>
@@ -53,7 +57,10 @@
       <a href="#fator">O fator</a>
       <a href="#sucessivos">Sucessivos</a>
       <a href="#pontos">Pontos percentuais</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exemplo">Exemplo resolvido</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <span class="rule-tex" data-tex="p\% \text{ de } V = \frac{p}{100} \times V"></span>
@@ -107,8 +114,8 @@
       <div class="calc-examples">
         Exemplos:
         <button type="button" data-exemplo="parte;15;80">15% de 80</button>
-        <button type="button" data-exemplo="aumento;1200;8">aluguel de 1200 + 8%</button>
-        <button type="button" data-exemplo="desconto;250;30">250 com 30% off</button>
+        <button type="button" data-exemplo="aumento;1200;8">aluguel de 1.200 + 8%</button>
+        <button type="button" data-exemplo="desconto;250;30">250 com 30% de desconto</button>
         <button type="button" data-exemplo="quanto;18;24">18 de 24</button>
         <button type="button" data-exemplo="variacao;80;100">de 80 para 100</button>
         <button type="button" data-exemplo="variacao;100;80">de 100 para 80</button>
@@ -126,7 +133,8 @@
       <h2 id="fator-title">Aumento e desconto numa conta só: o fator</h2>
       <p>Aumentar 15% é ficar com 100% + 15% = 115% do valor. Em vez de calcular os 15% e somar, multiplique direto por <strong>1,15</strong>. Desconto de 30% é ficar com 70%: multiplique por <strong>0,70</strong>.</p>
       <span class="tex-block" data-tex="\text{aumento de } p\%: \; V \times \left(1 + \frac{p}{100}\right) \qquad \text{desconto de } p\%: \; V \times \left(1 - \frac{p}{100}\right)"></span>
-      <p>O fator faz o caminho de volta também: se um preço subiu 15% e agora é 115, o preço antigo é 115 ÷ 1,15 = 100. Tirar 15% de 115 daria 97,75 — os 15% foram calculados sobre o antigo, não sobre o novo.</p>
+      <p>O desconto vale para <i>p</i> de 0 a 100: com mais de 100% de desconto, o preço ficaria negativo. O aumento aceita qualquer <i>p</i> maior que −100; um “aumento” negativo é uma queda.</p>
+      <p>O fator faz o caminho de volta também: se um preço subiu 15% e agora é 115, o preço antigo é 115 ÷ 1,15 = 100. Tirar 15% de 115 daria 97,75, o que está errado: os 15% foram calculados sobre o antigo, não sobre o novo.</p>
       <div class="tip">
         <strong>De cabeça.</strong> 10% é dividir por 10; 1%, por 100; 5% é metade de 10%. Então 15% de 80 = 8 + 4 = 12. E p% de V é igual a V% de p: 8% de 50 é o mesmo que 50% de 8, que é 4.
       </div>
@@ -134,18 +142,18 @@
 
     <section class="lesson" id="sucessivos" aria-labelledby="suc-title">
       <h2 id="suc-title">Aumentos sucessivos não se somam</h2>
-      <p>Cada aumento é calculado sobre o valor que já mudou. Por isso as variações se <strong>multiplicam</strong> pelos fatores, em vez de se somarem. Arraste as porcentagens (valores negativos são quedas).</p>
+      <p>Cada aumento é calculado sobre o valor que já mudou. Por isso o que se faz é <strong>multiplicar os fatores</strong>, em vez de somar as porcentagens. Arraste as porcentagens (valores negativos são quedas).</p>
 
       <article class="rule">
         <header><h3>Duas variações seguidas</h3><span class="badge is-bad">não vale</span></header>
-        <span class="rule-tex" data-tex="(1 + a\%)(1 + b\%) \ne 1 + (a + b)\%"></span>
-        <p>Partindo de 100, compare a conta certa com a soma das porcentagens.</p>
+        <span class="rule-tex" data-tex="(1 + a\%)(1 + b\%) \ne 1 + (a + b)\% \qquad (a, b \ne 0)"></span>
+        <p>A conta certa dá 1 + (<i>a</i> + <i>b</i>)% + <i>a</i>% · <i>b</i>%: sobra o termo <i>a</i>% · <i>b</i>%, que só é zero quando uma das variações é zero. Partindo de 100, compare a conta certa com a soma das porcentagens.</p>
         <div class="rule-try" data-rule="sucessivos" data-vars="a b"></div>
       </article>
 
       <article class="rule">
         <header><h3>Subir e descer a mesma porcentagem</h3><span class="badge is-bad">não volta</span></header>
-        <span class="rule-tex" data-tex="(1 + p\%)(1 - p\%) = 1 - (p\%)^2 < 1"></span>
+        <span class="rule-tex" data-tex="(1 + p\%)(1 - p\%) = 1 - (p\%)^2 < 1 \qquad (p \ne 0)"></span>
         <p>Uma ação que sobe 50% e depois cai 50% não volta ao preço: 100 → 150 → 75.</p>
         <div class="rule-try" data-rule="vaiVolta" data-vars="p"></div>
       </article>
@@ -160,7 +168,7 @@
         <li>subiu <strong>2 pontos percentuais</strong> (12 − 10 = 2), a diferença simples;</li>
         <li>subiu <strong>20%</strong> (2 ÷ 10 = 0,2), a variação relativa.</li>
       </ul>
-      <p>As duas frases são verdadeiras, e confundir uma com a outra é a forma mais comum de exagerar ou esconder uma mudança. A <a href="/formulas/margem-de-erro.html">margem de erro</a> de uma pesquisa eleitoral é dada em pontos percentuais: um candidato com 30% e margem de 2 pontos está entre 28% e 32%, não entre 29,4% e 30,6%.</p>
+      <p>As duas frases são verdadeiras, e trocar uma pela outra é um jeito fácil de exagerar ou de esconder uma mudança. A <a href="/formulas/margem-de-erro.html">margem de erro</a> de uma pesquisa eleitoral é dada em pontos percentuais: um candidato com 30% e margem de 2 pontos tem o intervalo de 28% a 32%, não de 29,4% a 30,6% (que seria 2% <em>de</em> 30%). O intervalo vale com o nível de confiança que a pesquisa declara, em geral 95%; ele não garante que o número verdadeiro esteja lá dentro.</p>
     </section>
 
     <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
@@ -176,13 +184,30 @@
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="-100\%"></span>
-          <p><strong>Uma queda não passa de 100%.</strong> Cair 100% é zerar. Já um aumento pode passar: dobrar é +100%; triplicar, +200%.</p>
+          <p><strong>Um preço não cai mais de 100%.</strong> Cair 100% é zerar. Isso vale para grandezas que não ficam negativas (preço, população); um lucro que vira prejuízo pode cair mais. Já um aumento pode passar de 100%: dobrar é +100%; triplicar, +200%.</p>
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="0{,}5\% \ne 0{,}5"></span>
-          <p><strong>0,5% é meio por cento</strong> — 0,005 em decimal, não metade.</p>
+          <p><strong>0,5% é meio por cento</strong>: 0,005 em decimal, não a metade.</p>
         </div>
       </div>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Os números deste exemplo são inventados para a conta ficar simples. Um aluguel de R$ 1.500,00 teve reajuste de 8% num ano e de 5% no ano seguinte. Quanto passou a custar? De quantos por cento foi o aumento total?</p>
+      <p><strong>Dados</strong> (do enunciado): aluguel inicial, <i>V</i> = R$ 1.500,00; primeiro reajuste, <i>a</i> = 8%; segundo reajuste, <i>b</i> = 5%. O segundo reajuste incide sobre o aluguel já reajustado, como acontece num contrato.</p>
+      <p><strong>Fórmula.</strong> Cada reajuste multiplica o valor pelo seu fator de aumento, 1 + <i>p</i>/100. O aumento total, em porcentagem, compara o valor final com o inicial:</p>
+      <span class="tex-block" data-tex="V_{\text{final}} = V \times \left(1 + \frac{a}{100}\right) \times \left(1 + \frac{b}{100}\right) \qquad \text{aumento total} = \frac{V_{\text{final}} - V}{V} \times 100"></span>
+      <p><strong>Substituição:</strong></p>
+      <span class="tex-block" data-tex="V_{\text{final}} = 1{.}500 \times \left(1 + \frac{8}{100}\right) \times \left(1 + \frac{5}{100}\right) = 1{.}500 \times 1{,}08 \times 1{,}05"></span>
+      <p><strong>Conta</strong>, um reajuste de cada vez:</p>
+      <span class="tex-block" data-tex="1{.}500 \times 1{,}08 = 1{.}620 \qquad 1{.}620 \times 1{,}05 = 1{.}701"></span>
+      <p>Agora o aumento total. Primeiro a diferença em reais, depois a comparação com o valor inicial:</p>
+      <span class="tex-block" data-tex="1{.}701 - 1{.}500 = 201 \qquad \frac{201}{1{.}500} = 0{,}134 \qquad 0{,}134 \times 100 = 13{,}4\%"></span>
+      <p>Conferindo pelos fatores: 1,08 × 1,05 = 1,134, o mesmo aumento de 13,4%.</p>
+      <p><strong>Resultado:</strong> o aluguel passou a custar <strong>R$ 1.701,00</strong>, um aumento total de <strong>13,4%</strong> (valores exatos, sem arredondamento).</p>
+      <p><strong>Interpretação.</strong> Depois dos dois reajustes, o inquilino paga R$ 201,00 a mais por mês do que pagava no início. O aumento total não é 8% + 5% = 13%: os 0,4 ponto percentual a mais são 8% de 5% (0,08 × 0,05 = 0,004), porque o segundo reajuste também incidiu sobre os R$ 120,00 do primeiro. A ordem dos reajustes não muda o resultado (1,05 × 1,08 também dá 1,134). O que a conta não diz: se o aluguel ficou caro ou barato. Para isso seria preciso comparar com a <a href="/formulas/inflacao-acumulada.html">inflação acumulada</a> do mesmo período.</p>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -258,6 +283,14 @@
           <div><p>8 − 6 = <strong>2 pontos percentuais</strong>. Em termos relativos, 2 ÷ 8 = 0,25: uma queda de <strong>25%</strong>.</p></div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Seções 6.1, “Understand Percent” (porcentagem quer dizer “por cem”; conversão entre porcentagem, fração e decimal); 6.2, “Solve General Applications of Percent” (porcentagem de um número como multiplicação; aumento e queda percentuais calculados sobre o valor original); 6.3, “Solve Sales Tax, Commission, and Discount Applications” (preço com desconto = preço original − desconto). Em inglês. <a href="https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent">openstax.org</a></li>
+      </ul>
+      <p>As regras desta página, com as mesmas hipóteses do texto (p% de V = V% de p, os fatores de aumento e de desconto, o caminho de volta, as duas variações seguidas e o sobe-e-desce), o exemplo resolvido e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/Porcentagem.lean</code>, no repositório do site). A calculadora foi conferida por computador contra contas exatas com frações de inteiros.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

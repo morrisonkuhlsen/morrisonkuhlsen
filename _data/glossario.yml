@@ -724,6 +724,7 @@ pt:
     tambem: ["pontos percentuais"]
     def: "Diferença entre duas porcentagens. Uma taxa que vai de 5% para 8% sobe 3 pontos percentuais, o que corresponde a uma variação percentual de 60%."
     veja:
+      - { t: "Porcentagem — Aumento, Desconto e Pontos Percentuais", u: "/matematica-basica/porcentagem.html" }
       - { t: "Porcentagem: fórmulas e exemplos", u: "/porcentagens/" }
 
   - termo: "Variação percentual"
@@ -732,6 +733,7 @@ pt:
     tambem: ["variações percentuais"]
     def: "Quanto um valor mudou em relação ao valor inicial, em porcentagem: (final − inicial) / inicial × 100. De 500 para 650, a variação é de 30%."
     veja:
+      - { t: "Porcentagem — Aumento, Desconto e Pontos Percentuais", u: "/matematica-basica/porcentagem.html" }
       - { t: "Porcentagem: fórmulas e exemplos", u: "/porcentagens/" }
 
   - termo: "Fração ideal"
@@ -1412,6 +1414,31 @@ pt:
     def: "O número a/b (com b ≠ 0): um inteiro cortado em b pedaços iguais, dos quais se pegam a. O b é o denominador; o a, o numerador."
     veja:
       - { t: "Frações — Simplificar, Somar e Converter", u: "/matematica-basica/fracoes.html" }
+
+  - termo: "Porcentagem"
+    slug: porcentagem
+    auto: false
+    ordem: "porcentagem"
+    tambem: ["porcentagens", "por cento", "percentual"]
+    def: "Fração com denominador 100: p% = p/100. 15% de 80 é 0,15 × 80 = 12."
+    veja:
+      - { t: "Porcentagem — Aumento, Desconto e Pontos Percentuais", u: "/matematica-basica/porcentagem.html" }
+
+  - termo: "Fator de aumento"
+    slug: fator-de-aumento
+    ordem: "fator de aumento"
+    tambem: ["fatores de aumento"]
+    def: "O número 1 + p/100, que multiplica um valor para aplicar um aumento de p% numa conta só: aumentar 15% é multiplicar por 1,15."
+    veja:
+      - { t: "Porcentagem — Aumento, Desconto e Pontos Percentuais", u: "/matematica-basica/porcentagem.html" }
+
+  - termo: "Fator de desconto"
+    slug: fator-de-desconto
+    ordem: "fator de desconto"
+    tambem: ["fatores de desconto"]
+    def: "O número 1 − p/100, com p de 0 a 100, que multiplica um preço para aplicar um desconto de p%: 30% de desconto é multiplicar por 0,70."
+    veja:
+      - { t: "Porcentagem — Aumento, Desconto e Pontos Percentuais", u: "/matematica-basica/porcentagem.html" }
 
   - termo: "Fração irredutível"
     slug: fracao-irredutivel
@@ -2308,6 +2335,7 @@ en:
     tambem: ["percentage points"]
     def: "The difference between two percentages. A rate that goes from 5% to 8% rises 3 percentage points, which is a percentage change of 60%."
     veja:
+      - { t: "Percentages — Increase, Discount and Percentage Points", u: "/en/elementary-math/percentages.html" }
       - { t: "Percentages: formulas and examples", u: "/percentages/" }
 
   - termo: "Percentage change"
@@ -2316,6 +2344,7 @@ en:
     tambem: ["percentage changes"]
     def: "How much a value changed relative to its initial value, as a percentage: (final − initial) / initial × 100. From 500 to 650, the change is 30%."
     veja:
+      - { t: "Percentages — Increase, Discount and Percentage Points", u: "/en/elementary-math/percentages.html" }
       - { t: "Percentages: formulas and examples", u: "/percentages/" }
 
   - termo: "Undivided share"
@@ -2990,6 +3019,31 @@ en:
     def: "The number a/b (with b ≠ 0): a whole cut into b equal pieces, of which a are taken. b is the denominator; a, the numerator."
     veja:
       - { t: "Fractions — Simplify, Add and Convert", u: "/en/elementary-math/fractions.html" }
+
+  - termo: "Percentage"
+    slug: percentage
+    auto: false
+    ordem: "percentage"
+    tambem: ["percentages", "percent", "per cent"]
+    def: "A fraction with denominator 100: p% = p/100. 15% of 80 is 0.15 × 80 = 12."
+    veja:
+      - { t: "Percentages — Increase, Discount and Percentage Points", u: "/en/elementary-math/percentages.html" }
+
+  - termo: "Growth factor"
+    slug: growth-factor
+    ordem: "growth factor"
+    tambem: ["growth factors"]
+    def: "The number 1 + p/100, which multiplies a value to apply a p% increase in one step: increasing by 15% is multiplying by 1.15."
+    veja:
+      - { t: "Percentages — Increase, Discount and Percentage Points", u: "/en/elementary-math/percentages.html" }
+
+  - termo: "Discount factor"
+    slug: discount-factor
+    ordem: "discount factor"
+    tambem: ["discount factors"]
+    def: "The number 1 − p/100, with p from 0 to 100, which multiplies a price to apply a p% discount: 30% off is multiplying by 0.70."
+    veja:
+      - { t: "Percentages — Increase, Discount and Percentage Points", u: "/en/elementary-math/percentages.html" }
 
   - termo: "Lowest terms"
     slug: lowest-terms

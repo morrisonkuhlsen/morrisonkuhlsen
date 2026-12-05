@@ -38,3 +38,4 @@ import Provas.MultiplicacaoMental
 import Provas.DivisaoMental
 import Provas.Logaritmos
 import Provas.Fracoes
+import Provas.Porcentagem
