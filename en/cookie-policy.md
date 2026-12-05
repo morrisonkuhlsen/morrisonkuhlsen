@@ -1,41 +1,40 @@
 ---
 layout: page
 title: Cookie Policy
-description: Understand how we use cookies to improve your experience on our site.
+description: Which cookies and browser storage Morrison Kuhlsen uses (preferences, Google Analytics, Google ads, SoundCloud) and how to refuse or delete each one.
 lang: en
 ref: cookie-policy
 permalink: /en/cookie-policy
 ---
 
-**Last updated: October 18, 2025**
+**Last updated: December 5, 2026**
 
-### What Are Cookies?
+### What are cookies?
 
-As is common practice with almost all professional websites, this site uses cookies, which are tiny files that are downloaded to your computer, to improve your experience. This page describes what information they gather, how we use it, and why we sometimes need to store these cookies. We will also share how you can prevent these cookies from being stored; however, this may downgrade or 'break' certain elements of the site's functionality.
+Cookies are small files a website stores in your browser. They are used, for example, to remember a preference or to count visits. This page lists what Morrison Kuhlsen stores in your browser and how you can refuse or delete each item.
 
-### How We Use Cookies
+### Site preferences (not cookies)
 
-We use cookies for a variety of reasons detailed below. Unfortunately, in most cases, there are no industry standard options for disabling cookies without completely disabling the functionality and features they add to this site. It is recommended that you leave on all cookies if you are not sure whether you need them or not, in case they are used to provide a service that you use.
+The site itself sets no cookies. Your preferences are kept in your browser's local storage (`localStorage`) and are not sent to anyone:
 
-### Disabling Cookies
+*   light or dark theme;
+*   text size;
+*   the language chosen in code blocks (Julia, R or Python);
+*   whether you have already closed the cookie notice and other notices.
 
-You can prevent the setting of cookies by adjusting the settings on your browser (see your browser's Help for how to do this). Be aware that disabling cookies will affect the functionality of this and many other websites that you visit. Disabling cookies will usually result in also disabling certain functionality and features of this site. Therefore, it is recommended that you do not disable cookies.
+If you delete this data, the site goes back to its default options.
 
-### The Cookies We Set
+### Third-party cookies
 
-*   **Comments related cookies:** When you leave a comment on our site through the Disqus system, cookies may be set to remember your user details for future interactions.
-*   **Site preferences cookies:** In order to provide you with a great experience on this site, we provide the functionality to set your preferences for how this site runs when you use it (such as language). In order to remember your preferences, we need to set cookies so that this information can be called whenever you interact with a page.
+*   **Google Analytics (audience measurement):** counts visits and pages read, in aggregate. To opt out on every site, use the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
+*   **Google AdSense (advertising):** when ads are shown, Google and third-party vendors use cookies to serve ads based on your visits to this and other sites. You can opt out of personalized advertising in [Google Ads Settings](https://www.google.com/settings/ads) or at [www.aboutads.info](https://www.aboutads.info).
+*   **giscus and GitHub (post comments):** to comment you sign in with GitHub, and GitHub and giscus may keep your session in the browser. See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+*   **SoundCloud (embedded podcasts):** on pages with SoundCloud episodes, the player may set its own cookies. See the [SoundCloud privacy policy](https://soundcloud.com/pages/privacy).
 
-### Third-Party Cookies
+### How to refuse or delete cookies
 
-In some special cases, we also use cookies provided by trusted third parties. The following section details which third-party cookies you might encounter through this site.
+You can block or delete cookies in your browser settings (look for "cookies" or "site data" in your browser's help). The site keeps working without them: calculators, charts and text do not depend on cookies. Without third-party cookies, your visits are no longer counted and ads, when shown, are no longer personalized.
 
-*   **Google Analytics:** This site uses Google Analytics, which is one of the most widespread and trusted analytics solutions on the web, for helping us to understand how you use the site and ways that we can improve your experience. These cookies may track things such as how long you spend on the site and the pages that you visit so we can continue to produce engaging content. For more information on Google Analytics cookies, see the official Google Analytics page.
-*   **Disqus:** The commenting system is provided by Disqus. It uses cookies to manage your login session and remember you between visits.
-*   **Embedded Content:** We also use embedded content from platforms like SoundCloud or YouTube. These sites may set their own cookies to track interaction with the content.
+### More information
 
-### More Information
-
-Hopefully, that has clarified things for you. As was previously mentioned, if there is something that you aren't sure whether you need or not, it's usually safer to leave cookies enabled in case it does interact with one of the features you use on our site.
-
-For more information, you can also check our [Privacy Policy](/en/privacy-policy).
+See the [Privacy Policy](/en/privacy-policy) or write to **morrisonkuhlsen@gmail.com**.

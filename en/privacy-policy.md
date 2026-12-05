@@ -1,50 +1,74 @@
 ---
 layout: page
 title: Privacy Policy
-description: Learn about our privacy policy and how we handle your data.
+description: What data Morrison Kuhlsen collects, why, which third-party services it uses (Google Analytics, ads, comments, SoundCloud) and how you can opt out.
 lang: en
 ref: privacy-policy
 permalink: /en/privacy-policy
 ---
 
-**Last updated: October 18, 2025**
+**Last updated: December 5, 2026**
 
-Your privacy is important to us. It is Morrison Kuhlsen's policy to respect your privacy regarding any information we may collect from you across our website.
+This page explains what data the Morrison Kuhlsen website (morrisonkuhlsen.com) collects when you visit it, what that data is used for, and what you can do to limit it.
 
-We only ask for personal information when we truly need it to provide a service to you. We collect it by fair and lawful means, with your knowledge and consent. We also let you know why we’re collecting it and how it will be used.
+### 1. What the site does not collect
 
-We only retain collected information for as long as necessary to provide you with your requested service. What data we store, we’ll protect within commercially acceptable means to prevent loss and theft, as well as unauthorized access, disclosure, copying, use or modification.
+The site has no sign-up and no forms of its own, and it does not ask for your name, email or any other personal data. The one exception is post comments, described in item 3. The calculators and simulations run in your browser: the numbers you type are not sent to us.
 
-We don’t share any personally identifying information publicly or with third-parties, except when required to by law.
+### 2. What is stored in your browser
 
-### 1. Data We Collect
+A few preferences are saved in your browser's local storage (`localStorage`) and never leave your device:
 
-#### a) Information You Provide Directly
-We collect information you provide directly to us when you interact with the site, such as when leaving a comment. This may include your name, email address, and the content of your message.
+*   the light or dark theme;
+*   the text size;
+*   the language chosen in code blocks (Julia, R or Python);
+*   whether you have already closed the cookie notice and other site notices.
 
-#### b) Information Collected Automatically
-When you access the site, we may automatically collect information such as your IP address, browser type, operating system, pages visited, and access times. We use this information for traffic analysis and to improve the user experience.
+You can delete this data at any time by clearing the site's data in your browser settings.
 
-### 2. Cookies
-We use cookies to enhance your browsing experience. Cookies are small data files stored on your device that help us understand your preferences and optimize the site. You can set your browser to refuse all cookies or to indicate when a cookie is being sent. However, some features of the site may not function properly without cookies.
+### 3. Third-party services
 
-### 3. Third-Party Services
-Our website may use third-party services that have their own privacy policies.
+#### a) Google Analytics
 
-*   **Google Analytics:** We use this to monitor and analyze website traffic. Google Analytics may collect information such as your IP address and browsing data.
-*   **Disqus:** The comment system on our blog is managed by Disqus. By commenting, you will be subject to the Disqus privacy policy.
-*   **Embedded Content (SoundCloud, etc.):** Articles on this site may include embedded content. Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website, which may collect data about you and use its own cookies.
+We use Google Analytics to learn how many people visit the site, which pages are read and where visits come from (search, links, direct access). Google Analytics uses cookies and collects data such as your IP address, browser and device type, and the pages you visit. We look at this data in aggregate, without identifying you. Google handles this data under the [Google Privacy Policy](https://policies.google.com/privacy).
 
-### 4. Links to Other Sites
-Our website may contain links to external sites that are not operated by us. Please be aware that we have no control over the content and practices of these sites, and cannot accept responsibility or liability for their respective privacy policies.
+To stop being counted by Google Analytics on any site, you can install the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 
-### 5. Your Rights
-You are free to refuse our request for your personal information, with the understanding that we may be unable to provide you with some of your desired services.
+#### b) Google ads (Google AdSense)
 
-Your continued use of our website will be regarded as acceptance of our practices around privacy and personal information.
+This site shows, or may show, ads served by Google AdSense. About these ads:
 
-### 6. Changes to This Policy
-We may update our Privacy Policy from time to time. We advise you to review this page periodically for any changes.
+*   Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
+*   Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.
+*   You can opt out of personalized advertising in [Google Ads Settings](https://www.google.com/settings/ads). You can also opt out of third-party vendors' use of cookies for personalized advertising at [www.aboutads.info](https://www.aboutads.info).
+*   With personalization turned off you may still see ads, but they will not be based on your browsing history.
 
-### 7. Contact Us
-If you have any questions about how we handle user data and personal information, feel free to contact us.
+To learn how Google uses data from sites that show its ads, see [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
+
+The site does not choose or see the ads each person gets. Gambling and betting ads are blocked.
+
+#### c) Comments (giscus and GitHub)
+
+Comments at the end of posts use [giscus](https://giscus.app), which stores each comment in a public discussion of the [site's GitHub repository](https://github.com/morrisonkuhlsen/morrisonkuhlsen/discussions). To comment, you sign in with your GitHub account. Your comment is public, together with your GitHub username and picture, and is handled under the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and the [giscus privacy policy](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md). To delete one of your comments, use GitHub itself.
+
+#### d) SoundCloud
+
+Some pages embed podcast episodes from SoundCloud. When an episode loads or plays, SoundCloud may collect data and set its own cookies, under the [SoundCloud privacy policy](https://soundcloud.com/pages/privacy).
+
+### 4. Links to other sites
+
+The site links to external sites (books, documentation, databases). We do not control those sites and are not responsible for their privacy practices.
+
+### 5. Your rights
+
+Brazil's General Data Protection Law (LGPD, Law No. 13,709/2018) gives you, among other rights, the right to know whether your data is processed, to access it and to ask for it to be corrected or deleted. Since the site keeps no personal data of its own, browsing data stays with the services described above. You can limit it with the options given in each item, or contact us at the address below.
+
+### 6. Changes to this policy
+
+When this policy changes, the date at the top of the page is updated.
+
+### 7. Contact
+
+Questions about this policy or your data: **morrisonkuhlsen@gmail.com**. See also the [contact page](/en/contact).
+
+See also the [Cookie Policy](/en/cookie-policy).
