@@ -703,6 +703,15 @@ mesmo commit, sem esperar pedido:
 | prova real | inverse check |
 | critério de divisibilidade | divisibility rule |
 | metades seguidas | repeated halving |
+| equação do 2º grau | quadratic equation |
+| discriminante | discriminant |
+| parábola | parabola |
+| vértice da parábola | vertex of a parabola |
+| raiz dupla | double root |
+| definição épsilon-delta | epsilon-delta definition |
+| limite no infinito | limit at infinity |
+| limite infinito | infinite limit |
+| quantificador | quantifier |
 
 ---
 

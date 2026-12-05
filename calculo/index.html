@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cálculo Intuitivo</title>
-  <meta name="description" content="Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios.">
+  <meta name="description" content="Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite e a sua definição formal, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/calculo/">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/calculo/">
   <meta property="og:title" content="Cálculo Intuitivo">
-  <meta property="og:description" content="Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios.">
+  <meta property="og:description" content="Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite e a sua definição formal, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Cálculo Intuitivo">
-  <meta name="twitter:description" content="Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios.">
+  <meta name="twitter:description" content="Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite e a sua definição formal, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -64,19 +64,24 @@
           <span class="card-name">2. Limite</span>
           <span class="card-blurb">Chegar perto sem chegar: os dois lados, o desafio do ε e quando o limite não existe.</span>
         </a></li>
+        <li><a class="formula-card" href="limite-formal.html">
+          <span class="card-tex" data-tex="\forall \varepsilon > 0\ \exists \delta > 0"></span>
+          <span class="card-name">3. Definição Formal de Limite</span>
+          <span class="card-blurb">O jogo do ε e do δ: cada pedaço da fórmula, um simulador em que você escolhe os dois e uma prova passo a passo.</span>
+        </a></li>
         <li><a class="formula-card" href="derivada.html">
           <span class="card-tex" data-tex="f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}"></span>
-          <span class="card-name">3. Derivada</span>
+          <span class="card-name">4. Derivada</span>
           <span class="card-blurb">Dê zoom numa curva até ela virar reta, e veja a inclinação desenhar uma nova função.</span>
         </a></li>
         <li><a class="formula-card" href="tabela-derivadas.html">
           <span class="card-tex" data-tex="(e^x)' = e^x \quad (\ln x)' = \dfrac{1}{x}"></span>
-          <span class="card-name">4. Tabela de Derivadas</span>
+          <span class="card-name">5. Tabela de Derivadas</span>
           <span class="card-blurb">Constante, potência, eˣ, ln, seno e as regras do produto e da cadeia, com a ideia de cada uma.</span>
         </a></li>
         <li><a class="formula-card" href="maximos-minimos.html">
           <span class="card-tex" data-tex="f'(c) = 0"></span>
-          <span class="card-name">5. Máximos e Mínimos</span>
+          <span class="card-name">6. Máximos e Mínimos</span>
           <span class="card-blurb">A caixa de maior volume, topo ou fundo pela segunda derivada, e a média e a mediana como mínimos.</span>
         </a></li>
       </ul>
@@ -86,22 +91,22 @@
       <ul class="formula-list">
         <li><a class="formula-card" href="integral.html">
           <span class="card-tex" data-tex="\int_a^b f(x)\,dx"></span>
-          <span class="card-name">6. Integral</span>
+          <span class="card-name">7. Integral</span>
           <span class="card-blurb">A água que se acumula num tanque, a área medida com retângulos e por que probabilidade é área.</span>
         </a></li>
         <li><a class="formula-card" href="teorema-fundamental.html">
           <span class="card-tex" data-tex="\int_a^b f(x)\,dx = F(b) - F(a)"></span>
-          <span class="card-name">7. Teorema Fundamental</span>
+          <span class="card-name">8. Teorema Fundamental</span>
           <span class="card-blurb">A derivada da área é a própria curva, e o atalho que troca retângulos por uma subtração.</span>
         </a></li>
         <li><a class="formula-card" href="tabela-integrais.html">
           <span class="card-tex" data-tex="\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C"></span>
-          <span class="card-name">8. Tabela de Integrais</span>
+          <span class="card-name">9. Tabela de Integrais</span>
           <span class="card-blurb">As primitivas de potências, eˣ, 1/x, seno e cosseno, e as técnicas de substituição e por partes.</span>
         </a></li>
         <li><a class="formula-card" href="derivadas-integrais.html">
           <span class="card-tex" data-tex="F \xrightarrow{d/dx} f \xrightarrow{d/dx} f'"></span>
-          <span class="card-name">9. Derivar e Integrar Lado a Lado</span>
+          <span class="card-name">10. Derivar e Integrar Lado a Lado</span>
           <span class="card-blurb">As duas tabelas numa só, a escada da primitiva à derivada e o que o + C quer dizer.</span>
         </a></li>
       </ul>
@@ -111,7 +116,7 @@
       <ul class="formula-list">
         <li><a class="formula-card" href="calculo-estatistica.html">
           <span class="card-tex" data-tex="f(x) = F'(x) \quad E[X] = \int x\,f(x)\,dx"></span>
-          <span class="card-name">10. Cálculo na Estatística</span>
+          <span class="card-name">11. Cálculo na Estatística</span>
           <span class="card-blurb">Densidade como derivada, média como integral e a máxima verossimilhança como um máximo.</span>
         </a></li>
       </ul>

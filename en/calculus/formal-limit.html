@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formal Definition of a Limit — the ε-δ Game</title>
+  <meta name="description" content="The formal epsilon-delta definition of a limit: each piece of the formula explained, a simulator where you pick ε and δ, a step-by-step proof and a quiz.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/calculus/formal-limit.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/calculo/limite-formal.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/calculus/formal-limit.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/calculo/limite-formal.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/calculus/formal-limit.html">
+  <meta property="og:title" content="Formal Definition of a Limit — the ε-δ Game">
+  <meta property="og:description" content="The formal epsilon-delta definition of a limit: each piece of the formula explained, a simulator where you pick ε and δ, a step-by-step proof and a quiz.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Formal Definition of a Limit — the ε-δ Game">
+  <meta name="twitter:description" content="The formal epsilon-delta definition of a limit: each piece of the formula explained, a simulator where you pick ε and δ, a step-by-step proof and a quiz.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <!-- Same stylesheets and scripts as the Portuguese page; the scripts read lang="en". -->
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <link rel="stylesheet" href="/calculo/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/calculo/grafico.js"></script>
+  <script defer src="/calculo/limite-formal.js"></script>
+</head>
+<body>
+  <a href="/calculo/" class="back-link" aria-label="Intuitive calculus (in Portuguese)" title="Intuitive calculus (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/calculo/limite-formal.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Formal Definition of a Limit — the ε-δ Game</h1>
+    <p class="page-lede">In the <a href="/en/calculus/limit.html">lesson on limits</a>, “f(x) approaches L” was seen on the graph and in tables of values. Here the same idea becomes an exact statement that can be checked and proved. It works like a <strong>challenge-and-response game</strong>: someone challenges you with a margin of error <strong>ε</strong> (epsilon) on the y-axis, and you answer with a distance <strong>δ</strong> (delta) on the x-axis that guarantees staying within the margin.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#definicao">The definition</a>
+      <a href="#anatomia">Anatomy</a>
+      <a href="#simulador">Simulator</a>
+      <a href="#prova">Step-by-step proof</a>
+      <a href="#variacoes">Variations</a>
+      <a href="#nao-diz">What it does not say</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = L"></span>
+    <section class="lesson" id="definicao" aria-labelledby="def-title">
+      <h2 id="def-title">The definition</h2>
+      <p><strong>In words:</strong> the limit of <i>f</i>(<i>x</i>) as <i>x</i> approaches <i>a</i> is <i>L</i> if, for every number ε &gt; 0, there is a number δ &gt; 0 such that, for every <i>x</i> in the domain of <i>f</i> with 0 &lt; |<i>x</i> − <i>a</i>| &lt; δ, we have |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε. We assume <i>f</i> is defined near <i>a</i> (at <i>a</i> itself it need not be).</p>
+      <p><strong>In symbols</strong> (∀ reads “for every”, ∃ reads “there exists”, ⇒ reads “then”, and <i>D</i><sub><i>f</i></sub> is the domain of <i>f</i>):</p>
+      <span class="tex-block" data-tex="\forall \varepsilon > 0,\ \exists \delta > 0 \ \text{such that}\ \forall x \in D_f,\ \bigl(0 < |x - a| < \delta \ \Rightarrow\ |f(x) - L| < \varepsilon\bigr)"></span>
+      <p>|<i>x</i> − <i>a</i>| is the distance between <i>x</i> and <i>a</i>, and |<i>f</i>(<i>x</i>) − <i>L</i>| is the distance between <i>f</i>(<i>x</i>) and <i>L</i>. The margin ε is a horizontal band around <i>L</i>; the distance δ is a vertical band around <i>a</i>.</p>
+    </section>
+
+    <!-- 1. Anatomy: each piece of the formula, with a mini example on f(x) = 3x − 1, a = 2, L = 5. -->
+    <section class="lesson" id="anatomia" aria-labelledby="anat-title">
+      <h2 id="anat-title">Anatomy of the formula</h2>
+      <p>Tap (or hover over) each piece. The examples use <i>f</i>(<i>x</i>) = 3<i>x</i> − 1, near <i>a</i> = 2, with <i>L</i> = 5.</p>
+      <div class="anat" role="group" aria-label="Pieces of the definition">
+        <button type="button" class="anat-part" data-parte="eps" data-tex="\forall \varepsilon > 0">∀ ε &gt; 0</button>
+        <button type="button" class="anat-part" data-parte="delta" data-tex="\exists \delta > 0">∃ δ &gt; 0</button>
+        <button type="button" class="anat-part" data-parte="x" data-tex="\forall x \in D_f">∀ x ∈ Df</button>
+        <button type="button" class="anat-part" data-parte="faixa" data-tex="0 < |x - a| < \delta">0 &lt; |x − a| &lt; δ</button>
+        <button type="button" class="anat-part" data-parte="alvo" data-tex="\Rightarrow\ |f(x) - L| < \varepsilon">⇒ |f(x) − L| &lt; ε</button>
+      </div>
+      <div class="anat-texts" aria-live="polite">
+        <div class="anat-text" data-texto="eps">
+          <h3>∀ ε &gt; 0 — the challenge, whatever it is</h3>
+          <p>The challenger picks the margin of error ε, as small as they like, and you must handle <strong>all</strong> of them. Beating ε = 0.3 is not enough; you must also beat ε = 0.01, ε = 0.000001 and any other positive number.</p>
+          <p><strong>Example:</strong> with ε = 0.3, <i>f</i>(<i>x</i>) must stay between 5 − 0.3 = 4.7 and 5 + 0.3 = 5.3.</p>
+        </div>
+        <div class="anat-text" data-texto="delta">
+          <h3>∃ δ &gt; 0 — the response</h3>
+          <p>For each ε, you answer with a positive distance δ. δ may depend on ε (it almost always does): a smaller margin usually needs a smaller δ. It is enough that some δ that works <strong>exists</strong>; it does not have to be the largest.</p>
+          <p><strong>Example:</strong> for ε = 0.3, the answer δ = 0.1 works; for ε = 0.01, δ = 0.01/3 ≈ 0.0033 works (and so does any smaller δ).</p>
+        </div>
+        <div class="anat-text" data-texto="x">
+          <h3>∀ x ∈ D<sub>f</sub> — every x in the band, no exceptions</h3>
+          <p>The guarantee must hold for <strong>every</strong> <i>x</i> in the domain that falls inside the band, not just for some. A single <i>x</i> outside the margin breaks the answer. The <i>x</i> where <i>f</i> does not exist are left out.</p>
+          <p><strong>Example:</strong> with δ = 0.1, the guarantee must hold at 1.95, at 2.05, at 2.0999 and at every other number between 1.9 and 2.1 (except 2).</p>
+        </div>
+        <div class="anat-text" data-texto="faixa">
+          <h3>0 &lt; |x − a| &lt; δ — near a, but not at a</h3>
+          <p>|<i>x</i> − <i>a</i>| &lt; δ means that <i>x</i> is less than δ away from <i>a</i>: between <i>a</i> − δ and <i>a</i> + δ. The <strong>0 &lt;</strong> removes <i>a</i> itself, because |<i>a</i> − <i>a</i>| = 0, and 0 &lt; 0 is false. That is why the value of <i>f</i> at <i>a</i> does not matter for the limit: <i>f</i>(<i>a</i>) may not even exist.</p>
+          <p><strong>Example:</strong> with δ = 0.1, <i>x</i> = 2.05 is in (|2.05 − 2| = 0.05, and 0 &lt; 0.05 &lt; 0.1); <i>x</i> = 2 is out (|2 − 2| = 0); <i>x</i> = 2.1 is out too (|2.1 − 2| = 0.1, which is not less than 0.1).</p>
+        </div>
+        <div class="anat-text" data-texto="alvo">
+          <h3>⇒ |f(x) − L| &lt; ε — then f(x) stays within the margin</h3>
+          <p>The arrow says: <strong>if</strong> <i>x</i> is in the δ band, <strong>then</strong> <i>f</i>(<i>x</i>) is in the ε band, less than ε away from <i>L</i>. The inequality is strict: touching the edge (a distance equal to ε) does not count.</p>
+          <p><strong>Example:</strong> with ε = 0.3 and δ = 0.1, at <i>x</i> = 2.05: <i>f</i>(2.05) = 3 · 2.05 − 1 = 6.15 − 1 = 5.15, and |5.15 − 5| = 0.15 &lt; 0.3. At <i>x</i> = 2.09: <i>f</i>(2.09) = 6.27 − 1 = 5.27, and |5.27 − 5| = 0.27 &lt; 0.3.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Simulator; state in ?fn=&e=&d=&l=. -->
+    <section class="calc intro" id="simulador" aria-labelledby="sim-title">
+      <h2 id="sim-title">Simulator: pick the margin and the distance</h2>
+      <p class="calc-lede">The horizontal band is <i>L</i> ± ε; the vertical one is <i>a</i> ± δ. δ <strong>works</strong> when the curve, inside the vertical band (not counting <i>a</i> itself), stays entirely inside the horizontal band. When some piece gets out, it shows up in red.</p>
+      <div class="seg seg-wrap" role="group" aria-label="Simulator function">
+        <button type="button" data-fn="linear" aria-pressed="true">3x − 1</button>
+        <button type="button" data-fn="quad" aria-pressed="false">x²</button>
+        <button type="button" data-fn="buraco" aria-pressed="false">(x² − 4)/(x − 2)</button>
+        <button type="button" data-fn="degrau" aria-pressed="false">step</button>
+      </div>
+      <p class="readout sim-fn"></p>
+      <div class="sim-l" hidden>
+        <p class="calc-note">For the step function, choose the candidate limit L:</p>
+        <div class="seg seg-wrap" role="group" aria-label="Candidate limit L">
+          <button type="button" data-l="0" aria-pressed="false">L = 0</button>
+          <button type="button" data-l="1" aria-pressed="false">L = 0.25</button>
+          <button type="button" data-l="2" aria-pressed="true">L = 0.5</button>
+          <button type="button" data-l="3" aria-pressed="false">L = 0.75</button>
+          <button type="button" data-l="4" aria-pressed="false">L = 1</button>
+        </div>
+      </div>
+      <div class="vars sim-vars"></div>
+      <p class="calc-actions sim-actions"><button type="button" class="sim-ideal">Find the ideal δ</button> <span class="badge sim-badge" aria-live="polite"></span></p>
+      <div class="plot-box sim-plot"></div>
+      <p class="readout sim-out" aria-live="polite"></p>
+      <div class="intro-text sim-text" aria-live="polite"></div>
+      <p class="calc-note">The “ideal δ” is the largest δ that works. It comes from an exact calculation (the formulas are in the text above the graph), and the page was checked for every combination of ε and δ on the controls against thousands of points of the curve. The step function is <i>H</i>(<i>x</i>) = 0 for <i>x</i> &lt; 0 and <i>H</i>(<i>x</i>) = 1 for <i>x</i> ≥ 0.</p>
+    </section>
+
+    <!-- 3. The proof of lim (3x − 1) = 5, in steps. Without JS, all of them show. -->
+    <section class="lesson" id="prova" aria-labelledby="prova-title">
+      <h2 id="prova-title">Step-by-step proof: the limit of the line</h2>
+      <p>We will prove, from the definition, that</p>
+      <span class="tex-block" data-tex="\lim_{x \to 2} (3x - 1) = 5"></span>
+      <div class="calc-actions walk-nav" hidden>
+        <button type="button" class="walk-prev">← Previous</button>
+        <span class="walk-pos" aria-live="polite"></span>
+        <button type="button" class="walk-next">Next →</button>
+      </div>
+      <ol class="walk">
+        <li class="walk-step">
+          <h3>1. The goal</h3>
+          <p><strong>Data:</strong> <i>f</i>(<i>x</i>) = 3<i>x</i> − 1, <i>a</i> = 2 and the candidate <i>L</i> = 5 (from the statement). By the definition, we must show: for <strong>any</strong> ε &gt; 0, there is δ &gt; 0 such that</p>
+          <span class="tex-block" data-tex="0 < |x - 2| < \delta \ \Rightarrow\ |(3x - 1) - 5| < \varepsilon"></span>
+          <p>The work is finding which δ to use. The trick is to start from what we want, |<i>f</i>(<i>x</i>) − 5| &lt; ε, and arrive at a condition on |<i>x</i> − 2|.</p>
+        </li>
+        <li class="walk-step">
+          <h3>2. The algebra</h3>
+          <p>Simplify the expression inside the absolute value, one operation at a time:</p>
+          <span class="tex-block" data-tex="(3x - 1) - 5 = 3x - 1 - 5 = 3x - 6 = 3\,(x - 2)"></span>
+          <p>The absolute value of a product is the product of the absolute values (|<i>pq</i>| = |<i>p</i>| · |<i>q</i>|), and |3| = 3:</p>
+          <span class="tex-block" data-tex="|(3x - 1) - 5| = |3\,(x - 2)| = |3| \cdot |x - 2| = 3\,|x - 2|"></span>
+          <p>So |<i>f</i>(<i>x</i>) − 5| &lt; ε is the same as 3|<i>x</i> − 2| &lt; ε. Dividing both sides by 3 (positive, so the inequality keeps its direction): |<i>x</i> − 2| &lt; ε/3.</p>
+        </li>
+        <li class="walk-step">
+          <h3>3. Choosing δ</h3>
+          <p>The calculation asks for |<i>x</i> − 2| &lt; ε/3. So choose</p>
+          <span class="tex-block" data-tex="\delta = \frac{\varepsilon}{3}"></span>
+          <p>Since ε &gt; 0, also ε/3 &gt; 0: δ is positive, as the definition requires. Note that δ depends on ε: with ε = 0.3, δ = 0.3/3 = 0.1; with ε = 0.01, δ = 0.01/3 ≈ 0.0033.</p>
+        </li>
+        <li class="walk-step">
+          <h3>4. The check</h3>
+          <p>Let ε &gt; 0 be any number, δ = ε/3, and let <i>x</i> be any number with 0 &lt; |<i>x</i> − 2| &lt; δ. Then:</p>
+          <span class="tex-block" data-tex="|f(x) - 5| = 3\,|x - 2| < 3\,\delta = 3 \cdot \frac{\varepsilon}{3} = \varepsilon"></span>
+          <p>The first “=” is the algebra of step 2; the “&lt;” comes from |<i>x</i> − 2| &lt; δ, multiplied by 3. Since ε was arbitrary, the definition is satisfied: <strong>the limit is 5</strong>. ∎</p>
+          <p><strong>Checking with numbers:</strong> with ε = 0.3 and δ = 0.1, the point <i>x</i> = 2.09 is in the band (|2.09 − 2| = 0.09 &lt; 0.1) and gives |<i>f</i>(2.09) − 5| = 3 · 0.09 = 0.27 &lt; 0.3.</p>
+          <p><strong>Interpretation.</strong> To guarantee <i>f</i>(<i>x</i>) within ε of 5, it is enough to take <i>x</i> within ε/3 of 2: since the line has slope 3, each distance on the x-axis becomes three times as large on the y-axis. δ = ε/3 is also the <strong>largest</strong> δ that works: with a larger δ, the point <i>x</i> = 2 + ε/3 enters the band and gives |<i>f</i>(<i>x</i>) − 5| = ε, which is not less than ε. But the definition only asks for some δ: ε/4, ε/10 or any smaller δ work too.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Variations. -->
+    <section class="lesson" id="variacoes" aria-labelledby="var-title">
+      <h2 id="var-title">Variations of the definition</h2>
+      <p>By changing what is asked of <i>x</i> and of <i>f</i>(<i>x</i>), the same structure describes the other kinds of limit. In each card, what changes from the standard definition comes with an example.</p>
+      <div class="facts var-facts">
+        <article class="fact">
+          <h3>Standard (two-sided)</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ δ &gt; 0: 0 &lt; |<i>x</i> − <i>a</i>| &lt; δ ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p><i>x</i> approaches from <strong>both sides</strong> of <i>a</i>.</p>
+        </article>
+        <article class="fact">
+          <h3>Right-hand limit</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a^+} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ δ &gt; 0: 0 &lt; <i>x</i> − <i>a</i> &lt; δ ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p>Only <i>x</i> <strong>greater</strong> than <i>a</i>. E.g. lim √<i>x</i> = 0 as <i>x</i> → 0⁺, with δ = ε²: if 0 &lt; <i>x</i> &lt; ε², then √<i>x</i> &lt; ε. With ε = 0.1, δ = 0.01.</p>
+        </article>
+        <article class="fact">
+          <h3>Left-hand limit</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a^-} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ δ &gt; 0: −δ &lt; <i>x</i> − <i>a</i> &lt; 0 ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p>Only <i>x</i> <strong>less</strong> than <i>a</i>. E.g. the step function has limit 0 as <i>x</i> → 0⁻ (any δ works, because left of 0 it is always 0) and limit 1 as <i>x</i> → 0⁺. The two-sided limit exists if and only if both one-sided limits exist and are equal; for the step function, they are not.</p>
+        </article>
+        <article class="fact">
+          <h3>Limit at infinity</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to +\infty} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ <i>N</i> &gt; 0: <i>x</i> &gt; <i>N</i> ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p>δ becomes an <i>N</i>: “<i>x</i> near <i>a</i>” becomes “<i>x</i> large”. E.g. lim 1/<i>x</i> = 0 with <i>N</i> = 1/ε: if <i>x</i> &gt; 1/ε, then 0 &lt; 1/<i>x</i> &lt; ε. With ε = 0.01, <i>N</i> = 100.</p>
+        </article>
+        <article class="fact">
+          <h3>Infinite limit</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = +\infty"></span>
+          <p>∀ <i>M</i> &gt; 0 ∃ δ &gt; 0: 0 &lt; |<i>x</i> − <i>a</i>| &lt; δ ⇒ <i>f</i>(<i>x</i>) &gt; <i>M</i>.</p>
+          <p>ε becomes a height <i>M</i>: the function goes past any height. E.g. lim 1/<i>x</i>² = +∞ as <i>x</i> → 0, with δ = 1/√<i>M</i>: if 0 &lt; |<i>x</i>| &lt; 1/√<i>M</i>, then <i>x</i>² &lt; 1/<i>M</i> and 1/<i>x</i>² &gt; <i>M</i>. With <i>M</i> = 10,000, δ = 0.01. Here the limit <strong>does not exist</strong> as a number; “= +∞” describes how it fails to exist.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. What the definition does not say. -->
+    <section class="lesson" id="nao-diz" aria-labelledby="naodiz-title">
+      <h2 id="naodiz-title">What the definition says and what it does not</h2>
+      <ul>
+        <li><strong>It does not compute the limit; it checks a candidate.</strong> First you find <i>L</i> (by substitution, simplification, a table of values); then the definition proves it is the one. For the step function, no candidate passes.</li>
+        <li><strong>The value at a does not count.</strong> Because of the 0 &lt; |<i>x</i> − <i>a</i>|, <i>f</i>(<i>a</i>) may not exist, as with (<i>x</i>² − 4)/(<i>x</i> − 2) at 2, or may differ from <i>L</i>. When <i>f</i>(<i>a</i>) exists and equals the limit, the function is <strong>continuous</strong> at <i>a</i>.</li>
+        <li><strong>One δ for each ε, not one ε for each x.</strong> The same δ must work for every <i>x</i> in the band at the same time.</li>
+        <li><strong>The order ∀ε ∃δ matters.</strong> Switching to ∃δ ∀ε would ask for a single δ for every margin. Since |<i>f</i>(<i>x</i>) − <i>L</i>| would be less than every positive number, it would have to be 0: <i>f</i> would be constant and equal to <i>L</i> on the whole band. That is much stronger than having a limit (<i>x</i>² has limit 4 at 2 without being constant).</li>
+        <li><strong>Any δ smaller than a valid δ is also valid</strong>: the band shrinks, and what held in it still holds. That is why a proof may pick a simpler δ than the largest possible one.</li>
+        <li><strong>Not every function is proved with δ = ε/k.</strong> For a line, the slope gives δ directly; for <i>x</i>² near 2, the ideal δ is √(4 + ε) − 2, and a proof may use a smaller, simpler δ, such as the smaller of 1 and ε/5.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Quiz. -->
+    <section class="lesson" id="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz: three questions</h2>
+
+      <div class="quiz-q exercise" data-tipo="delta">
+        <p><strong>1.</strong> For <i>f</i>(<i>x</i>) = 5<i>x</i> + 2, near <i>a</i> = 1, the limit is <i>L</i> = 7. With ε = 0.1, give a δ that works.</p>
+        <form>
+          <label>δ = <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Value of δ"></label>
+          <span class="calc-actions"><button type="submit">Check</button></span>
+        </form>
+        <p class="quiz-fb" aria-live="polite"></p>
+        <details>
+          <summary>Show solution</summary>
+          <div><p>|<i>f</i>(<i>x</i>) − 7| = |5<i>x</i> + 2 − 7| = |5<i>x</i> − 5| = 5|<i>x</i> − 1|. To stay below ε = 0.1, it is enough that |<i>x</i> − 1| &lt; 0.1/5 = 0.02. Any δ with <strong>0 &lt; δ ≤ 0.02</strong> works; the largest is 0.02.</p></div>
+        </details>
+      </div>
+
+      <div class="quiz-q exercise" data-tipo="opcao" data-certa="b">
+        <p><strong>2.</strong> Why can’t the order “∀ε ∃δ” be swapped for “∃δ ∀ε”?</p>
+        <form>
+          <label class="quiz-opt"><input type="radio" name="q2" value="a"> Because with ∃δ first, δ could be negative.</label>
+          <label class="quiz-opt"><input type="radio" name="q2" value="b"> Because a single δ would have to work for every margin ε, and that forces f(x) = L on the whole band 0 &lt; |x − a| &lt; δ.</label>
+          <label class="quiz-opt"><input type="radio" name="q2" value="c"> It makes no difference: swapping the order of the quantifiers does not change the meaning.</label>
+          <span class="calc-actions"><button type="submit">Check</button></span>
+        </form>
+        <div hidden>
+          <span data-fb="a">The sign does not change with the order: both versions ask for δ &gt; 0. The problem is a different one: with ∃δ first, the same δ has to beat every ε.</span>
+          <span data-fb="b">If |f(x) − L| &lt; ε for every ε &gt; 0, then |f(x) − L| = 0. The swapped version only accepts functions that are constant near a; x² at 2, for example, has limit 4 but would not pass.</span>
+          <span data-fb="c">The order changes everything. “For every ε there exists δ” lets δ depend on ε; “there exists δ for every ε” demands a single δ, and only functions constant near a would pass.</span>
+        </div>
+        <p class="quiz-fb" aria-live="polite"></p>
+      </div>
+
+      <div class="quiz-q exercise" data-tipo="opcao" data-certa="b">
+        <p><strong>3.</strong> Does f(a) need to exist for the limit at a to exist?</p>
+        <form>
+          <label class="quiz-opt"><input type="radio" name="q3" value="a"> Yes: without f(a), there is nothing to compare L with.</label>
+          <label class="quiz-opt"><input type="radio" name="q3" value="b"> No: the 0 &lt; |x − a| leaves a itself out.</label>
+          <label class="quiz-opt"><input type="radio" name="q3" value="c"> Yes, and f(a) must be equal to L.</label>
+          <span class="calc-actions"><button type="submit">Check</button></span>
+        </form>
+        <div hidden>
+          <span data-fb="a">The definition compares f(x) with L only for x ≠ a. (x² − 4)/(x − 2) does not exist at 2 and has limit 4 there.</span>
+          <span data-fb="b">The definition only looks at x ≠ a. (x² − 4)/(x − 2) does not exist at 2 and has limit 4; and even when f(a) exists, it may differ from L.</span>
+          <span data-fb="c">That is the definition of a function continuous at a, which asks for more than the limit. The limit can exist with f(a) undefined or different from L.</span>
+        </div>
+        <p class="quiz-fb" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Exercises</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Prove from the definition that lim (5 − 2x) = 3 as x → 1.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p><strong>Algebra:</strong> (5 − 2x) − 3 = 2 − 2x = −2(x − 1), so |(5 − 2x) − 3| = |−2| · |x − 1| = 2|x − 1|.</p>
+            <p><strong>Choice:</strong> δ = ε/2, positive because ε &gt; 0.</p>
+            <p><strong>Check:</strong> if 0 &lt; |x − 1| &lt; ε/2, then |(5 − 2x) − 3| = 2|x − 1| &lt; 2 · ε/2 = ε. ∎</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> For f(x) = x², near a = 2 (L = 4), what is the largest δ that works for ε = 0.41?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The ideal δ is √(4 + ε) − 2 = √4.41 − 2 = 2.1 − 2 = <strong>0.1</strong> (2.1² = 4.41). Checking: the worse side is the right one, where x² − 4 gets close to δ² + 4δ = 0.01 + 0.4 = 0.41 = ε without reaching it, because x &lt; 2 + δ. With δ larger than 0.1, x = 2.1 enters the band and gives |2.1² − 4| = 0.41, which is not less than ε.</p>
+            <p><a href="?fn=quad&amp;e=8&amp;d=ideal#simulador">In the simulator, the ideal δ for ε = 0.5 →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Using the definition of a limit at infinity, find an N for lim 1/x = 0 with ε = 0.001.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>For x &gt; 0, |1/x − 0| = 1/x, and 1/x &lt; ε when x &gt; 1/ε. With ε = 0.001: <strong>N = 1/0.001 = 1,000</strong> (any larger N works too). For example, x = 2,000 gives 1/x = 0.0005 &lt; 0.001.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Strang, G. and Herman, E. (2016). <i>Calculus Volume 1</i>. OpenStax. Sections 2.2, “The Limit of a Function” (one-sided limits; the limit exists and equals L if and only if both one-sided limits equal L); 2.5, “The Precise Definition of a Limit” (the definition with 0 &lt; |x − a| &lt; δ; proofs of limits of linear functions; x² at 2, with δ = min{2 − √(4 − ε), √(4 + ε) − 2} for ε ≤ 4; one-sided limits and infinite limits from the definition); 4.6, “Limits at Infinity and Asymptotes” (the definition of a limit at infinity with N). <a href="https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit">openstax.org</a></li>
+      </ul>
+      <p>The limits and the general statements on this page, with the same hypotheses as the text, are proved in the Lean proof assistant (<code>provas/Provas/LimiteFormal.lean</code>, in the site’s repository): the definition on this page is equivalent to Mathlib’s; δ = ε/3 proves lim (3x − 1) = 5 and is the largest δ; the simulator’s criteria for x², for (x² − 4)/(x − 2) and for the step function; the step function has no limit at 0 for any L; a δ smaller than a valid one is also valid; the swapped version ∃δ ∀ε forces f to be constant on the band; the examples in the cards, the quiz and the exercises.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other lessons">
+      <a class="pager-prev" href="/en/calculus/limit.html" rel="prev"><span>Previous</span>Limit — Getting Close Without Arriving</a>
+      <a class="pager-next" href="/calculo/derivada.html" rel="next"><span>Next</span>Derivative (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

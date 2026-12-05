@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quadratic Equations — Quadratic Formula and Parabola</title>
+  <meta name="description" content="Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/quadratic-equations.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/equacao-2grau.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/quadratic-equations.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/equacao-2grau.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/quadratic-equations.html">
+  <meta property="og:title" content="Quadratic Equations — Quadratic Formula and Parabola">
+  <meta property="og:description" content="Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Quadratic Equations — Quadratic Formula and Parabola">
+  <meta name="twitter:description" content="Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/equacao-2grau.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/equacao-2grau.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Quadratic Equations — Quadratic Formula and Parabola</h1>
+    <p class="page-lede">A quadratic equation has the form <strong>ax² + bx + c = 0</strong>, where a, b and c are real numbers and a ≠ 0 (with a = 0 it becomes a <a href="/matematica-basica/equacao-1grau.html">linear equation</a>, in Portuguese). Solving it means finding the values of x that make the expression zero — and, on the graph, finding <strong>where the parabola crosses the x-axis</strong>. Move a, b and c and watch both change together.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#parabola">The parabola</a>
+      <a href="#de-onde-vem">Where the formula comes from</a>
+      <a href="#atalhos">Shortcuts</a>
+      <a href="#soma-produto">Sum and product</a>
+      <a href="#exemplo">Example</a>
+      <a href="#erros">Common mistakes</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="ax^2 + bx + c = 0 \;\;(a \ne 0) \quad\Rightarrow\quad x = \frac{-b \pm \sqrt{\Delta}}{2a}, \qquad \Delta = b^2 - 4ac"></span>
+
+    <!-- 1. The panel: controls (from licao.js), equation, graph and steps.
+         State in ?a=&b=&c=, shared with the sum and product cards. -->
+    <section class="calc quad-panel" id="parabola" aria-labelledby="parabola-title">
+      <h2 id="parabola-title">The parabola and the roots</h2>
+      <p class="calc-note">The graph of y = ax² + bx + c is a curve called a <strong>parabola</strong>. The <strong>roots</strong> of the equation are the points where it meets the x-axis (there, y = 0). The <strong>discriminant</strong> Δ = b² − 4ac (read “delta”) tells how many real roots there are, and the <strong>vertex</strong> is the lowest or highest point of the curve.</p>
+      <div class="panel-controls"></div>
+      <div class="eq-head">
+        <span class="eq-poly calc-result" aria-live="polite"></span>
+        <span class="badge delta-badge"></span>
+      </div>
+      <div class="plot-box"></div>
+      <div class="intro-text lesson-text" aria-live="polite"></div>
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note">The controls only take whole numbers. For decimal coefficients or to see the complex roots, use the <a href="/en/formulas/quadratic-formula.html">quadratic formula calculator</a>.</p>
+    </section>
+
+    <!-- 2. Completing the square. -->
+    <section class="lesson" id="de-onde-vem" aria-labelledby="dv-title">
+      <h2 id="dv-title">Where the formula comes from</h2>
+      <p>Some quadratic equations can be solved with no formula at all. If the equation were</p>
+      <span class="tex-block" data-tex="(x + 2)^2 = 9"></span>
+      <p>it would be enough to take the square root of both sides — remembering that both 3 and −3 give 9 when squared:</p>
+      <span class="tex-block" data-tex="x + 2 = 3 \ \text{ or } \ x + 2 = -3"></span>
+      <span class="tex-block" data-tex="x = 3 - 2 = 1 \ \text{ or } \ x = -3 - 2 = -5"></span>
+      <p>The quadratic formula is just this done in general: <strong>turn any ax² + bx + c = 0 into a perfect square equal to a number</strong> (“completing the square”) and then take the square root.</p>
+      <ol>
+        <li>Since <i>a</i> ≠ 0, we can divide everything by <i>a</i>. Then move the term without <i>x</i> to the other side:
+          <span class="tex-block" data-tex="x^2 + \frac{b}{a}x + \frac{c}{a} = 0 \quad\Rightarrow\quad x^2 + \frac{b}{a}x = -\frac{c}{a}"></span></li>
+        <li>Recall that (<i>x</i> + <i>k</i>)² = <i>x</i>² + 2<i>k</i><i>x</i> + <i>k</i>². The left side has <i>x</i>² and 2<i>k</i><i>x</i> with 2<i>k</i> = <i>b</i>/<i>a</i>, that is, <i>k</i> = <i>b</i>/(2<i>a</i>). The <i>k</i>² is missing: add it to both sides, so the equality still holds:
+          <span class="tex-block" data-tex="x^2 + \frac{b}{a}x + \left(\frac{b}{2a}\right)^2 = \left(\frac{b}{2a}\right)^2 - \frac{c}{a}"></span></li>
+        <li>The left side is now (<i>x</i> + <i>b</i>/(2<i>a</i>))². On the right, write both fractions over the denominator 4<i>a</i>² and combine them:
+          <span class="tex-block" data-tex="\left(\frac{b}{2a}\right)^2 - \frac{c}{a} = \frac{b^2}{4a^2} - \frac{4ac}{4a^2} = \frac{b^2 - 4ac}{4a^2}"></span>
+          <span class="tex-block" data-tex="\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2} = \frac{\Delta}{4a^2}"></span></li>
+        <li>If Δ ≥ 0 (the case Δ &lt; 0 is in the box below), take the square root of both sides, with ±. The square root of 4<i>a</i>² is 2|<i>a</i>| (the absolute value of 2<i>a</i>), but since ± already covers both signs, writing 2<i>a</i> gives the same thing. Then isolate <i>x</i>:
+          <span class="tex-block" data-tex="x + \frac{b}{2a} = \pm\frac{\sqrt{b^2 - 4ac}}{2a} \quad\Rightarrow\quad x = -\frac{b}{2a} \pm \frac{\sqrt{b^2 - 4ac}}{2a} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"></span></li>
+      </ol>
+      <div class="tip">
+        <strong>Why Δ is in charge.</strong> Step 3 shows that a square must equal Δ/4<i>a</i>². The denominator 4<i>a</i>² is positive, and the square of a real number is never negative. So: if Δ &gt; 0, there are <strong>two</strong> real roots (one with +, one with −); if Δ = 0, they coincide and there is <strong>one</strong> (a double root); if Δ &lt; 0, there is <strong>no</strong> real root, and on the graph the parabola never reaches the x-axis.
+      </div>
+      <p>The −<i>b</i>/(2<i>a</i>) that shows up in the middle of the calculation is the x of the vertex: when there are two roots, they sit at the same distance from it, one on each side. The expansion of (<i>x</i> + <i>k</i>)² is the <a href="/en/elementary-math/exponents.html#armadilhas">square of a sum</a>, on the exponents page.</p>
+    </section>
+
+    <!-- 3. Incomplete equations. -->
+    <section class="lesson" id="atalhos" aria-labelledby="atalhos-title">
+      <h2 id="atalhos-title">Shortcuts: when a term is missing</h2>
+      <p>The quadratic formula always works, but when <i>b</i> or <i>c</i> is zero there are shorter ways.</p>
+
+      <h3>No x term (b = 0)</h3>
+      <p>Isolate <i>x</i>² and take the square root, without forgetting the ±:</p>
+      <span class="tex-block" data-tex="2x^2 - 18 = 0 \;\Rightarrow\; 2x^2 = 18 \;\Rightarrow\; x^2 = \frac{18}{2} = 9 \;\Rightarrow\; x = \pm\sqrt{9} = \pm 3"></span>
+      <p>If the number on the other side is negative (as in <i>x</i>² = −4), there is no real root: no real number squared is negative.</p>
+
+      <h3>No constant term (c = 0)</h3>
+      <p>Factor out <i>x</i>. A product is zero only if at least one of the factors is zero:</p>
+      <span class="tex-block" data-tex="3x^2 + 12x = 0 \;\Rightarrow\; 3x\,(x + 4) = 0 \;\Rightarrow\; 3x = 0 \ \text{ or } \ x + 4 = 0 \;\Rightarrow\; x = 0 \ \text{ or } \ x = -4"></span>
+      <p>With <i>c</i> = 0, one of the roots is always 0. And never divide both sides by <i>x</i>: that would make the root 0 disappear.</p>
+
+      <h3>Factored form</h3>
+      <p>If <i>x</i>₁ and <i>x</i>₂ are the roots (with <i>x</i>₁ = <i>x</i>₂ when Δ = 0), the expression can be rewritten as a product — the reverse of the shortcut above:</p>
+      <span class="tex-block" data-tex="ax^2 + bx + c = a\,(x - x_1)(x - x_2) \qquad\text{e.g. } 2x^2 - 5x + 2 = 2\,(x - 2)\left(x - \tfrac{1}{2}\right)"></span>
+      <p>Checking the example: (<i>x</i> − 2)(<i>x</i> − ½) = <i>x</i>² − ½<i>x</i> − 2<i>x</i> + 1 = <i>x</i>² − 2.5<i>x</i> + 1, and 2 · (<i>x</i>² − 2.5<i>x</i> + 1) = 2<i>x</i>² − 5<i>x</i> + 2.</p>
+    </section>
+
+    <!-- 4. Sum and product: the same a, b, c as the graph. -->
+    <section class="lesson" id="soma-produto" aria-labelledby="sp-title">
+      <h2 id="sp-title">Sum and product of the roots</h2>
+      <p>Expanding the factored form, <i>a</i>(<i>x</i> − <i>x</i>₁)(<i>x</i> − <i>x</i>₂) = <i>a</i><i>x</i>² − <i>a</i>(<i>x</i>₁ + <i>x</i>₂)<i>x</i> + <i>a</i><i>x</i>₁<i>x</i>₂. Comparing with <i>a</i><i>x</i>² + <i>b</i><i>x</i> + <i>c</i> term by term: −<i>a</i>(<i>x</i>₁ + <i>x</i>₂) = <i>b</i> and <i>a</i><i>x</i>₁<i>x</i>₂ = <i>c</i>. Dividing by <i>a</i> (which is not zero) gives the two relations below, which hold for the roots of any quadratic equation: with Δ = 0, <i>x</i>₁ = <i>x</i>₂; with Δ &lt; 0, the roots are complex numbers and the relations still hold. The controls below are the same as the graph’s.</p>
+
+      <article class="rule">
+        <header><h3>Sum</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="x_1 + x_2 = -\frac{b}{a}"></span>
+        <div class="rule-try" data-rule="soma" data-vars="a b c"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Product</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="x_1 \cdot x_2 = \frac{c}{a}"></span>
+        <div class="rule-try" data-rule="produto" data-vars="a b c"></div>
+      </article>
+
+      <div class="tip">
+        <strong>Roots in your head.</strong> With <i>a</i> = 1, look for two numbers with sum −<i>b</i> and product <i>c</i>. In <i>x</i>² − 5<i>x</i> + 6 = 0: sum 5 and product 6 → <strong>2 and 3</strong> (2 + 3 = 5 and 2 · 3 = 6). When the roots are whole numbers, this is often faster than the formula; when they are not, use the formula.
+      </div>
+    </section>
+
+    <!-- 5. Problem. -->
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Worked example</h2>
+      <p>The numbers in this example are made up so the arithmetic stays simple. A rectangular plot of land has a perimeter of 16 m and an area of 15 m². What are the lengths of its sides?</p>
+      <p><strong>Data</strong> (from the problem): perimeter <i>P</i> = 16 m; area <i>A</i> = 15 m². Call the side lengths <i>x</i> and <i>y</i>, in meters.</p>
+      <p><strong>Equations.</strong> The perimeter is the sum of the four sides, and the area is the product of the two sides:</p>
+      <span class="tex-block" data-tex="2x + 2y = 16 \qquad\qquad x \cdot y = 15"></span>
+      <p>From the first, dividing by 2: <i>x</i> + <i>y</i> = 8, so <i>y</i> = 8 − <i>x</i>. Substituting into the second:</p>
+      <span class="tex-block" data-tex="x\,(8 - x) = 15 \;\Rightarrow\; 8x - x^2 = 15 \;\Rightarrow\; -x^2 + 8x - 15 = 0"></span>
+      <p>Multiplying both sides by −1 (which does not change the roots):</p>
+      <span class="tex-block" data-tex="x^2 - 8x + 15 = 0, \qquad a = 1,\ \ b = -8,\ \ c = 15"></span>
+      <p><strong>Quadratic formula</strong>, with the discriminant first:</p>
+      <span class="tex-block" data-tex="\Delta = b^2 - 4ac = (-8)^2 - 4 \cdot 1 \cdot 15 = 64 - 60 = 4"></span>
+      <span class="tex-block" data-tex="x = \frac{-b \pm \sqrt{\Delta}}{2a} = \frac{-(-8) \pm \sqrt{4}}{2 \cdot 1} = \frac{8 \pm 2}{2}"></span>
+      <span class="tex-block" data-tex="x_1 = \frac{8 - 2}{2} = \frac{6}{2} = 3 \qquad\qquad x_2 = \frac{8 + 2}{2} = \frac{10}{2} = 5"></span>
+      <p>With sum and product you could guess it: two numbers with sum 8 and product 15 are 3 and 5.</p>
+      <p><strong>Do the roots fit the problem?</strong> A side must have a positive length, and so must the other one (8 − <i>x</i>): 0 &lt; <i>x</i> &lt; 8. Both roots pass. With <i>x</i> = 3, the other side is 8 − 3 = 5; with <i>x</i> = 5, it is 8 − 5 = 3.</p>
+      <p><strong>Check:</strong> perimeter 2 · 3 + 2 · 5 = 6 + 10 = 16 m; area 3 · 5 = 15 m².</p>
+      <p><strong>Result:</strong> the plot measures <strong>3 m by 5 m</strong> (exact values).</p>
+      <p><strong>Interpretation.</strong> The two roots are not two different plots: they are the two sides of the same plot, because calling the shorter or the longer side <i>x</i> is our choice. <a href="?a=1&amp;b=-8&amp;c=15#parabola">See the parabola for this example</a>: it crosses the x-axis at 3 and at 5.</p>
+    </section>
+
+    <!-- 6. Mistakes and limits. -->
+    <section class="lesson" id="erros" aria-labelledby="erros-title">
+      <h2 id="erros-title">Common mistakes and limits</h2>
+      <ul>
+        <li><strong>Forgetting the ±.</strong> <i>x</i>² = 9 has two roots, 3 and −3, not just 3.</li>
+        <li><strong>Dividing by <i>x</i>.</strong> In 3<i>x</i>² + 12<i>x</i> = 0, dividing by <i>x</i> leaves 3<i>x</i> + 12 = 0 and loses the root 0.</li>
+        <li><strong>Getting the sign of −b wrong.</strong> With <i>b</i> = −5, −<i>b</i> = 5. And (−5)² = 25, not −25: the parentheses put the sign inside the square (see <a href="/en/elementary-math/exponents.html#sinal">negative base</a>).</li>
+        <li><strong>Dividing only the root by 2a.</strong> In the formula, 2<i>a</i> divides the whole numerator, −<i>b</i> ± √Δ, not just the root.</li>
+        <li><strong>Accepting a root that does not fit.</strong> The equation knows nothing about the problem: in a real situation, check that each root makes sense (a negative length or time, for example, is discarded).</li>
+        <li><strong>a = 0 is not a quadratic equation.</strong> The formula would divide by zero. With <i>a</i> = 0, solve it as a <a href="/matematica-basica/equacao-1grau.html">linear equation</a> (in Portuguese).</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Solve x² − 5x + 6 = 0.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Δ = (−5)² − 4 · 1 · 6 = 25 − 24 = 1, and √1 = 1. So x = (5 ± 1)/2: x = 4/2 = 2 or x = 6/2 = 3. <strong>x = 2 or x = 3</strong>. (Or by sum and product: sum 5, product 6.)</p>
+            <p><a href="?a=1&amp;b=-5&amp;c=6#parabola">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Solve x² − 9 = 0 without the quadratic formula.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>x² = 9, so x = ±√9: <strong>x = 3 or x = −3</strong>.</p>
+            <p><a href="?a=1&amp;b=0&amp;c=-9#parabola">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Solve 2x² + 6x = 0.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>2x(x + 3) = 0, so 2x = 0 or x + 3 = 0: <strong>x = 0 or x = −3</strong>.</p>
+            <p><a href="?a=2&amp;b=6&amp;c=0#parabola">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> How many real roots does x² + 2x + 5 = 0 have?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Δ = 2² − 4 · 1 · 5 = 4 − 20 = −16 &lt; 0: <strong>none</strong>. The parabola opens upward (a = 1 &gt; 0) and the vertex, at x = −2/2 = −1 and y = 1 − 2 + 5 = 4, that is, at (−1, 4), lies above the x-axis.</p>
+            <p><a href="?a=1&amp;b=2&amp;c=5#parabola">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Solve x² − 6x + 9 = 0.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Δ = (−6)² − 4 · 1 · 9 = 36 − 36 = 0: a double root, x = 6/2 = <strong>3</strong>. Indeed, x² − 6x + 9 = (x − 3)².</p>
+            <p><a href="?a=1&amp;b=-6&amp;c=9#parabola">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Write a quadratic equation whose roots are 3 and 4.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>With a = 1: sum 3 + 4 = 7 and product 3 · 4 = 12, so <strong>x² − 7x + 12 = 0</strong>. The factored form, (x − 3)(x − 4) = 0, gives the same. Multiplying everything by any nonzero number (2x² − 14x + 24 = 0, for example) gives another correct answer, with the same roots.</p>
+            <p><a href="?a=1&amp;b=-7&amp;c=12#parabola">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>7.</strong> For which values of k does x² + kx + 9 = 0 have a single real root?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>A single real root means Δ = 0: k² − 4 · 1 · 9 = k² − 36 = 0, so k² = 36 and <strong>k = 6 or k = −6</strong>. The equations are x² + 6x + 9 = (x + 3)² = 0, with root −3, and x² − 6x + 9 = (x − 3)² = 0, with root 3.</p>
+            <p><a href="?a=1&amp;b=6&amp;c=9#parabola">See k = 6 on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L. and Honeycutt Mathis, A. (2020). <i>Intermediate Algebra 2e</i>. OpenStax. Sections 6.5, “Polynomial Equations” (zero product property); 9.1, “Solve Quadratic Equations Using the Square Root Property” (if x² = k, x = ±√k); 9.3, “Solve Quadratic Equations Using the Quadratic Formula” (derivation of the formula by completing the square; the discriminant b² − 4ac and the number of solutions); 9.6, “Graph Quadratic Functions Using Properties” (the parabola opens up or down by the sign of a; axis of symmetry and vertex at x = −b/(2a)). <a href="https://openstax.org/books/intermediate-algebra-2e/pages/9-3-solve-quadratic-equations-using-the-quadratic-formula">openstax.org</a></li>
+      </ul>
+      <p>The general statements on this page, with the same hypotheses as the text (completing the square, the quadratic formula for Δ ≥ 0, no real root for Δ &lt; 0, the double root for Δ = 0, the shortcuts for b = 0 and c = 0, the factored form, sum and product also with complex roots, and the vertex as minimum or maximum), the worked example and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/EquacaoSegundoGrau.lean</code>, in the site’s repository). The calculator was checked by computer for every combination of a, b and c on the controls, recomputing each equality it shows.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/fracoes-algebricas.html" rel="prev"><span>Previous</span>Algebraic Fractions (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/conjuntos.html" rel="next"><span>Next</span>Sets (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

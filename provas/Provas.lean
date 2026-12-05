@@ -39,3 +39,6 @@ import Provas.DivisaoMental
 import Provas.Logaritmos
 import Provas.Fracoes
 import Provas.Porcentagem
+import Provas.EquacaoSegundoGrau
+import Provas.LimiteFormal
+import Provas.Limite

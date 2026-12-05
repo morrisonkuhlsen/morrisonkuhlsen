@@ -797,6 +797,8 @@ pt:
     def: "Valor do qual f(x) se aproxima quando x se aproxima de um ponto a (ou cresce sem parar), sem depender do valor de f no próprio ponto. A definição formal usa épsilon e delta."
     veja:
       - { t: "Limites no Cálculo", u: "/limites/" }
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
+      - { t: "Limite — Chegar Perto Sem Chegar", u: "/calculo/limite.html" }
 
   - termo: "Limite lateral"
     slug: limite-lateral
@@ -805,6 +807,43 @@ pt:
     def: "Limite calculado só com x menor que o ponto (pela esquerda) ou só com x maior (pela direita). O limite bilateral existe quando os dois laterais existem e são iguais."
     veja:
       - { t: "Limites no Cálculo", u: "/limites/" }
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
+      - { t: "Limite — Chegar Perto Sem Chegar", u: "/calculo/limite.html" }
+
+  - termo: "Definição épsilon-delta"
+    slug: definicao-epsilon-delta
+    ordem: "definicao epsilon-delta"
+    tambem: ["definição formal de limite", "definição ε-δ"]
+    def: "Definição formal de limite: L é o limite se, para todo ε > 0, existe δ > 0 tal que 0 < |x − a| < δ implica |f(x) − L| < ε."
+    veja:
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
+
+  - termo: "Limite no infinito"
+    slug: limite-no-infinito
+    ordem: "limite no infinito"
+    tambem: ["limites no infinito"]
+    def: "Valor L do qual f(x) se aproxima quando x cresce sem parar: para todo ε > 0 existe N tal que x > N implica |f(x) − L| < ε. Ex.: 1/x → 0."
+    veja:
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
+      - { t: "Limite — Chegar Perto Sem Chegar", u: "/calculo/limite.html" }
+
+  - termo: "Limite infinito"
+    slug: limite-infinito
+    ordem: "limite infinito"
+    tambem: ["limites infinitos"]
+    def: "Quando f(x) passa de qualquer altura M perto de a, escreve-se lim f(x) = +∞. O limite não existe como número; o símbolo descreve como ele falha. Ex.: 1/x² em 0."
+    veja:
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
+      - { t: "Limite — Chegar Perto Sem Chegar", u: "/calculo/limite.html" }
+
+  - termo: "Quantificador"
+    slug: quantificador
+    ordem: "quantificador"
+    auto: false
+    tambem: ["quantificadores"]
+    def: "Os símbolos ∀ (“para todo”) e ∃ (“existe”). A ordem importa: “para todo ε existe δ” deixa δ depender de ε; “existe δ para todo ε” pede um δ só."
+    veja:
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
 
   - termo: "Forma indeterminada"
     slug: forma-indeterminada
@@ -821,6 +860,8 @@ pt:
     def: "Função f em que o limite de f(x) quando x tende a a é igual a f(a). Para ela, calcular o limite é só substituir o ponto. Polinômios são contínuos em todos os pontos."
     veja:
       - { t: "Limites no Cálculo", u: "/limites/" }
+      - { t: "Definição Formal de Limite — o Jogo do ε e do δ", u: "/calculo/limite-formal.html" }
+      - { t: "Limite — Chegar Perto Sem Chegar", u: "/calculo/limite.html" }
 
   - termo: "Teorema do confronto"
     slug: teorema-do-confronto
@@ -844,6 +885,7 @@ pt:
     def: "Perda de precisão ao subtrair dois números quase iguais no computador: os algarismos iguais se cancelam e sobra o erro de arredondamento. Reescrever a fórmula sem a subtração costuma resolver."
     veja:
       - { t: "Limites no Cálculo", u: "/limites/" }
+      - { t: "Limite — Chegar Perto Sem Chegar", u: "/calculo/limite.html" }
 
   - termo: "Eventos mutuamente exclusivos"
     slug: eventos-mutuamente-exclusivos
@@ -1320,6 +1362,7 @@ pt:
     def: "Técnica que reescreve x² + bx como (x + b/2)² − (b/2)², transformando uma expressão quadrática em um quadrado perfeito mais uma constante. Serve para achar o vértice, resolver equações e integrar."
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
 
   - termo: "Polinômio mônico"
     slug: polinomio-monico
@@ -1335,6 +1378,7 @@ pt:
     def: "Fórmulas que ligam os coeficientes de um polinômio à soma e ao produto de suas raízes: em x² + px + q = 0, a soma das raízes é −p e o produto é q."
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
 
   - termo: "Triângulo de Pascal"
     slug: triangulo-de-pascal
@@ -1439,6 +1483,53 @@ pt:
     def: "O número 1 − p/100, com p de 0 a 100, que multiplica um preço para aplicar um desconto de p%: 30% de desconto é multiplicar por 0,70."
     veja:
       - { t: "Porcentagem — Aumento, Desconto e Pontos Percentuais", u: "/matematica-basica/porcentagem.html" }
+
+  - termo: "Equação do 2º grau"
+    slug: equacao-do-2o-grau
+    ordem: "equacao do 2o grau"
+    tambem: ["equação do segundo grau", "equações do 2º grau", "equação quadrática"]
+    def: "Equação da forma ax² + bx + c = 0, com a, b e c reais e a ≠ 0. Tem no máximo duas raízes reais, e o discriminante diz quantas."
+    veja:
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
+
+  - termo: "Fórmula quadrática"
+    slug: formula-quadratica
+    ordem: "formula quadratica"
+    tambem: ["fórmula resolutiva"]
+    def: "Fórmula que dá as raízes de ax² + bx + c = 0, com a ≠ 0: x = (−b ± √Δ)/(2a), em que Δ = b² − 4ac. Vem de completar o quadrado e dá raízes reais quando Δ ≥ 0."
+    veja:
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
+      - { t: "Fórmula Quadrática (calculadora)", u: "/formulas/formula-quadratica.html" }
+
+  - termo: "Discriminante"
+    slug: discriminante
+    ordem: "discriminante"
+    def: "O número Δ = b² − 4ac da equação ax² + bx + c = 0. Se Δ > 0, há duas raízes reais; se Δ = 0, uma (dupla); se Δ < 0, nenhuma raiz real."
+    veja:
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
+
+  - termo: "Parábola"
+    slug: parabola
+    ordem: "parabola"
+    tambem: ["parábolas"]
+    def: "Curva que é o gráfico de y = ax² + bx + c, com a ≠ 0. Abre para cima se a > 0 e para baixo se a < 0, e é simétrica em torno da reta vertical que passa pelo vértice."
+    veja:
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
+
+  - termo: "Vértice da parábola"
+    slug: vertice-da-parabola
+    ordem: "vertice da parabola"
+    def: "Ponto mais baixo (se a > 0) ou mais alto (se a < 0) da parábola y = ax² + bx + c. Fica em x = −b/(2a) e y = −Δ/(4a), com Δ = b² − 4ac."
+    veja:
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
+      - { t: "Vértice da Parábola (calculadora)", u: "/formulas/vertice-parabola.html" }
+
+  - termo: "Raiz dupla"
+    slug: raiz-dupla
+    ordem: "raiz dupla"
+    def: "Raiz que conta duas vezes. Na equação do 2º grau, acontece quando Δ = 0: as duas raízes coincidem em x = −b/(2a), e a parábola só encosta no eixo x."
+    veja:
+      - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
 
   - termo: "Fração irredutível"
     slug: fracao-irredutivel
@@ -2407,6 +2498,8 @@ en:
     def: "The value that f(x) approaches as x approaches a point a (or grows without bound), regardless of the value of f at the point itself. The formal definition uses epsilon and delta."
     veja:
       - { t: "Limits in Calculus", u: "/limits/" }
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
+      - { t: "Limit — Getting Close Without Arriving", u: "/en/calculus/limit.html" }
 
   - termo: "One-sided limit"
     slug: one-sided-limit
@@ -2415,6 +2508,43 @@ en:
     def: "A limit taken only with x below the point (from the left) or only with x above it (from the right). The two-sided limit exists when both one-sided limits exist and are equal."
     veja:
       - { t: "Limits in Calculus", u: "/limits/" }
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
+      - { t: "Limit — Getting Close Without Arriving", u: "/en/calculus/limit.html" }
+
+  - termo: "Epsilon-delta definition"
+    slug: epsilon-delta-definition
+    ordem: "epsilon-delta definition"
+    tambem: ["formal definition of a limit", "ε-δ definition"]
+    def: "Formal definition of a limit: L is the limit if, for every ε > 0, there is δ > 0 such that 0 < |x − a| < δ implies |f(x) − L| < ε."
+    veja:
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
+
+  - termo: "Limit at infinity"
+    slug: limit-at-infinity
+    ordem: "limit at infinity"
+    tambem: ["limits at infinity"]
+    def: "The value L that f(x) approaches as x grows without bound: for every ε > 0 there is N such that x > N implies |f(x) − L| < ε. E.g. 1/x → 0."
+    veja:
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
+      - { t: "Limit — Getting Close Without Arriving", u: "/en/calculus/limit.html" }
+
+  - termo: "Infinite limit"
+    slug: infinite-limit
+    ordem: "infinite limit"
+    tambem: ["infinite limits"]
+    def: "When f(x) goes past any height M near a, we write lim f(x) = +∞. The limit does not exist as a number; the symbol describes how it fails. E.g. 1/x² at 0."
+    veja:
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
+      - { t: "Limit — Getting Close Without Arriving", u: "/en/calculus/limit.html" }
+
+  - termo: "Quantifier"
+    slug: quantifier
+    ordem: "quantifier"
+    auto: false
+    tambem: ["quantifiers"]
+    def: "The symbols ∀ (“for every”) and ∃ (“there exists”). The order matters: “for every ε there is δ” lets δ depend on ε; “there is δ for every ε” asks for a single δ."
+    veja:
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
 
   - termo: "Indeterminate form"
     slug: indeterminate-form
@@ -2431,6 +2561,8 @@ en:
     def: "A function f for which the limit of f(x) as x tends to a equals f(a). For such a function, finding the limit is just a matter of substituting the point. Polynomials are continuous everywhere."
     veja:
       - { t: "Limits in Calculus", u: "/limits/" }
+      - { t: "Formal Definition of a Limit — the ε-δ Game", u: "/en/calculus/formal-limit.html" }
+      - { t: "Limit — Getting Close Without Arriving", u: "/en/calculus/limit.html" }
 
   - termo: "Squeeze theorem"
     slug: squeeze-theorem
@@ -2454,6 +2586,7 @@ en:
     def: "Loss of precision when two nearly equal numbers are subtracted on a computer: the matching digits cancel and the rounding error is what remains. Rewriting the formula without the subtraction usually fixes it."
     veja:
       - { t: "Limits in Calculus", u: "/limits/" }
+      - { t: "Limit — Getting Close Without Arriving", u: "/en/calculus/limit.html" }
 
   - termo: "Mutually exclusive events"
     slug: mutually-exclusive-events
@@ -2927,6 +3060,7 @@ en:
     def: "Rewriting x² + bx as (x + b/2)² − (b/2)², turning a quadratic expression into a perfect square plus a constant. Used to find the vertex, solve equations, and integrate."
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
 
   - termo: "Monic polynomial"
     slug: monic-polynomial
@@ -2942,6 +3076,7 @@ en:
     def: "Formulas linking a polynomial's coefficients to the sum and product of its roots: for x² + px + q = 0, the sum of the roots is −p and their product is q."
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
 
   - termo: "Pascal's triangle"
     slug: pascals-triangle
@@ -3044,6 +3179,52 @@ en:
     def: "The number 1 − p/100, with p from 0 to 100, which multiplies a price to apply a p% discount: 30% off is multiplying by 0.70."
     veja:
       - { t: "Percentages — Increase, Discount and Percentage Points", u: "/en/elementary-math/percentages.html" }
+
+  - termo: "Quadratic equation"
+    slug: quadratic-equation
+    ordem: "quadratic equation"
+    tambem: ["quadratic equations"]
+    def: "An equation of the form ax² + bx + c = 0, with a, b and c real and a ≠ 0. It has at most two real roots, and the discriminant tells how many."
+    veja:
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
+
+  - termo: "Quadratic formula"
+    slug: quadratic-formula
+    ordem: "quadratic formula"
+    def: "The formula for the roots of ax² + bx + c = 0, with a ≠ 0: x = (−b ± √Δ)/(2a), where Δ = b² − 4ac. It comes from completing the square and gives real roots when Δ ≥ 0."
+    veja:
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
+      - { t: "Quadratic Formula (calculator)", u: "/en/formulas/quadratic-formula.html" }
+
+  - termo: "Discriminant"
+    slug: discriminant
+    ordem: "discriminant"
+    def: "The number Δ = b² − 4ac of the equation ax² + bx + c = 0. If Δ > 0, there are two real roots; if Δ = 0, one (double); if Δ < 0, no real root."
+    veja:
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
+
+  - termo: "Parabola"
+    slug: parabola
+    ordem: "parabola"
+    tambem: ["parabolas"]
+    def: "The curve that is the graph of y = ax² + bx + c, with a ≠ 0. It opens upward if a > 0 and downward if a < 0, and is symmetric about the vertical line through the vertex."
+    veja:
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
+
+  - termo: "Vertex of a parabola"
+    slug: vertex-of-a-parabola
+    ordem: "vertex of a parabola"
+    def: "The lowest point (if a > 0) or highest point (if a < 0) of the parabola y = ax² + bx + c. It lies at x = −b/(2a) and y = −Δ/(4a), with Δ = b² − 4ac."
+    veja:
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
+      - { t: "Vertex of a Parabola (calculator)", u: "/en/formulas/parabola-vertex.html" }
+
+  - termo: "Double root"
+    slug: double-root
+    ordem: "double root"
+    def: "A root that counts twice. In a quadratic equation it happens when Δ = 0: the two roots coincide at x = −b/(2a), and the parabola only touches the x-axis."
+    veja:
+      - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
 
   - termo: "Lowest terms"
     slug: lowest-terms

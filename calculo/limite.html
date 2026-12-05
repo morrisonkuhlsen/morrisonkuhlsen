@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Limite — Chegar Perto Sem Chegar</title>
-  <meta name="description" content="Limite explicado do zero e de forma intuitiva: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos interativos e exercícios.">
+  <meta name="description" content="Limite explicado do zero: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/calculo/limite.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/calculo/limite.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/calculus/limit.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/calculo/limite.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/calculo/limite.html">
   <meta property="og:title" content="Limite — Chegar Perto Sem Chegar">
-  <meta property="og:description" content="Limite explicado do zero e de forma intuitiva: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos interativos e exercícios.">
+  <meta property="og:description" content="Limite explicado do zero: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Limite — Chegar Perto Sem Chegar">
-  <meta name="twitter:description" content="Limite explicado do zero e de forma intuitiva: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos interativos e exercícios.">
+  <meta name="twitter:description" content="Limite explicado do zero: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -47,6 +50,7 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Cálculo intuitivo" title="Cálculo intuitivo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/calculus/limit.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Limite — Chegar Perto Sem Chegar</h1>
     <p class="page-lede">Na <a href="taxa-variacao.html">lição anterior</a>, a velocidade num instante esbarrou num 0 ÷ 0. A saída é não fazer a conta no ponto, e sim perguntar <strong>de que valor a função se aproxima quando x chega perto dele</strong>. Essa é a ideia de limite — e sobre ela se constroem a derivada e a integral.</p>
@@ -58,7 +62,9 @@
       <a href="#continuidade">Continuidade</a>
       <a href="#infinito">No infinito</a>
       <a href="#estatistica">Na estatística</a>
+      <a href="#cuidados">Cuidados</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = L"></span>
@@ -95,6 +101,7 @@
       <div class="plot-box eps-plot"></div>
       <p class="readout eps-out" aria-live="polite"></p>
       <div class="intro-text eps-text" aria-live="polite"></div>
+      <p class="calc-note">A definição completa, peça por peça, com um simulador em que você escolhe o δ e uma prova passo a passo, está na <a href="limite-formal.html">definição formal de limite</a>.</p>
     </section>
 
     <section class="lesson" id="quando" aria-labelledby="quando-title">
@@ -118,7 +125,7 @@
 
     <section class="lesson" id="continuidade" aria-labelledby="cont-title">
       <h2 id="cont-title">Continuidade: quando o limite é o valor</h2>
-      <p>Na maioria das funções do dia a dia — polinômios, exponenciais, seno e cosseno —, o limite em <i>a</i> é simplesmente <i>f</i>(<i>a</i>): basta substituir. Essas funções são <strong>contínuas</strong>, e o gráfico delas se desenha sem tirar o lápis do papel.</p>
+      <p>Na maioria das funções do dia a dia — polinômios, exponenciais, seno e cosseno —, o limite em <i>a</i> é simplesmente <i>f</i>(<i>a</i>): basta substituir. Essas funções são <strong>contínuas</strong>: num intervalo, o gráfico delas se desenha sem tirar o lápis do papel.</p>
       <span class="rule-tex" data-tex="f \text{ contínua em } a \iff \lim_{x \to a} f(x) = f(a)"></span>
       <p>O limite só pede trabalho onde a conta direta falha: um 0/0, uma divisão por zero, um salto. É justamente o caso da velocidade num instante — e por isso o limite é a peça que faltava.</p>
       <div class="tip">
@@ -147,9 +154,20 @@
 
     <section class="lesson" id="estatistica" aria-labelledby="est-title">
       <h2 id="est-title">Limites na estatística</h2>
-      <p><strong>Lei dos grandes números.</strong> A média de muitas repetições se aproxima do valor esperado: é um limite quando o número de repetições vai ao infinito. Veja a <a href="/formulas/lei-grandes-numeros.html">média acumulada se acomodando</a>.</p>
-      <p><strong>Teorema central do limite.</strong> O nome já diz: a distribuição da média de n valores se aproxima da normal quando n cresce. Veja o <a href="/formulas/teorema-central-limite.html">histograma virar sino</a>.</p>
+      <p><strong>Lei dos grandes números.</strong> A média de muitas repetições independentes se aproxima do valor esperado (quando ele existe): é um limite quando o número de repetições vai ao infinito. Não é uma garantia para cada amostra, e sim uma probabilidade de ficar longe que vai a zero. Veja a <a href="/formulas/lei-grandes-numeros.html">média acumulada se acomodando</a>.</p>
+      <p><strong>Teorema central do limite.</strong> O nome já diz: para valores independentes, de mesma distribuição e com variância finita, a distribuição da média padronizada de n valores se aproxima da normal quando n cresce. Veja o <a href="/formulas/teorema-central-limite.html">histograma virar sino</a>.</p>
       <p><strong>Derivada e integral.</strong> A derivada é o limite das taxas médias, e a integral, o limite das somas de retângulos (<a href="/formulas/soma-riemann.html">soma de Riemann</a>). Toda densidade de probabilidade e toda probabilidade de variável contínua dependem dessas duas ideias.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuid-title">
+      <h2 id="cuid-title">Cuidados</h2>
+      <ul>
+        <li><strong>Substituir só vale onde a função é contínua.</strong> Em x/|x|, a substituição x = 0 dá 0/0, e simplificar não ajuda: a função vale −1 de um lado e 1 do outro. Antes de concluir, olhe os dois lados.</li>
+        <li><strong>Uma tabela de valores pode enganar.</strong> Em sen(π/x), os pontos x = 0,1; 0,01; 0,001 dão sen(10π) = sen(100π) = sen(1.000π) = 0, e a tabela sugere limite 0. Mas o limite não existe: entre esses pontos a função também vale 1 e −1. A tabela dá um palpite; quem confirma é a definição (ou uma regra provada a partir dela).</li>
+        <li><strong>O computador também engana.</strong> O limite de (1 − cos x)/x² quando x → 0 é 1/2. Num computador, com a precisão comum (double), x = 0,0001 dá 0,49999999696…, x = 0,000001 dá 0,50004445… e x = 0,00000001 dá exatamente 0: cos x fica tão perto de 1 que a subtração perde todos os algarismos. É o <em>cancelamento catastrófico</em>; chegar perto demais piora a conta.</li>
+        <li><strong>“= ∞” não é um número.</strong> Escrever lim 1/x² = ∞ diz que o limite <em>não existe</em> porque os valores crescem sem parar; não dá para fazer contas com esse ∞ como se fosse um número.</li>
+        <li><strong>O limite não olha para o ponto.</strong> O valor f(a) pode nem existir, como em (x² − 1)/(x − 1) em 1, ou ser diferente do limite. Ver a <a href="limite-formal.html">definição formal</a>.</li>
+      </ul>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -167,7 +185,7 @@
         <p><strong>2.</strong> A função f(x) = 2x + 1 é contínua em x = 4. Qual o limite quando x tende a 4?</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>Em funções contínuas, o limite é o próprio valor: f(4) = <strong>9</strong>. O limite só dá trabalho quando a conta direta não funciona.</p></div>
+          <div><p>Em funções contínuas, o limite é o próprio valor: f(4) = 2 · 4 + 1 = <strong>9</strong>. O limite só dá trabalho quando a conta direta não funciona.</p></div>
         </details>
       </div>
 
@@ -196,9 +214,17 @@
       </div>
     </section>
 
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Strang, G. e Herman, E. (2016). <i>Calculus Volume 1</i>. OpenStax. Seções 2.2, “The Limit of a Function” (limites por tabelas de valores dos dois lados, sen x / x, limites laterais, limites infinitos e o exemplo de sen(1/x), cujo limite não existe); 2.3, “The Limit Laws” (fatorar e cancelar, como em (x² − 1)/(x − 1), e sen θ / θ → 1 pelo teorema do confronto); 2.4, “Continuity” (definição de continuidade num ponto; polinômios e funções trigonométricas são contínuos); 4.6, “Limits at Infinity and Asymptotes” (1/x → 0). <a href="https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function">openstax.org</a></li>
+      </ul>
+      <p>Os limites e as afirmações gerais desta página estão provados no assistente de provas Lean (<code>provas/Provas/Limite.lean</code>, no repositório do site): os limites das cinco funções do gráfico, o maior δ do buraco e o δ = π de sen x / x com ε = 1, a falta de δ no salto, a continuidade de polinômios, exponencial, seno e cosseno, os limites no infinito, os cuidados e as respostas dos exercícios. O maior δ de sen x / x com ε &lt; 1 é um valor numérico, conferido por bisseção com 256 bits de precisão.</p>
+    </section>
+
     <nav class="pager" aria-label="Outras lições">
       <a class="pager-prev" href="taxa-variacao.html" rel="prev"><span>Anterior</span>Taxa de Variação</a>
-      <a class="pager-next" href="derivada.html" rel="next"><span>Próxima</span>Derivada — Dê Zoom Até Virar Reta</a>
+      <a class="pager-next" href="limite-formal.html" rel="next"><span>Próxima</span>Definição Formal de Limite — o Jogo do ε e do δ</a>
     </nav>
   </main>
 </body>

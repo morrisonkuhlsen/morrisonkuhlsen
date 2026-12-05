@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Limit — Getting Close Without Arriving</title>
+  <meta name="description" content="Limits explained from scratch: approaching from both sides, the ε-δ challenge, when a limit does not exist, continuity and limits at infinity, with graphs.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/calculus/limit.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/calculo/limite.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/calculus/limit.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/calculo/limite.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/calculus/limit.html">
+  <meta property="og:title" content="Limit — Getting Close Without Arriving">
+  <meta property="og:description" content="Limits explained from scratch: approaching from both sides, the ε-δ challenge, when a limit does not exist, continuity and limits at infinity, with graphs.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Limit — Getting Close Without Arriving">
+  <meta name="twitter:description" content="Limits explained from scratch: approaching from both sides, the ε-δ challenge, when a limit does not exist, continuity and limits at infinity, with graphs.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <!-- Same stylesheets and scripts as the Portuguese page; the scripts read lang="en". -->
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <link rel="stylesheet" href="/calculo/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/calculo/grafico.js"></script>
+  <script defer src="/calculo/limite.js"></script>
+</head>
+<body>
+  <a href="/calculo/" class="back-link" aria-label="Intuitive calculus (in Portuguese)" title="Intuitive calculus (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/calculo/limite.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Limit — Getting Close Without Arriving</h1>
+    <p class="page-lede">In the <a href="/calculo/taxa-variacao.html">previous lesson</a> (in Portuguese), the speed at an instant ran into a 0 ÷ 0. The way out is not to compute at the point, but to ask <strong>what value the function approaches as x gets close to it</strong>. That is the idea of a limit — and the derivative and the integral are built on it.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#aproximar">Approaching</a>
+      <a href="#epsilon">How close?</a>
+      <a href="#quando">When it does not exist</a>
+      <a href="#continuidade">Continuity</a>
+      <a href="#infinito">At infinity</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#cuidados">Pitfalls</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = L"></span>
+
+    <!-- 1. Approaching from both sides; state in ?fn=&k=. -->
+    <section class="calc intro" id="aproximar" aria-labelledby="apr-title">
+      <h2 id="apr-title">Approaching from both sides</h2>
+      <p class="calc-lede">Pick a function and shrink the distance <i>h</i>: the points close in on <i>a</i>, one from the left and one from the right. What happens to the values of <i>f</i>?</p>
+      <div class="seg" role="group" aria-label="Function">
+        <button type="button" data-fn="buraco" aria-pressed="true">(x² − 1)/(x − 1)</button>
+        <button type="button" data-fn="sinc" aria-pressed="false">sin x / x</button>
+        <button type="button" data-fn="salto" aria-pressed="false">jump</button>
+        <button type="button" data-fn="infinito" aria-pressed="false">1/x²</button>
+        <button type="button" data-fn="oscila" aria-pressed="false">sin(1/x)</button>
+      </div>
+      <p class="readout apr-fn" aria-live="polite"></p>
+      <div class="vars apr-vars"></div>
+      <div class="plot-box apr-plot"></div>
+      <p class="readout apr-out" aria-live="polite"></p>
+      <div class="approx-table apr-table"></div>
+      <div class="intro-text apr-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. The ε-δ game; state in ?ep=&e=. -->
+    <section class="calc intro" id="epsilon" aria-labelledby="eps-title">
+      <h2 id="eps-title">How close? The margin challenge</h2>
+      <p class="calc-lede">“Approaches <i>L</i>” has a precise meaning. Someone picks a margin <i>ε</i> around <i>L</i> (the horizontal band), as narrow as they like. The limit is <i>L</i> if, for any margin, there is a distance <i>δ</i> around <i>a</i> (the vertical band) in which the whole curve stays inside the margin.</p>
+      <div class="seg" role="group" aria-label="Challenge function">
+        <button type="button" data-ep="sinc" aria-pressed="true">sin x / x, L = 1</button>
+        <button type="button" data-ep="buraco" aria-pressed="false">(x² − 1)/(x − 1), L = 2</button>
+        <button type="button" data-ep="salto" aria-pressed="false">jump, L = 0?</button>
+      </div>
+      <div class="vars eps-vars"></div>
+      <div class="plot-box eps-plot"></div>
+      <p class="readout eps-out" aria-live="polite"></p>
+      <div class="intro-text eps-text" aria-live="polite"></div>
+      <p class="calc-note">The full definition, piece by piece, with a simulator where you pick δ and a step-by-step proof, is in the <a href="/en/calculus/formal-limit.html">formal definition of a limit</a>.</p>
+    </section>
+
+    <section class="lesson" id="quando" aria-labelledby="quando-title">
+      <h2 id="quando-title">When the limit does not exist</h2>
+      <p>For the limit to exist, both sides must reach the <strong>same number</strong>. There are three classic ways for this to fail — all of them are in the first graph:</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\lim_{x \to 0^-} \tfrac{x}{|x|} = -1 \ne 1 = \lim_{x \to 0^+} \tfrac{x}{|x|}"></span>
+          <p><strong>Jump:</strong> each side goes to a number, but different numbers. The <em>one-sided limits</em> exist; the limit does not.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\lim_{x \to 0} \tfrac{1}{x^2} = \infty"></span>
+          <p><strong>Blow-up:</strong> the values grow without bound. Writing “= ∞” is a way of saying <em>how</em> the limit fails to exist.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\sin \tfrac{1}{x}"></span>
+          <p><strong>Oscillation:</strong> near 0, the function swings between −1 and 1 faster and faster, never settling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="continuidade" aria-labelledby="cont-title">
+      <h2 id="cont-title">Continuity: when the limit is the value</h2>
+      <p>For most everyday functions — polynomials, exponentials, sine and cosine —, the limit at <i>a</i> is simply <i>f</i>(<i>a</i>): just substitute. These functions are <strong>continuous</strong>: over an interval, their graph can be drawn without lifting the pencil from the paper.</p>
+      <span class="rule-tex" data-tex="f \text{ continuous at } a \iff \lim_{x \to a} f(x) = f(a)"></span>
+      <p>The limit only takes work where direct computation fails: a 0/0, a division by zero, a jump. That is exactly the case of the speed at an instant — and that is why the limit is the missing piece.</p>
+      <div class="tip">
+        <strong>The 0/0 trick.</strong> Often you can simplify before substituting: (x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1, for x ≠ 1. The simplification holds near the point, and that is what the limit looks at. When you cannot simplify, <a href="/en/formulas/lhopital-rule.html">L’Hôpital’s rule</a> usually does the job.
+      </div>
+    </section>
+
+    <section class="lesson" id="infinito" aria-labelledby="inf-title">
+      <h2 id="inf-title">Limits at infinity</h2>
+      <p>You can also ask where a function goes as <i>x</i> <strong>grows without bound</strong>. The question is the same — what value it approaches —, only now what is being approached is the “end” of the axis.</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\lim_{x \to \infty} \tfrac{1}{x} = 0"></span>
+          <p>Dividing 1 by larger and larger numbers gives numbers closer and closer to zero.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\lim_{n \to \infty} \left(1 + \tfrac{1}{n}\right)^n = e"></span>
+          <p>The definition of the <a href="/en/formulas/number-e-limit.html">number e</a>, which came from compound interest paid more and more often.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\sum_{k=1}^{\infty} \tfrac{1}{2^k} = 1"></span>
+          <p>An infinite sum is the limit of the partial sums: the <a href="/en/formulas/geometric-series.html">sum of a geometric series</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">Limits in statistics</h2>
+      <p><strong>Law of large numbers.</strong> The mean of many independent repetitions approaches the expected value (when it exists): it is a limit as the number of repetitions goes to infinity. It is not a guarantee for each sample, but a probability of being far off that goes to zero. See the <a href="/en/formulas/law-of-large-numbers.html">running mean settling down</a>.</p>
+      <p><strong>Central limit theorem.</strong> The name says it: for independent values with the same distribution and finite variance, the distribution of the standardized mean of n values approaches the normal as n grows. See the <a href="/en/formulas/central-limit-theorem.html">histogram turn into a bell</a>.</p>
+      <p><strong>Derivative and integral.</strong> The derivative is the limit of average rates, and the integral is the limit of sums of rectangles (<a href="/en/formulas/riemann-sum.html">Riemann sum</a>). Every probability density and every probability of a continuous random variable depends on these two ideas.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuid-title">
+      <h2 id="cuid-title">Pitfalls</h2>
+      <ul>
+        <li><strong>Substituting only works where the function is continuous.</strong> In x/|x|, substituting x = 0 gives 0/0, and simplifying does not help: the function is −1 on one side and 1 on the other. Before concluding, look at both sides.</li>
+        <li><strong>A table of values can mislead.</strong> In sin(π/x), the points x = 0.1, 0.01, 0.001 give sin(10π) = sin(100π) = sin(1,000π) = 0, and the table suggests the limit is 0. But the limit does not exist: between those points the function also takes the values 1 and −1. The table gives a guess; the definition (or a rule proved from it) is what confirms it.</li>
+        <li><strong>The computer can mislead too.</strong> The limit of (1 − cos x)/x² as x → 0 is 1/2. On a computer, with the usual precision (double), x = 0.0001 gives 0.49999999696…, x = 0.000001 gives 0.50004445…, and x = 0.00000001 gives exactly 0: cos x is so close to 1 that the subtraction loses every digit. This is <em>catastrophic cancellation</em>; getting too close makes the calculation worse.</li>
+        <li><strong>“= ∞” is not a number.</strong> Writing lim 1/x² = ∞ says that the limit <em>does not exist</em> because the values grow without bound; you cannot do arithmetic with this ∞ as if it were a number.</li>
+        <li><strong>The limit does not look at the point.</strong> The value f(a) may not even exist, as with (x² − 1)/(x − 1) at 1, or may differ from the limit. See the <a href="/en/calculus/formal-limit.html">formal definition</a>.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Find the limit of (x² − 9)/(x − 3) as x approaches 3.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>At x = 3 the formula gives 0/0. But x² − 9 = (x − 3)(x + 3), and for x ≠ 3 the fraction is just x + 3. As x approaches 3, this approaches <strong>6</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> The function f(x) = 2x + 1 is continuous at x = 4. What is the limit as x approaches 4?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>For continuous functions, the limit is the value itself: f(4) = 2 · 4 + 1 = <strong>9</strong>. The limit only takes work when direct computation does not.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Does the limit of 1/x as x approaches 0 exist?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>No. From the right, 1/x grows without bound (goes to +∞); from the left, it falls without bound (goes to −∞). The two sides do not even agree with each other, and neither goes to a number.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Where does (1 + 1/n)ⁿ go as n grows without bound?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>To <strong>e ≈ 2.71828</strong>: with n = 10 it gives 2.594; with n = 1,000, 2.717; with n = 1 million, 2.718280. See the <a href="/en/formulas/number-e-limit.html">number e formula</a>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Using sin x / x → 1 as x → 0, what is the limit of sin(3x)/x?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Write sin(3x)/x = 3 · sin(3x)/(3x). As x → 0, 3x → 0 too, and the second part goes to 1. The limit is <strong>3</strong>.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Strang, G. and Herman, E. (2016). <i>Calculus Volume 1</i>. OpenStax. Sections 2.2, “The Limit of a Function” (limits from tables of values on both sides, sin x / x, one-sided limits, infinite limits and the example of sin(1/x), whose limit does not exist); 2.3, “The Limit Laws” (factoring and canceling, as in (x² − 1)/(x − 1), and sin θ / θ → 1 by the squeeze theorem); 2.4, “Continuity” (the definition of continuity at a point; polynomials and trigonometric functions are continuous); 4.6, “Limits at Infinity and Asymptotes” (1/x → 0). <a href="https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function">openstax.org</a></li>
+      </ul>
+      <p>The limits and the general statements on this page are proved in the Lean proof assistant (<code>provas/Provas/Limite.lean</code>, in the site’s repository): the limits of the five functions in the graph, the largest δ for the hole and δ = π for sin x / x with ε = 1, the absence of δ for the jump, the continuity of polynomials, the exponential, sine and cosine, the limits at infinity, the pitfalls and the answers to the exercises. The largest δ for sin x / x with ε &lt; 1 is a numerical value, checked by bisection with 256 bits of precision.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other lessons">
+      <a class="pager-prev" href="/calculo/taxa-variacao.html" rel="prev"><span>Previous</span>Rate of Change (in Portuguese)</a>
+      <a class="pager-next" href="/en/calculus/formal-limit.html" rel="next"><span>Next</span>Formal Definition of a Limit — the ε-δ Game</a>
+    </nav>
+  </main>
+</body>
+</html>

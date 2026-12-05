@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Definição Formal de Limite — o Jogo do ε e do δ</title>
+  <meta name="description" content="A definição formal de limite com ε e δ: cada pedaço da fórmula explicado, um simulador em que você escolhe ε e δ, uma prova passo a passo e um quiz.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/calculo/limite-formal.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/calculo/limite-formal.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/calculus/formal-limit.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/calculo/limite-formal.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/calculo/limite-formal.html">
+  <meta property="og:title" content="Definição Formal de Limite — o Jogo do ε e do δ">
+  <meta property="og:description" content="A definição formal de limite com ε e δ: cada pedaço da fórmula explicado, um simulador em que você escolhe ε e δ, uma prova passo a passo e um quiz.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Definição Formal de Limite — o Jogo do ε e do δ">
+  <meta name="twitter:description" content="A definição formal de limite com ε e δ: cada pedaço da fórmula explicado, um simulador em que você escolhe ε e δ, uma prova passo a passo e um quiz.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <!-- O estilo e o licao.js de Matemática Elementar valem aqui; style.css
+       acrescenta só o que é do cálculo (secantes, tangentes, faixas). -->
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="grafico.js"></script>
+  <script defer src="limite-formal.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Cálculo intuitivo" title="Cálculo intuitivo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/calculus/formal-limit.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Definição Formal de Limite — o Jogo do ε e do δ</h1>
+    <p class="page-lede">Na <a href="limite.html">lição sobre limite</a>, “f(x) se aproxima de L” foi visto no gráfico e em tabelas de valores. Aqui a mesma ideia vira uma frase exata, que dá para conferir e provar. Ela funciona como um <strong>jogo de desafio e resposta</strong>: alguém desafia com uma margem de erro <strong>ε</strong> (épsilon) no eixo y, e você responde com uma distância <strong>δ</strong> (delta) no eixo x que garanta ficar dentro da margem.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#definicao">A definição</a>
+      <a href="#anatomia">Anatomia</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#prova">Prova passo a passo</a>
+      <a href="#variacoes">Variações</a>
+      <a href="#nao-diz">O que não diz</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = L"></span>
+    <section class="lesson" id="definicao" aria-labelledby="def-title">
+      <h2 id="def-title">A definição</h2>
+      <p><strong>Em palavras:</strong> o limite de <i>f</i>(<i>x</i>) quando <i>x</i> tende a <i>a</i> é <i>L</i> se, para todo número ε &gt; 0, existe um número δ &gt; 0 tal que, para todo <i>x</i> do domínio de <i>f</i> com 0 &lt; |<i>x</i> − <i>a</i>| &lt; δ, vale |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε. Supõe-se que <i>f</i> esteja definida perto de <i>a</i> (em <i>a</i>, não precisa).</p>
+      <p><strong>Em símbolos</strong> (∀ lê-se “para todo”, ∃ lê-se “existe”, ⇒ lê-se “então”, e <i>D</i><sub><i>f</i></sub> é o domínio de <i>f</i>):</p>
+      <span class="tex-block" data-tex="\forall \varepsilon > 0,\ \exists \delta > 0 \ \text{tal que}\ \forall x \in D_f,\ \bigl(0 < |x - a| < \delta \ \Rightarrow\ |f(x) - L| < \varepsilon\bigr)"></span>
+      <p>|<i>x</i> − <i>a</i>| é a distância entre <i>x</i> e <i>a</i>, e |<i>f</i>(<i>x</i>) − <i>L</i>| é a distância entre <i>f</i>(<i>x</i>) e <i>L</i>. A margem ε é uma faixa horizontal em volta de <i>L</i>; a distância δ é uma faixa vertical em volta de <i>a</i>.</p>
+    </section>
+
+    <!-- 1. Anatomia: cada pedaço da fórmula, com um mini-exemplo em f(x) = 3x − 1, a = 2, L = 5. -->
+    <section class="lesson" id="anatomia" aria-labelledby="anat-title">
+      <h2 id="anat-title">Anatomia da fórmula</h2>
+      <p>Toque (ou passe o mouse) em cada pedaço. Os exemplos usam <i>f</i>(<i>x</i>) = 3<i>x</i> − 1, perto de <i>a</i> = 2, com <i>L</i> = 5.</p>
+      <div class="anat" role="group" aria-label="Pedaços da definição">
+        <button type="button" class="anat-part" data-parte="eps" data-tex="\forall \varepsilon > 0">∀ ε &gt; 0</button>
+        <button type="button" class="anat-part" data-parte="delta" data-tex="\exists \delta > 0">∃ δ &gt; 0</button>
+        <button type="button" class="anat-part" data-parte="x" data-tex="\forall x \in D_f">∀ x ∈ Df</button>
+        <button type="button" class="anat-part" data-parte="faixa" data-tex="0 < |x - a| < \delta">0 &lt; |x − a| &lt; δ</button>
+        <button type="button" class="anat-part" data-parte="alvo" data-tex="\Rightarrow\ |f(x) - L| < \varepsilon">⇒ |f(x) − L| &lt; ε</button>
+      </div>
+      <div class="anat-texts" aria-live="polite">
+        <div class="anat-text" data-texto="eps">
+          <h3>∀ ε &gt; 0 — o desafio, qualquer que seja</h3>
+          <p>O desafiante escolhe a margem de erro ε, tão pequena quanto quiser, e você precisa dar conta de <strong>todas</strong>. Não basta vencer ε = 0,3; tem de vencer também ε = 0,01, ε = 0,000001 e qualquer outro número positivo.</p>
+          <p><strong>Exemplo:</strong> com ε = 0,3, <i>f</i>(<i>x</i>) tem de ficar entre 5 − 0,3 = 4,7 e 5 + 0,3 = 5,3.</p>
+        </div>
+        <div class="anat-text" data-texto="delta">
+          <h3>∃ δ &gt; 0 — a resposta</h3>
+          <p>Para cada ε, você responde com uma distância δ positiva. O δ pode depender de ε (quase sempre depende): margem menor costuma pedir δ menor. Basta <strong>existir</strong> um δ que funcione; não precisa ser o maior.</p>
+          <p><strong>Exemplo:</strong> para ε = 0,3, a resposta δ = 0,1 serve; para ε = 0,01, serve δ = 0,01/3 ≈ 0,0033 (e qualquer δ menor).</p>
+        </div>
+        <div class="anat-text" data-texto="x">
+          <h3>∀ x ∈ D<sub>f</sub> — todos os x da faixa, sem exceção</h3>
+          <p>A garantia vale para <strong>todo</strong> <i>x</i> do domínio que cair na faixa, e não só para alguns. Um único <i>x</i> fora da margem derruba a resposta. Os <i>x</i> em que <i>f</i> não existe ficam de fora.</p>
+          <p><strong>Exemplo:</strong> com δ = 0,1, a garantia tem de valer em 1,95, em 2,05, em 2,0999 e em todos os outros números entre 1,9 e 2,1 (menos o 2).</p>
+        </div>
+        <div class="anat-text" data-texto="faixa">
+          <h3>0 &lt; |x − a| &lt; δ — perto de a, mas não em a</h3>
+          <p>|<i>x</i> − <i>a</i>| &lt; δ quer dizer que <i>x</i> está a menos de δ de <i>a</i>: entre <i>a</i> − δ e <i>a</i> + δ. O <strong>0 &lt;</strong> tira o próprio <i>a</i>, porque |<i>a</i> − <i>a</i>| = 0, e 0 &lt; 0 é falso. É por isso que o valor de <i>f</i> em <i>a</i> não importa para o limite: <i>f</i>(<i>a</i>) pode nem existir.</p>
+          <p><strong>Exemplo:</strong> com δ = 0,1, <i>x</i> = 2,05 entra (|2,05 − 2| = 0,05, e 0 &lt; 0,05 &lt; 0,1); <i>x</i> = 2 não entra (|2 − 2| = 0); <i>x</i> = 2,1 também não (|2,1 − 2| = 0,1, que não é menor que 0,1).</p>
+        </div>
+        <div class="anat-text" data-texto="alvo">
+          <h3>⇒ |f(x) − L| &lt; ε — então f(x) fica dentro da margem</h3>
+          <p>A seta diz: <strong>se</strong> <i>x</i> está na faixa do δ, <strong>então</strong> <i>f</i>(<i>x</i>) está na faixa do ε, a menos de ε de <i>L</i>. A desigualdade é estrita: encostar na borda (distância igual a ε) não vale.</p>
+          <p><strong>Exemplo:</strong> com ε = 0,3 e δ = 0,1, em <i>x</i> = 2,05: <i>f</i>(2,05) = 3 · 2,05 − 1 = 6,15 − 1 = 5,15, e |5,15 − 5| = 0,15 &lt; 0,3. Em <i>x</i> = 2,09: <i>f</i>(2,09) = 6,27 − 1 = 5,27, e |5,27 − 5| = 0,27 &lt; 0,3.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Simulador; estado em ?fn=&e=&d=&l=. -->
+    <section class="calc intro" id="simulador" aria-labelledby="sim-title">
+      <h2 id="sim-title">Simulador: escolha a margem e a distância</h2>
+      <p class="calc-lede">A faixa horizontal é <i>L</i> ± ε; a vertical é <i>a</i> ± δ. O δ <strong>vale</strong> quando a curva, dentro da faixa vertical (sem contar o próprio <i>a</i>), fica inteira dentro da faixa horizontal. Quando algum pedaço sai, ele aparece em vermelho.</p>
+      <div class="seg seg-wrap" role="group" aria-label="Função do simulador">
+        <button type="button" data-fn="linear" aria-pressed="true">3x − 1</button>
+        <button type="button" data-fn="quad" aria-pressed="false">x²</button>
+        <button type="button" data-fn="buraco" aria-pressed="false">(x² − 4)/(x − 2)</button>
+        <button type="button" data-fn="degrau" aria-pressed="false">degrau</button>
+      </div>
+      <p class="readout sim-fn"></p>
+      <div class="sim-l" hidden>
+        <p class="calc-note">No degrau, escolha o candidato a limite L:</p>
+        <div class="seg seg-wrap" role="group" aria-label="Candidato a limite L">
+          <button type="button" data-l="0" aria-pressed="false">L = 0</button>
+          <button type="button" data-l="1" aria-pressed="false">L = 0,25</button>
+          <button type="button" data-l="2" aria-pressed="true">L = 0,5</button>
+          <button type="button" data-l="3" aria-pressed="false">L = 0,75</button>
+          <button type="button" data-l="4" aria-pressed="false">L = 1</button>
+        </div>
+      </div>
+      <div class="vars sim-vars"></div>
+      <p class="calc-actions sim-actions"><button type="button" class="sim-ideal">Encontrar δ ideal</button> <span class="badge sim-badge" aria-live="polite"></span></p>
+      <div class="plot-box sim-plot"></div>
+      <p class="readout sim-out" aria-live="polite"></p>
+      <div class="intro-text sim-text" aria-live="polite"></div>
+      <p class="calc-note">O “δ ideal” é o maior δ que serve. Ele vem de uma conta exata (as fórmulas estão no texto acima do gráfico), e a página conferiu cada combinação de ε e δ dos controles contra milhares de pontos da curva. O degrau é <i>H</i>(<i>x</i>) = 0 para <i>x</i> &lt; 0 e <i>H</i>(<i>x</i>) = 1 para <i>x</i> ≥ 0.</p>
+    </section>
+
+    <!-- 3. A prova de lim (3x − 1) = 5, em etapas. Sem JS, todas aparecem. -->
+    <section class="lesson" id="prova" aria-labelledby="prova-title">
+      <h2 id="prova-title">Prova passo a passo: o limite da reta</h2>
+      <p>Vamos provar, pela definição, que</p>
+      <span class="tex-block" data-tex="\lim_{x \to 2} (3x - 1) = 5"></span>
+      <div class="calc-actions walk-nav" hidden>
+        <button type="button" class="walk-prev">← Anterior</button>
+        <span class="walk-pos" aria-live="polite"></span>
+        <button type="button" class="walk-next">Próximo →</button>
+      </div>
+      <ol class="walk">
+        <li class="walk-step">
+          <h3>1. O alvo</h3>
+          <p><strong>Dados:</strong> <i>f</i>(<i>x</i>) = 3<i>x</i> − 1, <i>a</i> = 2 e o candidato <i>L</i> = 5 (do enunciado). Pela definição, é preciso mostrar: para <strong>qualquer</strong> ε &gt; 0, existe δ &gt; 0 tal que</p>
+          <span class="tex-block" data-tex="0 < |x - 2| < \delta \ \Rightarrow\ |(3x - 1) - 5| < \varepsilon"></span>
+          <p>O trabalho é descobrir que δ usar. O truque é partir do que se quer, |<i>f</i>(<i>x</i>) − 5| &lt; ε, e chegar a uma condição sobre |<i>x</i> − 2|.</p>
+        </li>
+        <li class="walk-step">
+          <h3>2. A álgebra</h3>
+          <p>Simplifique a expressão dentro do módulo, uma operação por vez:</p>
+          <span class="tex-block" data-tex="(3x - 1) - 5 = 3x - 1 - 5 = 3x - 6 = 3\,(x - 2)"></span>
+          <p>O módulo de um produto é o produto dos módulos (|<i>pq</i>| = |<i>p</i>| · |<i>q</i>|), e |3| = 3:</p>
+          <span class="tex-block" data-tex="|(3x - 1) - 5| = |3\,(x - 2)| = |3| \cdot |x - 2| = 3\,|x - 2|"></span>
+          <p>Então |<i>f</i>(<i>x</i>) − 5| &lt; ε é o mesmo que 3|<i>x</i> − 2| &lt; ε. Dividindo os dois lados por 3 (positivo, então a desigualdade não muda de sentido): |<i>x</i> − 2| &lt; ε/3.</p>
+        </li>
+        <li class="walk-step">
+          <h3>3. A escolha do δ</h3>
+          <p>A conta pede |<i>x</i> − 2| &lt; ε/3. Então escolha</p>
+          <span class="tex-block" data-tex="\delta = \frac{\varepsilon}{3}"></span>
+          <p>Como ε &gt; 0, também ε/3 &gt; 0: o δ é positivo, como a definição exige. Repare que δ depende de ε: com ε = 0,3, δ = 0,3/3 = 0,1; com ε = 0,01, δ = 0,01/3 ≈ 0,0033.</p>
+        </li>
+        <li class="walk-step">
+          <h3>4. A verificação</h3>
+          <p>Seja ε &gt; 0 qualquer, δ = ε/3, e seja <i>x</i> qualquer número com 0 &lt; |<i>x</i> − 2| &lt; δ. Então:</p>
+          <span class="tex-block" data-tex="|f(x) - 5| = 3\,|x - 2| < 3\,\delta = 3 \cdot \frac{\varepsilon}{3} = \varepsilon"></span>
+          <p>O primeiro “=” é a álgebra do passo 2; o “&lt;” vem de |<i>x</i> − 2| &lt; δ, multiplicado por 3. Como ε era qualquer, a definição está cumprida: <strong>o limite é 5</strong>. ∎</p>
+          <p><strong>Conferindo com números:</strong> com ε = 0,3 e δ = 0,1, o ponto <i>x</i> = 2,09 está na faixa (|2,09 − 2| = 0,09 &lt; 0,1) e dá |<i>f</i>(2,09) − 5| = 3 · 0,09 = 0,27 &lt; 0,3.</p>
+          <p><strong>Interpretação.</strong> Para garantir <i>f</i>(<i>x</i>) a menos de ε de 5, basta tomar <i>x</i> a menos de ε/3 de 2: como a reta tem inclinação 3, cada distância no eixo x vira o triplo no eixo y. δ = ε/3 é também o <strong>maior</strong> δ que serve: com δ maior, o ponto <i>x</i> = 2 + ε/3 entra na faixa e dá |<i>f</i>(<i>x</i>) − 5| = ε, que não é menor que ε. Mas a definição só pede algum δ: ε/4, ε/10 ou qualquer δ menor também servem.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Variações. -->
+    <section class="lesson" id="variacoes" aria-labelledby="var-title">
+      <h2 id="var-title">Variações da definição</h2>
+      <p>Mudando o que se pede de <i>x</i> e de <i>f</i>(<i>x</i>), a mesma estrutura descreve os outros tipos de limite. Em cada card, o que muda em relação à definição padrão vem com um exemplo.</p>
+      <div class="facts var-facts">
+        <article class="fact">
+          <h3>Padrão (bilateral)</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ δ &gt; 0: 0 &lt; |<i>x</i> − <i>a</i>| &lt; δ ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p><i>x</i> chega pelos <strong>dois lados</strong> de <i>a</i>.</p>
+        </article>
+        <article class="fact">
+          <h3>Lateral à direita</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a^+} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ δ &gt; 0: 0 &lt; <i>x</i> − <i>a</i> &lt; δ ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p>Só <i>x</i> <strong>maiores</strong> que <i>a</i>. Ex.: lim √<i>x</i> = 0 quando <i>x</i> → 0⁺, com δ = ε²: se 0 &lt; <i>x</i> &lt; ε², então √<i>x</i> &lt; ε. Com ε = 0,1, δ = 0,01.</p>
+        </article>
+        <article class="fact">
+          <h3>Lateral à esquerda</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a^-} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ δ &gt; 0: −δ &lt; <i>x</i> − <i>a</i> &lt; 0 ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p>Só <i>x</i> <strong>menores</strong> que <i>a</i>. Ex.: o degrau tem limite 0 quando <i>x</i> → 0⁻ (qualquer δ serve, porque à esquerda de 0 ele vale sempre 0) e limite 1 quando <i>x</i> → 0⁺. O limite bilateral existe se, e só se, os dois laterais existem e são iguais; no degrau, não são.</p>
+        </article>
+        <article class="fact">
+          <h3>Limite no infinito</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to +\infty} f(x) = L"></span>
+          <p>∀ ε &gt; 0 ∃ <i>N</i> &gt; 0: <i>x</i> &gt; <i>N</i> ⇒ |<i>f</i>(<i>x</i>) − <i>L</i>| &lt; ε.</p>
+          <p>O δ vira um <i>N</i>: “<i>x</i> perto de <i>a</i>” vira “<i>x</i> grande”. Ex.: lim 1/<i>x</i> = 0 com <i>N</i> = 1/ε: se <i>x</i> &gt; 1/ε, então 0 &lt; 1/<i>x</i> &lt; ε. Com ε = 0,01, <i>N</i> = 100.</p>
+        </article>
+        <article class="fact">
+          <h3>Limite infinito</h3>
+          <span class="rule-tex" data-tex="\lim_{x \to a} f(x) = +\infty"></span>
+          <p>∀ <i>M</i> &gt; 0 ∃ δ &gt; 0: 0 &lt; |<i>x</i> − <i>a</i>| &lt; δ ⇒ <i>f</i>(<i>x</i>) &gt; <i>M</i>.</p>
+          <p>O ε vira uma altura <i>M</i>: a função passa de qualquer altura. Ex.: lim 1/<i>x</i>² = +∞ quando <i>x</i> → 0, com δ = 1/√<i>M</i>: se 0 &lt; |<i>x</i>| &lt; 1/√<i>M</i>, então <i>x</i>² &lt; 1/<i>M</i> e 1/<i>x</i>² &gt; <i>M</i>. Com <i>M</i> = 10.000, δ = 0,01. Aqui o limite <strong>não existe</strong> como número; “= +∞” descreve como ele deixa de existir.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. O que a definição não diz. -->
+    <section class="lesson" id="nao-diz" aria-labelledby="naodiz-title">
+      <h2 id="naodiz-title">O que a definição diz e o que ela não diz</h2>
+      <ul>
+        <li><strong>Ela não calcula o limite; ela confere um candidato.</strong> Primeiro se descobre <i>L</i> (por substituição, simplificação, tabela de valores); depois a definição prova que é ele. No degrau, nenhum candidato passa.</li>
+        <li><strong>O valor em a não conta.</strong> Por causa do 0 &lt; |<i>x</i> − <i>a</i>|, <i>f</i>(<i>a</i>) pode não existir, como em (<i>x</i>² − 4)/(<i>x</i> − 2) em 2, ou ser diferente de <i>L</i>. Quando <i>f</i>(<i>a</i>) existe e é igual ao limite, a função é <strong>contínua</strong> em <i>a</i>.</li>
+        <li><strong>Um δ para cada ε, e não um ε para cada x.</strong> O mesmo δ tem de servir para todos os <i>x</i> da faixa ao mesmo tempo.</li>
+        <li><strong>A ordem ∀ε ∃δ importa.</strong> Trocar para ∃δ ∀ε pediria um só δ para todas as margens. Como |<i>f</i>(<i>x</i>) − <i>L</i>| seria menor que qualquer número positivo, teria de ser 0: <i>f</i> seria constante e igual a <i>L</i> em toda a faixa. Isso é muito mais forte que ter limite (<i>x</i>² tem limite 4 em 2 sem ser constante).</li>
+        <li><strong>Qualquer δ menor que um δ válido também é válido</strong>: a faixa encolhe, e o que valia nela continua valendo. Por isso a prova pode escolher um δ mais simples que o maior possível.</li>
+        <li><strong>Nem toda função se prova com δ = ε/k.</strong> Na reta, a inclinação dá o δ direto; em <i>x</i>² perto de 2, o δ ideal é √(4 + ε) − 2, e uma prova pode usar um δ menor e mais simples, como o menor entre 1 e ε/5.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Quiz. -->
+    <section class="lesson" id="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz: três perguntas</h2>
+
+      <div class="quiz-q exercise" data-tipo="delta">
+        <p><strong>1.</strong> Para <i>f</i>(<i>x</i>) = 5<i>x</i> + 2, perto de <i>a</i> = 1, o limite é <i>L</i> = 7. Com ε = 0,1, dê um δ que sirva.</p>
+        <form>
+          <label>δ = <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Valor de δ"></label>
+          <span class="calc-actions"><button type="submit">Conferir</button></span>
+        </form>
+        <p class="quiz-fb" aria-live="polite"></p>
+        <details>
+          <summary>Ver resolução</summary>
+          <div><p>|<i>f</i>(<i>x</i>) − 7| = |5<i>x</i> + 2 − 7| = |5<i>x</i> − 5| = 5|<i>x</i> − 1|. Para ficar abaixo de ε = 0,1, basta |<i>x</i> − 1| &lt; 0,1/5 = 0,02. Serve qualquer δ com <strong>0 &lt; δ ≤ 0,02</strong>; o maior é 0,02.</p></div>
+        </details>
+      </div>
+
+      <div class="quiz-q exercise" data-tipo="opcao" data-certa="b">
+        <p><strong>2.</strong> Por que a ordem “∀ε ∃δ” não pode ser trocada por “∃δ ∀ε”?</p>
+        <form>
+          <label class="quiz-opt"><input type="radio" name="q2" value="a"> Porque com ∃δ primeiro o δ poderia ser negativo.</label>
+          <label class="quiz-opt"><input type="radio" name="q2" value="b"> Porque um único δ teria de servir para todas as margens ε, e isso obriga f(x) = L em toda a faixa 0 &lt; |x − a| &lt; δ.</label>
+          <label class="quiz-opt"><input type="radio" name="q2" value="c"> Tanto faz: trocar a ordem dos quantificadores não muda o sentido.</label>
+          <span class="calc-actions"><button type="submit">Conferir</button></span>
+        </form>
+        <div hidden>
+          <span data-fb="a">O sinal não muda com a ordem: as duas versões pedem δ &gt; 0. O problema é outro: com ∃δ primeiro, o mesmo δ tem de vencer todo ε.</span>
+          <span data-fb="b">Se |f(x) − L| &lt; ε para todo ε &gt; 0, então |f(x) − L| = 0. A versão trocada só aceita funções constantes perto de a; x² em 2, por exemplo, tem limite 4 mas não passaria.</span>
+          <span data-fb="c">A ordem muda tudo. “Para todo ε existe δ” deixa o δ depender de ε; “existe δ para todo ε” exige um δ só, e só funções constantes perto de a passariam.</span>
+        </div>
+        <p class="quiz-fb" aria-live="polite"></p>
+      </div>
+
+      <div class="quiz-q exercise" data-tipo="opcao" data-certa="b">
+        <p><strong>3.</strong> f(a) precisa existir para o limite em a existir?</p>
+        <form>
+          <label class="quiz-opt"><input type="radio" name="q3" value="a"> Sim: sem f(a), não há com que comparar L.</label>
+          <label class="quiz-opt"><input type="radio" name="q3" value="b"> Não: o 0 &lt; |x − a| deixa o próprio a de fora.</label>
+          <label class="quiz-opt"><input type="radio" name="q3" value="c"> Sim, e f(a) precisa ser igual a L.</label>
+          <span class="calc-actions"><button type="submit">Conferir</button></span>
+        </form>
+        <div hidden>
+          <span data-fb="a">A definição compara f(x) com L só para x ≠ a. (x² − 4)/(x − 2) não existe em 2 e tem limite 4 ali.</span>
+          <span data-fb="b">A definição só olha para x ≠ a. (x² − 4)/(x − 2) não existe em 2 e tem limite 4; e, mesmo quando f(a) existe, ele pode ser diferente de L.</span>
+          <span data-fb="c">Isso é a definição de função contínua em a, que pede mais que o limite. O limite pode existir com f(a) indefinido ou diferente de L.</span>
+        </div>
+        <p class="quiz-fb" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Exercícios</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Prove pela definição que lim (5 − 2x) = 3 quando x → 1.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p><strong>Álgebra:</strong> (5 − 2x) − 3 = 2 − 2x = −2(x − 1), então |(5 − 2x) − 3| = |−2| · |x − 1| = 2|x − 1|.</p>
+            <p><strong>Escolha:</strong> δ = ε/2, positivo porque ε &gt; 0.</p>
+            <p><strong>Verificação:</strong> se 0 &lt; |x − 1| &lt; ε/2, então |(5 − 2x) − 3| = 2|x − 1| &lt; 2 · ε/2 = ε. ∎</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Para f(x) = x², perto de a = 2 (L = 4), qual é o maior δ que serve para ε = 0,41?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O δ ideal é √(4 + ε) − 2 = √4,41 − 2 = 2,1 − 2 = <strong>0,1</strong> (2,1² = 4,41). Conferindo: o pior lado é o direito, onde x² − 4 chega perto de δ² + 4δ = 0,01 + 0,4 = 0,41 = ε sem atingir, porque x &lt; 2 + δ. Com δ maior que 0,1, x = 2,1 entra na faixa e dá |2,1² − 4| = 0,41, que não é menor que ε.</p>
+            <p><a href="?fn=quad&amp;e=8&amp;d=ideal#simulador">No simulador, o δ ideal para ε = 0,5 →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Usando a definição de limite no infinito, ache um N para lim 1/x = 0 com ε = 0,001.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>Para x &gt; 0, |1/x − 0| = 1/x, e 1/x &lt; ε quando x &gt; 1/ε. Com ε = 0,001: <strong>N = 1/0,001 = 1.000</strong> (qualquer N maior também serve). Por exemplo, x = 2.000 dá 1/x = 0,0005 &lt; 0,001.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Strang, G. e Herman, E. (2016). <i>Calculus Volume 1</i>. OpenStax. Seções 2.2, “The Limit of a Function” (limites laterais; o limite existe e vale L se, e só se, os dois limites laterais valem L); 2.5, “The Precise Definition of a Limit” (a definição com 0 &lt; |x − a| &lt; δ; provas de limites de funções lineares; x² em 2, com δ = min{2 − √(4 − ε), √(4 + ε) − 2} para ε ≤ 4; limites laterais e limite infinito pela definição); 4.6, “Limits at Infinity and Asymptotes” (a definição de limite no infinito com N). Em inglês. <a href="https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit">openstax.org</a></li>
+      </ul>
+      <p>Os limites e as afirmações gerais desta página, com as mesmas hipóteses do texto, estão provados no assistente de provas Lean (<code>provas/Provas/LimiteFormal.lean</code>, no repositório do site): a definição desta página é equivalente à do Mathlib; δ = ε/3 prova lim (3x − 1) = 5 e é o maior δ; os critérios do simulador para x², para (x² − 4)/(x − 2) e para o degrau; o degrau não tem limite em 0 para nenhum L; um δ menor que um válido também vale; a versão trocada ∃δ ∀ε obriga f constante na faixa; os exemplos dos cards, o quiz e os exercícios.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outras lições">
+      <a class="pager-prev" href="limite.html" rel="prev"><span>Anterior</span>Limite — Chegar Perto Sem Chegar</a>
+      <a class="pager-next" href="derivada.html" rel="next"><span>Próxima</span>Derivada — Dê Zoom Até Virar Reta</a>
+    </nav>
+  </main>
+</body>
+</html>

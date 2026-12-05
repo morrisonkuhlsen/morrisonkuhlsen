@@ -1412,7 +1412,7 @@
 
 - title: "Equação do 2º Grau — Fórmula Quadrática e Parábola"
   url: "/matematica-basica/equacao-2grau.html"
-  description: "Equação do 2º grau explicada do zero: a parábola que muda com a, b e c, o discriminante, a fórmula quadrática com as raízes exatas, de onde ela vem, atalhos, soma e produto e exercícios."
+  description: "Equação do 2º grau do zero: a parábola que muda com a, b e c, o discriminante, a fórmula quadrática e de onde ela vem, soma e produto e exercícios."
   tags: "equação do segundo grau equação quadrática fórmula quadrática discriminante delta parábola vértice raízes soma e produto completar quadrado"
   lang: pt
 
@@ -1472,7 +1472,7 @@
 
 - title: "Cálculo Intuitivo"
   url: "/calculo/"
-  description: "Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios."
+  description: "Cálculo explicado do zero e de forma intuitiva, uma ideia por página: taxa de variação, limite e a sua definição formal, derivada, tabela de derivadas, máximos e mínimos, integral, teorema fundamental, tabela de integrais, as duas tabelas lado a lado e o cálculo na estatística, cada uma com gráficos interativos, a ligação com a estatística e exercícios."
   tags: "cálculo intuitivo derivada limite aulas lições"
   lang: pt
 
@@ -1484,9 +1484,27 @@
 
 - title: "Limite — Chegar Perto Sem Chegar"
   url: "/calculo/limite.html"
-  description: "Limite explicado do zero e de forma intuitiva: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos interativos e exercícios."
+  description: "Limite explicado do zero: aproximar dos dois lados, o desafio do ε e do δ, quando o limite não existe, continuidade e limites no infinito, com gráficos."
   tags: "limite cálculo épsilon delta continuidade limites laterais infinito"
   lang: pt
+
+- title: "Limit — Getting Close Without Arriving"
+  url: "/en/calculus/limit.html"
+  description: "Limits explained from scratch: approaching from both sides, the ε-δ challenge, when a limit does not exist, continuity and limits at infinity, with graphs."
+  tags: "limit calculus epsilon delta continuity one-sided limits infinity sin x over x catastrophic cancellation"
+  lang: en
+
+- title: "Definição Formal de Limite — o Jogo do ε e do δ"
+  url: "/calculo/limite-formal.html"
+  description: "A definição formal de limite com ε e δ: cada pedaço da fórmula explicado, um simulador em que você escolhe ε e δ, uma prova passo a passo e um quiz."
+  tags: "definição formal de limite épsilon delta ε δ prova de limite limite lateral limite no infinito limite infinito quantificadores simulador quiz cálculo"
+  lang: pt
+
+- title: "Formal Definition of a Limit — the ε-δ Game"
+  url: "/en/calculus/formal-limit.html"
+  description: "The formal epsilon-delta definition of a limit: each piece of the formula explained, a simulator where you pick ε and δ, a step-by-step proof and a quiz."
+  tags: "formal definition of limit epsilon delta ε δ limit proof one-sided limit limit at infinity infinite limit quantifiers simulator quiz calculus"
+  lang: en
 
 - title: "Derivada — Dê Zoom Até Virar Reta"
   url: "/calculo/derivada.html"
@@ -1582,6 +1600,12 @@
   url: "/en/elementary-math/percentages.html"
   description: "Percentages from scratch: the grid of 100, growth and discount factors, successive increases, percentage points and a calculator that shows every step."
   tags: "percentage percentages percent per cent increase discount growth factor discount factor percentage change percent increase percent decrease successive increases percentage points calculator"
+  lang: en
+
+- title: "Quadratic Equations — Quadratic Formula and Parabola"
+  url: "/en/elementary-math/quadratic-equations.html"
+  description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
+  tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
   lang: en
 
 - title: "Fractions — Simplify, Add and Convert"
