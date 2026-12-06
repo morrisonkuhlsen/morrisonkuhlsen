@@ -1916,6 +1916,21 @@ pt:
     veja:
       - { t: "Inequação do 1º Grau", u: "/matematica-basica/inequacoes.html#intervalos" }
 
+  - termo: "Desigualdade triangular"
+    slug: desigualdade-triangular
+    ordem: "desigualdade triangular"
+    def: "Para quaisquer números reais a e b, |a + b| ≤ |a| + |b|. A igualdade vale quando a e b não têm sinais opostos; com sinais opostos, um desconta o outro."
+    veja:
+      - { t: "Módulo — Propriedades", u: "/matematica-basica/modulo.html#regras" }
+
+  - termo: "Desvio médio absoluto"
+    slug: desvio-medio-absoluto
+    ordem: "desvio medio absoluto"
+    def: "Média das distâncias de cada valor até a média: Σ|x − x̄|/n. Mede a dispersão com o módulo, onde o desvio padrão usa o quadrado."
+    veja:
+      - { t: "Módulo — Na estatística", u: "/matematica-basica/modulo.html#estatistica" }
+      - { t: "Desvio padrão", u: "/formulas/desvio-padrao.html" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3347,6 +3362,7 @@ en:
     ordem: "absolute value"
     def: "The distance from a number to zero on the number line, without the sign: |−3| = |3| = 3. That is why √(x²) = |x|, not x."
     veja:
+      - { t: "Absolute Value", u: "/en/elementary-math/absolute-value.html" }
       - { t: "Roots — Root of a square", u: "/en/elementary-math/roots.html#regras" }
 
   - termo: "Fraction"
@@ -3810,3 +3826,18 @@ en:
     def: "All the numbers that make an equation or inequality true. For the inequality x > 2, it is the interval (2, +∞)."
     veja:
       - { t: "Linear Inequalities", u: "/en/elementary-math/linear-inequalities.html#intervalos" }
+
+  - termo: "Triangle inequality"
+    slug: triangle-inequality
+    ordem: "triangle inequality"
+    def: "For any real numbers a and b, |a + b| ≤ |a| + |b|. Equality holds when a and b do not have opposite signs; with opposite signs, one offsets the other."
+    veja:
+      - { t: "Absolute Value — Properties", u: "/en/elementary-math/absolute-value.html#regras" }
+
+  - termo: "Mean absolute deviation"
+    slug: mean-absolute-deviation
+    ordem: "mean absolute deviation"
+    def: "The average distance from each value to the mean: Σ|x − x̄|/n. It measures spread with absolute value, where the standard deviation uses the square."
+    veja:
+      - { t: "Absolute Value — In statistics", u: "/en/elementary-math/absolute-value.html#estatistica" }
+      - { t: "Standard deviation", u: "/en/formulas/standard-deviation.html" }

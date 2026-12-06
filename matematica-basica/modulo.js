@@ -1,9 +1,11 @@
 /* Módulo: |x − a| como distância na reta (dois pontos e a régua entre eles),
  * as equações e inequações |x − a| = r, < r, ≤ r, > r, ≥ r resolvidas e
- * desenhadas na reta, e os cards de regra. Os utilitários vêm de licao.js.
+ * desenhadas na reta, e os cards de regra. Os utilitários vêm de licao.js;
+ * as frases saem na língua da página (Licao.t, aqui T).
  */
 (() => {
   const { fmt, texNum, tone, paren, el, svg, saveParams } = Licao;
+  const T = Licao.t;
   const t = v => texNum(v);
   // Barras de módulo em par viram \lvert … \rvert: com | solto, o KaTeX
   // trata o − logo depois como subtração e abre um espaço (| − 3|).
@@ -52,7 +54,7 @@
     function draw() {
       ler();
       const x = st.dx, a = st.da, d = Math.abs(x - a);
-      const { g, P } = reta(-10, 10, 96, 62, `Distância entre ${fmt(x)} e ${fmt(a)}: ${fmt(d)}`);
+      const { g, P } = reta(-10, 10, 96, 62, T(`Distância entre ${fmt(x)} e ${fmt(a)}: ${fmt(d)}`, `Distance between ${fmt(x)} and ${fmt(a)}: ${fmt(d)}`));
       if (d) {
         // A régua entre os dois pontos, com a medida em cima.
         const x1 = P(Math.min(x, a)), x2 = P(Math.max(x, a)), yb = 30;
@@ -68,11 +70,15 @@
         ? `\\displaystyle |${tone(t(x), 2)}| = ${tone(t(d), 1)}`
         : `\\displaystyle |${tone(t(x), 2)} - ${tone(paren(a), 5)}| = |${t(x - a)}| = ${tone(t(d), 1)}`);
       const partes = [];
+      const casas = n => T(n === 1 ? "unidade" : "unidades", n === 1 ? "unit" : "units");
       if (a === 0) {
-        partes.push(`<p>Com a = 0, a conta é só |x|: a <strong>distância de ${fmt(x)} até o zero</strong>. ${x < 0 ? `O ${fmt(x)} está ${fmt(-x)} casas à esquerda, e o módulo fica com o ${fmt(-x)}: tira o sinal, guarda a distância.` : x > 0 ? "Um número positivo já é a própria distância: o módulo não muda nada." : "O zero está a distância zero de si mesmo."}</p>`);
+        partes.push(T(`<p>Com a = 0, a conta é só |x|: a <strong>distância de ${fmt(x)} até o zero</strong>. ${x < 0 ? `O ${fmt(x)} está ${fmt(-x)} ${casas(-x)} à esquerda, e o módulo fica com o ${fmt(-x)}: tira o sinal, guarda a distância.` : x > 0 ? "Um número positivo já é a própria distância: o módulo não muda nada." : "O zero está a distância zero de si mesmo."}</p>`,
+          `<p>With a = 0, the calculation is just |x|: the <strong>distance from ${fmt(x)} to zero</strong>. ${x < 0 ? `${fmt(x)} is ${fmt(-x)} ${casas(-x)} to the left, and the absolute value keeps ${fmt(-x)}: it drops the sign and keeps the distance.` : x > 0 ? "A positive number already is its own distance: the absolute value changes nothing." : "Zero is at distance zero from itself."}</p>`));
       } else {
-        partes.push(`<p>De ${fmt(x)} até ${fmt(a)} são <strong>${fmt(d)} ${d === 1 ? "casa" : "casas"}</strong>. A conta x − a dá ${fmt(x - a)}${x - a < 0 ? ", negativo porque x está à esquerda de a; o módulo tira o sinal e fica só a distância" : ""}.</p>`);
-        partes.push(`<p>Trocar a ordem não muda nada: |${fmt(a)} − ${x < 0 ? `(${fmt(x)})` : fmt(x)}| = |${fmt(a - x)}| = ${fmt(d)}. Distância não tem sentido de ida e volta.</p>`);
+        partes.push(T(`<p>De ${fmt(x)} até ${fmt(a)} são <strong>${fmt(d)} ${casas(d)}</strong>. A conta x − a dá ${fmt(x - a)}${x - a < 0 ? ", negativo porque x está à esquerda de a; o módulo tira o sinal e fica só a distância" : ""}.</p>`,
+          `<p>From ${fmt(x)} to ${fmt(a)} there ${d === 1 ? "is" : "are"} <strong>${fmt(d)} ${casas(d)}</strong>. The difference x − a is ${fmt(x - a)}${x - a < 0 ? ", negative because x is to the left of a; the absolute value drops the sign and only the distance remains" : ""}.</p>`));
+        partes.push(T(`<p>Trocar a ordem não muda nada: |${fmt(a)} − ${x < 0 ? `(${fmt(x)})` : fmt(x)}| = |${fmt(a - x)}| = ${fmt(d)}. Distância não tem sentido de ida e volta.</p>`,
+          `<p>Swapping the order changes nothing: |${fmt(a)} − ${x < 0 ? `(${fmt(x)})` : fmt(x)}| = |${fmt(a - x)}| = ${fmt(d)}. Distance has no direction.</p>`));
       }
       text.innerHTML = partes.join("");
       saveParams({ dx: x, da: a });
@@ -85,7 +91,10 @@
   /* ---------------------------------------------------------------- 2. equações e inequações */
 
   const REL = { "=": "=", "<": "<", "<=": "\\le", ">": ">", ">=": "\\ge" };
-  const REL_TXT = { "=": "igual a", "<": "menor que", "<=": "menor ou igual a", ">": "maior que", ">=": "maior ou igual a" };
+  const OU = T("ou", "or");
+  const REL_TXT = Licao.EN
+    ? { "=": "equal to", "<": "less than", "<=": "less than or equal to", ">": "greater than", ">=": "greater than or equal to" }
+    : { "=": "igual a", "<": "menor que", "<=": "menor ou igual a", ">": "maior que", ">=": "maior ou igual a" };
 
   // A solução de |x − a| rel r: pontos, intervalo, raios, tudo ou nada.
   function resolver(a, r, rel) {
@@ -105,22 +114,23 @@
     return { tipo: "fora", lo, hi, fechado: rel === ">=" };
   }
 
-  // Notação brasileira: ]a, b[ aberto, [a, b] fechado.
+  // Parêntese exclui a ponta, colchete inclui; o infinito leva sempre parêntese.
+  // As pontas são inteiras (os sliders só dão inteiros), então a vírgula basta.
   function conjuntoTex(s) {
-    const ab = s.fechado ? "[" : "]", fe = s.fechado ? "]" : "[";
+    const ab = s.fechado ? "[" : "(", fe = s.fechado ? "]" : ")";
     switch (s.tipo) {
       case "vazio": return "S = \\varnothing";
       case "tudo": return "S = \\mathbb{R}";
       case "pontos": return `S = \\{${s.pts.map(t).join(",\\ ")}\\}`;
       case "menos": return `S = \\mathbb{R} - \\{${t(s.pt)}\\}`;
       case "dentro": return `S = \\left${ab}${t(s.lo)},\\ ${t(s.hi)}\\right${fe}`;
-      default: return `S = \\left]-\\infty,\\ ${t(s.lo)}\\right${fe} \\cup \\left${ab}${t(s.hi)},\\ +\\infty\\right[`;
+      default: return `S = \\left(-\\infty,\\ ${t(s.lo)}\\right${fe} \\cup \\left${ab}${t(s.hi)},\\ +\\infty\\right)`;
     }
   }
 
   function desenharSol(box, a, r, s) {
     const lo = -13, hi = 13, Y = 40;
-    const { g, P, W, L, R } = reta(lo, hi, 80, Y, "A solução na reta");
+    const { g, P, W, L, R } = reta(lo, hi, 80, Y, T("A solução na reta", "The solution on the number line"));
     const ray = (x0, dir) => {
       const end = dir > 0 ? W - R + 6 : L - 6;
       svg("line", { x1: P(x0), x2: end, y1: Y, y2: Y, class: "ineq-ray" }, g);
@@ -145,43 +155,51 @@
     const exp = a === 0 ? "|x|" : `|x - ${paren(a)}|`;
     const expTxt = a === 0 ? "|x|" : `|x − ${a < 0 ? `(${fmt(a)})` : fmt(a)}|`;
     const out = [];
-    out.push({ tag: "Leia como distância", html: `${expTxt} é a distância de x até ${fmt(a)}. A pergunta é: quais x estão a uma distância ${REL_TXT[rel]} ${fmt(r)} de ${fmt(a)}?`,
+    out.push({ tag: T("Leia como distância", "Read it as a distance"), html: T(`${expTxt} é a distância de x até ${fmt(a)}. A pergunta é: quais x estão a uma distância ${REL_TXT[rel]} ${fmt(r)} de ${fmt(a)}?`,
+      `${expTxt} is the distance from x to ${fmt(a)}. The question is: which x are at a distance ${REL_TXT[rel]} ${fmt(r)} from ${fmt(a)}?`),
       tex: `${exp} ${REL[rel]} ${t(r)}` });
     if (r < 0) {
-      out.push({ tag: "Distância negativa", html: rel === "=" || rel[0] === "<"
-          ? "Distância nunca é negativa: nenhum x serve."
-          : "Toda distância é maior que um número negativo: todo x serve.",
+      out.push({ tag: T("Distância negativa", "Negative distance"), html: rel === "=" || rel[0] === "<"
+          ? T("Distância nunca é negativa: nenhum x serve.", "A distance is never negative: no x works.")
+          : T("Toda distância é maior que um número negativo: todo x serve.", "Every distance is greater than a negative number: every x works."),
         tex: conjuntoTex(s) });
       return out;
     }
     if (r === 0) {
-      const txt = { "=": `Distância zero só tem o próprio ${fmt(a)}.`, "<": "Nenhuma distância é menor que zero.", "<=": `Distância até zero, só a do próprio ${fmt(a)}.`,
-        ">": `Qualquer x, menos o próprio ${fmt(a)}, está a uma distância positiva.`, ">=": "Toda distância é maior ou igual a zero." }[rel];
-      out.push({ tag: "Distância zero", html: txt, tex: conjuntoTex(s) });
+      const txt = (Licao.EN
+        ? { "=": `Only ${fmt(a)} itself is at distance zero.`, "<": "No distance is less than zero.", "<=": `Distance at most zero: only ${fmt(a)} itself.`,
+            ">": `Every x except ${fmt(a)} itself is at a positive distance.`, ">=": "Every distance is greater than or equal to zero." }
+        : { "=": `Distância zero só tem o próprio ${fmt(a)}.`, "<": "Nenhuma distância é menor que zero.", "<=": `Distância até zero, só a do próprio ${fmt(a)}.`,
+            ">": `Qualquer x, menos o próprio ${fmt(a)}, está a uma distância positiva.`, ">=": "Toda distância é maior ou igual a zero." })[rel];
+      out.push({ tag: T("Distância zero", "Zero distance"), html: txt, tex: conjuntoTex(s) });
       return out;
     }
     if (rel === "=") {
-      out.push({ tag: "Dois lados", html: `Andando ${fmt(r)} a partir de ${fmt(a)}, há um ponto à direita e um à esquerda. Em conta: x − a pode valer ${fmt(r)} ou −${fmt(r)}.`,
-        tex: `x - ${paren(a)} = ${t(r)} \\quad \\text{ou} \\quad x - ${paren(a)} = ${t(-r)}` });
-      out.push({ tag: "Resolva cada uma", html: "Duas equações do 1º grau, uma solução cada.",
-        tex: `x = ${t(a)} + ${t(r)} = ${tone(t(a + r), 1)} \\quad \\text{ou} \\quad x = ${t(a)} - ${t(r)} = ${tone(t(a - r), 1)}` });
-      out.push({ tag: "Prova", html: "As duas estão à distância certa.",
+      out.push({ tag: T("Dois lados", "Two sides"), html: T(`Andando ${fmt(r)} a partir de ${fmt(a)}, há um ponto à direita e um à esquerda. Em conta: x − a pode valer ${fmt(r)} ou −${fmt(r)}.`,
+        `Moving ${fmt(r)} away from ${fmt(a)}, there is one point to the right and one to the left. In symbols: x − a can be ${fmt(r)} or −${fmt(r)}.`),
+        tex: `x - ${paren(a)} = ${t(r)} \\quad \\text{${OU}} \\quad x - ${paren(a)} = ${t(-r)}` });
+      out.push({ tag: T("Resolva cada uma", "Solve each one"), html: T("Duas equações do 1º grau, uma solução cada.", "Two linear equations, one solution each."),
+        tex: `x = ${t(a)} + ${t(r)} = ${tone(t(a + r), 1)} \\quad \\text{${OU}} \\quad x = ${t(a)} - ${t(r)} = ${tone(t(a - r), 1)}` });
+      out.push({ tag: T("Prova", "Check"), html: T("As duas estão à distância certa.", "Both are at the right distance."),
         tex: `|${t(a + r)} - ${paren(a)}| = |${t(r)}| = ${t(r)} \\qquad |${t(a - r)} - ${paren(a)}| = |${t(-r)}| = ${t(r)}` });
     } else if (rel[0] === "<") {
       const R2 = rel === "<" ? "<" : "\\le";
-      out.push({ tag: "Perto do centro", html: `Distância ${REL_TXT[rel]} ${fmt(r)} quer dizer: x − a fica entre −${fmt(r)} e ${fmt(r)}. Uma inequação dupla.`,
+      out.push({ tag: T("Perto do centro", "Close to the center"), html: T(`Distância ${REL_TXT[rel]} ${fmt(r)} quer dizer: x − a fica entre −${fmt(r)} e ${fmt(r)}. Uma inequação dupla.`,
+        `A distance ${REL_TXT[rel]} ${fmt(r)} means: x − a lies between −${fmt(r)} and ${fmt(r)}. A double inequality.`),
         tex: `${t(-r)} ${R2} x - ${paren(a)} ${R2} ${t(r)}` });
-      out.push({ tag: "Some a nos três lados", html: `Somar ${fmt(a)} em todos os membros isola o x sem virar sinal nenhum.`,
+      out.push({ tag: T("Some a nos três membros", "Add a to all three parts"), html: T(`Somar ${fmt(a)} em todos os membros isola o x sem virar sinal nenhum.`, `Adding ${fmt(a)} to every part isolates x without flipping any sign.`),
         tex: `${tone(t(a - r), 1)} ${R2} x ${R2} ${tone(t(a + r), 1)}` });
-      out.push({ tag: "Em intervalo", html: `Um pedaço só da reta, centrado em ${fmt(a)}, com ${fmt(r)} para cada lado. ${rel === "<" ? "As pontas ficam de fora (distância exatamente " + fmt(r) + " não é menor que " + fmt(r) + ")." : "As pontas entram."}`,
+      out.push({ tag: T("Em intervalo", "As an interval"), html: T(`Um pedaço só da reta, centrado em ${fmt(a)}, com ${fmt(r)} para cada lado. ${rel === "<" ? `As pontas ficam de fora (distância exatamente ${fmt(r)} não é menor que ${fmt(r)}), e por isso levam parêntese.` : "As pontas entram, e por isso levam colchete."}`,
+        `A single stretch of the line, centered at ${fmt(a)}, with ${fmt(r)} to each side. ${rel === "<" ? `The endpoints are left out (a distance of exactly ${fmt(r)} is not less than ${fmt(r)}), so they take parentheses.` : "The endpoints are included, so they take brackets."}`),
         tex: conjuntoTex(s) });
     } else {
       const R2 = rel === ">" ? ">" : "\\ge", R3 = rel === ">" ? "<" : "\\le";
-      out.push({ tag: "Longe do centro", html: `Distância ${REL_TXT[rel]} ${fmt(r)}: x − a passa de ${fmt(r)} para cima <em>ou</em> de −${fmt(r)} para baixo. Duas inequações, ligadas por “ou”.`,
-        tex: `x - ${paren(a)} ${R3} ${t(-r)} \\quad \\text{ou} \\quad x - ${paren(a)} ${R2} ${t(r)}` });
-      out.push({ tag: "Resolva cada uma", html: `Some ${fmt(a)} dos dois lados de cada uma.`,
-        tex: `x ${R3} ${tone(t(a - r), 1)} \\quad \\text{ou} \\quad x ${R2} ${tone(t(a + r), 1)}` });
-      out.push({ tag: "Em intervalo", html: "Dois pedaços da reta, um para cada lado, e o miolo de fora.", tex: conjuntoTex(s) });
+      out.push({ tag: T("Longe do centro", "Far from the center"), html: T(`Distância ${REL_TXT[rel]} ${fmt(r)}: x − a passa de ${fmt(r)} para cima <em>ou</em> de −${fmt(r)} para baixo. Duas inequações, ligadas por “ou”.`,
+        `A distance ${REL_TXT[rel]} ${fmt(r)}: x − a goes above ${fmt(r)} <em>or</em> below −${fmt(r)}. Two inequalities, joined by “or”.`),
+        tex: `x - ${paren(a)} ${R3} ${t(-r)} \\quad \\text{${OU}} \\quad x - ${paren(a)} ${R2} ${t(r)}` });
+      out.push({ tag: T("Resolva cada uma", "Solve each one"), html: T(`Some ${fmt(a)} aos dois lados de cada uma.`, `Add ${fmt(a)} to both sides of each one.`),
+        tex: `x ${R3} ${tone(t(a - r), 1)} \\quad \\text{${OU}} \\quad x ${R2} ${tone(t(a + r), 1)}` });
+      out.push({ tag: T("Em intervalo", "As an interval"), html: T("Dois pedaços da reta, um para cada lado, e o miolo de fora. O ∪ (união) junta os dois pedaços.", "Two stretches of the line, one to each side, with the middle left out. The ∪ (union) joins the two stretches."), tex: conjuntoTex(s) });
     }
     return out;
   }
@@ -234,32 +252,33 @@
   const RULES = {
     oposto({ a }) {
       return { lhs: [`|-${paren(a)}| = ${ab(-a)} = ${t(Math.abs(a))}`, Math.abs(-a)], rhs: [`${ab(a)} = ${t(Math.abs(a))}`, Math.abs(a)],
-        note: "Um número e o seu oposto estão à mesma distância do zero, um de cada lado." };
+        note: T("Um número e o seu oposto estão à mesma distância do zero, um de cada lado.", "A number and its opposite are at the same distance from zero, one on each side.") };
     },
     produto({ a, b }) {
       return { lhs: [`|${paren(a)} \\cdot ${paren(b)}| = ${ab(a * b)} = ${t(Math.abs(a * b))}`, Math.abs(a * b)],
         rhs: [`${ab(a)} \\cdot ${ab(b)} = ${t(Math.abs(a))} \\cdot ${t(Math.abs(b))} = ${t(Math.abs(a) * Math.abs(b))}`, Math.abs(a) * Math.abs(b)],
-        note: "O sinal de um produto só decide o lado; o tamanho é o produto dos tamanhos. Vale igual para a divisão." };
+        note: T("O sinal de um produto só decide o lado; o tamanho é o produto dos tamanhos. Vale igual para a divisão, com divisor diferente de zero.", "The sign of a product only decides the side; the size is the product of the sizes. The same holds for division, with a nonzero divisor.") };
     },
     ordem({ a, b }) {
       return { lhs: [`|${t(a)} - ${paren(b)}| = ${ab(a - b)} = ${t(Math.abs(a - b))}`, Math.abs(a - b)],
         rhs: [`|${t(b)} - ${paren(a)}| = ${ab(b - a)} = ${t(Math.abs(b - a))}`, Math.abs(b - a)],
-        note: "a − b e b − a são opostos: mesma distância, sinais trocados." };
+        note: T("a − b e b − a são opostos: mesma distância, sinais trocados.", "a − b and b − a are opposites: same distance, opposite signs.") };
     },
     raiz({ a }) {
       return { lhs: [`\\sqrt{${paren(a)}^2} = \\sqrt{${a * a}} = ${t(Math.abs(a))}`, Math.abs(a)], rhs: [`${ab(a)} = ${t(Math.abs(a))}`, Math.abs(a)],
-        note: a < 0 ? `O quadrado apaga o sinal, e a raiz devolve o número positivo: √(${fmt(a)})² não volta para ${fmt(a)}.` : "Com a negativo, a diferença entre √(a²) e a fica visível." };
+        note: a < 0 ? T(`O quadrado apaga o sinal, e a raiz devolve o número positivo: √((${fmt(a)})²) não volta para ${fmt(a)}.`, `Squaring erases the sign, and the square root returns the positive number: √((${fmt(a)})²) does not go back to ${fmt(a)}.`)
+          : T("Com a negativo, a diferença entre √(a²) e a fica visível.", "With a negative a, the difference between √(a²) and a shows up.") };
     },
     erroSoma({ a, b }) {
       return { lhs: [`|${t(a)} + ${paren(b)}| = ${ab(a + b)} = ${t(Math.abs(a + b))}`, Math.abs(a + b)],
         rhs: [`${ab(a)} + ${ab(b)} = ${t(Math.abs(a) + Math.abs(b))}`, Math.abs(a) + Math.abs(b)],
         note: (a < 0) === (b < 0) || a === 0
-          ? "Com sinais iguais dá certo. Ponha a e b com sinais diferentes."
-          : `Com sinais diferentes, um desconta o outro, e |a + b| fica menor. Por isso vale sempre |a + b| ≤ |a| + |b|: a desigualdade triangular.` };
+          ? T("Com sinais iguais (ou com um deles zero) os dois lados coincidem. Ponha a e b com sinais diferentes.", "With equal signs (or with one of them zero) both sides match. Give a and b different signs.")
+          : T("Com sinais diferentes, um desconta o outro, e |a + b| fica menor. Por isso vale sempre |a + b| ≤ |a| + |b|: a desigualdade triangular.", "With different signs, one offsets the other, and |a + b| gets smaller. That is why |a + b| ≤ |a| + |b| always holds: the triangle inequality.") };
     },
     erroRaiz({ a }) {
       return { lhs: [`\\sqrt{${paren(a)}^2} = ${t(Math.abs(a))}`, Math.abs(a)], rhs: [`${t(a)}`, a],
-        note: a < 0 ? "Para a negativo, √(a²) dá o oposto de a." : "Com a ≥ 0 coincide. Mova a para um negativo." };
+        note: a < 0 ? T("Para a negativo, √(a²) dá o oposto de a.", "For a negative a, √(a²) gives the opposite of a.") : T("Com a ≥ 0 coincide. Mova a para um negativo.", "With a ≥ 0 they match. Move a to a negative value.") };
     },
   };
 

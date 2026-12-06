@@ -50,3 +50,4 @@ import Provas.Exponencial
 import Provas.Expressoes
 import Provas.Equacao1Grau
 import Provas.Inequacoes
+import Provas.Modulo

@@ -1382,7 +1382,7 @@
 
 - title: "Módulo e Valor Absoluto — A Distância na Reta"
   url: "/matematica-basica/modulo.html"
-  description: "Módulo explicado do zero: |x| como distância até o zero e |x − a| como distância entre dois números, numa reta que você mexe; as equações e inequações com módulo resolvidas e desenhadas na reta, as propriedades testadas com os seus números e a margem de erro como uma inequação modular."
+  description: "Módulo como distância: |x| até o zero, |x − a| entre dois números. Equações e inequações com módulo resolvidas na reta, propriedades e a margem de erro."
   tags: "módulo valor absoluto distância na reta equação modular inequação modular intervalo desigualdade triangular raiz do quadrado margem de erro erro absoluto desvio médio absoluto"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Absolute Value — Distance on the Number Line"
+  url: "/en/elementary-math/absolute-value.html"
+  description: "Absolute value as distance: |x| from zero, |x − a| between two numbers. Equations and inequalities with absolute value on the number line; margin of error."
+  tags: "absolute value modulus distance number line absolute value equation absolute value inequality interval notation union triangle inequality tolerance margin of error mean absolute error"
   lang: en
 
 - title: "Linear Inequalities — When the Sign Flips"

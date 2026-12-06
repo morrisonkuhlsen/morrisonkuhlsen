@@ -725,6 +725,8 @@ mesmo commit, sem esperar pedido:
 | incógnita | unknown |
 | inequação do 1º grau | linear inequality |
 | conjunto solução | solution set |
+| desigualdade triangular | triangle inequality |
+| desvio médio absoluto | mean absolute deviation |
 | equação do 2º grau | quadratic equation |
 | discriminante | discriminant |
 | parábola | parabola |

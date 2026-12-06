@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Módulo e Valor Absoluto — A Distância na Reta</title>
-  <meta name="description" content="Módulo explicado do zero: |x| como distância até o zero e |x − a| como distância entre dois números, numa reta que você mexe; as equações e inequações com módulo resolvidas e desenhadas na reta, as propriedades testadas com os seus números e a margem de erro como uma inequação modular.">
+  <meta name="description" content="Módulo como distância: |x| até o zero, |x − a| entre dois números. Equações e inequações com módulo resolvidas na reta, propriedades e a margem de erro.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/modulo.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/modulo.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/absolute-value.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/modulo.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/modulo.html">
   <meta property="og:title" content="Módulo e Valor Absoluto — A Distância na Reta">
-  <meta property="og:description" content="Módulo explicado do zero: |x| como distância até o zero e |x − a| como distância entre dois números, numa reta que você mexe; as equações e inequações com módulo resolvidas e desenhadas na reta, as propriedades testadas com os seus números e a margem de erro como uma inequação modular.">
+  <meta property="og:description" content="Módulo como distância: |x| até o zero, |x − a| entre dois números. Equações e inequações com módulo resolvidas na reta, propriedades e a margem de erro.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Módulo e Valor Absoluto — A Distância na Reta">
-  <meta name="twitter:description" content="Módulo explicado do zero: |x| como distância até o zero e |x − a| como distância entre dois números, numa reta que você mexe; as equações e inequações com módulo resolvidas e desenhadas na reta, as propriedades testadas com os seus números e a margem de erro como uma inequação modular.">
+  <meta name="twitter:description" content="Módulo como distância: |x| até o zero, |x − a| entre dois números. Equações e inequações com módulo resolvidas na reta, propriedades e a margem de erro.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -43,6 +46,7 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/absolute-value.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Módulo e Valor Absoluto — A Distância na Reta</h1>
     <p class="page-lede">O módulo de um número, |x|, é a <strong>distância dele até o zero</strong>: |−5| = 5 e |5| = 5. Ele joga fora o sinal e fica com o tamanho. E |x − a| é a distância entre x e a — é assim que a estatística mede o quanto um valor se afasta de outro.</p>
@@ -51,9 +55,12 @@
       <a href="#distancia">Distância</a>
       <a href="#definicao">Definição</a>
       <a href="#equacoes">Equações e inequações</a>
+      <a href="#exemplo">Exemplo resolvido</a>
       <a href="#regras">Propriedades</a>
+      <a href="#armadilhas">Armadilhas</a>
       <a href="#estatistica">Na estatística</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <span class="rule-tex" data-tex="|x - a| = \text{distância entre } x \text{ e } a"></span>
@@ -83,7 +90,8 @@
       <p>Para tirar o sinal de um número negativo, basta pegar o oposto dele. Por isso o módulo se define em duas partes:</p>
       <span class="tex-block" data-tex="|x| = \begin{cases} x, & \text{se } x \ge 0 \\ -x, & \text{se } x < 0 \end{cases}"></span>
       <p>O “−x” assusta, mas com x negativo ele é positivo: se x = −5, então −x = −(−5) = 5. É o <a href="negativos.html">oposto</a> de que se fala nos números negativos. O módulo nunca dá negativo, e só dá zero para o zero.</p>
-      <p>Outra forma de escrever a mesma coisa: <strong>|x| = √(x²)</strong>. Elevar ao quadrado apaga o sinal, e a <a href="raizes.html">raiz quadrada</a> devolve sempre o valor positivo. É por isso que √((−3)²) = 3, e não −3.</p>
+      <p>Com dois números, |x − a| aplica a mesma definição à diferença x − a. Se x está à direita de a, a diferença é positiva e fica como está; se está à esquerda, é negativa e o módulo troca o sinal. Nos dois casos sobra o comprimento do trecho entre x e a.</p>
+      <p>Outra forma de escrever a mesma coisa, para qualquer x real: <strong>|x| = √(x²)</strong>. Elevar ao quadrado apaga o sinal, e a <a href="raizes.html">raiz quadrada</a> devolve sempre o valor positivo. É por isso que √((−3)²) = 3, e não −3.</p>
     </section>
 
     <!-- 2. Equações e inequações; estado em ?ea=&er=&rel=. -->
@@ -134,6 +142,23 @@
         </div>
       </div>
       <p>Se r for negativo ou zero, o desenho resolve sem conta: nenhuma distância é negativa, e só o próprio a está a distância zero de a. A versão com coeficientes, como |2x − 6| ≤ 4, está em <a href="/formulas/modulo-inequacao.html">inequação modular</a>.</p>
+      <p><strong>Como ler o intervalo.</strong> Parêntese quer dizer que a ponta fica de fora, colchete que a ponta entra, e o infinito leva sempre parêntese: (−2,&nbsp;4) é −2 &lt; x &lt; 4, e [−2,&nbsp;4] é −2 ≤ x ≤ 4. O símbolo ∪ (união) junta dois pedaços: (−∞,&nbsp;−2) ∪ (4,&nbsp;+∞) é “x &lt; −2 ou x &gt; 4”. Quando uma ponta tem vírgula decimal, a separação vira ponto e vírgula, como em [49,8;&nbsp;50,2]. Alguns livros escrevem o intervalo aberto como ]−2,&nbsp;4[; é o mesmo conjunto.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Exemplo resolvido: a tolerância de uma peça</h2>
+      <p>Uma fábrica produz pinos que devem ter 50 mm de comprimento, com tolerância de 0,2 mm para mais ou para menos. Quais comprimentos são aceitos? (Os números são um exemplo inventado, escolhidos para a conta ficar simples.)</p>
+      <p><strong>Dados</strong> (do enunciado): comprimento ideal a = 50 mm; tolerância r = 0,2 mm; x é o comprimento medido de um pino, em milímetros.</p>
+      <p><strong>Inequação.</strong> “Erro de no máximo 0,2 mm” quer dizer que a distância entre x e 50 é menor ou igual a 0,2:</p>
+      <span class="tex-block" data-tex="\lvert x - 50 \rvert \le 0{,}2"></span>
+      <p><strong>Resolução.</strong> Como r = 0,2 é positivo, vale a regra do “menor ou igual”: x − 50 fica entre −0,2 e 0,2.</p>
+      <span class="tex-block" data-tex="-0{,}2 \le x - 50 \le 0{,}2"></span>
+      <p>Some 50 aos três membros. Somar não vira nenhum sinal:</p>
+      <span class="tex-block" data-tex="50 - 0{,}2 \le x \le 50 + 0{,}2"></span>
+      <span class="tex-block" data-tex="49{,}8 \le x \le 50{,}2"></span>
+      <p><strong>Resultado:</strong> são aceitos os pinos com comprimento de 49,8 mm a 50,2 mm, pontas incluídas: S = [49,8;&nbsp;50,2], em milímetros.</p>
+      <p><strong>Prova.</strong> Um pino de 50,15 mm passa: |50,15 − 50| = 0,15 ≤ 0,2. Um de 49,7 mm não passa: |49,7 − 50| = |−0,3| = 0,3, e 0,3 &gt; 0,2. Um de exatamente 50,2 mm passa no limite: |50,2 − 50| = 0,2 ≤ 0,2.</p>
+      <p><strong>Interpretação.</strong> O pino pode sair até 0,2 mm mais curto ou mais comprido; o que importa é o tamanho do erro, não o lado. É por isso que a tolerância se escreve com módulo: uma desigualdade só, em vez de duas.</p>
     </section>
 
     <section class="lesson" id="regras" aria-labelledby="regras-title">
@@ -148,7 +173,7 @@
 
       <article class="rule">
         <header><h3>Módulo do produto</h3><span class="badge is-ok">vale</span></header>
-        <span class="rule-tex" data-tex="|a \cdot b| = |a| \cdot |b| \qquad \left|\frac{a}{b}\right| = \frac{|a|}{|b|}"></span>
+        <span class="rule-tex" data-tex="|a \cdot b| = |a| \cdot |b| \qquad \left|\frac{a}{b}\right| = \frac{|a|}{|b|}\ \ (b \ne 0)"></span>
         <div class="rule-try" data-rule="produto" data-vars="a b"></div>
       </article>
 
@@ -165,13 +190,13 @@
       </article>
 
       <article class="rule">
-        <header><h3>Módulo da soma</h3><span class="badge is-bad">não vale</span></header>
+        <header><h3>Módulo da soma</h3><span class="badge is-bad">não vale sempre</span></header>
         <span class="rule-tex" data-tex="|a + b| \ne |a| + |b|"></span>
         <div class="rule-try" data-rule="erroSoma" data-vars="a b"></div>
       </article>
 
       <article class="rule">
-        <header><h3>Raiz do quadrado devolve o número</h3><span class="badge is-bad">não vale</span></header>
+        <header><h3>Raiz do quadrado devolve o número</h3><span class="badge is-bad">não vale sempre</span></header>
         <span class="rule-tex" data-tex="\sqrt{a^2} \ne a"></span>
         <div class="rule-try" data-rule="erroRaiz" data-vars="a"></div>
       </article>
@@ -201,9 +226,9 @@
 
     <section class="lesson" id="estatistica" aria-labelledby="est-title">
       <h2 id="est-title">Na estatística</h2>
-      <p><strong>Margem de erro.</strong> Uma pesquisa dá 42% para um candidato, com margem de erro de 3 pontos. Isso diz que a porcentagem verdadeira p está a no máximo 3 pontos de 42: |p − 42| ≤ 3. É uma inequação modular, e a resposta é o intervalo 39 ≤ p ≤ 45. A conta por trás está em <a href="/formulas/margem-de-erro.html">margem de erro</a> e em <a href="/formulas/intervalo-confianca.html">intervalo de confiança</a>.</p>
-      <p><strong>Erro absoluto.</strong> Quando uma previsão dá 120 e o valor real é 112, o erro absoluto é |112 − 120| = 8. A média desses erros, o MAE, é uma das formas mais simples de dizer o quanto um modelo erra, sem que os erros para cima e para baixo se cancelem.</p>
-      <p><strong>Desvio absoluto e desvio padrão.</strong> Os desvios x − x̄ somam zero, porque os negativos compensam os positivos. Para medir a dispersão, é preciso tirar o sinal. O desvio médio absoluto faz isso com o módulo, Σ|x − x̄|/n; o <a href="/formulas/desvio-padrao.html">desvio padrão</a> faz com o quadrado. O quadrado é mais fácil de manipular algebricamente, e por isso ganhou a estatística clássica.</p>
+      <p><strong>Margem de erro.</strong> Uma pesquisa dá 42% para um candidato, com margem de erro de 3 pontos percentuais e nível de confiança de 95% (números inventados). Os valores compatíveis com a pesquisa são os p a no máximo 3 pontos de 42: |p − 42| ≤ 3, ou seja, 39 ≤ p ≤ 45. É uma inequação modular. Cuidado com o que ela não diz: os 95% são sobre o <strong>método</strong> (intervalos feitos desse jeito acertam a porcentagem verdadeira em cerca de 95% das pesquisas), não uma garantia de que esta pesquisa acertou; e a margem cobre só o acaso de sortear a amostra, não perguntas mal feitas nem quem se recusou a responder. A conta por trás está em <a href="/formulas/margem-de-erro.html">margem de erro</a> e em <a href="/formulas/intervalo-confianca.html">intervalo de confiança</a>.</p>
+      <p><strong>Erro absoluto.</strong> Quando uma previsão dá 120 e o valor real é 112, o erro absoluto é |112 − 120| = |−8| = 8. A média desses erros, o erro absoluto médio (EAM, ou MAE na sigla em inglês), é uma das formas mais simples de dizer o quanto um modelo erra, sem que os erros para cima e para baixo se cancelem.</p>
+      <p><strong>Desvio absoluto e desvio padrão.</strong> Os desvios x − x̄ (cada valor menos a média) somam zero, porque os negativos compensam os positivos. Para medir a dispersão, é preciso tirar o sinal. O desvio médio absoluto faz isso com o módulo, Σ|x − x̄|/n; o <a href="/formulas/desvio-padrao.html">desvio padrão</a> faz com o quadrado. O desvio padrão é o mais usado, e uma das vantagens do quadrado é que ele se presta melhor às contas algébricas do que o módulo.</p>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -213,7 +238,7 @@
         <p><strong>1.</strong> Calcule |−7|, |3 − 10| e −|−2|.</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>|−7| = <strong>7</strong>. |3 − 10| = |−7| = <strong>7</strong>. −|−2| = −2: o módulo vale 2, e o menos de fora fica, dando <strong>−2</strong>.</p></div>
+          <div><p>|−7| = <strong>7</strong>: o −7 está a 7 unidades do zero. |3 − 10|: primeiro a conta de dentro, 3 − 10 = −7, e depois o módulo, |−7| = <strong>7</strong>. −|−2|: o módulo vale |−2| = 2, e o menos de fora fica: −2. Resposta: <strong>−2</strong>.</p></div>
         </details>
       </div>
 
@@ -222,7 +247,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>|−4 − 5| = |−9| = <strong>9</strong>. Na reta: 4 casas até o zero e mais 5 até o 5.</p>
+            <p>|−4 − 5| = |−9| = <strong>9</strong>. Na reta: 4 unidades do −4 até o zero e mais 5 do zero até o 5, e 4 + 5 = 9.</p>
             <p><a href="?dx=-4&amp;da=5#distancia">Veja na reta →</a></p>
           </div>
         </details>
@@ -233,7 +258,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>Os x a distância 5 de 2: <strong>x = 7 ou x = −3</strong>.</p>
+            <p>Os x a distância 5 de 2: x − 2 = 5 ou x − 2 = −5, então x = 2 + 5 = 7 ou x = 2 − 5 = −3. <strong>x = 7 ou x = −3</strong>. Prova: |7 − 2| = |5| = 5 e |−3 − 2| = |−5| = 5.</p>
             <p><a href="?ea=2&amp;er=5&amp;rel=%3D#equacoes">Veja passo a passo →</a></p>
           </div>
         </details>
@@ -244,7 +269,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>|x + 1| é a distância até −1. Menos de 4 de −1: <strong>−5 &lt; x &lt; 3</strong>, ou S = ]−5, 3[.</p>
+            <p>|x + 1| = |x − (−1)| é a distância até −1. Menos de 4 de −1: −4 &lt; x + 1 &lt; 4; subtraindo 1 dos três membros, −5 &lt; x &lt; 3. <strong>S = (−5,&nbsp;3)</strong>, pontas de fora. Prova: x = 0 serve (|0 + 1| = 1 &lt; 4); x = 3 não (|3 + 1| = 4, que não é menor que 4).</p>
             <p><a href="?ea=-1&amp;er=4&amp;rel=%3C#equacoes">Veja passo a passo →</a></p>
           </div>
         </details>
@@ -255,19 +280,28 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>Pelo menos 2 longe do zero: <strong>x ≤ −2 ou x ≥ 2</strong>, ou S = ]−∞, −2] ∪ [2, +∞[.</p>
+            <p>Pelo menos 2 longe do zero: <strong>x ≤ −2 ou x ≥ 2</strong>, ou S = (−∞,&nbsp;−2] ∪ [2,&nbsp;+∞). Prova: x = −3 serve (|−3| = 3 ≥ 2); x = 1 não (|1| = 1 &lt; 2); x = 2 serve no limite (|2| = 2 ≥ 2).</p>
             <p><a href="?ea=0&amp;er=2&amp;rel=%3E%3D#equacoes">Veja passo a passo →</a></p>
           </div>
         </details>
       </div>
 
       <div class="exercise">
-        <p><strong>6.</strong> Uma pesquisa dá 55% para uma proposta, com margem de erro de 4 pontos. O resultado é compatível com a proposta ter, na verdade, menos da metade dos votos?</p>
+        <p><strong>6.</strong> Uma pesquisa dá 55% para uma proposta, com margem de erro de 4 pontos percentuais e 95% de confiança (números inventados). O resultado é compatível com a proposta ter, na verdade, menos da metade dos votos?</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>|p − 55| ≤ 4 dá 51 ≤ p ≤ 59. O intervalo inteiro está acima de 50: <strong>não</strong>, pela margem declarada a proposta tem a maioria.</p></div>
+          <div><p>|p − 55| ≤ 4 dá −4 ≤ p − 55 ≤ 4; somando 55, 51 ≤ p ≤ 59. O intervalo inteiro está acima de 50, então <strong>não</strong>: todos os valores compatíveis com a pesquisa dão maioria à proposta. Não é certeza absoluta: o intervalo vem com 95% de confiança no método, e a margem não cobre erros fora do sorteio da amostra.</p></div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Em inglês. Seção 3.1, “Introduction to Integers” (o valor absoluto como distância até o zero na reta, que nunca é negativo). <a href="https://openstax.org/books/prealgebra-2e/pages/3-1-introduction-to-integers">openstax.org</a></li>
+        <li>Marecek, L. e Honeycutt Mathis, A. (2020). <i>Intermediate Algebra 2e</i>. OpenStax. Em inglês. Seção 2.7, “Solve Absolute Value Inequalities” (|u| = a ⇔ u = −a ou u = a para a positivo, sem solução com a negativo; |u| &lt; a ⇔ −a &lt; u &lt; a; |u| &gt; a ⇔ u &lt; −a ou u &gt; a; as soluções em notação de intervalo). <a href="https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities">openstax.org</a></li>
+      </ul>
+      <p>A definição em duas partes, |x| = √(x²), as regras de |x − a| = r, &lt; r, ≤ r, &gt; r e ≥ r (inclusive com r zero ou negativo), as propriedades dos cards, a desigualdade triangular, o exemplo da peça e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/Modulo.lean</code>, no repositório do site).</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">
