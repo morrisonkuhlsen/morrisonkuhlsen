@@ -1952,6 +1952,34 @@ pt:
     veja:
       - { t: "Sistemas — Substituição e adição", u: "/matematica-basica/sistemas.html#metodos" }
 
+  - termo: "Gráfico de funil"
+    slug: grafico-de-funil
+    ordem: "grafico de funil"
+    def: "Gráfico que compara taxas de unidades de tamanhos diferentes, com limites que se abrem para as menores. Mostra quais diferenças vão além do que o acaso explica para cada tamanho."
+    veja:
+      - { t: "Baixo peso ao nascer e o gráfico de funil", u: "/baixo-peso-ao-nascer-grafico-de-funil/" }
+
+  - termo: "Baixo peso ao nascer"
+    slug: baixo-peso-ao-nascer
+    ordem: "baixo peso ao nascer"
+    def: "Peso ao nascer abaixo de 2.500 g, pela definição da OMS. Pode vir de prematuridade, de crescimento restrito no útero ou dos dois."
+    veja:
+      - { t: "Baixo peso ao nascer e o gráfico de funil", u: "/baixo-peso-ao-nascer-grafico-de-funil/" }
+
+  - termo: "Sobredispersão"
+    slug: sobredispersao
+    ordem: "sobredispersao"
+    def: "Variação maior do que o modelo prevê, como taxas que variam mais do que a binomial permite só pelo acaso. Indica diferenças reais entre as unidades ou um modelo simples demais."
+    veja:
+      - { t: "Baixo peso ao nascer e o gráfico de funil", u: "/baixo-peso-ao-nascer-grafico-de-funil/#6-o-gráfico-de-funil" }
+
+  - termo: "Limites de controle"
+    slug: limites-de-controle
+    ordem: "limites de controle"
+    def: "Faixa em torno de um valor de referência onde um resultado cai com alta probabilidade se só o acaso agir. Ficar fora dela sugere uma causa a investigar."
+    veja:
+      - { t: "Baixo peso ao nascer e o gráfico de funil", u: "/baixo-peso-ao-nascer-grafico-de-funil/#6-o-gráfico-de-funil" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3883,3 +3911,31 @@ en:
     def: "A way to solve a system: multiply the equations by nonzero numbers until one unknown has opposite coefficients, then add the equations so it vanishes."
     veja:
       - { t: "Systems — Substitution and elimination", u: "/en/elementary-math/systems-of-equations.html#metodos" }
+
+  - termo: "Funnel plot"
+    slug: funnel-plot
+    ordem: "funnel plot"
+    def: "A chart that compares rates from units of different sizes, with limits that widen for the smaller ones. It shows which differences go beyond what chance explains for each size."
+    veja:
+      - { t: "Low birth weight and the funnel plot", u: "/low-birth-weight-funnel-plot/" }
+
+  - termo: "Low birth weight"
+    slug: low-birth-weight
+    ordem: "low birth weight"
+    def: "A weight at birth under 2,500 g, by the WHO definition. It can come from prematurity, from restricted growth in the womb, or from both."
+    veja:
+      - { t: "Low birth weight and the funnel plot", u: "/low-birth-weight-funnel-plot/" }
+
+  - termo: "Overdispersion"
+    slug: overdispersion
+    ordem: "overdispersion"
+    def: "More variation than the model predicts, such as rates that vary more than the binomial allows by chance alone. It points to real differences between units or to a model that is too simple."
+    veja:
+      - { t: "Low birth weight and the funnel plot", u: "/low-birth-weight-funnel-plot/#6-the-funnel-plot" }
+
+  - termo: "Control limits"
+    slug: control-limits
+    ordem: "control limits"
+    def: "A band around a reference value where a result falls with high probability if only chance is at work. Falling outside it suggests a cause worth investigating."
+    veja:
+      - { t: "Low birth weight and the funnel plot", u: "/low-birth-weight-funnel-plot/#6-the-funnel-plot" }

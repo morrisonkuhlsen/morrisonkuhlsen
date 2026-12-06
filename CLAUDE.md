@@ -738,6 +738,10 @@ mesmo commit, sem esperar pedido:
 | limite no infinito | limit at infinity |
 | limite infinito | infinite limit |
 | quantificador | quantifier |
+| gráfico de funil | funnel plot |
+| baixo peso ao nascer | low birth weight |
+| sobredispersão | overdispersion |
+| limites de controle | control limits |
 
 ---
 

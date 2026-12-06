@@ -1,0 +1,349 @@
+{%- comment -%}
+  Painel "Baixo peso ao nascer no Brasil, SINASC 2023".
+  Dados: /assets/data/baixo-peso-sinasc-2023.json, gerado por
+  scripts/dados/baixo-peso-sinasc-2023.jl (contagens conferidas contra o TabNet do DATASUS).
+  Uso: {% include dashboard-baixo-peso.html %}  ou  {% include dashboard-baixo-peso.html lang="en" %}
+  Todo número exibido é calculado aqui a partir das contagens do JSON.
+{%- endcomment -%}
+{%- assign en = false -%}{%- if include.lang == "en" -%}{%- assign en = true -%}{%- endif -%}
+<style>
+.bpn {
+  --bpn-paper: #ffffff; --bpn-panel: #f5f6f8; --bpn-line: #e2e5ea;
+  --bpn-ink: #14161c; --bpn-soft: #575d6b; --bpn-faint: #8b91a0;
+  --bpn-blue: #2540d8; --bpn-blue-soft: #9fb0f0; --bpn-orange: #c2410c;
+  font-family: "Source Sans 3", system-ui, sans-serif; color: var(--bpn-ink);
+  background: var(--bpn-paper); border-top: 3px solid var(--bpn-ink);
+  margin: 2.5rem 0; padding: 14px 0 0; font-size: 14px; line-height: 1.4;
+}
+[data-theme="dark"] .bpn {
+  --bpn-paper: #14161c; --bpn-panel: #1c1f27; --bpn-line: #2b2f3a;
+  --bpn-ink: #e8eaf0; --bpn-soft: #a8aebd; --bpn-faint: #757c8c;
+  --bpn-blue: #8ba4ff; --bpn-blue-soft: #4a5a9c; --bpn-orange: #ff8a4c;
+}
+.bpn * { box-sizing: border-box; }
+.prose .bpn p, .prose .bpn h3, .prose .bpn h4, .bpn p, .bpn h3, .bpn h4 { margin: 0; padding: 0; font-family: inherit; color: inherit; }
+.bpn-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.bpn-title { margin-bottom: 14px; }
+.prose .bpn .bpn-title h3, .bpn .bpn-title h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.prose .bpn .bpn-title p, .bpn-title p { color: var(--bpn-soft); font-size: 13.5px; margin-top: 2px; }
+.bpn-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.bpn-box { background: var(--bpn-panel); border-radius: 4px; padding: 12px 14px; min-width: 0; }
+.prose .bpn .bpn-box h4, .bpn .bpn-box h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--bpn-soft); margin-bottom: 8px; }
+.bpn-s3 { grid-column: span 3; } .bpn-s4 { grid-column: span 4; } .bpn-s8 { grid-column: span 8; } .bpn-s12 { grid-column: span 12; }
+.bpn .bpn-kpi { border-left: 3px solid var(--bpn-faint); background: none; border-radius: 0; padding: 2px 0 2px 12px; }
+.bpn .bpn-kpi.is-blue { border-left-color: var(--bpn-blue); }
+.bpn .bpn-kpi.is-orange { border-left-color: var(--bpn-orange); }
+.bpn-kpi .bpn-v { font-size: 25px; font-weight: 500; line-height: 1.15; white-space: nowrap; }
+.bpn-kpi .bpn-l { color: var(--bpn-soft); font-size: 12.5px; }
+.bpn-kpi.is-orange .bpn-v { color: var(--bpn-orange); }
+.bpn-kpi.is-blue .bpn-v { color: var(--bpn-blue); }
+.bpn svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bpn svg text { font-family: "Source Sans 3", system-ui, sans-serif; fill: var(--bpn-soft); font-size: 11px; }
+.bpn svg text.bpn-strong { fill: var(--bpn-ink); font-weight: 600; }
+.bpn-legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--bpn-soft); font-size: 12px; margin-top: 6px; }
+.bpn-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.bpn-case { padding: 10px 0; border-top: 1px solid var(--bpn-line); }
+.bpn-case:first-child { border-top: 0; padding-top: 0; }
+.bpn-case .bpn-name { font-weight: 700; }
+.bpn-case .bpn-big { font-size: 28px; font-weight: 500; line-height: 1.1; margin: 4px 0; }
+.bpn-tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; margin-top: 4px; }
+.bpn-tag.is-in { background: var(--bpn-blue); color: var(--bpn-paper); }
+.bpn-tag.is-out { background: var(--bpn-orange); color: var(--bpn-paper); }
+.prose .bpn .bpn-small, .bpn-small { color: var(--bpn-soft); font-size: 12.5px; line-height: 1.45; }
+.prose .bpn .bpn-note, .bpn-note { color: var(--bpn-soft); font-size: 12px; line-height: 1.5; padding: 12px 0 0; border-top: 1px solid var(--bpn-line); margin-top: 12px; }
+.prose .bpn .bpn-note code { font-size: inherit; background: none; padding: 0; color: inherit; }
+@media (max-width: 760px) {
+  .bpn-s3 { grid-column: span 6; }
+  .bpn-s4, .bpn-s8 { grid-column: span 12; }
+}
+</style>
+
+<figure class="bpn" id="bpn-painel" aria-labelledby="bpn-titulo">
+  <div class="bpn-title">
+    <h3 id="bpn-titulo">{% if en %}Low birth weight in Brazil, 2023{% else %}Baixo peso ao nascer no Brasil, 2023{% endif %}</h3>
+    <p>{% if en %}Live births under 2,500 g, by municipality of the mother's residence · SINASC/DATASUS{% else %}Nascidos vivos com menos de 2.500 g, por município de residência da mãe · SINASC/DATASUS{% endif %}</p>
+  </div>
+
+  <div class="bpn-grid">
+    <div class="bpn-box bpn-kpi bpn-s3"><div class="bpn-v bpn-num" data-bpn="nascidos">…</div><div class="bpn-l">{% if en %}live births{% else %}nascidos vivos{% endif %}</div></div>
+    <div class="bpn-box bpn-kpi is-orange bpn-s3"><div class="bpn-v bpn-num" data-bpn="taxa">…</div><div class="bpn-l">{% if en %}with low birth weight{% else %}com baixo peso{% endif %} (<span class="bpn-num" data-bpn="k">…</span>)</div></div>
+    <div class="bpn-box bpn-kpi is-blue bpn-s3"><div class="bpn-v bpn-num" data-bpn="fora">…</div><div class="bpn-l">{% if en %}municipalities outside the funnel{% else %}municípios fora do funil{% endif %}</div></div>
+    <div class="bpn-box bpn-kpi bpn-s3"><div class="bpn-v bpn-num" data-bpn="esperado">…</div><div class="bpn-l">{% if en %}expected outside by chance alone{% else %}esperados fora só pelo acaso{% endif %}</div></div>
+
+    <div class="bpn-box bpn-s8">
+      <h4>{% if en %}Funnel plot: each dot is a municipality{% else %}Gráfico de funil: cada ponto é um município{% endif %}</h4>
+      <svg viewBox="0 0 560 330" data-bpn="funil" role="img"></svg>
+      <div class="bpn-legend">
+        <span><i style="background:var(--bpn-blue-soft)"></i>{% if en %}inside the 99.8% limits{% else %}dentro dos limites de 99,8%{% endif %}</span>
+        <span><i style="background:var(--bpn-orange)"></i>{% if en %}outside (larger dot){% else %}fora (ponto maior){% endif %}</span>
+        <span>{% if en %}dashed line: national rate{% else %}tracejado: taxa nacional{% endif %}</span>
+      </div>
+    </div>
+
+    <div class="bpn-box bpn-s4">
+      <h4>{% if en %}Highest rate vs. largest city{% else %}A maior taxa × a maior cidade{% endif %}</h4>
+      <div data-bpn="casos"></div>
+      <p class="bpn-small" style="margin-top:8px">{% if en %}A rate far from the national one is only a signal when there are enough births to rule out chance.{% else %}Uma taxa longe da nacional só é sinal quando há nascidos suficientes para descartar o acaso.{% endif %}</p>
+    </div>
+
+    <div class="bpn-box bpn-s4">
+      <h4>{% if en %}Who sits at the extremes{% else %}Quem fica nas pontas{% endif %}</h4>
+      <svg viewBox="0 0 280 200" data-bpn="waffle" role="img"></svg>
+      <p class="bpn-small" style="margin-top:6px" data-bpn="waffle-txt"></p>
+    </div>
+
+    <div class="bpn-box bpn-s4">
+      <h4>{% if en %}Rate by region{% else %}Taxa por região{% endif %}</h4>
+      <svg viewBox="0 0 280 150" data-bpn="regioes" role="img"></svg>
+      <p class="bpn-small" style="margin-top:6px">{% if en %}Bars start at zero.{% else %}Barras começando em zero.{% endif %}</p>
+    </div>
+
+    <div class="bpn-box bpn-s4">
+      <h4>{% if en %}Birth weight{% else %}Peso ao nascer{% endif %}</h4>
+      <svg viewBox="0 0 280 150" data-bpn="hist" role="img"></svg>
+      <p class="bpn-small" style="margin-top:6px" data-bpn="hist-txt"></p>
+    </div>
+
+    <div class="bpn-box bpn-s12">
+      <h4>{% if en %}Rate by state{% else %}Taxa por estado{% endif %}</h4>
+      <svg viewBox="0 0 760 96" data-bpn="ufs" role="img"></svg>
+    </div>
+  </div>
+
+  <figcaption class="bpn-note">
+    {%- if en %}
+    Source: SINASC 2023 (DATASUS), DNRES files by state of residence, downloaded on 6 Dec 2026; municipality
+    names from the IBGE localities API. Counts recomputed from the microdata and checked against TabNet.
+    Records without birth weight (<span class="bpn-num" data-bpn="sem-peso">…</span>) are left out.
+    Funnel: 99.8% limits of the binomial distribution around the national rate; being outside them is
+    unlikely by chance alone, but says nothing about the cause.
+    Script: <code>scripts/dados/baixo-peso-sinasc-2023.jl</code>.
+    {%- else %}
+    Fonte: SINASC 2023 (DATASUS), arquivos DNRES por UF de residência, baixados em 06/12/2026; nomes dos
+    municípios pela API de localidades do IBGE. Contagens refeitas a partir dos microdados e conferidas
+    contra o TabNet. Registros sem peso (<span class="bpn-num" data-bpn="sem-peso">…</span>) ficam de fora.
+    Funil: limites de 99,8% da distribuição binomial em torno da taxa nacional; ficar fora deles é
+    improvável só pelo acaso, mas não diz a causa.
+    Script: <code>scripts/dados/baixo-peso-sinasc-2023.jl</code>.
+    {%- endif %}
+  </figcaption>
+</figure>
+
+<script>
+(function () {
+  var raiz = document.getElementById('bpn-painel');
+  if (!raiz) return;
+  var EN = {{ en | jsonify }};
+  var LOC = EN ? 'en-US' : 'pt-BR';
+  var NS = 'http://www.w3.org/2000/svg';
+  var T = EN ? {
+    regioes: { 'Norte': 'North', 'Nordeste': 'Northeast', 'Sudeste': 'Southeast', 'Sul': 'South', 'Centro-Oeste': 'Center-West' },
+    nascidos: 'live births (log scale)', taxaEixo: '% low birth weight',
+    dentro: 'inside the funnel', foraTag: 'outside the funnel', de: 'of', baixo: 'with low birth weight',
+    waffle: function (a, b, m) { return a + ' of the ' + b + ' municipalities in the 5% with the highest rates or the 5% with the lowest had fewer than ' + m + ' births (the median). Each square is one municipality; orange = small.'; },
+    hist: function (me, md) { return 'Mean ' + me + ', median ' + md + '. Orange: under 2,500 g. Classes of 250 g; the last one groups 5,000 g or more.'; },
+    funilAria: function (f) { return 'Funnel plot of the low birth weight rate of each of the 5,569 municipalities against its number of births. ' + f + ' fall outside the 99.8% limits.'; },
+    nacional: 'Brazil'
+  } : {
+    regioes: { 'Norte': 'Norte', 'Nordeste': 'Nordeste', 'Sudeste': 'Sudeste', 'Sul': 'Sul', 'Centro-Oeste': 'Centro-Oeste' },
+    nascidos: 'nascidos vivos (escala log)', taxaEixo: '% com baixo peso',
+    dentro: 'dentro do funil', foraTag: 'fora do funil', de: 'de', baixo: 'com baixo peso',
+    waffle: function (a, b, m) { return a + ' dos ' + b + ' municípios entre os 5% de taxa mais alta e os 5% de taxa mais baixa tiveram menos de ' + m + ' nascidos (a mediana). Cada quadrado é um município; laranja = pequeno.'; },
+    hist: function (me, md) { return 'Média de ' + me + ', mediana de ' + md + '. Laranja: abaixo de 2.500 g. Classes de 250 g; a última junta 5.000 g ou mais.'; },
+    funilAria: function (f) { return 'Gráfico de funil da taxa de baixo peso de cada um dos 5.569 municípios contra o número de nascidos. ' + f + ' ficam fora dos limites de 99,8%.'; },
+    nacional: 'Brasil'
+  };
+
+  function nf(x, casas) { return x.toLocaleString(LOC, { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
+  function pct(k, n, casas) { return nf(100 * k / n, casas) + '%'; }
+  function el(nome) { return raiz.querySelector('[data-bpn="' + nome + '"]'); }
+  function txt(nome, v) { raiz.querySelectorAll('[data-bpn="' + nome + '"]').forEach(function (e) { e.textContent = v; }); }
+  function s(pai, tag, attrs, texto) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (texto != null) e.textContent = texto;
+    pai.appendChild(e); return e;
+  }
+  function cor(v) { return 'var(' + v + ')'; }
+
+  // Quantil da binomial (menor x com P(X ≤ x) ≥ q): mesmo critério de quantile(Binomial(n, p), q)
+  // no Julia e de scipy.stats.binom.ppf; testado contra o SciPy nos 5.569 municípios.
+  function lgamma(x) {
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+             -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+    var soma = 1.000000000190015;
+    for (var j = 0; j < 6; j++) soma += c[j] / ++y;
+    return -t + Math.log(2.5066282746310005 * soma / x);
+  }
+  function pmf(n, x) {
+    return Math.exp(lgamma(n + 1) - lgamma(x + 1) - lgamma(n - x + 1) + x * Math.log(P) + (n - x) * Math.log(1 - P));
+  }
+  function quantilBinom(n, q) {
+    var acum = 0;
+    for (var x = 0; x <= n; x++) { acum += pmf(n, x); if (acum >= q - 1e-12) return x; }
+    return n;
+  }
+  var P = null, cache = {};
+  function limites(n) {
+    if (!(n in cache)) cache[n] = [quantilBinom(n, 0.001), quantilBinom(n, 0.999)];
+    return cache[n];
+  }
+  function fora(k, n) { var l = limites(n); return k < l[0] || k > l[1]; }
+  // P(fora) quando só o acaso age: 1 − P(limite inferior ≤ X ≤ limite superior)
+  function probFora(n) {
+    var l = limites(n), dentro = 0;
+    for (var x = l[0]; x <= l[1]; x++) dentro += pmf(n, x);
+    return Math.max(0, 1 - dentro);
+  }
+
+  fetch('{{ "/assets/data/baixo-peso-sinasc-2023.json" | relative_url }}')
+    .then(function (r) { return r.json(); })
+    .then(desenha)
+    .catch(function () {
+      raiz.querySelector('.bpn-grid').insertAdjacentHTML('beforebegin',
+        '<p class="bpn-small">' + (EN ? 'The dashboard data could not be loaded.' : 'Não foi possível carregar os dados do painel.') + '</p>');
+    });
+
+  function desenha(d) {
+    P = d.p;
+    txt('nascidos', nf(d.total_registros));
+    txt('taxa', pct(d.k, d.n, 2));
+    txt('k', nf(d.k));
+    txt('fora', nf(d.fora998));
+    txt('sem-peso', nf(d.sem_peso));
+    var esperado = 0;
+    d.funil.forEach(function (m) { esperado += probFora(m.n); });
+    txt('esperado', '≈ ' + nf(Math.round(esperado)));
+    funil(d); casos(d); waffle(d); regioes(d); hist(d); ufs(d);
+  }
+
+  function funil(d) {
+    var g = el('funil'), W = 560, H = 330, m = { l: 46, r: 14, t: 10, b: 38 };
+    var xmax = 5.3, ymax = 0.36;
+    function X(n) { return m.l + (W - m.l - m.r) * Math.log10(n) / xmax; }
+    function Y(t) { return H - m.b - (H - m.t - m.b) * Math.min(t, ymax) / ymax; }
+    g.setAttribute('aria-label', T.funilAria(nf(d.fora998)));
+    [0, 0.1, 0.2, 0.3].forEach(function (t) {
+      s(g, 'line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: cor('--bpn-line') });
+      s(g, 'text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, nf(100 * t) + '%');
+    });
+    [1, 10, 100, 1000, 10000, 100000].forEach(function (n) {
+      s(g, 'line', { x1: X(n), x2: X(n), y1: H - m.b, y2: H - m.b + 4, stroke: cor('--bpn-faint') });
+      s(g, 'text', { x: X(n), y: H - m.b + 16, 'text-anchor': 'middle' }, nf(n));
+    });
+    s(g, 'text', { x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle' }, T.nascidos);
+    var ym = (m.t + H - m.b) / 2;
+    s(g, 'text', { x: 10, y: ym, 'text-anchor': 'middle', transform: 'rotate(-90 10 ' + ym + ')' }, T.taxaEixo);
+    var foraPts = [];
+    d.funil.forEach(function (p) {
+      if (fora(p.k, p.n)) { foraPts.push(p); return; }
+      s(g, 'circle', { cx: X(p.n).toFixed(1), cy: Y(p.k / p.n).toFixed(1), r: 1.7, fill: cor('--bpn-blue-soft'), 'fill-opacity': 0.6 });
+    });
+    foraPts.forEach(function (p) {
+      s(g, 'circle', { cx: X(p.n).toFixed(1), cy: Y(p.k / p.n).toFixed(1), r: 2.8, fill: cor('--bpn-orange') });
+    });
+    ['l998', 'u998'].forEach(function (c) {
+      s(g, 'polyline', { fill: 'none', stroke: cor('--bpn-ink'), 'stroke-width': 1.1,
+        points: d.curva.filter(function (q) { return q[c] <= ymax; })
+          .map(function (q) { return X(q.n).toFixed(1) + ',' + Y(q[c]).toFixed(1); }).join(' ') });
+    });
+    s(g, 'line', { x1: m.l, x2: W - m.r, y1: Y(d.p), y2: Y(d.p), stroke: cor('--bpn-ink'), 'stroke-dasharray': '4 3' });
+    [[d.mais_alta, 'start', 9, 4], [d.maior_n, 'end', -9, -9]].forEach(function (c) {
+      var a = c[0], x = X(a.n), y = Y(a.k / a.n);
+      s(g, 'circle', { cx: x, cy: y, r: 5.5, fill: 'none', stroke: cor('--bpn-ink'), 'stroke-width': 1.3 });
+      s(g, 'text', { x: x + c[2], y: y + c[3], 'text-anchor': c[1], 'class': 'bpn-strong' }, a.nome + ' (' + a.uf + ')');
+    });
+  }
+
+  function casos(d) {
+    var box = el('casos');
+    [d.mais_alta, d.maior_n].forEach(function (a) {
+      var f = fora(a.k, a.n), div = document.createElement('div');
+      div.className = 'bpn-case';
+      div.innerHTML = '<div class="bpn-name"></div><div class="bpn-big bpn-num"></div><div class="bpn-small bpn-num"></div><span class="bpn-tag"></span>';
+      div.children[0].textContent = a.nome + ' (' + a.uf + ')';
+      div.children[1].textContent = pct(a.k, a.n, a.n < 100 ? 1 : 2);
+      div.children[2].textContent = nf(a.k) + ' ' + T.de + ' ' + nf(a.n) + ' ' + T.baixo;
+      div.children[3].textContent = f ? T.foraTag : T.dentro;
+      div.children[3].className = 'bpn-tag ' + (f ? 'is-out' : 'is-in');
+      box.appendChild(div);
+    });
+  }
+
+  function waffle(d) {
+    var g = el('waffle'), cols = 28, lado = 9, gap = 1;
+    for (var i = 0; i < d.extremos_total; i++) {
+      s(g, 'rect', { x: (i % cols) * (lado + gap), y: Math.floor(i / cols) * (lado + gap), width: lado, height: lado, rx: 1.5,
+        fill: i < d.extremos_pequenos ? cor('--bpn-orange') : cor('--bpn-faint') });
+    }
+    var frase = T.waffle(nf(d.extremos_pequenos), nf(d.extremos_total), nf(d.mediana_n));
+    el('waffle-txt').textContent = frase;
+    g.setAttribute('aria-label', frase);
+  }
+
+  function regioes(d) {
+    var g = el('regioes');
+    var reg = d.regioes.map(function (r, i) {
+      var v = d.regiao_faixa[i], n = v.reduce(function (a, b) { return a + b; }, 0);
+      return { nome: T.regioes[r], n: n, k: v[0] + v[1] };
+    });
+    reg.push({ nome: T.nacional, n: d.n, k: d.k, br: true });
+    var x0 = 82, x1 = 232, tmax = 0.12;
+    reg.forEach(function (r, i) {
+      var y = 4 + i * 23, w = (x1 - x0) * (r.k / r.n) / tmax;
+      s(g, 'text', { x: x0 - 6, y: y + 12, 'text-anchor': 'end', 'class': r.br ? 'bpn-strong' : '' }, r.nome);
+      s(g, 'rect', { x: x0, y: y + 2, width: w.toFixed(1), height: 13, fill: r.br ? cor('--bpn-orange') : cor('--bpn-blue') });
+      s(g, 'text', { x: (x0 + w + 5).toFixed(1), y: y + 13, 'class': 'bpn-strong' }, pct(r.k, r.n, 2));
+    });
+    s(g, 'line', { x1: x0, x2: x0, y1: 2, y2: 4 + reg.length * 23 - 4, stroke: cor('--bpn-faint') });
+    g.setAttribute('aria-label', reg.map(function (r) { return r.nome + ' ' + pct(r.k, r.n, 2); }).join('; '));
+  }
+
+  function hist(d) {
+    var g = el('hist'), classes = [];
+    for (var c = 0; c < 5000; c += 250) classes.push({ g: c, n: 0 });
+    classes.push({ g: 5000, n: 0 });
+    d.hist.forEach(function (h) { classes[Math.min(h.g / 250, 20)].n += h.n; });
+    var max = Math.max.apply(null, classes.map(function (c) { return c.n; })), x0 = 6, bw = 266 / classes.length;
+    classes.forEach(function (c, i) {
+      var h = 116 * c.n / max;
+      s(g, 'rect', { x: (x0 + i * bw + 0.7).toFixed(1), y: (126 - h).toFixed(1), width: (bw - 1.4).toFixed(1), height: h.toFixed(1),
+        fill: c.g < 2500 ? cor('--bpn-orange') : cor('--bpn-blue-soft') });
+    });
+    s(g, 'line', { x1: x0, x2: x0 + 266, y1: 126.5, y2: 126.5, stroke: cor('--bpn-faint') });
+    [0, 1, 2, 3, 4, 5].forEach(function (kg) {
+      s(g, 'text', { x: x0 + kg * 4 * bw, y: 142, 'text-anchor': 'middle' }, kg === 5 ? '5+ kg' : nf(kg));
+    });
+    var me = nf(Math.round(d.peso_media)) + ' g', md = nf(Math.round(d.peso_mediana)) + ' g';
+    el('hist-txt').textContent = T.hist(me, md);
+    g.setAttribute('aria-label', T.hist(me, md));
+  }
+
+  function ufs(d) {
+    var g = el('ufs'), x0 = 30, x1 = 740, lo = 0.08, hi = 0.11, eixo = 48;
+    function X(t) { return x0 + (x1 - x0) * (t - lo) / (hi - lo); }
+    s(g, 'line', { x1: x0, x2: x1, y1: eixo, y2: eixo, stroke: cor('--bpn-line') });
+    [0.08, 0.09, 0.10, 0.11].forEach(function (t) {
+      s(g, 'line', { x1: X(t), x2: X(t), y1: eixo - 3, y2: eixo + 3, stroke: cor('--bpn-faint') });
+      s(g, 'text', { x: X(t), y: 92, 'text-anchor': 'middle' }, nf(100 * t) + '%');
+    });
+    s(g, 'line', { x1: X(d.p), x2: X(d.p), y1: 12, y2: eixo + 6, stroke: cor('--bpn-ink'), 'stroke-dasharray': '4 3' });
+    s(g, 'text', { x: X(d.p) + 5, y: 10, 'class': 'bpn-strong' }, T.nacional + ' ' + pct(d.k, d.n, 2));
+    var ordenadas = d.uf.slice().sort(function (a, b) { return a.k / a.n - b.k / b.n; });
+    // rótulos em quatro alturas (duas acima, duas abaixo do eixo), escolhidas para não se sobreporem
+    var niveis = [eixo - 10, eixo + 18, eixo - 22, eixo + 30], fim = [-1e9, -1e9, -1e9, -1e9], largura = 15;
+    ordenadas.forEach(function (u) {
+      var x = X(u.k / u.n), nv = 0;
+      while (nv < 3 && fim[nv] > x - largura) nv++;
+      fim[nv] = x;
+      s(g, 'line', { x1: x, x2: x, y1: eixo, y2: niveis[nv] + (niveis[nv] < eixo ? 2 : -9), stroke: cor('--bpn-line') });
+      s(g, 'text', { x: x, y: niveis[nv], 'text-anchor': 'middle', 'font-size': 10 }, u.uf);
+    });
+    ordenadas.forEach(function (u) {
+      s(g, 'circle', { cx: X(u.k / u.n), cy: eixo, r: 4.5, fill: cor('--bpn-blue'), stroke: cor('--bpn-panel'), 'stroke-width': 1.2 });
+    });
+    g.setAttribute('aria-label', ordenadas.map(function (u) { return u.uf + ' ' + pct(u.k, u.n, 2); }).join('; '));
+  }
+})();
+</script>
