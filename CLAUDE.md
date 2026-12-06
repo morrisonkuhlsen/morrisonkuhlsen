@@ -689,6 +689,10 @@ mesmo commit, sem esperar pedido:
 | dízima periódica | repeating decimal |
 | período (de uma dízima) | repeating block |
 | anteperíodo | non-repeating part |
+| razão / proporção | ratio / proportion |
+| grandezas diretamente / inversamente proporcionais | directly / inversely proportional quantities |
+| constante de proporcionalidade | constant of proportionality |
+| chances | odds |
 | teorema fundamental da aritmética | fundamental theorem of arithmetic |
 | porcentagem | percentage |
 | fator de aumento / fator de desconto | growth factor / discount factor |

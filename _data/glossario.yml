@@ -1790,6 +1790,54 @@ pt:
     veja:
       - { t: "Dízimas Periódicas — Os nomes", u: "/matematica-basica/dizimas.html#nomes-title" }
 
+  - termo: "Razão"
+    slug: razao
+    ordem: "razao"
+    auto: false
+    def: "Comparação de duas quantidades pela divisão de uma pela outra, escrita a : b ou a/b. Em 2 de suco para 3 de água, a razão é 2 : 3."
+    veja:
+      - { t: "Razão e Proporção", u: "/matematica-basica/razao-proporcao.html" }
+
+  - termo: "Proporção"
+    slug: proporcao
+    ordem: "proporcao"
+    auto: false
+    def: "Igualdade entre duas razões, como 2/3 = 8/12. Com b e d diferentes de zero, a/b = c/d vale exatamente quando a·d = b·c."
+    veja:
+      - { t: "Razão e Proporção — Regras", u: "/matematica-basica/razao-proporcao.html#regras" }
+
+  - termo: "Grandezas diretamente proporcionais"
+    slug: diretamente-proporcionais
+    ordem: "grandezas diretamente proporcionais"
+    tambem: ["proporção direta"]
+    def: "Grandezas em que a razão y/x é sempre a mesma constante k (y = kx): quando uma dobra, a outra dobra. O gráfico é uma reta pela origem."
+    veja:
+      - { t: "Razão e Proporção — Direta ou inversa", u: "/matematica-basica/razao-proporcao.html#direta-inversa" }
+
+  - termo: "Grandezas inversamente proporcionais"
+    slug: inversamente-proporcionais
+    ordem: "grandezas inversamente proporcionais"
+    tambem: ["proporção inversa"]
+    def: "Grandezas em que o produto x·y é sempre a mesma constante k (y = k/x): quando uma dobra, a outra cai pela metade."
+    veja:
+      - { t: "Razão e Proporção — Direta ou inversa", u: "/matematica-basica/razao-proporcao.html#direta-inversa" }
+
+  - termo: "Constante de proporcionalidade"
+    slug: constante-de-proporcionalidade
+    ordem: "constante de proporcionalidade"
+    def: "O número k fixo de uma proporção: a razão y/x, na proporção direta (y = kx), ou o produto x·y, na inversa (y = k/x)."
+    veja:
+      - { t: "Razão e Proporção — Direta ou inversa", u: "/matematica-basica/razao-proporcao.html#direta-inversa" }
+
+  - termo: "Chances"
+    slug: chances
+    ordem: "chances"
+    auto: false
+    def: "Razão entre os casos a favor de um evento e os casos contra: “3 para 1”. Difere da probabilidade, que divide os casos a favor pelo total (3/4)."
+    veja:
+      - { t: "Razão e Proporção — Na estatística", u: "/matematica-basica/razao-proporcao.html#estatistica" }
+      - { t: "Razão de chances", u: "/formulas/razao-chances.html" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3561,3 +3609,50 @@ en:
     def: "The digits after the decimal point that come before the repeating block and do not repeat. In 0.1666…, it is the 1. It appears when the denominator in lowest terms has a factor 2 or 5."
     veja:
       - { t: "Repeating Decimals — The names", u: "/en/elementary-math/repeating-decimals.html#nomes-title" }
+
+  - termo: "Ratio"
+    slug: ratio
+    ordem: "ratio"
+    auto: false
+    def: "A comparison of two quantities by dividing one by the other, written a : b or a/b. In 2 parts juice to 3 parts water, the ratio is 2 : 3."
+    veja:
+      - { t: "Ratio and Proportion", u: "/en/elementary-math/ratio-proportion.html" }
+
+  - termo: "Proportion"
+    slug: proportion
+    ordem: "proportion"
+    auto: false
+    def: "An equation between two ratios, like 2/3 = 8/12. With b and d not zero, a/b = c/d holds exactly when a·d = b·c."
+    veja:
+      - { t: "Ratio and Proportion — Rules", u: "/en/elementary-math/ratio-proportion.html#regras" }
+
+  - termo: "Directly proportional quantities"
+    slug: directly-proportional
+    ordem: "directly proportional quantities"
+    tambem: ["direct proportion", "direct variation"]
+    def: "Quantities whose ratio y/x is always the same constant k (y = kx): when one doubles, the other doubles. The graph is a line through the origin."
+    veja:
+      - { t: "Ratio and Proportion — Direct or inverse", u: "/en/elementary-math/ratio-proportion.html#direta-inversa" }
+
+  - termo: "Inversely proportional quantities"
+    slug: inversely-proportional
+    ordem: "inversely proportional quantities"
+    tambem: ["inverse proportion", "inverse variation"]
+    def: "Quantities whose product x·y is always the same constant k (y = k/x): when one doubles, the other is halved."
+    veja:
+      - { t: "Ratio and Proportion — Direct or inverse", u: "/en/elementary-math/ratio-proportion.html#direta-inversa" }
+
+  - termo: "Constant of proportionality"
+    slug: constant-of-proportionality
+    ordem: "constant of proportionality"
+    def: "The fixed number k of a proportion: the ratio y/x in a direct proportion (y = kx), or the product x·y in an inverse one (y = k/x)."
+    veja:
+      - { t: "Ratio and Proportion — Direct or inverse", u: "/en/elementary-math/ratio-proportion.html#direta-inversa" }
+
+  - termo: "Odds"
+    slug: odds
+    ordem: "odds"
+    auto: false
+    def: "The ratio of the cases for an event to the cases against it: “3 to 1”. Unlike probability, which divides the cases for by the total (3/4)."
+    veja:
+      - { t: "Ratio and Proportion — In statistics", u: "/en/elementary-math/ratio-proportion.html#estatistica" }

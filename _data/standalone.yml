@@ -1346,7 +1346,7 @@
 
 - title: "Razão e Proporção"
   url: "/matematica-basica/razao-proporcao.html"
-  description: "Razão e proporção explicadas do zero: a mesma razão em quantidades diferentes, proporção direta e inversa, uma calculadora do termo que falta passo a passo e as razões da estatística, como taxas e proporção amostral."
+  description: "Razão e proporção do zero: a mesma razão em quantidades diferentes, proporção direta e inversa, o termo que falta passo a passo e as razões da estatística."
   tags: "razão proporção regra de três diretamente proporcional inversamente proporcional escala taxa calculadora"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Ratio and Proportion — Direct and Inverse"
+  url: "/en/elementary-math/ratio-proportion.html"
+  description: "Ratio and proportion from scratch: the same ratio in different amounts, direct and inverse proportion, the missing term step by step, and ratios in statistics."
+  tags: "ratio proportion cross multiplication cross products directly proportional inversely proportional direct variation inverse variation constant of proportionality odds map scale calculator"
   lang: en
 
 - title: "Repeating Decimals — Back to a Fraction"

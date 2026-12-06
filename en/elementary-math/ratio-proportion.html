@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ratio and Proportion — Direct and Inverse</title>
+  <meta name="description" content="Ratio and proportion from scratch: the same ratio in different amounts, direct and inverse proportion, the missing term step by step, and ratios in statistics.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/ratio-proportion.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/razao-proporcao.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/ratio-proportion.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/razao-proporcao.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/ratio-proportion.html">
+  <meta property="og:title" content="Ratio and Proportion — Direct and Inverse">
+  <meta property="og:description" content="Ratio and proportion from scratch: the same ratio in different amounts, direct and inverse proportion, the missing term step by step, and ratios in statistics.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Ratio and Proportion — Direct and Inverse">
+  <meta name="twitter:description" content="Ratio and proportion from scratch: the same ratio in different amounts, direct and inverse proportion, the missing term step by step, and ratios in statistics.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/razao-proporcao.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/razao-proporcao.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Ratio and Proportion</h1>
+    <p class="page-lede">A <strong>ratio</strong> compares two quantities by dividing one by the other: 2 parts juice to 3 parts water. A <strong>proportion</strong> says two ratios are equal: 2/3 = 8/12. It is the math behind every recipe, map, speed and cross-multiplication problem — as long as the quantities really are proportional, which you have to check first.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#copos">Ratio</a>
+      <a href="#calc">Proportion</a>
+      <a href="#regras">Rules</a>
+      <a href="#direta-inversa">Direct or inverse</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#cuidados">Pitfalls</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\frac{a}{b} = \frac{c}{d} \iff a \cdot d = b \cdot c"></span>
+
+    <!-- 1. The glasses; state in ?sa=&sb=&sk=. -->
+    <section class="calc intro" id="copos" aria-labelledby="copos-title">
+      <h2 id="copos-title">The same ratio in different amounts</h2>
+      <div class="vars">
+        <label class="var">
+          <i>juice</i>
+          <input name="sa" type="range" min="1" max="6" step="1" value="2" aria-label="Parts of juice">
+          <output class="out-sa">2</output>
+        </label>
+        <label class="var var-b">
+          <i>water</i>
+          <input name="sb" type="range" min="1" max="6" step="1" value="3" aria-label="Parts of water">
+          <output class="out-sb">3</output>
+        </label>
+        <label class="var">
+          <i>glasses</i>
+          <input name="sk" type="range" min="1" max="4" step="1" value="1" aria-label="How many glasses">
+          <output class="out-sk">1</output>
+        </label>
+      </div>
+      <div class="intro-figure copos-fig" aria-hidden="true"></div>
+      <div class="copos-eq calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Calculator; state in ?pa=&pb=&pc=&tipo=. -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Finding the missing term</h2>
+      <p class="calc-lede">Three known numbers and one unknown, x. Say whether the quantities are directly or inversely proportional.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field" data-tone="2">
+          <span>Quantity 1, known</span>
+          <input name="pa" type="text" inputmode="decimal" value="3" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="5">
+          <span>Quantity 2, known</span>
+          <input name="pb" type="text" inputmode="decimal" value="12" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="2">
+          <span>Quantity 1, new</span>
+          <input name="pc" type="text" inputmode="decimal" value="5" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="calc-field" data-tone="4">
+          <span>Proportion</span>
+          <select name="tipo">
+            <option value="direta" selected>direct</option>
+            <option value="inversa">inverse</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="3;12;5;direta">3 kg cost 12; what about 5 kg?</button>
+        <button type="button" data-exemplo="4;6;3;inversa">4 painters in 6 days; and 3?</button>
+        <button type="button" data-exemplo="60;5;80;inversa">60 km/h in 5 h; and at 80?</button>
+        <button type="button" data-exemplo="2;350;3.5;direta">2 cups for 350 g</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="table-scroll">
+        <table class="plain-table prop-table"></table>
+      </div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">Rules</h2>
+      <p>Drag a, b and k: the values are the same in all three cards.</p>
+
+      <article class="rule">
+        <header><h3>Multiply both terms</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} = \frac{k \cdot a}{k \cdot b}"></span>
+        <div class="rule-try" data-rule="equivalente" data-vars="a b k"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>The cross products are equal</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} = \frac{c}{d} \;\Rightarrow\; a \cdot d = b \cdot c"></span>
+        <p>It holds whenever b and d are not zero (there is no ratio with zero at the bottom), and it also works backwards: if a·d = b·c, the ratios are equal. Here with c = k·a and d = k·b.</p>
+        <div class="rule-try" data-rule="cruzado" data-vars="a b k"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Add to both terms</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} \ne \frac{a + k}{b + k}"></span>
+        <div class="rule-try" data-rule="somar" data-vars="a b k"></div>
+      </article>
+    </section>
+
+    <section class="lesson" id="direta-inversa" aria-labelledby="di-title">
+      <h2 id="di-title">Direct or inverse: the right question</h2>
+      <p>Before setting up the calculation, ask: <strong>if one quantity doubles, does the other double or halve?</strong></p>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\frac{y}{x} = k \quad (y = kx)"></span>
+          <p><strong>Direct:</strong> twice the kilograms costs twice as much; twice the time, at the same speed, covers twice the distance. The graph is a <a href="/matematica-basica/funcao-1grau.html">straight line</a> (in Portuguese) through the origin.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x \cdot y = k \quad \left(y = \tfrac{k}{x}\right)"></span>
+          <p><strong>Inverse:</strong> twice the painters finish in half the time (if they all work at the same pace); twice the speed takes half the time. With x and y positive, the graph is a curve that never touches the axes.</p>
+        </div>
+      </div>
+      <p>The number k is the <strong>constant of proportionality</strong>: the fixed ratio, in the direct case, or the fixed product, in the inverse case.</p>
+      <p>And many quantities are not proportional at all: a child’s height does not double when their age doubles, and a taxi fare (a flat fee plus a per-kilometer charge) does not double when the ride doubles. Cross-multiplying with them gives a wrong answer that looks right.</p>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>Six identical faucets, opened together, fill a tank in 8 hours. How long do 4 of these faucets take to fill the same tank? (Numbers made up to keep the arithmetic simple.)</p>
+      <p><strong>Data</strong> (from the problem): known situation, 6 faucets and 8 h; new situation, 4 faucets and <i>x</i> hours.</p>
+      <p><strong>Direct or inverse?</strong> With twice the faucets, twice as much water comes out per hour, and the tank fills in half the time: <strong>inverse</strong>. This only holds because the faucets are identical and each one always lets out the same amount of water per hour — that is the condition for using the rule.</p>
+      <p><strong>Formula.</strong> In an inverse proportion, the product of the two quantities is the same in both situations:</p>
+      <span class="tex-block" data-tex="\text{faucets}_1 \cdot \text{hours}_1 = \text{faucets}_2 \cdot \text{hours}_2"></span>
+      <p><strong>Substitution:</strong></p>
+      <span class="tex-block" data-tex="6 \cdot 8 = 4 \cdot x"></span>
+      <p><strong>Arithmetic.</strong> First the known product, then the division:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 48 &= 4x \\ x &= \frac{48}{4} \\ x &= 12 \end{aligned}"></span>
+      <p><strong>Result:</strong> <strong>12 hours</strong>.</p>
+      <p><strong>Check.</strong> Fewer faucets, more time: the direction is right. And 4 × 12 = 48, the same product as 6 × 8.</p>
+      <p><strong>Interpretation.</strong> The product 48 is the tank’s “work” in faucet-hours: 48 hours of a single faucet. Shared among 4 faucets, that is 12 hours. Had the calculation been set up as direct, it would give 8 × 4/6 ≈ 5.33 hours — less time with fewer faucets, a nonsense result that the question “does it double or halve?” prevents.</p>
+      <p><a href="?pa=6&amp;pb=8&amp;pc=4&amp;tipo=inversa#calc">See it in the calculator →</a></p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Pitfalls</h2>
+      <ul>
+        <li><strong>Check that it is proportional.</strong> In a taxi with a R$ 5 flat fee and R$ 3 per kilometer (made-up values), 2 km cost 5 + 3 × 2 = R$ 11 and 4 km cost 5 + 3 × 4 = R$ 17, not R$ 22. The flat fee does not double: there is no proportion, and cross-multiplying gets it wrong.</li>
+        <li><strong>Same unit in both situations.</strong> If one trip takes 90 minutes, do not compare it with another measured in hours: convert first (90 min = 1.5 h).</li>
+        <li><strong>A ratio is not a fraction of the total.</strong> 2 parts juice to 3 parts water is the ratio 2 : 3, but juice is 2 of 5 parts, or 2/5 = 40% of the drink — not 2/3.</li>
+        <li><strong>Adding does not keep the ratio.</strong> Adding 1 more juice and 1 more water to 2 : 3 gives 3 : 4, a different taste. Only multiplying (or dividing) both terms by the same number keeps the ratio.</li>
+        <li><strong>The proportion may hold only within a range.</strong> Doubling the painters may not halve the time if they get in each other’s way; the model is a simplification, and the result holds as long as it is reasonable.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">Ratios and proportions in statistics</h2>
+      <p>The numbers in this section are made up for illustration.</p>
+      <p><strong>Sample proportion.</strong> In statistics, “proportion” usually means the fraction of a group with some characteristic: 120 out of 400 people surveyed, p̂ = 120/400 = 0.30. It is the “part to whole” ratio, the same as a <a href="percentages.html">percentage</a>.</p>
+      <p><strong>Rates per thousand or per hundred thousand.</strong> Comparing 50 cases in a town of 20,000 with 300 in a city of 500,000 needs a common base: 50 ÷ 20,000 × 100,000 = 250 and 300 ÷ 500,000 × 100,000 = 60 cases per 100,000 people. The small town, with fewer cases, has the higher rate.</p>
+      <p><strong>Odds.</strong> “3 to 1” is a ratio of the cases for to the cases against — different from the probability, which divides the cases for by the total: 3/(3 + 1) = 3/4. The <a href="/formulas/razao-chances.html">odds ratio</a> (in Portuguese) compares two of these ratios.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> A class has 12 girls and 18 boys. What is the ratio of girls to boys, in simplest form? And of girls to the total?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>12 : 18: dividing both by GCD(12, 18) = 6, <strong>2 : 3</strong>. For the total: 12 + 18 = 30 students, and 12/30 = <strong>2/5</strong>, or 40%.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> If 3 notebooks cost R$ 27, how much do 7 cost?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Direct (twice the notebooks cost twice as much): 3/27 = 7/x, 3x = 27 × 7 = 189, x = 189/3 = <strong>R$ 63</strong>.</p>
+            <p><a href="?pa=3&amp;pb=27&amp;pc=7&amp;tipo=direta#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> A job takes 10 days with 6 workers. How many days would it take with 15?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Inverse: more people, less time (assuming everyone works at the same pace). 6 × 10 = 15 × x, 60 = 15x, x = 60/15 = <strong>4 days</strong>.</p>
+            <p><a href="?pa=6&amp;pb=10&amp;pc=15&amp;tipo=inversa#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> On a map with scale 1 : 50,000, two towns are 8 cm apart. What is the real distance?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Each 1 cm on the map is 50,000 cm on the ground: 8 × 50,000 = 400,000 cm. Since 1 km = 100,000 cm, that is 400,000 ÷ 100,000 = <strong>4 km</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Split R$ 600 between two people in the ratio 2 : 3.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>There are 2 + 3 = 5 parts of 600 ÷ 5 = 120. One gets 2 × 120 = <strong>R$ 240</strong>; the other, 3 × 120 = <strong>R$ 360</strong>. Check: 240 + 360 = 600, and 240 : 360 = 2 : 3.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Section 5.6, “Ratios and Rate” (ratio, simplified ratio and rate), and Section 6.5, “Solve Proportions and their Applications” (proportion and cross products, with b ≠ 0 and d ≠ 0). <a href="https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Section 8.9, “Use Direct and Inverse Variation”: y = kx and y = k/x, with the constant k. <a href="https://openstax.org/books/elementary-algebra-2e/pages/8-9-use-direct-and-inverse-variation">openstax.org</a></li>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Section 7.7, “What Are the Odds?”: odds as the ratio of cases for to cases against, and how they differ from probability. <a href="https://openstax.org/books/contemporary-mathematics/pages/7-7-what-are-the-odds">openstax.org</a></li>
+      </ul>
+      <p>The three rules (including the condition b ≠ 0 and d ≠ 0 and the “if and only if” of cross products), the calculator’s formulas, what changes when one quantity doubles, splitting in a given ratio and every number on the page are proved in the Lean proof assistant (<code>provas/Provas/Razao.lean</code>, in the site’s repository). The calculator was checked by computer against the exact calculation.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="repeating-decimals.html" rel="prev"><span>Previous</span>Repeating Decimals — Back to a Fraction</a>
+      <a class="pager-next" href="percentages.html" rel="next"><span>Next</span>Percentages — Increase, Discount and Percentage Points</a>
+    </nav>
+  </main>
+</body>
+</html>
