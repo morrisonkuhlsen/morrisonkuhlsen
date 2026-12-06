@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sistemas de Equações do 1º Grau — Onde as Retas se Cruzam</title>
-  <meta name="description" content="Sistemas de equações do 1º grau explicados do zero: as duas retas no plano com os coeficientes nos sliders, por que há uma, nenhuma ou infinitas soluções, e o passo a passo dos métodos da substituição e da adição para o sistema que você montar, com frações exatas e a prova.">
+  <meta name="description" content="Sistemas de equações do 1º grau: as duas retas no plano, quando há uma, nenhuma ou infinitas soluções, e os métodos da substituição e da adição passo a passo.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/sistemas.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/sistemas.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/systems-of-equations.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/sistemas.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/sistemas.html">
   <meta property="og:title" content="Sistemas de Equações do 1º Grau — Onde as Retas se Cruzam">
-  <meta property="og:description" content="Sistemas de equações do 1º grau explicados do zero: as duas retas no plano com os coeficientes nos sliders, por que há uma, nenhuma ou infinitas soluções, e o passo a passo dos métodos da substituição e da adição para o sistema que você montar, com frações exatas e a prova.">
+  <meta property="og:description" content="Sistemas de equações do 1º grau: as duas retas no plano, quando há uma, nenhuma ou infinitas soluções, e os métodos da substituição e da adição passo a passo.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Sistemas de Equações do 1º Grau — Onde as Retas se Cruzam">
-  <meta name="twitter:description" content="Sistemas de equações do 1º grau explicados do zero: as duas retas no plano com os coeficientes nos sliders, por que há uma, nenhuma ou infinitas soluções, e o passo a passo dos métodos da substituição e da adição para o sistema que você montar, com frações exatas e a prova.">
+  <meta name="twitter:description" content="Sistemas de equações do 1º grau: as duas retas no plano, quando há uma, nenhuma ou infinitas soluções, e os métodos da substituição e da adição passo a passo.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -43,6 +46,7 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/systems-of-equations.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Sistemas de Equações do 1º Grau — Onde as Retas se Cruzam</h1>
     <p class="page-lede">Uma equação com duas incógnitas, como x + y = 5, tem infinitas soluções: (1, 4), (2, 3), (0,5; 4,5)… Uma segunda equação ao mesmo tempo estreita a busca. Resolver o <strong>sistema</strong> é achar o par (x, y) que satisfaz as duas — no plano, o ponto onde as duas retas se cruzam.</p>
@@ -51,9 +55,11 @@
       <a href="#retas">As duas retas</a>
       <a href="#casos">Quantas soluções</a>
       <a href="#metodos">Substituição e adição</a>
-      <a href="#problemas">Problemas</a>
+      <a href="#problemas">Exemplo resolvido</a>
+      <a href="#armadilhas">Armadilhas</a>
       <a href="#estatistica">Na estatística</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <span class="rule-tex" data-tex="\begin{cases} a_1x + b_1y = c_1 \\ a_2x + b_2y = c_2 \end{cases}"></span>
@@ -124,7 +130,8 @@
           <p><strong>Coincidentes: infinitas.</strong> A segunda é a primeira vezes 2: é a mesma reta, e todos os pontos dela servem. O sistema é <em>possível e indeterminado</em>.</p>
         </div>
       </div>
-      <p>Dá para saber o caso antes de resolver comparando os coeficientes. Se a<sub>1</sub>/a<sub>2</sub> ≠ b<sub>1</sub>/b<sub>2</sub>, as inclinações são diferentes e há uma solução. Se as razões são iguais, as retas são paralelas, e a pergunta passa a ser se o c acompanha a mesma razão (a mesma reta) ou não (paralelas distintas). Em uma conta só: o número <strong>a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub></strong> é diferente de zero exatamente quando há uma solução.</p>
+      <p>Dá para saber o caso antes de resolver, com uma conta só: o número <strong>D = a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub></strong>. Se D ≠ 0, as retas têm direções diferentes e há <strong>exatamente uma solução</strong>. Se D = 0, as retas são paralelas, e a pergunta passa a ser se o lado direito acompanha (a mesma reta, infinitas soluções) ou não (paralelas distintas, nenhuma). Nos exemplos acima: 1 · (−1) − 1 · 1 = −2, que não é zero; 1 · 2 − 1 · 2 = 0; e 1 · 4 − 2 · 2 = 0.</p>
+      <p>É comum ver a mesma regra escrita com razões, a<sub>1</sub>/a<sub>2</sub> ≠ b<sub>1</sub>/b<sub>2</sub>. Ela diz o mesmo, mas só quando a<sub>2</sub> e b<sub>2</sub> não são zero (não se divide por zero); a forma com D vale sempre. As duas supõem que cada equação tenha pelo menos uma incógnita: uma “equação” 0x + 0y = c não é reta nenhuma (ela vale sempre, se c = 0, ou nunca).</p>
     </section>
 
     <!-- 2. Os métodos, para o sistema da seção 1. -->
@@ -150,15 +157,32 @@
         <li><strong>Adição</strong> rende quando os coeficientes de uma incógnita já são opostos (+y e −y) ou viram opostos multiplicando por números pequenos.</li>
       </ul>
       <div class="tip">
-        <strong>Multiplicar uma equação inteira não muda as soluções.</strong> Se 2x + 3y = 4, então 4x + 6y = 8: os mesmos pares (x, y) satisfazem as duas. É a balança: o que se faz de um lado, faz-se do outro. Por isso o método da adição pode multiplicar as equações antes de somar.
+        <strong>Multiplicar uma equação inteira por um número diferente de zero não muda as soluções.</strong> Se 2x + 3y = 4, então 4x + 6y = 8: os mesmos pares (x, y) satisfazem as duas. É a balança: o que se faz de um lado, faz-se do outro. Por isso o método da adição pode multiplicar as equações antes de somar. Multiplicar por zero não serve: a equação vira 0 = 0 e a informação some.
       </div>
     </section>
 
     <section class="lesson" id="problemas" aria-labelledby="problemas-title">
-      <h2 id="problemas-title">Montar o sistema a partir de um problema</h2>
-      <p>Quando o problema pergunta <strong>duas</strong> quantidades, chame uma de x e a outra de y e procure <strong>duas</strong> informações independentes. Exemplo: numa lanchonete, 2 sucos e 1 pastel custam R$ 13; 1 suco e 3 pastéis custam R$ 19. Quanto custa cada um?</p>
+      <h2 id="problemas-title">Exemplo resolvido: montar o sistema a partir de um problema</h2>
+      <p>Quando o problema pergunta <strong>duas</strong> quantidades, chame uma de x e a outra de y e procure <strong>duas</strong> informações independentes. Exemplo (preços inventados, para a conta ficar simples): numa lanchonete, 2 sucos e 1 pastel custam R$ 13; 1 suco e 3 pastéis custam R$ 19. Quanto custa cada um?</p>
+      <p><strong>Dados</strong> (do enunciado): s é o preço de um suco e p o de um pastel, em reais. Primeira informação: 2 sucos + 1 pastel = R$ 13. Segunda: 1 suco + 3 pastéis = R$ 19.</p>
+      <p><strong>Sistema:</strong></p>
       <span class="tex-block" data-tex="\begin{cases} 2s + p = 13 \\ s + 3p = 19 \end{cases}"></span>
-      <p>Na primeira, p = 13 − 2s. Substituindo na segunda: s + 3(13 − 2s) = 19, então s + 39 − 6s = 19, −5s = −20 e <strong>s = 4</strong>. Voltando: p = 13 − 8 = <strong>5</strong>. Prova: 2 · 4 + 5 = 13 e 4 + 3 · 5 = 19.</p>
+      <p><strong>Resolução pela substituição.</strong> O p da primeira tem coeficiente 1, então isolá-lo não cria frações. Subtraia 2s dos dois lados da primeira:</p>
+      <span class="tex-block" data-tex="p = 13 - 2s"></span>
+      <p>Troque o p da segunda por 13 − 2s:</p>
+      <span class="tex-block" data-tex="s + 3(13 - 2s) = 19"></span>
+      <p>Distribua o 3 (3 · 13 = 39 e 3 · 2s = 6s):</p>
+      <span class="tex-block" data-tex="s + 39 - 6s = 19"></span>
+      <p>Junte os termos com s (s − 6s = −5s):</p>
+      <span class="tex-block" data-tex="-5s + 39 = 19"></span>
+      <p>Subtraia 39 dos dois lados (19 − 39 = −20):</p>
+      <span class="tex-block" data-tex="-5s = -20"></span>
+      <p>Divida os dois lados por −5:</p>
+      <span class="tex-block" data-tex="s = 4"></span>
+      <p>Volte para o p: p = 13 − 2 · 4 = 13 − 8 = 5.</p>
+      <p><strong>Resultado:</strong> o suco custa <strong>R$ 4</strong> e o pastel, <strong>R$ 5</strong>.</p>
+      <p><strong>Prova</strong>, nas duas equações originais: 2 · 4 + 5 = 8 + 5 = 13 ✓ e 4 + 3 · 5 = 4 + 15 = 19 ✓.</p>
+      <p><strong>Interpretação.</strong> R$ 4 e R$ 5 são os únicos preços que fazem as duas contas da lanchonete baterem ao mesmo tempo. Uma informação só não bastaria: 2s + p = 13 também vale com s = 5 e p = 3, ou s = 6 e p = 1; é a segunda informação que escolhe um par entre esses.</p>
       <p><a href="?a1=2&amp;b1=1&amp;c1=13&amp;a2=1&amp;b2=3&amp;c2=19#retas">Veja as duas retas e o passo a passo →</a> (lá, x é o suco e y é o pastel.)</p>
     </section>
 
@@ -189,7 +213,8 @@
       <p>A <a href="/formulas/regressao-linear.html">regressão linear</a> procura a reta ŷ = b<sub>0</sub> + b<sub>1</sub>x que passa mais perto de um conjunto de pontos. Os dois números que ela procura saem de um sistema 2 × 2, as <strong>equações normais</strong>, escritas com <a href="somatorio.html">somatórios</a>:</p>
       <span class="tex-block" data-tex="\begin{cases} n\,b_0 + \left(\sum x\right) b_1 = \sum y \\ \left(\sum x\right) b_0 + \left(\sum x^2\right) b_1 = \sum xy \end{cases}"></span>
       <p>Para os pontos (1, 2), (2, 3) e (3, 5): n = 3, Σx = 6, Σx² = 14, Σy = 10 e Σxy = 23. O sistema fica 3b<sub>0</sub> + 6b<sub>1</sub> = 10 e 6b<sub>0</sub> + 14b<sub>1</sub> = 23. Pela adição, multiplicando a primeira por −2 e somando: 2b<sub>1</sub> = 3, então <strong>b<sub>1</sub> = 1,5</strong>; e 3b<sub>0</sub> = 10 − 9, então <strong>b<sub>0</sub> = 1/3</strong>. A reta é ŷ = 1/3 + 1,5x.</p>
-      <p>Com mais variáveis explicativas, o sistema cresce (uma equação por coeficiente), mas a ideia é a mesma, e o computador resolve pelo mesmo princípio da adição: eliminar uma incógnita por vez. Escrito em forma de <a href="matrizes.html">matrizes</a>, ele cabe numa linha.</p>
+      <p>Com b<sub>0</sub> = 1/3 ≈ 0,333, a reta prevê ŷ = 1/3 + 1,5 · 2 ≈ 3,33 para x = 2, perto do valor observado 3. Prova das duas equações: 3 · (1/3) + 6 · 1,5 = 1 + 9 = 10 ✓ e 6 · (1/3) + 14 · 1,5 = 2 + 21 = 23 ✓.</p>
+      <p>Com mais variáveis explicativas, o sistema cresce (uma equação por coeficiente), mas a ideia de eliminar uma incógnita por vez continua valendo. Escrito em forma de <a href="matrizes.html">matrizes</a>, ele cabe numa linha.</p>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -200,7 +225,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>Somando as duas, o y some: 2x = 10, x = 5. Então y = 7 − 5 = 2. <strong>(x, y) = (5, 2)</strong>.</p>
+            <p>Somando as duas, o y some: (x + x) + (y − y) = 7 + 3, ou 2x = 10, e x = 5. Na primeira: 5 + y = 7, y = 7 − 5 = 2. <strong>(x, y) = (5, 2)</strong>. Prova: 5 + 2 = 7 ✓ e 5 − 2 = 3 ✓.</p>
             <p><a href="?a1=1&amp;b1=1&amp;c1=7&amp;a2=1&amp;b2=-1&amp;c2=3&amp;metodo=adicao#metodos">Veja passo a passo →</a></p>
           </div>
         </details>
@@ -211,7 +236,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>Multiplicando a primeira por 2: 4x + 2y = 2. Somando com a segunda: 7x = 14, x = 2. Então 2 · 2 + y = 1, y = −3. <strong>(2, −3)</strong>.</p>
+            <p>Multiplicando a primeira inteira por 2: 4x + 2y = 2. Somando com a segunda: (4x + 3x) + (2y − 2y) = 2 + 12, ou 7x = 14, e x = 2. Na primeira: 2 · 2 + y = 1, 4 + y = 1, y = 1 − 4 = −3. <strong>(2, −3)</strong>. Prova: 2 · 2 + (−3) = 1 ✓ e 3 · 2 − 2 · (−3) = 6 + 6 = 12 ✓.</p>
             <p><a href="?a1=2&amp;b1=1&amp;c1=1&amp;a2=3&amp;b2=-2&amp;c2=12&amp;metodo=adicao#metodos">Veja passo a passo →</a></p>
           </div>
         </details>
@@ -222,7 +247,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>O lado esquerdo da segunda é o da primeira vezes 2, mas 3 · 2 = 6 ≠ 5. Retas paralelas: <strong>nenhuma solução</strong>.</p>
+            <p>D = 2 · (−2) − 4 · (−1) = −4 + 4 = 0: as retas são paralelas ou a mesma. O lado esquerdo da segunda é o da primeira vezes 2, mas 3 · 2 = 6 ≠ 5: não é a mesma reta. Paralelas distintas: <strong>nenhuma solução</strong>.</p>
             <p><a href="?a1=2&amp;b1=-1&amp;c1=3&amp;a2=4&amp;b2=-2&amp;c2=5#retas">Veja as retas →</a></p>
           </div>
         </details>
@@ -233,7 +258,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>No cruzamento, os dois y são iguais: 2x − 1 = −x + 5, 3x = 6, x = 2. Então y = 2 · 2 − 1 = 3. <strong>(2, 3)</strong>. No formato dos sliders: 2x − y = 1 e x + y = 5.</p>
+            <p>No cruzamento, os dois y são iguais: 2x − 1 = −x + 5. Somando x + 1 dos dois lados, 3x = 6, e x = 2. Então y = 2 · 2 − 1 = 3. <strong>(2, 3)</strong>. Prova na outra reta: −2 + 5 = 3 ✓. No formato dos sliders: 2x − y = 1 e x + y = 5.</p>
             <p><a href="?a1=2&amp;b1=-1&amp;c1=1&amp;a2=1&amp;b2=1&amp;c2=5#retas">Veja as retas →</a></p>
           </div>
         </details>
@@ -243,17 +268,26 @@
         <p><strong>5.</strong> Num quintal há galinhas e coelhos: 15 cabeças e 40 pés. Quantos de cada?</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>g + c = 15 e 2g + 4c = 40. Multiplicando a primeira por −2 e somando: 2c = 10, <strong>c = 5 coelhos</strong>, e <strong>g = 10 galinhas</strong>. Prova: 10 · 2 + 5 · 4 = 40.</p></div>
+          <div><p>Com g galinhas e c coelhos (cada galinha tem 2 pés, cada coelho 4): g + c = 15 e 2g + 4c = 40. Multiplicando a primeira por −2: −2g − 2c = −30. Somando com a segunda: 2c = 10, <strong>c = 5 coelhos</strong>, e g = 15 − 5 = <strong>10 galinhas</strong>. Prova: 10 + 5 = 15 cabeças ✓ e 10 · 2 + 5 · 4 = 20 + 20 = 40 pés ✓.</p></div>
         </details>
       </div>
 
       <div class="exercise">
-        <p><strong>6.</strong> Um show vendeu 30 ingressos, entre inteiras de R$ 20 e meias de R$ 10, e arrecadou R$ 450. Quantas inteiras foram vendidas?</p>
+        <p><strong>6.</strong> Um show vendeu 30 ingressos, entre inteiras de R$ 20 e meias de R$ 10, e arrecadou R$ 450 (números inventados). Quantas inteiras foram vendidas?</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>i + m = 30 e 20i + 10m = 450. Pela substituição, m = 30 − i: 20i + 300 − 10i = 450, 10i = 150, <strong>i = 15 inteiras</strong> (e 15 meias).</p></div>
+          <div><p>Com i inteiras e m meias: i + m = 30 e 20i + 10m = 450. Pela substituição, m = 30 − i: 20i + 10(30 − i) = 450, 20i + 300 − 10i = 450, 10i = 150, <strong>i = 15 inteiras</strong> (e m = 30 − 15 = 15 meias). Prova: 15 + 15 = 30 ✓ e 20 · 15 + 10 · 15 = 300 + 150 = 450 ✓.</p></div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Em inglês. Seção 5.1, “Solve Systems of Equations by Graphing” (a solução é o ponto onde as retas se cruzam; os três casos: retas que se cruzam, paralelas e coincidentes). <a href="https://openstax.org/books/elementary-algebra-2e/pages/5-1-solve-systems-of-equations-by-graphing">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Em inglês. Seção 5.3, “Solve Systems of Equations by Elimination” (o método da adição: deixar opostos os coeficientes de uma incógnita, multiplicando cada termo dos dois lados, e somar; 0 = 0 e uma igualdade falsa como sinais de infinitas e de nenhuma solução). <a href="https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination">openstax.org</a></li>
+      </ul>
+      <p>A classificação pelo número D = a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub> (uma solução se D ≠ 0; com D = 0, nenhuma ou infinitas), a fórmula da solução, que multiplicar uma equação por um número diferente de zero e somar equações não muda as soluções, o exemplo da lanchonete, as equações normais do exemplo de regressão e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/Sistemas.lean</code>, no repositório do site).</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

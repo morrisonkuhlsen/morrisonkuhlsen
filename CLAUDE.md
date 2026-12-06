@@ -727,6 +727,8 @@ mesmo commit, sem esperar pedido:
 | conjunto solução | solution set |
 | desigualdade triangular | triangle inequality |
 | desvio médio absoluto | mean absolute deviation |
+| sistema de equações do 1º grau | system of linear equations |
+| método da substituição / da adição | substitution / elimination method |
 | equação do 2º grau | quadratic equation |
 | discriminante | discriminant |
 | parábola | parabola |

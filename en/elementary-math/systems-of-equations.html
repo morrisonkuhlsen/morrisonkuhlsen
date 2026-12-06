@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Systems of Linear Equations — Where the Lines Cross</title>
+  <meta name="description" content="Systems of two linear equations: the two lines on the plane, when there is one, no or infinitely many solutions, and substitution and elimination step by step.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/systems-of-equations.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/sistemas.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/systems-of-equations.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/sistemas.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/systems-of-equations.html">
+  <meta property="og:title" content="Systems of Linear Equations — Where the Lines Cross">
+  <meta property="og:description" content="Systems of two linear equations: the two lines on the plane, when there is one, no or infinitely many solutions, and substitution and elimination step by step.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Systems of Linear Equations — Where the Lines Cross">
+  <meta name="twitter:description" content="Systems of two linear equations: the two lines on the plane, when there is one, no or infinitely many solutions, and substitution and elimination step by step.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/sistemas.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/sistemas.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Systems of Linear Equations — Where the Lines Cross</h1>
+    <p class="page-lede">An equation with two unknowns, such as x + y = 5, has infinitely many solutions: (1, 4), (2, 3), (0.5, 4.5)… A second equation at the same time narrows the search. Solving the <strong>system</strong> means finding the pair (x, y) that satisfies both — on the plane, the point where the two lines cross.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#retas">The two lines</a>
+      <a href="#casos">How many solutions</a>
+      <a href="#metodos">Substitution and elimination</a>
+      <a href="#problemas">Worked example</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\begin{cases} a_1x + b_1y = c_1 \\ a_2x + b_2y = c_2 \end{cases}"></span>
+
+    <!-- 1. The lines; state in ?a1=&b1=&c1=&a2=&b2=&c2=&metodo= (shared with section 2). -->
+    <section class="calc intro" id="retas" aria-labelledby="retas-title">
+      <h2 id="retas-title">Each equation is a line</h2>
+      <p class="calc-lede">Build the system with the sliders: the first row is the first equation (orange), the second row is the second one (purple).</p>
+      <div class="vars sis-vars">
+        <label class="var">
+          <i>a<sub>1</sub></i>
+          <input name="a1" type="range" min="-5" max="5" step="1" value="1" aria-label="Coefficient of x in the 1st equation">
+          <output class="out-a1">1</output>
+        </label>
+        <label class="var">
+          <i>b<sub>1</sub></i>
+          <input name="b1" type="range" min="-5" max="5" step="1" value="1" aria-label="Coefficient of y in the 1st equation">
+          <output class="out-b1">1</output>
+        </label>
+        <label class="var">
+          <i>c<sub>1</sub></i>
+          <input name="c1" type="range" min="-20" max="20" step="1" value="5" aria-label="Right side of the 1st equation">
+          <output class="out-c1">5</output>
+        </label>
+        <label class="var var-b">
+          <i>a<sub>2</sub></i>
+          <input name="a2" type="range" min="-5" max="5" step="1" value="1" aria-label="Coefficient of x in the 2nd equation">
+          <output class="out-a2">1</output>
+        </label>
+        <label class="var var-b">
+          <i>b<sub>2</sub></i>
+          <input name="b2" type="range" min="-5" max="5" step="1" value="-1" aria-label="Coefficient of y in the 2nd equation">
+          <output class="out-b2">−1</output>
+        </label>
+        <label class="var var-b">
+          <i>c<sub>2</sub></i>
+          <input name="c2" type="range" min="-20" max="20" step="1" value="1" aria-label="Right side of the 2nd equation">
+          <output class="out-c2">1</output>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="1;1;5;1;-1;1">one solution</button>
+        <button type="button" data-exemplo="2;3;4;3;-2;1">fractional solution</button>
+        <button type="button" data-exemplo="1;2;2;1;2;-4">parallel</button>
+        <button type="button" data-exemplo="1;2;4;2;4;8">the same line</button>
+        <button type="button" data-exemplo="1;0;3;1;1;1">vertical line</button>
+      </div>
+      <div class="calc-result"></div>
+      <div class="intro-figure sis-fig" aria-hidden="true"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" id="casos" aria-labelledby="casos-title">
+      <h2 id="casos-title">One, none or infinitely many solutions</h2>
+      <p>Two lines on the plane can only sit in three ways, and each one is a type of system:</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\begin{cases} x + y = 5 \\ x - y = 1 \end{cases}"></span>
+          <p><strong>Intersecting: one solution.</strong> The lines have different slopes and cross at a single point, here (3, 2). The system is <em>consistent and independent</em>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\begin{cases} x + 2y = 2 \\ x + 2y = -4 \end{cases}"></span>
+          <p><strong>Parallel: none.</strong> Same left side, different right sides: x + 2y cannot equal 2 and −4 at the same time. The system is <em>inconsistent</em>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\begin{cases} x + 2y = 4 \\ 2x + 4y = 8 \end{cases}"></span>
+          <p><strong>Coincident: infinitely many.</strong> The second is the first times 2: it is the same line, and all of its points work. The system is <em>consistent and dependent</em>.</p>
+        </div>
+      </div>
+      <p>You can tell the case before solving, with a single calculation: the number <strong>D = a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub></strong>. If D ≠ 0, the lines have different directions and there is <strong>exactly one solution</strong>. If D = 0, the lines are parallel, and the question becomes whether the right side keeps up (the same line, infinitely many solutions) or not (distinct parallel lines, none). In the examples above: 1 · (−1) − 1 · 1 = −2, which is not zero; 1 · 2 − 1 · 2 = 0; and 1 · 4 − 2 · 2 = 0.</p>
+      <p>The same rule is often written with ratios, a<sub>1</sub>/a<sub>2</sub> ≠ b<sub>1</sub>/b<sub>2</sub>. It says the same thing, but only when a<sub>2</sub> and b<sub>2</sub> are not zero (you cannot divide by zero); the form with D always works. Both assume that each equation has at least one unknown: an “equation” 0x + 0y = c is not a line at all (it always holds if c = 0, and never otherwise).</p>
+    </section>
+
+    <!-- 2. The methods, for the system from section 1. -->
+    <section class="calc" id="metodos" aria-labelledby="metodos-title">
+      <h2 id="metodos-title">Solve by substitution or by elimination</h2>
+      <p class="calc-lede">The steps use the system built with the sliders above. The arithmetic uses exact fractions, with no rounding.</p>
+      <div class="sis-eq calc-result"></div>
+      <div class="seg" role="group" aria-label="Method">
+        <button type="button" data-metodo="substituicao" aria-pressed="true">Substitution</button>
+        <button type="button" data-metodo="adicao" aria-pressed="false">Elimination</button>
+      </div>
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+    </section>
+
+    <section class="lesson" aria-labelledby="qual-title">
+      <h2 id="qual-title">Which method to use</h2>
+      <p>Both reach the same answer; the idea behind both is to <strong>get rid of one unknown</strong> and fall back on an ordinary <a href="linear-equations.html">linear equation</a>.</p>
+      <ul>
+        <li><strong>Substitution</strong> pays off when some unknown has coefficient 1 or −1, like the x in x − y = 1: isolating it creates no fractions.</li>
+        <li><strong>Elimination</strong> (also called the addition method) pays off when the coefficients of one unknown are already opposites (+y and −y) or become opposites after multiplying by small numbers.</li>
+      </ul>
+      <div class="tip">
+        <strong>Multiplying a whole equation by a nonzero number does not change its solutions.</strong> If 2x + 3y = 4, then 4x + 6y = 8: the same pairs (x, y) satisfy both. It is the balance scale: whatever you do to one side, you do to the other. That is why elimination may multiply the equations before adding. Multiplying by zero does not work: the equation becomes 0 = 0 and the information is gone.
+      </div>
+    </section>
+
+    <section class="lesson" id="problemas" aria-labelledby="problemas-title">
+      <h2 id="problemas-title">Worked example: setting up the system from a problem</h2>
+      <p>When a problem asks for <strong>two</strong> quantities, call one x and the other y and look for <strong>two</strong> independent pieces of information. Example (made-up prices, to keep the arithmetic simple): at a snack bar, 2 juices and 1 pastry cost R$ 13; 1 juice and 3 pastries cost R$ 19. How much does each cost?</p>
+      <p><strong>Data</strong> (from the problem): s is the price of a juice and p the price of a pastry, in reais (the Brazilian currency, R$). First piece of information: 2 juices + 1 pastry = R$ 13. Second: 1 juice + 3 pastries = R$ 19.</p>
+      <p><strong>System:</strong></p>
+      <span class="tex-block" data-tex="\begin{cases} 2s + p = 13 \\ s + 3p = 19 \end{cases}"></span>
+      <p><strong>Solving by substitution.</strong> The p in the first equation has coefficient 1, so isolating it creates no fractions. Subtract 2s from both sides of the first:</p>
+      <span class="tex-block" data-tex="p = 13 - 2s"></span>
+      <p>Replace the p in the second with 13 − 2s:</p>
+      <span class="tex-block" data-tex="s + 3(13 - 2s) = 19"></span>
+      <p>Distribute the 3 (3 · 13 = 39 and 3 · 2s = 6s):</p>
+      <span class="tex-block" data-tex="s + 39 - 6s = 19"></span>
+      <p>Combine the s terms (s − 6s = −5s):</p>
+      <span class="tex-block" data-tex="-5s + 39 = 19"></span>
+      <p>Subtract 39 from both sides (19 − 39 = −20):</p>
+      <span class="tex-block" data-tex="-5s = -20"></span>
+      <p>Divide both sides by −5:</p>
+      <span class="tex-block" data-tex="s = 4"></span>
+      <p>Back to p: p = 13 − 2 · 4 = 13 − 8 = 5.</p>
+      <p><strong>Result:</strong> a juice costs <strong>R$ 4</strong> and a pastry <strong>R$ 5</strong>.</p>
+      <p><strong>Check</strong>, in both original equations: 2 · 4 + 5 = 8 + 5 = 13 ✓ and 4 + 3 · 5 = 4 + 15 = 19 ✓.</p>
+      <p><strong>Interpretation.</strong> R$ 4 and R$ 5 are the only prices that make both of the snack bar's totals come out right at the same time. One piece of information alone would not be enough: 2s + p = 13 also holds with s = 5 and p = 3, or s = 6 and p = 1; it is the second piece of information that picks one pair among those.</p>
+      <p><a href="?a1=2&amp;b1=1&amp;c1=13&amp;a2=1&amp;b2=3&amp;c2=19#retas">See both lines and the steps →</a> (there, x is the juice and y the pastry.)</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="x + y = 5 \;\xrightarrow{\times 2}\; 2x + 2y = 10"></span>
+          <p><strong>Multiply both sides.</strong> Writing 2x + 2y = 5, multiplying only the left side, changes the equation.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x = 3 \not\Rightarrow \text{done}"></span>
+          <p><strong>Finding one unknown is half the job.</strong> The answer to a system is the pair (x, y); go back to an equation to find the other one.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(x - y) - (x + y) = -2y"></span>
+          <p><strong>Subtracting a whole equation flips all of its signs</strong>, as in <a href="algebraic-expressions.html">algebraic expressions</a>. Multiplying by −1 and then adding avoids the mistake.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0 = 0 \quad \text{vs.} \quad 0 = 6"></span>
+          <p><strong>If the unknowns vanish, it is not an arithmetic error.</strong> 0 = 0 means infinitely many solutions; 0 = 6, none.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">In statistics: the regression line</h2>
+      <p><a href="/en/formulas/linear-regression.html">Linear regression</a> looks for the line ŷ = b<sub>0</sub> + b<sub>1</sub>x that passes closest to a set of points. The two numbers it looks for come out of a 2 × 2 system, the <strong>normal equations</strong>, written with <a href="/matematica-basica/somatorio.html">sums</a> (in Portuguese):</p>
+      <span class="tex-block" data-tex="\begin{cases} n\,b_0 + \left(\sum x\right) b_1 = \sum y \\ \left(\sum x\right) b_0 + \left(\sum x^2\right) b_1 = \sum xy \end{cases}"></span>
+      <p>For the points (1, 2), (2, 3) and (3, 5): n = 3, Σx = 6, Σx² = 14, Σy = 10 and Σxy = 23. The system becomes 3b<sub>0</sub> + 6b<sub>1</sub> = 10 and 6b<sub>0</sub> + 14b<sub>1</sub> = 23. By elimination, multiplying the first by −2 and adding: 2b<sub>1</sub> = 3, so <strong>b<sub>1</sub> = 1.5</strong>; and 3b<sub>0</sub> = 10 − 9, so <strong>b<sub>0</sub> = 1/3</strong>. The line is ŷ = 1/3 + 1.5x.</p>
+      <p>With b<sub>0</sub> = 1/3 ≈ 0.333, the line predicts ŷ = 1/3 + 1.5 · 2 ≈ 3.33 for x = 2, close to the observed value 3. Check of both equations: 3 · (1/3) + 6 · 1.5 = 1 + 9 = 10 ✓ and 6 · (1/3) + 14 · 1.5 = 2 + 21 = 23 ✓.</p>
+      <p>With more explanatory variables, the system grows (one equation per coefficient), but the idea of eliminating one unknown at a time still works. Written as <a href="/matematica-basica/matrizes.html">matrices</a> (in Portuguese), it fits on one line.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Solve: x + y = 7 and x − y = 3.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Adding the two, y vanishes: (x + x) + (y − y) = 7 + 3, or 2x = 10, and x = 5. In the first: 5 + y = 7, y = 7 − 5 = 2. <strong>(x, y) = (5, 2)</strong>. Check: 5 + 2 = 7 ✓ and 5 − 2 = 3 ✓.</p>
+            <p><a href="?a1=1&amp;b1=1&amp;c1=7&amp;a2=1&amp;b2=-1&amp;c2=3&amp;metodo=adicao#metodos">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Solve: 2x + y = 1 and 3x − 2y = 12.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Multiplying the whole first equation by 2: 4x + 2y = 2. Adding it to the second: (4x + 3x) + (2y − 2y) = 2 + 12, or 7x = 14, and x = 2. In the first: 2 · 2 + y = 1, 4 + y = 1, y = 1 − 4 = −3. <strong>(2, −3)</strong>. Check: 2 · 2 + (−3) = 1 ✓ and 3 · 2 − 2 · (−3) = 6 + 6 = 12 ✓.</p>
+            <p><a href="?a1=2&amp;b1=1&amp;c1=1&amp;a2=3&amp;b2=-2&amp;c2=12&amp;metodo=adicao#metodos">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Without solving, how many solutions does the system 2x − y = 3 and 4x − 2y = 5 have?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>D = 2 · (−2) − 4 · (−1) = −4 + 4 = 0: the lines are parallel or the same. The left side of the second is the first one times 2, but 3 · 2 = 6 ≠ 5: not the same line. Distinct parallel lines: <strong>no solution</strong>.</p>
+            <p><a href="?a1=2&amp;b1=-1&amp;c1=3&amp;a2=4&amp;b2=-2&amp;c2=5#retas">See the lines →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> At which point do the lines y = 2x − 1 and y = −x + 5 cross?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>At the crossing, the two y are equal: 2x − 1 = −x + 5. Adding x + 1 to both sides, 3x = 6, and x = 2. Then y = 2 · 2 − 1 = 3. <strong>(2, 3)</strong>. Check on the other line: −2 + 5 = 3 ✓. In the slider format: 2x − y = 1 and x + y = 5.</p>
+            <p><a href="?a1=2&amp;b1=-1&amp;c1=1&amp;a2=1&amp;b2=1&amp;c2=5#retas">See the lines →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> A yard has chickens and rabbits: 15 heads and 40 feet. How many of each?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>With c chickens and r rabbits (each chicken has 2 feet, each rabbit 4): c + r = 15 and 2c + 4r = 40. Multiplying the first by −2: −2c − 2r = −30. Adding it to the second: 2r = 10, <strong>r = 5 rabbits</strong>, and c = 15 − 5 = <strong>10 chickens</strong>. Check: 10 + 5 = 15 heads ✓ and 10 · 2 + 5 · 4 = 20 + 20 = 40 feet ✓.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> A concert sold 30 tickets, full-price ones at R$ 20 and half-price ones at R$ 10, and took in R$ 450 (made-up numbers). How many full-price tickets were sold?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>With f full-price and h half-price tickets: f + h = 30 and 20f + 10h = 450. By substitution, h = 30 − f: 20f + 10(30 − f) = 450, 20f + 300 − 10f = 450, 10f = 150, <strong>f = 15 full-price tickets</strong> (and h = 30 − 15 = 15 half-price). Check: 15 + 15 = 30 ✓ and 20 · 15 + 10 · 15 = 300 + 150 = 450 ✓.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M., &amp; Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Section 5.1, “Solve Systems of Equations by Graphing” (the solution is where the lines cross; the three cases: intersecting, parallel and coincident lines). <a href="https://openstax.org/books/elementary-algebra-2e/pages/5-1-solve-systems-of-equations-by-graphing">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M., &amp; Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Section 5.3, “Solve Systems of Equations by Elimination” (make the coefficients of one unknown opposites, multiplying every term on both sides, and add; 0 = 0 and a false statement as signs of infinitely many and of no solutions). <a href="https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination">openstax.org</a></li>
+      </ul>
+      <p>The classification by the number D = a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub> (one solution if D ≠ 0; with D = 0, none or infinitely many), the solution formula, the facts that multiplying an equation by a nonzero number and adding equations do not change the solutions, the snack bar example, the normal equations of the regression example and the exercise answers are proved in the Lean proof assistant (<code>provas/Provas/Sistemas.lean</code>, in the site's repository).</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="absolute-value.html" rel="prev"><span>Previous</span>Absolute Value — Distance on the Number Line</a>
+      <a class="pager-next" href="/matematica-basica/matrizes.html" rel="next"><span>Next</span>Matrices (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

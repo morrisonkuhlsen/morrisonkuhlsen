@@ -1931,6 +1931,27 @@ pt:
       - { t: "Módulo — Na estatística", u: "/matematica-basica/modulo.html#estatistica" }
       - { t: "Desvio padrão", u: "/formulas/desvio-padrao.html" }
 
+  - termo: "Sistema de equações do 1º grau"
+    slug: sistema-de-equacoes
+    ordem: "sistema de equacoes do 1o grau"
+    def: "Duas ou mais equações do 1º grau que precisam valer ao mesmo tempo. Com duas incógnitas, cada equação é uma reta, e a solução é o ponto onde elas se cruzam."
+    veja:
+      - { t: "Sistemas de Equações do 1º Grau", u: "/matematica-basica/sistemas.html" }
+
+  - termo: "Método da substituição"
+    slug: metodo-da-substituicao
+    ordem: "metodo da substituicao"
+    def: "Forma de resolver um sistema: isola-se uma incógnita numa equação e troca-se essa expressão na outra, que passa a ter uma incógnita só."
+    veja:
+      - { t: "Sistemas — Substituição e adição", u: "/matematica-basica/sistemas.html#metodos" }
+
+  - termo: "Método da adição"
+    slug: metodo-da-adicao
+    ordem: "metodo da adicao"
+    def: "Forma de resolver um sistema: multiplicam-se as equações por números diferentes de zero até uma incógnita ter coeficientes opostos, e somam-se as equações para ela sumir."
+    veja:
+      - { t: "Sistemas — Substituição e adição", u: "/matematica-basica/sistemas.html#metodos" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3841,3 +3862,24 @@ en:
     veja:
       - { t: "Absolute Value — In statistics", u: "/en/elementary-math/absolute-value.html#estatistica" }
       - { t: "Standard deviation", u: "/en/formulas/standard-deviation.html" }
+
+  - termo: "System of linear equations"
+    slug: system-of-equations
+    ordem: "system of linear equations"
+    def: "Two or more linear equations that must hold at the same time. With two unknowns, each equation is a line, and the solution is the point where they cross."
+    veja:
+      - { t: "Systems of Linear Equations", u: "/en/elementary-math/systems-of-equations.html" }
+
+  - termo: "Substitution method"
+    slug: substitution-method
+    ordem: "substitution method"
+    def: "A way to solve a system: isolate one unknown in one equation and put that expression into the other, which is left with a single unknown."
+    veja:
+      - { t: "Systems — Substitution and elimination", u: "/en/elementary-math/systems-of-equations.html#metodos" }
+
+  - termo: "Elimination method"
+    slug: elimination-method
+    ordem: "elimination method"
+    def: "A way to solve a system: multiply the equations by nonzero numbers until one unknown has opposite coefficients, then add the equations so it vanishes."
+    veja:
+      - { t: "Systems — Substitution and elimination", u: "/en/elementary-math/systems-of-equations.html#metodos" }

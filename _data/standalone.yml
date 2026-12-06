@@ -1388,7 +1388,7 @@
 
 - title: "Sistemas de Equações do 1º Grau — Onde as Retas se Cruzam"
   url: "/matematica-basica/sistemas.html"
-  description: "Sistemas de equações do 1º grau explicados do zero: as duas retas no plano com os coeficientes nos sliders, por que há uma, nenhuma ou infinitas soluções, e o passo a passo dos métodos da substituição e da adição para o sistema que você montar, com frações exatas e a prova."
+  description: "Sistemas de equações do 1º grau: as duas retas no plano, quando há uma, nenhuma ou infinitas soluções, e os métodos da substituição e da adição passo a passo."
   tags: "sistema de equações sistema linear duas incógnitas método da substituição método da adição eliminação retas concorrentes paralelas coincidentes possível determinado indeterminado impossível equações normais regressão calculadora passo a passo"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Systems of Linear Equations — Where the Lines Cross"
+  url: "/en/elementary-math/systems-of-equations.html"
+  description: "Systems of two linear equations: the two lines on the plane, when there is one, no or infinitely many solutions, and substitution and elimination step by step."
+  tags: "system of equations linear system two unknowns substitution method elimination method addition method intersecting parallel coincident lines consistent inconsistent dependent normal equations regression solver step by step"
   lang: en
 
 - title: "Absolute Value — Distance on the Number Line"
