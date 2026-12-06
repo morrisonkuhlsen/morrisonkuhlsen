@@ -6,7 +6,8 @@
     (post-list.html). Usa o 2º slot, para não repetir o anúncio da coluna;
     sem 2º slot, não aparece.
   Os slots vêm de ad-escolha.html com home=true. Rótulo sempre visível:
-  "Publicidade" e "MorrisonKühlsen Ads".
+  "Publicidade" e "MorrisonKühlsen Ads". Identidade visual ("Fio") em
+  _sass/_mkads.scss.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign ui = site.data.site.ui -%}
@@ -20,33 +21,34 @@
   {%- capture ad_attrs -%}{% if slot.external %} target="_blank"{% endif %}{% if slot.patrocinado %} rel="sponsored noopener noreferrer"{% elsif slot.external %} rel="noopener noreferrer"{% endif %}{%- endcapture -%}
   {%- assign ad_titulo = slot.headline[lang] | join: " " -%}
 
+  {%- capture ad_marca -%}<span class="mkad__marca"><span class="mkad__selo" aria-hidden="true">mk</span>{{ ui.ads_rede[lang] }}</span>{%- endcapture -%}
+  {%- capture ad_site -%}{{ slot.site }}{% if slot.external %} ↗{% endif %}{%- endcapture -%}
+
   {%- if include.formato == "grade" -%}
-    <article class="post-card home-ad home-ad--grade" aria-label="{{ ui.ads[lang] }}">
+    <article class="post-card mkad mkad--grade home-ad home-ad--grade" aria-label="{{ ui.ads[lang] }}">
       {%- if ad_capa -%}
         <a href="{{ ad_href }}"{{ ad_attrs }} tabindex="-1" aria-hidden="true">
           <img class="post-card__img" src="{{ ad_capa | relative_url }}" alt="" loading="lazy" width="800" height="500">
         </a>
       {%- endif -%}
       <div class="post-card__body">
-        <div class="post-card__meta home-ad__rotulo">
-          <span>{{ ui.ads[lang] }}</span><span>{{ ui.ads_rede[lang] }}</span>
-        </div>
+        <div class="mkad__topo"><span>{{ ui.ads[lang] }}</span>{{ ad_marca }}</div>
         <h3 class="post-card__title"><a href="{{ ad_href }}"{{ ad_attrs }}>{{ ad_titulo }}</a></h3>
         <p class="post-card__excerpt">{{ slot.text[lang] }}</p>
-        <p class="home-ad__site">{{ slot.site }}</p>
+        <span class="mkad__site">{{ ad_site }}</span>
       </div>
     </article>
   {%- else -%}
-    <a class="home-aside__card home-ad home-ad--lateral" href="{{ ad_href }}"{{ ad_attrs }} aria-label="{{ ui.ads[lang] }}: {{ ad_titulo }}">
-      <span class="home-aside__kicker home-ad__rotulo"><span>{{ ui.ads[lang] }}</span><span>{{ ui.ads_rede[lang] }}</span></span>
-      <span class="home-ad__corpo">
-        {%- if ad_capa -%}<img class="home-ad__img" src="{{ ad_capa | relative_url }}" alt="" loading="lazy" width="64" height="64">{%- endif -%}
+    <a class="mkad mkad--horizontal home-ad home-ad--lateral" href="{{ ad_href }}"{{ ad_attrs }} aria-label="{{ ui.ads[lang] }}: {{ ad_titulo }}">
+      <span class="mkad__topo"><span>{{ ui.ads[lang] }}</span>{{ ad_marca }}</span>
+      <span class="mkad__corpo">
+        {%- if ad_capa -%}<img class="mkad__img" src="{{ ad_capa | relative_url }}" alt="" loading="lazy" width="56" height="56">{%- endif -%}
         <span>
-          <strong class="home-ad__titulo">{{ ad_titulo }}</strong>
-          <span class="home-ad__texto">{{ slot.text[lang] }}</span>
+          <span class="mkad__titulo">{{ ad_titulo }}</span>
+          <span class="mkad__texto">{{ slot.text[lang] }}</span>
         </span>
       </span>
-      <span class="home-ad__site">{{ slot.site }}</span>
+      <span class="mkad__site">{{ ad_site }}</span>
     </a>
   {%- endif -%}
 {%- endif -%}

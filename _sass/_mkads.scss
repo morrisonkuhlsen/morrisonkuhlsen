@@ -1,0 +1,128 @@
+/* ─── MorrisonKühlsen Ads: identidade "Fio" ────────────────────────────────
+   Uma só identidade para os três lugares do anúncio: o card flutuante dos
+   posts (ad-widget.html), o card ao lado do acesso rápido na home e o card
+   nativo da grade (ad-home.html).
+
+   Sem sombra: contorno fino na cor das linhas e um fio de 2px na cor de
+   destaque no topo. Rótulo "Publicidade" em mono, versal e espaçado; o selo
+   "mk" com o nome da rede; o site do anunciante em mono, na cor de link,
+   com ↗ quando o link sai do site. Só usa tokens (_tokens.scss), então o
+   tema escuro sai de graça. */
+
+.mkad {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Linha do rótulo: "Publicidade" à esquerda, a marca da rede à direita. */
+.mkad__topo,
+.mkad__marca {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.625rem;              /* 10px */
+  font-weight: 500;
+  color: var(--ink-faint);
+  font-variant-ligatures: none;
+}
+.mkad__topo {
+  justify-content: space-between;
+  gap: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mkad__marca {
+  gap: 0.4rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* O selo: "mk" num quadrado de contorno fino. */
+.mkad__selo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.125rem;                  /* 18px */
+  height: 1.125rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.5625rem;             /* 9px */
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.mkad__titulo {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-ligatures: none;
+}
+
+.mkad__texto {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.mkad__site {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;             /* 11px */
+  color: var(--accent);
+  font-variant-ligatures: none;
+}
+
+a.mkad:hover .mkad__titulo,
+.mkad a:hover .mkad__titulo { color: var(--accent); }
+
+/* ── Horizontal (coluna da home): miniatura quadrada ao lado do texto. ── */
+.mkad--horizontal { padding: 0.875rem 1rem 0.75rem; }
+.mkad--horizontal .mkad__corpo {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 0.75rem;
+}
+.mkad--horizontal .mkad__img {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+}
+
+/* ── Grade (card nativo entre os posts): o card de post, com o fio. ───── */
+.post-card.mkad { border-top-width: 2px; box-shadow: none; }
+.post-card.mkad:hover { box-shadow: none; }
+.mkad--grade .mkad__topo { margin-bottom: 0.6rem; }
+
+/* ── Vertical (card flutuante dos posts): a marca vai para o rodapé, porque
+   na largura do card ela não cabe ao lado de "Publicidade". ───────────── */
+.mkad--vertical .mkad__topo { padding: 0.625rem 2rem 0.5rem 0.75rem; }
+.mkad--vertical .mkad__img {
+  display: block;
+  width: 100%;
+  height: 6.5rem;                   /* 104px */
+  object-fit: cover;
+}
+.mkad--vertical .mkad__conteudo { display: block; padding: 0.625rem 0.75rem 0; }
+.mkad--vertical .mkad__site { margin-top: 0.5rem; }
+.mkad--vertical .mkad__marca {
+  margin: 0.625rem 0.75rem 0;
+  padding: 0.5rem 0 0.625rem;
+  border-top: 1px solid var(--line);
+}
