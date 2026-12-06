@@ -1548,6 +1548,21 @@ pt:
       - { t: "MDC — Máximo Divisor Comum", u: "/matematica-basica/mdc.html" }
       - { t: "Frações — Simplificar", u: "/matematica-basica/fracoes.html#simplificar" }
 
+  - termo: "Algoritmo de Euclides"
+    slug: algoritmo-de-euclides
+    ordem: "algoritmo de euclides"
+    def: "Jeito de achar o MDC por divisões sucessivas: divida o maior pelo menor, troque o par por (divisor, resto) e repita até o resto dar zero. O último divisor é o MDC."
+    veja:
+      - { t: "MDC — Algoritmo de Euclides", u: "/matematica-basica/mdc.html#manual-title" }
+
+  - termo: "Primos entre si"
+    slug: primos-entre-si
+    ordem: "primos entre si"
+    def: "Números inteiros cujo MDC é 1, ou seja, sem fator primo em comum: 8 e 9 são primos entre si, embora nenhum dos dois seja primo. O MMC deles é o produto."
+    veja:
+      - { t: "MDC — Cuidados", u: "/matematica-basica/mdc.html#cuidados" }
+      - { t: "MMC — Atalho para dois números", u: "/matematica-basica/mmc.html#manual-title" }
+
   - termo: "MMC (mínimo múltiplo comum)"
     slug: mmc
     ordem: "mmc minimo multiplo comum"
@@ -3240,7 +3255,24 @@ en:
     tambem: ["greatest common divisor", "greatest common factor", "GCF"]
     def: "The largest whole number that divides two or more numbers at once: GCD(80, 115) = 5. It simplifies fractions in one step."
     veja:
+      - { t: "GCD — Greatest Common Divisor", u: "/en/elementary-math/gcd.html" }
       - { t: "Fractions — Simplify", u: "/en/elementary-math/fractions.html#simplificar" }
+
+  - termo: "Euclidean algorithm"
+    slug: euclidean-algorithm
+    ordem: "euclidean algorithm"
+    def: "A way to find the GCD by repeated division: divide the larger number by the smaller, swap the pair for (divisor, remainder), and repeat until the remainder is zero. The last divisor is the GCD."
+    veja:
+      - { t: "GCD — Euclidean algorithm", u: "/en/elementary-math/gcd.html#manual-title" }
+
+  - termo: "Coprime numbers"
+    slug: coprime
+    ordem: "coprime numbers"
+    tambem: ["coprime", "relatively prime"]
+    def: "Whole numbers whose GCD is 1, that is, with no prime factor in common: 8 and 9 are coprime even though neither is prime. Their LCM is their product."
+    veja:
+      - { t: "GCD — Watch out", u: "/en/elementary-math/gcd.html#cuidados" }
+      - { t: "LCM — Shortcut for two numbers", u: "/en/elementary-math/lcm.html#manual-title" }
 
   - termo: "LCM (least common multiple)"
     slug: lcm
@@ -3248,6 +3280,7 @@ en:
     tambem: ["least common multiple"]
     def: "The smallest positive number that is a multiple of two or more numbers at once: LCM(4, 6) = 12. It is the least common denominator for adding fractions."
     veja:
+      - { t: "LCM — Least Common Multiple", u: "/en/elementary-math/lcm.html" }
       - { t: "Fractions — Add and subtract", u: "/en/elementary-math/fractions.html#somar" }
 
   - termo: "Logarithm"

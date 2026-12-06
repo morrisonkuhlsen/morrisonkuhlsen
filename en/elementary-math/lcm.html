@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LCM — Least Common Multiple</title>
+  <meta name="description" content="The LCM (least common multiple) from scratch, with a calculator that builds the table of repeated division, checks it by prime factorization, plus exercises.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/lcm.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/mmc.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/lcm.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/mmc.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/lcm.html">
+  <meta property="og:title" content="LCM — Least Common Multiple">
+  <meta property="og:description" content="The LCM (least common multiple) from scratch, with a calculator that builds the table of repeated division, checks it by prime factorization, plus exercises.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="LCM — Least Common Multiple">
+  <meta name="twitter:description" content="The LCM (least common multiple) from scratch, with a calculator that builds the table of repeated division, checks it by prime factorization, plus exercises.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same script as the Portuguese page; it reads lang="en" and switches language. -->
+  <script defer src="/matematica-basica/script.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/mmc.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">LCM — Least Common Multiple</h1>
+    <p class="page-lede">The LCM (least common multiple) of two or more positive whole numbers is the <strong>smallest positive number that is a multiple of all of them at once</strong> — the first one that shows up in the times table of each. It is the math behind “when do things line up again?”.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#calc-title">Calculate</a>
+      <a href="#manual-title">By hand</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#cuidados">Watch out</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- Calculator; state in ?n=. -->
+    <section class="calc" data-calc="mmc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Calculate</h2>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Numbers</span>
+          <input name="n" type="text" inputmode="numeric" value="48, 84" autocomplete="off" spellcheck="false">
+          <small>Positive whole numbers, separated by commas or spaces.</small>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="12, 18">12 and 18</button>
+        <button type="button" data-exemplo="15, 20, 24">15, 20 and 24</button>
+        <button type="button" data-exemplo="4, 6, 10">4, 6 and 10</button>
+        <button type="button" data-exemplo="7, 9">7 and 9</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <div class="calc-extra" data-extra>
+        <h3>Division table</h3>
+        <div class="ladder-box"></div>
+      </div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+
+      <div class="calc-extra" data-extra>
+        <h3>In the times tables</h3>
+        <div class="multiples-box"></div>
+      </div>
+
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" aria-labelledby="manual-title">
+      <h2 id="manual-title">How to calculate by hand</h2>
+
+      <h3>1. Repeated division (the “table”)</h3>
+      <ol>
+        <li>Write the numbers side by side and draw a vertical line to their right.</li>
+        <li>Divide by the smallest prime that divides <strong>at least one</strong> of them: 2, then 3, 5, 7, 11… A number that is not divisible comes down unchanged.</li>
+        <li>Keep going until the bottom row is all 1s.</li>
+        <li>The LCM is the product of the primes in the right-hand column.</li>
+      </ol>
+      <p>This is the method the calculator above builds. Note the difference from the <a href="gcd.html">GCD</a>: here it is enough for a <a href="/matematica-basica/primos.html">prime</a> (in Portuguese) to divide <em>one</em> of the numbers to count, which is why the LCM comes out large; for the GCD, the prime has to divide <em>all</em> of them.</p>
+      <p>Example, LCM(12, 18):</p>
+      <div class="ladder-box"><table class="ladder" aria-label="Division table for 12 and 18">
+        <tbody>
+          <tr><td class="is-hit">12</td><td class="is-hit">18</td><td class="ladder-prime">2</td></tr>
+          <tr><td class="is-hit">6</td><td>9</td><td class="ladder-prime">2</td></tr>
+          <tr><td class="is-hit">3</td><td class="is-hit">9</td><td class="ladder-prime">3</td></tr>
+          <tr><td>1</td><td class="is-hit">3</td><td class="ladder-prime">3</td></tr>
+          <tr><td>1</td><td>1</td><td class="ladder-prime"></td></tr>
+        </tbody>
+      </table></div>
+      <p>On the second row, 9 is not divisible by 2 and comes down unchanged; on the third, the 1 comes down unchanged. LCM(12, 18) = 2 × 2 × 3 × 3 = <strong>36</strong>.</p>
+
+      <h3>2. Prime factorization</h3>
+      <ol>
+        <li>Factor each number.</li>
+        <li>Take <strong>every</strong> prime that appears, in any of the numbers.</li>
+        <li>Each prime goes in with the <strong>largest</strong> exponent it has.</li>
+      </ol>
+      <p>Why the largest exponent: the LCM has to be a multiple of each number, so it must contain every factor of each one. 12 = 2² · 3 needs 2²; 18 = 2 · 3² needs 3². Less than that, and one of the numbers does not divide the result; more than that, and the number is no longer the smallest.</p>
+      <p>Example, LCM(12, 18):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 12 &= 2^2 \cdot 3 \\ 18 &= 2 \cdot 3^2 \\ \text{LCM} &= 2^2 \cdot 3^2 = 36 \end{aligned}"></span>
+
+      <div class="tip">
+        <strong>Shortcut for two numbers.</strong> The product of two numbers always equals the GCD times the LCM: a × b = GCD(a, b) × LCM(a, b). So, if you already know the GCD, LCM(12, 18) = 12 × 18 ÷ 6 = 36. And if the numbers are coprime (GCD = 1), the LCM is simply the product: LCM(7, 9) = 63.
+      </div>
+
+      <h3>When to use the LCM</h3>
+      <p>Whenever the question is “when do the cycles <strong>line up</strong> again?” or “what is the <strong>smallest</strong> size that all of them fit into exactly?”: buses leaving at different intervals, periodic maintenance, and the common denominator for <a href="fractions.html#somar">adding fractions</a> (1/12 + 1/18 = 3/36 + 2/36 = 5/36).</p>
+
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. Three air quality sensors send a signal every 15, 20 and 24 minutes, always at the same pace. All three sent one together at 8:00. When do they next send at the same time?</p>
+      <p><strong>Data</strong> (from the problem): intervals of 15 min, 20 min and 24 min; joint signal at 8:00.</p>
+      <p><strong>Formula.</strong> The 15-minute sensor sends at 15, 30, 45… minutes after 8:00, that is, at the multiples of 15; the same goes for the others. The three line up at a common multiple of the three intervals, and the first time is the smallest one:</p>
+      <span class="tex-block" data-tex="\text{wait} = \text{LCM}(15,\ 20,\ 24) \text{ minutes}"></span>
+      <p><strong>Arithmetic.</strong> Factor each interval:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 15 &= 3 \cdot 5 \\ 20 &= 2^2 \cdot 5 \\ 24 &= 2^3 \cdot 3 \end{aligned}"></span>
+      <p>Every prime that appears, each with its largest exponent: 2³ (from 24), 3¹ (from 15 and 24) and 5¹ (from 15 and 20).</p>
+      <span class="tex-block" data-tex="\text{LCM} = 2^3 \cdot 3 \cdot 5 = 8 \cdot 3 \cdot 5 = 24 \cdot 5 = 120"></span>
+      <p>Check that 120 is a multiple of all three: 120 = 8 × 15 = 6 × 20 = 5 × 24.</p>
+      <p><strong>Result:</strong> 120 minutes = 2 h. 8:00 + 2 h = <strong>10:00</strong>.</p>
+      <p><strong>Interpretation.</strong> By 10:00, the first sensor sends 8 times, the second 6 and the third 5, and only then do all three line up again. After that, they coincide every 120 minutes (12:00, 14:00…), because every common multiple is a multiple of the LCM. The calculation only holds if the intervals are exact; a sensor that drifts a few seconds on each signal falls out of step.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Watch out</h2>
+      <ul>
+        <li><strong>The product is a common multiple, but not always the least one.</strong> 4 × 6 = 24 is a multiple of 4 and of 6, but LCM(4, 6) = 12. The product is the LCM only when the numbers are coprime (GCD = 1), like 7 and 9.</li>
+        <li><strong>The shortcut a × b = GCD × LCM only holds for two numbers.</strong> With 2, 4 and 8: GCD = 2 and LCM = 8, so GCD × LCM = 16, but 2 × 4 × 8 = 64. With three or more, work two at a time: LCM(a, b, c) = LCM(LCM(a, b), c).</li>
+        <li><strong>The LCM is not the GCD.</strong> The LCM is never smaller than the largest of the numbers (LCM(12, 18) = 36 ≥ 18). If your answer came out smaller than one of the numbers, it is probably the GCD.</li>
+        <li><strong>The LCM is for positive whole numbers.</strong> It does not work with zero: the only multiple of 0 is 0 itself. The calculator takes whole numbers from 1 to 1,000,000.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> In a factory, machine A is serviced every 12 days and machine B every 18 days. If both were serviced today, in how many days will they next be serviced on the same day?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>12 = 2² × 3 and 18 = 2 × 3². LCM(12, 18) = 2² × 3² = <strong>36 days</strong>.</p>
+            <p>By that day, machine A will have had 36 ÷ 12 = 3 services, and machine B, 36 ÷ 18 = 2.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Work out 1/4 + 1/6 + 1/10 using the LCM of the denominators.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>4 = 2², 6 = 2 × 3 and 10 = 2 × 5, so LCM(4, 6, 10) = 2² × 3 × 5 = 60.</p>
+            <p>Each fraction with denominator 60: 1/4 = 15/60 (60 ÷ 4 = 15), 1/6 = 10/60 (60 ÷ 6 = 10) and 1/10 = 6/60 (60 ÷ 10 = 6).</p>
+            <p>1/4 + 1/6 + 1/10 = 15/60 + 10/60 + 6/60 = <strong>31/60</strong>. Since 31 is prime and does not divide 60, the fraction is already in lowest terms.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> What is the smallest number of students a class can have so that it splits with nobody left over into groups of 6, and also into groups of 8 or of 9?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The number of students has to be a multiple of 6, of 8 and of 9 at the same time, and the smallest one is the LCM. 6 = 2 × 3, 8 = 2³ and 9 = 3². LCM(6, 8, 9) = 2³ × 3² = 8 × 9 = <strong>72 students</strong>: 12 groups of 6, 9 of 8 or 8 of 9.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Section 2.5, “Prime Factorization and the Least Common Multiple”: definition of the LCM, the listing-multiples and prime-factors methods (with the example LCM(12, 18) = 36) and prime factorization by repeated division. <a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple">openstax.org</a></li>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Section 3.1, “Prime and Composite Numbers”: the LCM by prime factorization, with every prime and the largest exponent of each. <a href="https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers">openstax.org</a></li>
+      </ul>
+      <p>The LCM by the largest exponent, one step of the division table (divide by the prime and bring down unchanged any number that is not divisible), the relation GCD × LCM = a × b for two numbers, the coprime case, the counterexample with three numbers, the worked example and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/MdcMmc.lean</code>, in the site’s repository). The calculator was checked by computer against brute force (searching for the first common multiple) on more than 49,000 lists of numbers.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="gcd.html" rel="prev"><span>Previous</span>GCD — Greatest Common Divisor</a>
+      <a class="pager-next" href="fractions.html" rel="next"><span>Next</span>Fractions — Simplify, Add and Convert</a>
+    </nav>
+  </main>
+</body>
+</html>

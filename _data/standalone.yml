@@ -1311,7 +1311,7 @@
 - title: "MDC — Máximo Divisor Comum"
   url: "/matematica-basica/mdc.html"
   description: "MDC (máximo divisor comum) explicado do zero, com calculadora que mostra a fatoração, o algoritmo de Euclides e os divisores comuns, e exercícios resolvidos."
-  tags: "mdc máximo divisor comum euclides fatoração primos divisores calculadora"
+  tags: "mdc máximo divisor comum algoritmo de euclides fatoração primos divisores primos entre si calculadora"
   lang: pt
 
 - title: "MMC — Mínimo Múltiplo Comum"
@@ -1606,6 +1606,18 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "GCD — Greatest Common Divisor"
+  url: "/en/elementary-math/gcd.html"
+  description: "The GCD (greatest common divisor) from scratch, with a calculator that shows prime factorization, the Euclidean algorithm and common divisors, plus exercises."
+  tags: "gcd greatest common divisor greatest common factor gcf euclidean algorithm euclid prime factorization divisors coprime relatively prime calculator"
+  lang: en
+
+- title: "LCM — Least Common Multiple"
+  url: "/en/elementary-math/lcm.html"
+  description: "The LCM (least common multiple) from scratch, with a calculator that builds the table of repeated division, checks it by prime factorization, plus exercises."
+  tags: "lcm least common multiple common denominator prime factorization multiples repeated division coprime calculator"
   lang: en
 
 - title: "Fractions — Simplify, Add and Convert"

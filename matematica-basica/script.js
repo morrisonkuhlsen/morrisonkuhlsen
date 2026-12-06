@@ -6,15 +6,24 @@
  * houver, os blocos extras da página (tabela de divisões, divisores…).
  * O estado fica em ?n=, como nas fórmulas, para o resultado poder ser
  * compartilhado.
+ *
+ * As calculadoras servem às duas línguas: a página em inglês tem
+ * <html lang="en"> e carrega este mesmo arquivo.
  */
 (() => {
   const MAX = 1e6;    // maior número aceito
   const MAX_COUNT = 8; // quantos números de uma vez
 
-  const fmt = n => n.toLocaleString("pt-BR");
+  const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+  const t = (pt, en) => (EN ? en : pt);
+  const fmt = n => n.toLocaleString(EN ? "en-US" : "pt-BR");
+  const MDC = t("MDC", "GCD"), MMC = t("MMC", "LCM");
+  // Os links entre as duas lições são relativos: mdc.html ↔ mmc.html em
+  // matematica-basica/, gcd.html ↔ lcm.html em en/elementary-math/.
+  const PAG_MDC = t("mdc.html", "gcd.html"), PAG_MMC = t("mmc.html", "lcm.html");
   // No KaTeX, ponto e vírgula entre chaves não ganham espaço de pontuação.
   const texNum = n => fmt(n).replace(/[.,]/g, c => `{${c}}`);
-  const tone = (t, n) => `\\htmlData{tone=${n}}{${t}}`;
+  const tone = (src, n) => `\\htmlData{tone=${n}}{${src}}`;
   const args = ns => ns.map(texNum).join(",\\ ");
 
   // \htmlData só para pintar trechos com data-tone; nada além disso é confiável.
@@ -62,8 +71,8 @@
 
   const CALCS = {
     mdc(ns) {
-      if (ns.length < 2) return { error: "Digite pelo menos dois números." };
-      if (ns.includes(0)) return { error: "Use números a partir de 1: todo número divide o zero, então o MDC com 0 não diz nada de útil." };
+      if (ns.length < 2) return { error: t("Digite pelo menos dois números.", "Enter at least two numbers.") };
+      if (ns.includes(0)) return { error: t("Use números a partir de 1: todo número divide o zero, então o MDC com 0 não diz nada de útil.", "Use numbers from 1 up: every number divides zero, so the GCD with 0 tells you nothing useful.") };
 
       const g = ns.reduce(gcd);
       const facts = ns.map(factor);
@@ -75,13 +84,13 @@
       const commonSet = new Set(common.keys());
 
       const steps = [
-        ["Fatore cada número em primos. Os primos que aparecem em todos estão destacados:",
+        [t("Fatore cada número em primos. Os primos que aparecem em todos estão destacados:", "Factor each number into primes. The primes that appear in all of them are highlighted:"),
           aligned(ns.map((n, i) => `${texNum(n)} &= ${texFactors(facts[i], commonSet)}`))],
         common.size
-          ? ["Multiplique os primos comuns, cada um com o menor expoente em que aparece:",
-            `\\text{MDC} = ${texFactors(common)} = ${tone(texNum(g), 1)}`]
-          : ["Nenhum primo aparece em todos, então o único divisor comum é 1:",
-            `\\text{MDC} = ${tone("1", 1)}`],
+          ? [t("Multiplique os primos comuns, cada um com o menor expoente em que aparece:", "Multiply the common primes, each with the smallest exponent it has:"),
+            `\\text{${MDC}} = ${texFactors(common)} = ${tone(texNum(g), 1)}`]
+          : [t("Nenhum primo aparece em todos, então o único divisor comum é 1:", "No prime appears in all of them, so the only common divisor is 1:"),
+            `\\text{${MDC}} = ${tone("1", 1)}`],
       ];
 
       // Euclides de dois em dois: MDC(a, b, c) = MDC(MDC(a, b), c).
@@ -94,22 +103,24 @@
           rows.push(`${texNum(a)} &= ${texNum(q)} \\cdot ${r ? texNum(b) : tone(texNum(b), 1)} + ${texNum(r)}`);
           [a, b] = [b, r];
         }
-        const label = ns.length > 2 ? ` — MDC(${fmt(Math.max(acc, x))}, ${fmt(Math.min(acc, x))})` : "";
+        const label = ns.length > 2 ? ` — ${MDC}(${fmt(Math.max(acc, x))}, ${fmt(Math.min(acc, x))})` : "";
         steps.push([
-          (k === 0 ? "Confira pelo algoritmo de Euclides: divida o maior pelo menor e troque o par por (divisor, resto) até o resto dar zero. O último divisor é o MDC"
-            : "Continue com o próximo número") + label + ":",
+          (k === 0 ? t("Confira pelo algoritmo de Euclides: divida o maior pelo menor e troque o par por (divisor, resto) até o resto dar zero. O último divisor é o MDC",
+            "Check with the Euclidean algorithm: divide the larger by the smaller and replace the pair with (divisor, remainder) until the remainder is zero. The last divisor is the GCD")
+            : t("Continue com o próximo número", "Go on with the next number")) + label + ":",
           aligned(rows),
         ]);
         acc = gcd(acc, x);
       });
 
       const quocientes = ns.map(n => `${fmt(n)} ÷ ${fmt(g)} = ${fmt(n / g)}`);
-      let note = `Conferindo: ${quocientes.join("; ")}. Nenhuma divisão deixa resto, e nenhum número maior que ${fmt(g)} divide todos.`;
-      if (g === 1) note += " Quando o MDC é 1, dizemos que os números são <strong>primos entre si</strong>.";
-      note += ` <a href="mmc.html?n=${ns.join(",")}">Veja o MMC dos mesmos números →</a>`;
+      let note = t(`Conferindo: ${quocientes.join("; ")}. Nenhuma divisão deixa resto, e nenhum número maior que ${fmt(g)} divide todos.`,
+        `Check: ${quocientes.join("; ")}. No division leaves a remainder, and no number larger than ${fmt(g)} divides them all.`);
+      if (g === 1) note += t(" Quando o MDC é 1, dizemos que os números são <strong>primos entre si</strong>.", " When the GCD is 1, the numbers are called <strong>coprime</strong> (relatively prime).");
+      note += ` <a href="${PAG_MMC}?n=${ns.join(",")}">${t("Veja o MMC dos mesmos números →", "See the LCM of the same numbers →")}</a>`;
 
       return {
-        result: `\\text{MDC}(${args(ns)}) = ${tone(texNum(g), 1)}`,
+        result: `\\text{${MDC}}(${args(ns)}) = ${tone(texNum(g), 1)}`,
         steps,
         note,
         divisors: ns.length <= 4 ? { ns, g } : null,
@@ -117,11 +128,11 @@
     },
 
     mmc(ns) {
-      if (ns.length < 2) return { error: "Digite pelo menos dois números." };
-      if (ns.includes(0)) return { error: "Use números a partir de 1: o único múltiplo comum com o 0 é o próprio 0." };
+      if (ns.length < 2) return { error: t("Digite pelo menos dois números.", "Enter at least two numbers.") };
+      if (ns.includes(0)) return { error: t("Use números a partir de 1: o único múltiplo comum com o 0 é o próprio 0.", "Use numbers from 1 up: the only common multiple with 0 is 0 itself.") };
 
       const l = ns.reduce((a, b) => a / gcd(a, b) * b);
-      if (!Number.isSafeInteger(l)) return { error: "O MMC desses números passa de 9 quatrilhões, além do que dá para calcular com exatidão aqui. Tente números menores." };
+      if (!Number.isSafeInteger(l)) return { error: t("O MMC desses números passa de 9 quatrilhões, além do que dá para calcular com exatidão aqui. Tente números menores.", "The LCM of these numbers is over 9 quadrillion, beyond what can be computed exactly here. Try smaller numbers.") };
 
       // A tabela de divisões: divide todos pelo menor primo que divide algum
       // deles; quem não é divisível desce igual.
@@ -144,25 +155,28 @@
       const winner = f => new Set(Array.from(f).filter(([p, e]) => e === top.get(p)).map(([p]) => p));
 
       const steps = [
-        ["Na tabela acima, divida todos pelo menor primo que divide algum deles; quem não for divisível desce igual. Repita até a última linha ser toda de 1.", null],
-        ["Multiplique os primos da coluna da direita:",
-          `${primes.map(texNum).join(" \\cdot ")} = ${texFactors(sorted)} = ${tone(texNum(l), 1)}`],
-        ["Confira pela fatoração: o MMC leva cada primo com o maior expoente em que ele aparece (destacado):",
+        [t("Na tabela acima, divida todos pelo menor primo que divide algum deles; quem não for divisível desce igual. Repita até a última linha ser toda de 1.",
+          "In the table above, divide all of them by the smallest prime that divides at least one; a number that is not divisible comes down unchanged. Repeat until the last row is all 1s."), null],
+        [t("Multiplique os primos da coluna da direita:", "Multiply the primes in the right-hand column:"),
+          // Só com 1s não há primo na coluna: o produto vazio é 1.
+          primes.length ? `${primes.map(texNum).join(" \\cdot ")} = ${texFactors(sorted)} = ${tone(texNum(l), 1)}` : tone("1", 1)],
+        [t("Confira pela fatoração: o MMC leva cada primo com o maior expoente em que ele aparece (destacado):", "Check with prime factorization: the LCM takes each prime with the largest exponent it has (highlighted):"),
           aligned(ns.map((n, i) => `${texNum(n)} &= ${texFactors(facts[i], winner(facts[i]))}`)
-            .concat(`\\text{MMC} &= ${texFactors(sorted)} = ${tone(texNum(l), 1)}`))],
+            .concat(`\\text{${MMC}} &= ${texFactors(sorted)} = ${tone(texNum(l), 1)}`))],
       ];
       if (ns.length === 2) {
         const g = gcd(ns[0], ns[1]);
-        steps.push(["Com dois números, há um atalho: o produto deles é igual a MDC × MMC.",
-          `\\text{MMC} = \\dfrac{${texNum(ns[0])} \\cdot ${texNum(ns[1])}}{\\text{MDC}(${args(ns)})} = \\dfrac{${texNum(ns[0] * ns[1])}}{${texNum(g)}} = ${tone(texNum(l), 1)}`]);
+        steps.push([t("Com dois números, há um atalho: o produto deles é igual a MDC × MMC.", "With two numbers there is a shortcut: their product equals GCD × LCM."),
+          `\\text{${MMC}} = \\dfrac{${texNum(ns[0])} \\cdot ${texNum(ns[1])}}{\\text{${MDC}}(${args(ns)})} = \\dfrac{${texNum(ns[0] * ns[1])}}{${texNum(g)}} = ${tone(texNum(l), 1)}`]);
       }
 
       const vezes = ns.map(n => `${fmt(l)} = ${fmt(l / n)} × ${fmt(n)}`);
-      const note = `Conferindo: ${vezes.join("; ")}. ${fmt(l)} está na tabuada de todos, e nenhum número menor está.`
-        + ` <a href="mdc.html?n=${ns.join(",")}">Veja o MDC dos mesmos números →</a>`;
+      const note = t(`Conferindo: ${vezes.join("; ")}. ${fmt(l)} está na tabuada de todos, e nenhum número menor está.`,
+        `Check: ${vezes.join("; ")}. ${fmt(l)} is in the times table of every one of them, and no smaller number is.`)
+        + ` <a href="${PAG_MDC}?n=${ns.join(",")}">${t("Veja o MDC dos mesmos números →", "See the GCD of the same numbers →")}</a>`;
 
       return {
-        result: `\\text{MMC}(${args(ns)}) = ${tone(texNum(l), 1)}`,
+        result: `\\text{${MMC}}(${args(ns)}) = ${tone(texNum(l), 1)}`,
         steps,
         note,
         ladder: rows,
@@ -182,7 +196,7 @@
 
   function renderLadder(box, rows) {
     const table = el("table", "ladder");
-    const cap = el("caption", "visually-hidden", "Tabela de divisões sucessivas: cada linha divide os números pelo primo da direita.");
+    const cap = el("caption", "visually-hidden", t("Tabela de divisões sucessivas: cada linha divide os números pelo primo da direita.", "Table of successive divisions: each row divides the numbers by the prime on the right."));
     table.appendChild(cap);
     const body = table.createTBody();
     rows.forEach(r => {
@@ -206,7 +220,7 @@
     box.replaceChildren();
     ns.forEach((n, i) => {
       const row = el("div", "chips");
-      row.appendChild(el("span", "chips-label", `Divisores de ${fmt(n)}`));
+      row.appendChild(el("span", "chips-label", t(`Divisores de ${fmt(n)}`, `Divisors of ${fmt(n)}`)));
       const ul = el("ul");
       lists[i].forEach(d => {
         const li = el("li", d === g ? "is-best" : common.has(d) ? "is-common" : "", fmt(d));
@@ -215,33 +229,35 @@
       row.appendChild(ul);
       box.appendChild(row);
     });
-    box.appendChild(el("p", "chips-legend",
-      `Com contorno, os divisores comuns: ${Array.from(common).map(fmt).join(", ")}. O maior deles, ${fmt(g)}, é o MDC.`));
+    box.appendChild(el("p", "chips-legend", t(
+      `Com contorno, os divisores comuns: ${Array.from(common).map(fmt).join(", ")}. O maior deles, ${fmt(g)}, é o MDC.`,
+      `Outlined, the common divisors: ${Array.from(common).map(fmt).join(", ")}. The largest of them, ${fmt(g)}, is the GCD.`)));
   }
 
   function renderMultiples(box, { ns, l }) {
     box.replaceChildren();
     ns.forEach(n => {
       const row = el("div", "chips");
-      row.appendChild(el("span", "chips-label", `Múltiplos de ${fmt(n)}`));
+      row.appendChild(el("span", "chips-label", t(`Múltiplos de ${fmt(n)}`, `Multiples of ${fmt(n)}`)));
       const ul = el("ul");
       for (let m = n; m <= l; m += n) ul.appendChild(el("li", m === l ? "is-best" : "", fmt(m)));
       row.appendChild(ul);
       box.appendChild(row);
     });
-    box.appendChild(el("p", "chips-legend",
-      `Cada lista para no primeiro número que aparece em todas: ${fmt(l)}, o MMC.`));
+    box.appendChild(el("p", "chips-legend", t(
+      `Cada lista para no primeiro número que aparece em todas: ${fmt(l)}, o MMC.`,
+      `Each list stops at the first number that appears in all of them: ${fmt(l)}, the LCM.`)));
   }
 
   /* ---------------------------------------------------------------- calculadora */
 
   function readList(s) {
     const parts = s.split(/[\s,;]+/).filter(Boolean);
-    if (!parts.length) return { error: "Digite os números separados por vírgula ou espaço." };
-    if (parts.some(p => !/^\d+$/.test(p))) return { error: "Use só números inteiros positivos, sem pontos, vírgulas decimais ou sinais." };
+    if (!parts.length) return { error: t("Digite os números separados por vírgula ou espaço.", "Enter the numbers separated by commas or spaces.") };
+    if (parts.some(p => !/^\d+$/.test(p))) return { error: t("Use só números inteiros positivos, sem pontos, vírgulas decimais ou sinais.", "Use whole positive numbers only, with no decimal points, thousands separators or signs.") };
     const ns = parts.map(Number);
-    if (ns.length > MAX_COUNT) return { error: `Use no máximo ${MAX_COUNT} números de uma vez.` };
-    if (ns.some(n => n > MAX)) return { error: `Use números até ${fmt(MAX)}.` };
+    if (ns.length > MAX_COUNT) return { error: t(`Use no máximo ${MAX_COUNT} números de uma vez.`, `Use at most ${MAX_COUNT} numbers at a time.`) };
+    if (ns.some(n => n > MAX)) return { error: t(`Use números até ${fmt(MAX)}.`, `Use numbers up to ${fmt(MAX)}.`) };
     return { ns };
   }
 

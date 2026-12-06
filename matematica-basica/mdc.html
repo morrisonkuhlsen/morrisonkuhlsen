@@ -6,6 +6,9 @@
   <title>MDC — Máximo Divisor Comum</title>
   <meta name="description" content="MDC (máximo divisor comum) explicado do zero, com calculadora que mostra a fatoração, o algoritmo de Euclides e os divisores comuns, e exercícios resolvidos.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/mdc.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/mdc.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/gcd.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/mdc.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
@@ -42,9 +45,19 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/gcd.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">MDC — Máximo Divisor Comum</h1>
-    <p class="page-lede">O MDC de dois ou mais números é o <strong>maior número inteiro que divide todos eles sem deixar resto</strong>. É a conta por trás de repartir coisas em grupos iguais, do maior tamanho possível, sem sobrar nada.</p>
+    <p class="page-lede">O MDC (máximo divisor comum) de dois ou mais números inteiros positivos é o <strong>maior número inteiro que divide todos eles sem deixar resto</strong>. É a conta por trás de repartir coisas em grupos iguais, do maior tamanho possível, sem sobrar nada.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#calc-title">Calcule</a>
+      <a href="#manual-title">À mão</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
 
     <!-- Calculadora; estado em ?n=. -->
     <section class="calc" data-calc="mdc" aria-labelledby="calc-title">
@@ -79,7 +92,7 @@
 
     <section class="lesson" aria-labelledby="manual-title">
       <h2 id="manual-title">Como calcular à mão</h2>
-      <p>Há dois caminhos. Os dois chegam ao mesmo número; vale saber os dois, porque cada um é mais rápido numa situação.</p>
+      <p>Há dois caminhos. Os dois chegam ao mesmo número; vale saber os dois, porque cada um é mais rápido numa situação. Para o primeiro, você precisa saber o que é um <a href="primos.html">número primo</a>: um número maior que 1 cujos únicos divisores são 1 e ele mesmo (2, 3, 5, 7, 11…).</p>
 
       <h3>1. Decomposição em fatores primos</h3>
       <ol>
@@ -89,7 +102,8 @@
       </ol>
       <p>Exemplo, MDC(28, 42):</p>
       <span class="tex-block" data-tex="\begin{aligned} 28 &= 2^2 \cdot 7 \\ 42 &= 2 \cdot 3 \cdot 7 \end{aligned}"></span>
-      <p>Os primos comuns são 2 e 7. O 2 aparece com expoente 2 no 28 e 1 no 42; fica o menor, 1. Então MDC(28, 42) = 2 × 7 = <strong>14</strong>.</p>
+      <p>Os primos comuns são 2 e 7 (o 3 está só no 42, então fica de fora). O 2 aparece com expoente 2 no 28 e 1 no 42; fica o menor, 1. O 7 aparece com expoente 1 nos dois. Então MDC(28, 42) = 2 × 7 = <strong>14</strong>.</p>
+      <p>Por que o menor expoente: 2² não divide 42 (42 ÷ 4 = 10, resto 2). Um divisor comum só pode levar de cada primo o tanto que cabe em <em>todos</em> os números.</p>
 
       <h3>2. Algoritmo de Euclides (divisões sucessivas)</h3>
       <ol>
@@ -100,17 +114,46 @@
       <p>Exemplo, MDC(28, 42):</p>
       <span class="tex-block" data-tex="\begin{aligned} 42 &= 1 \cdot 28 + 14 \\ 28 &= 2 \cdot 14 + 0 \end{aligned}"></span>
       <p>O resto zerou com divisor 14, então MDC(28, 42) = <strong>14</strong>.</p>
-      <p>Por que funciona: qualquer número que divide 42 e 28 também divide a diferença entre eles, e portanto o resto 14. O par muda, mas os divisores comuns continuam os mesmos — só que com números cada vez menores.</p>
+      <p>Por que funciona: em cada linha, dividendo = quociente × divisor + resto. Quem divide o dividendo e o divisor também divide o resto (42 e 28 são múltiplos de 7, então 14 = 42 − 1 × 28 também é). E, ao contrário, quem divide o divisor e o resto divide o dividendo (42 = 1 × 28 + 14). Por isso os pares (42, 28) e (28, 14) têm exatamente os mesmos divisores comuns, e o mesmo MDC — só que com números cada vez menores. Quando o resto dá zero, o par é (14, 0), e o MDC de 14 e 0 é o próprio 14, porque todo número divide o zero.</p>
 
       <div class="tip">
         <strong>Dicas.</strong> Comece sempre pelos primos pequenos: 2, 3, 5, 7, 11… Se os dois números são pares, o 2 é comum com certeza; se algum é ímpar, pule o 2. Para números grandes, Euclides costuma ser bem mais rápido que fatorar.
       </div>
 
       <h3>Quando usar o MDC</h3>
-      <p>Sempre que a pergunta for “qual o <strong>maior</strong> tamanho que cabe certinho em todos?”: cortar fitas de comprimentos diferentes em pedaços iguais do maior tamanho, montar kits idênticos com o que há em estoque, simplificar uma fração (dividir numerador e denominador pelo MDC leva direto à forma irredutível: 28/42 = 2/3).</p>
+      <p>Sempre que a pergunta for “qual o <strong>maior</strong> tamanho que cabe certinho em todos?”: cortar fitas de comprimentos diferentes em pedaços iguais do maior tamanho, montar kits idênticos com o que há em estoque, <a href="fracoes.html#simplificar">simplificar uma fração</a> (dividir numerador e denominador pelo MDC leva direto à forma irredutível, sem nenhum fator comum além de 1: 28/42 = 2/3).</p>
     </section>
 
-    <section class="lesson" aria-labelledby="ex-title">
+    <!-- Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Os números deste exemplo são inventados para a conta ficar simples. Uma professora tem 48 lápis e 84 borrachas e quer montar kits iguais (todos com a mesma quantidade de lápis e a mesma de borrachas), sem sobrar nada. Qual é o maior número de kits que ela consegue montar, e o que vai em cada um?</p>
+      <p><strong>Dados</strong> (do enunciado): 48 lápis e 84 borrachas.</p>
+      <p><strong>Fórmula.</strong> O número de kits precisa dividir 48 (senão sobra lápis) e dividir 84 (senão sobra borracha). O maior número que divide os dois é o MDC:</p>
+      <span class="tex-block" data-tex="\text{kits} = \text{MDC}(48,\ 84)"></span>
+      <p><strong>Conta pela fatoração.</strong> Divida cada número pelo menor primo possível até sobrar um primo: 48 ÷ 2 = 24, 24 ÷ 2 = 12, 12 ÷ 2 = 6, 6 ÷ 2 = 3; e 84 ÷ 2 = 42, 42 ÷ 2 = 21, 21 ÷ 3 = 7. Os divisores usados, mais o primo que sobrou, formam a fatoração:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 48 &= 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3 = 2^4 \cdot 3 \\ 84 &= 2 \cdot 2 \cdot 3 \cdot 7 = 2^2 \cdot 3 \cdot 7 \end{aligned}"></span>
+      <p>Primos comuns: 2 (menor expoente: 2, do 84) e 3 (expoente 1 nos dois). O 7 só está no 84 e fica de fora:</p>
+      <span class="tex-block" data-tex="\text{MDC}(48,\ 84) = 2^2 \cdot 3 = 4 \cdot 3 = 12"></span>
+      <p><strong>Conferência por Euclides:</strong></p>
+      <span class="tex-block" data-tex="\begin{aligned} 84 &= 1 \cdot 48 + 36 \\ 48 &= 1 \cdot 36 + 12 \\ 36 &= 3 \cdot 12 + 0 \end{aligned}"></span>
+      <p>O resto zerou com divisor 12: os dois caminhos dão 12.</p>
+      <p><strong>Conteúdo de cada kit:</strong> 48 ÷ 12 = 4 lápis e 84 ÷ 12 = 7 borrachas.</p>
+      <p><strong>Resultado:</strong> <strong>12 kits</strong>, cada um com 4 lápis e 7 borrachas. Confira: 12 × 4 = 48 e 12 × 7 = 84.</p>
+      <p><strong>Interpretação.</strong> 12 é o máximo: com 13 kits ou mais, alguma coisa sobra ou falta (13 não divide 48, por exemplo). Dá para montar menos kits sem sobra, com qualquer divisor comum de 48 e 84 (1, 2, 3, 4, 6 ou 12), mas cada kit fica maior. Como MDC(4, 7) = 1, os kits não podem ser divididos de novo em kits iguais menores sem quebrar a proporção de 4 lápis para 7 borrachas.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Cuidados</h2>
+      <ul>
+        <li><strong>MDC não é MMC.</strong> O MDC é um divisor: nunca passa do menor dos números (MDC(48, 84) = 12 ≤ 48). Se a sua resposta saiu maior que algum dos números, você provavelmente calculou o <a href="mmc.html">MMC</a>, que serve para a pergunta oposta: “quando as coisas voltam a coincidir?”.</li>
+        <li><strong>Menor expoente, e só primos comuns.</strong> Pegar o maior expoente, ou um primo que falta em algum dos números, dá um número que não divide todos.</li>
+        <li><strong>“Primos entre si” não quer dizer que os números são primos.</strong> 8 e 9 não são primos (8 = 2³, 9 = 3²), mas MDC(8, 9) = 1: não têm fator primo em comum.</li>
+        <li><strong>O MDC é para inteiros positivos.</strong> Com zero, o MDC não ajuda (todo número divide o zero, e MDC(n, 0) = n), e com decimais a ideia de “dividir sem resto” não se aplica da mesma forma. A calculadora aceita inteiros de 1 a 1.000.000.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
       <h2 id="ex-title">Teste você mesmo</h2>
 
       <div class="exercise">
@@ -118,7 +161,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>36 = 2² × 3² e 60 = 2² × 3 × 5. Os primos comuns são 2 e 3, com os menores expoentes 2² e 3¹.</p>
+            <p>36 = 2² × 3² e 60 = 2² × 3 × 5. Os primos comuns são 2 e 3, com os menores expoentes 2² e 3¹; o 5 só está no 60.</p>
             <p>MDC(36, 60) = 2² × 3 = <strong>12</strong>.</p>
           </div>
         </details>
@@ -145,6 +188,15 @@
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Em inglês. Seção 3.1, “Prime and Composite Numbers”: MDC pela fatoração, com os primos comuns e o menor expoente de cada um. <a href="https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Em inglês. Seção 7.1, “Greatest Common Factor and Factor by Grouping”: definição do máximo divisor comum (lá chamado de <i>greatest common factor</i>) e cálculo pelos fatores comuns. <a href="https://openstax.org/books/elementary-algebra-2e/pages/7-1-greatest-common-factor-and-factor-by-grouping">openstax.org</a></li>
+      </ul>
+      <p>O algoritmo de Euclides (cada passo mantém o MDC, e o MDC com 0 é o próprio número), o MDC pelo menor expoente, o MDC de três números de dois em dois, a fração irredutível depois de dividir pelo MDC, o exemplo resolvido e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/MdcMmc.lean</code>, no repositório do site). A calculadora foi conferida por computador contra a força bruta (testar todos os divisores) em mais de 49 mil listas de números.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

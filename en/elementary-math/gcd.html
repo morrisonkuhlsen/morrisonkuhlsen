@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GCD — Greatest Common Divisor</title>
+  <meta name="description" content="The GCD (greatest common divisor) from scratch, with a calculator that shows prime factorization, the Euclidean algorithm and common divisors, plus exercises.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/gcd.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/mdc.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/gcd.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/mdc.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/gcd.html">
+  <meta property="og:title" content="GCD — Greatest Common Divisor">
+  <meta property="og:description" content="The GCD (greatest common divisor) from scratch, with a calculator that shows prime factorization, the Euclidean algorithm and common divisors, plus exercises.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="GCD — Greatest Common Divisor">
+  <meta name="twitter:description" content="The GCD (greatest common divisor) from scratch, with a calculator that shows prime factorization, the Euclidean algorithm and common divisors, plus exercises.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same script as the Portuguese page; it reads lang="en" and switches language. -->
+  <script defer src="/matematica-basica/script.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/mdc.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">GCD — Greatest Common Divisor</h1>
+    <p class="page-lede">The GCD (greatest common divisor) of two or more positive whole numbers is the <strong>largest whole number that divides all of them with no remainder</strong>. It is the math behind splitting things into equal groups, as large as possible, with nothing left over.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#calc-title">Calculate</a>
+      <a href="#manual-title">By hand</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#cuidados">Watch out</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- Calculator; state in ?n=. -->
+    <section class="calc" data-calc="mdc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Calculate</h2>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Numbers</span>
+          <input name="n" type="text" inputmode="numeric" value="48, 84" autocomplete="off" spellcheck="false">
+          <small>Positive whole numbers, separated by commas or spaces.</small>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="28, 42">28 and 42</button>
+        <button type="button" data-exemplo="36, 60">36 and 60</button>
+        <button type="button" data-exemplo="12, 18, 30">12, 18 and 30</button>
+        <button type="button" data-exemplo="35, 64">35 and 64</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <div class="calc-extra" data-extra>
+        <h3>Divisors of each number</h3>
+        <div class="divisors-box"></div>
+      </div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" aria-labelledby="manual-title">
+      <h2 id="manual-title">How to calculate by hand</h2>
+      <p>There are two ways. Both reach the same number; it is worth knowing both, because each one is faster in a different situation. For the first, you need to know what a <a href="/matematica-basica/primos.html">prime number</a> (in Portuguese) is: a number greater than 1 whose only divisors are 1 and itself (2, 3, 5, 7, 11…).</p>
+
+      <h3>1. Prime factorization</h3>
+      <ol>
+        <li>Write each number as a product of primes.</li>
+        <li>Pick out the primes that appear in <strong>all</strong> the numbers.</li>
+        <li>Multiply those primes, each with the <strong>smallest</strong> exponent it has.</li>
+      </ol>
+      <p>Example, GCD(28, 42):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 28 &= 2^2 \cdot 7 \\ 42 &= 2 \cdot 3 \cdot 7 \end{aligned}"></span>
+      <p>The common primes are 2 and 7 (the 3 is only in 42, so it is left out). The 2 has exponent 2 in 28 and 1 in 42; the smaller one, 1, stays. The 7 has exponent 1 in both. So GCD(28, 42) = 2 × 7 = <strong>14</strong>.</p>
+      <p>Why the smallest exponent: 2² does not divide 42 (42 ÷ 4 = 10, remainder 2). A common divisor can only take as much of each prime as fits in <em>all</em> the numbers.</p>
+
+      <h3>2. Euclidean algorithm (repeated division)</h3>
+      <ol>
+        <li>Divide the larger number by the smaller one.</li>
+        <li>Swap the pair: the divisor becomes the new dividend, and the remainder becomes the new divisor.</li>
+        <li>Repeat until the remainder is zero. The last divisor is the GCD.</li>
+      </ol>
+      <p>Example, GCD(28, 42):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 42 &= 1 \cdot 28 + 14 \\ 28 &= 2 \cdot 14 + 0 \end{aligned}"></span>
+      <p>The remainder reached zero with divisor 14, so GCD(28, 42) = <strong>14</strong>.</p>
+      <p>Why it works: on each line, dividend = quotient × divisor + remainder. Anything that divides the dividend and the divisor also divides the remainder (42 and 28 are multiples of 7, so 14 = 42 − 1 × 28 is too). And the other way around, anything that divides the divisor and the remainder divides the dividend (42 = 1 × 28 + 14). So the pairs (42, 28) and (28, 14) have exactly the same common divisors, and the same GCD — only with smaller and smaller numbers. When the remainder is zero, the pair is (14, 0), and the GCD of 14 and 0 is 14 itself, because every number divides zero.</p>
+
+      <div class="tip">
+        <strong>Tips.</strong> Always start with the small primes: 2, 3, 5, 7, 11… If both numbers are even, 2 is certainly common; if either is odd, skip 2. For large numbers, Euclid is usually much faster than factoring.
+      </div>
+
+      <h3>When to use the GCD</h3>
+      <p>Whenever the question is “what is the <strong>largest</strong> size that fits exactly into all of them?”: cutting ribbons of different lengths into equal pieces as long as possible, putting together identical kits from what is in stock, <a href="fractions.html#simplificar">simplifying a fraction</a> (dividing the numerator and denominator by the GCD goes straight to lowest terms, with no common factor other than 1: 28/42 = 2/3).</p>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>The numbers in this example are made up to keep the arithmetic simple. A teacher has 48 pencils and 84 erasers and wants to put together identical kits (all with the same number of pencils and the same number of erasers), with nothing left over. What is the largest number of kits she can make, and what goes in each one?</p>
+      <p><strong>Data</strong> (from the problem): 48 pencils and 84 erasers.</p>
+      <p><strong>Formula.</strong> The number of kits has to divide 48 (or pencils are left over) and divide 84 (or erasers are left over). The largest number that divides both is the GCD:</p>
+      <span class="tex-block" data-tex="\text{kits} = \text{GCD}(48,\ 84)"></span>
+      <p><strong>Prime factorization.</strong> Divide each number by the smallest possible prime until a prime is left: 48 ÷ 2 = 24, 24 ÷ 2 = 12, 12 ÷ 2 = 6, 6 ÷ 2 = 3; and 84 ÷ 2 = 42, 42 ÷ 2 = 21, 21 ÷ 3 = 7. The divisors used, plus the prime left at the end, make up the factorization:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 48 &= 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3 = 2^4 \cdot 3 \\ 84 &= 2 \cdot 2 \cdot 3 \cdot 7 = 2^2 \cdot 3 \cdot 7 \end{aligned}"></span>
+      <p>Common primes: 2 (smallest exponent: 2, from 84) and 3 (exponent 1 in both). The 7 is only in 84 and is left out:</p>
+      <span class="tex-block" data-tex="\text{GCD}(48,\ 84) = 2^2 \cdot 3 = 4 \cdot 3 = 12"></span>
+      <p><strong>Check with Euclid:</strong></p>
+      <span class="tex-block" data-tex="\begin{aligned} 84 &= 1 \cdot 48 + 36 \\ 48 &= 1 \cdot 36 + 12 \\ 36 &= 3 \cdot 12 + 0 \end{aligned}"></span>
+      <p>The remainder reached zero with divisor 12: both ways give 12.</p>
+      <p><strong>What goes in each kit:</strong> 48 ÷ 12 = 4 pencils and 84 ÷ 12 = 7 erasers.</p>
+      <p><strong>Result:</strong> <strong>12 kits</strong>, each with 4 pencils and 7 erasers. Check: 12 × 4 = 48 and 12 × 7 = 84.</p>
+      <p><strong>Interpretation.</strong> 12 is the maximum: with 13 kits or more, something is left over or missing (13 does not divide 48, for instance). Fewer kits with nothing left over are possible, with any common divisor of 48 and 84 (1, 2, 3, 4, 6 or 12), but then each kit is bigger. Since GCD(4, 7) = 1, the kits cannot be split again into smaller identical kits without breaking the ratio of 4 pencils to 7 erasers.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Watch out</h2>
+      <ul>
+        <li><strong>The GCD is not the LCM.</strong> The GCD is a divisor: it is never larger than the smallest of the numbers (GCD(48, 84) = 12 ≤ 48). If your answer came out larger than one of the numbers, you probably computed the <a href="lcm.html">LCM</a>, which answers the opposite question: “when do things line up again?”.</li>
+        <li><strong>Smallest exponent, and only common primes.</strong> Taking the largest exponent, or a prime missing from one of the numbers, gives a number that does not divide them all.</li>
+        <li><strong>“Coprime” does not mean the numbers are prime.</strong> 8 and 9 are not prime (8 = 2³, 9 = 3²), but GCD(8, 9) = 1: they share no prime factor. Coprime numbers are also called relatively prime.</li>
+        <li><strong>The GCD is for positive whole numbers.</strong> With zero, the GCD does not help (every number divides zero, and GCD(n, 0) = n), and with decimals the idea of “dividing with no remainder” does not apply in the same way. The calculator takes whole numbers from 1 to 1,000,000.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Find GCD(36, 60).</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>36 = 2² × 3² and 60 = 2² × 3 × 5. The common primes are 2 and 3, with the smallest exponents 2² and 3¹; the 5 is only in 60.</p>
+            <p>GCD(36, 60) = 2² × 3 = <strong>12</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> You have 12 blue balls and 18 red balls and want to make identical groups — the same number of blue and of red balls in each group — with no ball left over. What is the largest number of groups you can make?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The number of groups has to divide 12 and 18 at the same time, and we want the largest: GCD(12, 18) = <strong>6 groups</strong>.</p>
+            <p>Each group gets 12 ÷ 6 = 2 blue and 18 ÷ 6 = 3 red.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> A carpenter has two boards, 120 cm and 84 cm long, and wants to cut them into pieces all of the same length, as long as possible, with no waste. How long is each piece, and how many pieces are there?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>By Euclid: 120 = 1 × 84 + 36; 84 = 2 × 36 + 12; 36 = 3 × 12 + 0. GCD(120, 84) = <strong>12 cm</strong>.</p>
+            <p>That gives 120 ÷ 12 = 10 pieces from one board and 84 ÷ 12 = 7 from the other: <strong>17 pieces</strong>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Section 3.1, “Prime and Composite Numbers”: the GCD by prime factorization, with the common primes and the smallest exponent of each. <a href="https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Section 7.1, “Greatest Common Factor and Factor by Grouping”: definition of the greatest common factor and how to find it from the common factors. <a href="https://openstax.org/books/elementary-algebra-2e/pages/7-1-greatest-common-factor-and-factor-by-grouping">openstax.org</a></li>
+      </ul>
+      <p>The Euclidean algorithm (each step keeps the GCD, and the GCD with 0 is the number itself), the GCD by the smallest exponent, the GCD of three numbers two at a time, lowest terms after dividing by the GCD, the worked example and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/MdcMmc.lean</code>, in the site’s repository). The calculator was checked by computer against brute force (trying every divisor) on more than 49,000 lists of numbers.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/primos.html" rel="prev"><span>Previous</span>Primes and Divisibility (in Portuguese)</a>
+      <a class="pager-next" href="lcm.html" rel="next"><span>Next</span>LCM — Least Common Multiple</a>
+    </nav>
+  </main>
+</body>
+</html>

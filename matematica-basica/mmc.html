@@ -6,6 +6,9 @@
   <title>MMC — Mínimo Múltiplo Comum</title>
   <meta name="description" content="MMC (mínimo múltiplo comum) explicado do zero, com calculadora que monta a tabela de divisões sucessivas, confere pela fatoração e traz exercícios resolvidos.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/mmc.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/mmc.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/lcm.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/mmc.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
@@ -42,9 +45,19 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/lcm.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">MMC — Mínimo Múltiplo Comum</h1>
-    <p class="page-lede">O MMC de dois ou mais números é o <strong>menor número que é múltiplo de todos eles ao mesmo tempo</strong> — o primeiro que aparece na tabuada de cada um. É a conta por trás de “quando as coisas voltam a coincidir?”.</p>
+    <p class="page-lede">O MMC (mínimo múltiplo comum) de dois ou mais números inteiros positivos é o <strong>menor número positivo que é múltiplo de todos eles ao mesmo tempo</strong> — o primeiro que aparece na tabuada de cada um. É a conta por trás de “quando as coisas voltam a coincidir?”.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#calc-title">Calcule</a>
+      <a href="#manual-title">À mão</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
 
     <!-- Calculadora; estado em ?n=. -->
     <section class="calc" data-calc="mmc" aria-labelledby="calc-title">
@@ -93,7 +106,18 @@
         <li>Continue até a linha de baixo ficar toda de 1.</li>
         <li>O MMC é o produto dos primos da coluna da direita.</li>
       </ol>
-      <p>É o método que a calculadora acima monta. Repare na diferença para o MDC: aqui basta o primo dividir <em>um</em> dos números para entrar na conta, por isso o MMC sai grande; no MDC, o primo precisa dividir <em>todos</em>.</p>
+      <p>É o método que a calculadora acima monta. Repare na diferença para o <a href="mdc.html">MDC</a>: aqui basta o <a href="primos.html">primo</a> dividir <em>um</em> dos números para entrar na conta, por isso o MMC sai grande; no MDC, o primo precisa dividir <em>todos</em>.</p>
+      <p>Exemplo, MMC(12, 18):</p>
+      <div class="ladder-box"><table class="ladder" aria-label="Tabela de divisões de 12 e 18">
+        <tbody>
+          <tr><td class="is-hit">12</td><td class="is-hit">18</td><td class="ladder-prime">2</td></tr>
+          <tr><td class="is-hit">6</td><td>9</td><td class="ladder-prime">2</td></tr>
+          <tr><td class="is-hit">3</td><td class="is-hit">9</td><td class="ladder-prime">3</td></tr>
+          <tr><td>1</td><td class="is-hit">3</td><td class="ladder-prime">3</td></tr>
+          <tr><td>1</td><td>1</td><td class="ladder-prime"></td></tr>
+        </tbody>
+      </table></div>
+      <p>Na segunda linha, o 9 não é divisível por 2 e desce igual; na terceira, o 1 desce igual. MMC(12, 18) = 2 × 2 × 3 × 3 = <strong>36</strong>.</p>
 
       <h3>2. Decomposição em fatores primos</h3>
       <ol>
@@ -101,6 +125,7 @@
         <li>Pegue <strong>todos</strong> os primos que aparecem, em qualquer um dos números.</li>
         <li>Cada primo entra com o <strong>maior</strong> expoente em que aparece.</li>
       </ol>
+      <p>Por que o maior expoente: o MMC tem de ser múltiplo de cada número, então precisa conter cada fator de cada um. 12 = 2² · 3 exige 2²; 18 = 2 · 3² exige 3². Menos que isso, e um dos números não divide o resultado; mais que isso, e o número deixa de ser o menor.</p>
       <p>Exemplo, MMC(12, 18):</p>
       <span class="tex-block" data-tex="\begin{aligned} 12 &= 2^2 \cdot 3 \\ 18 &= 2 \cdot 3^2 \\ \text{MMC} &= 2^2 \cdot 3^2 = 36 \end{aligned}"></span>
 
@@ -111,13 +136,35 @@
       <h3>Quando usar o MMC</h3>
       <p>Sempre que a pergunta for “quando os ciclos voltam a <strong>coincidir</strong>?” ou “qual o <strong>menor</strong> tamanho em que todos cabem certinho?”: ônibus que partem em intervalos diferentes, manutenções periódicas, e o denominador comum para somar frações (1/12 + 1/18 = 3/36 + 2/36 = 5/36).</p>
 
-      <h3>Exemplo resolvido</h3>
-      <p>Três sensores de qualidade do ar enviam sinal a cada 15, 20 e 24 minutos. Todos enviaram juntos às 8h00. Quando voltam a enviar ao mesmo tempo?</p>
-      <span class="tex-block" data-tex="\begin{aligned} 15 &= 3 \cdot 5 \\ 20 &= 2^2 \cdot 5 \\ 24 &= 2^3 \cdot 3 \\ \text{MMC} &= 2^3 \cdot 3 \cdot 5 = 120 \text{ minutos} \end{aligned}"></span>
-      <p>8h00 + 120 minutos = <strong>10h00</strong>.</p>
     </section>
 
-    <section class="lesson" aria-labelledby="ex-title">
+    <!-- Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Os números deste exemplo são inventados para a conta ficar simples. Três sensores de qualidade do ar enviam sinal a cada 15, 20 e 24 minutos, sempre no mesmo ritmo. Todos enviaram juntos às 8h00. Quando voltam a enviar ao mesmo tempo?</p>
+      <p><strong>Dados</strong> (do enunciado): intervalos de 15 min, 20 min e 24 min; envio conjunto às 8h00.</p>
+      <p><strong>Fórmula.</strong> O sensor de 15 min envia aos 15, 30, 45… minutos depois das 8h00, ou seja, nos múltiplos de 15; o mesmo vale para os outros. Os três coincidem num múltiplo comum dos três intervalos, e a primeira vez é o menor deles:</p>
+      <span class="tex-block" data-tex="\text{espera} = \text{MMC}(15,\ 20,\ 24) \text{ minutos}"></span>
+      <p><strong>Conta.</strong> Fatore cada intervalo:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 15 &= 3 \cdot 5 \\ 20 &= 2^2 \cdot 5 \\ 24 &= 2^3 \cdot 3 \end{aligned}"></span>
+      <p>Todos os primos que aparecem, cada um com o maior expoente: 2³ (do 24), 3¹ (do 15 e do 24) e 5¹ (do 15 e do 20).</p>
+      <span class="tex-block" data-tex="\text{MMC} = 2^3 \cdot 3 \cdot 5 = 8 \cdot 3 \cdot 5 = 24 \cdot 5 = 120"></span>
+      <p>Confira que 120 é múltiplo dos três: 120 = 8 × 15 = 6 × 20 = 5 × 24.</p>
+      <p><strong>Resultado:</strong> 120 minutos = 2 h. 8h00 + 2 h = <strong>10h00</strong>.</p>
+      <p><strong>Interpretação.</strong> Até as 10h00, o primeiro sensor envia 8 vezes, o segundo 6 e o terceiro 5, e só nessa hora os três batem juntos de novo. Depois disso, eles voltam a coincidir a cada 120 minutos (12h00, 14h00…), porque todo múltiplo comum é múltiplo do MMC. A conta só vale se os intervalos forem exatos; um sensor que atrasa alguns segundos a cada envio sai do ritmo.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Cuidados</h2>
+      <ul>
+        <li><strong>O produto é um múltiplo comum, mas nem sempre o menor.</strong> 4 × 6 = 24 é múltiplo de 4 e de 6, mas MMC(4, 6) = 12. O produto só é o MMC quando os números são primos entre si (MDC = 1), como 7 e 9.</li>
+        <li><strong>O atalho a × b = MDC × MMC vale só para dois números.</strong> Com 2, 4 e 8: MDC = 2 e MMC = 8, então MDC × MMC = 16, mas 2 × 4 × 8 = 64. Com três ou mais, calcule de dois em dois: MMC(a, b, c) = MMC(MMC(a, b), c).</li>
+        <li><strong>MMC não é MDC.</strong> O MMC nunca é menor que o maior dos números (MMC(12, 18) = 36 ≥ 18). Se a resposta saiu menor que algum dos números, provavelmente é o MDC.</li>
+        <li><strong>O MMC é para inteiros positivos.</strong> Com o zero não serve: o único múltiplo do 0 é o próprio 0. A calculadora aceita inteiros de 1 a 1.000.000.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
       <h2 id="ex-title">Teste você mesmo</h2>
 
       <div class="exercise">
@@ -136,8 +183,9 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>MMC(4, 6, 10) = 2² × 3 × 5 = 60.</p>
-            <p>1/4 + 1/6 + 1/10 = 15/60 + 10/60 + 6/60 = <strong>31/60</strong>.</p>
+            <p>4 = 2², 6 = 2 × 3 e 10 = 2 × 5, então MMC(4, 6, 10) = 2² × 3 × 5 = 60.</p>
+            <p>Cada fração com denominador 60: 1/4 = 15/60 (60 ÷ 4 = 15), 1/6 = 10/60 (60 ÷ 6 = 10) e 1/10 = 6/60 (60 ÷ 10 = 6).</p>
+            <p>1/4 + 1/6 + 1/10 = 15/60 + 10/60 + 6/60 = <strong>31/60</strong>. Como 31 é primo e não divide 60, a fração já é irredutível.</p>
           </div>
         </details>
       </div>
@@ -147,10 +195,19 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>6 = 2 × 3, 8 = 2³ e 9 = 3². MMC(6, 8, 9) = 2³ × 3² = <strong>72 alunos</strong>.</p>
+            <p>O número de alunos tem de ser múltiplo de 6, de 8 e de 9 ao mesmo tempo, e o menor deles é o MMC. 6 = 2 × 3, 8 = 2³ e 9 = 3². MMC(6, 8, 9) = 2³ × 3² = 8 × 9 = <strong>72 alunos</strong>: 12 grupos de 6, 9 de 8 ou 8 de 9.</p>
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Em inglês. Seção 2.5, “Prime Factorization and the Least Common Multiple”: definição do MMC, os métodos de listar os múltiplos e dos fatores primos (com o exemplo MMC(12, 18) = 36) e a fatoração por divisões sucessivas. <a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple">openstax.org</a></li>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Em inglês. Seção 3.1, “Prime and Composite Numbers”: MMC pela fatoração, com todos os primos e o maior expoente de cada um. <a href="https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers">openstax.org</a></li>
+      </ul>
+      <p>O MMC pelo maior expoente, um passo da tabela de divisões (dividir pelo primo e descer igual quem não é divisível), a relação MDC × MMC = a × b para dois números, o caso dos primos entre si, o contraexemplo com três números, o exemplo resolvido e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/MdcMmc.lean</code>, no repositório do site). A calculadora foi conferida por computador contra a força bruta (procurar o primeiro múltiplo comum) em mais de 49 mil listas de números.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">
