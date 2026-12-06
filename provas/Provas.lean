@@ -46,3 +46,4 @@ import Provas.MdcMmc
 import Provas.Primos
 import Provas.Dizimas
 import Provas.Razao
+import Provas.Exponencial

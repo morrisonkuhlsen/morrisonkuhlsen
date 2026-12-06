@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exponential Growth — Add or Multiply</title>
+  <meta name="description" content="Exponential growth from scratch: simple versus compound interest, the function y = a·bˣ that grows or decays, why it never reaches zero, and the log scale.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/exponential-growth.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/exponencial.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/exponential-growth.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/exponencial.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/exponential-growth.html">
+  <meta property="og:title" content="Exponential Growth — Add or Multiply">
+  <meta property="og:description" content="Exponential growth from scratch: simple versus compound interest, the function y = a·bˣ that grows or decays, why it never reaches zero, and the log scale.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Exponential Growth — Add or Multiply">
+  <meta name="twitter:description" content="Exponential growth from scratch: simple versus compound interest, the function y = a·bˣ that grows or decays, why it never reaches zero, and the log scale.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/exponencial.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/exponencial.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Exponential Growth — Add or Multiply</h1>
+    <p class="page-lede">A value can grow by <strong>adding</strong> the same amount every time or by <strong>multiplying</strong> by the same factor every time. At first the two keep pace; then multiplication takes off. The difference between simple and compound interest, between a straight line and an exponential, is just that.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#comparar">Add × multiply</a>
+      <a href="#funcao">The function a·bˣ</a>
+      <a href="#decai">Decay</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="y = a \cdot b^{\,x}"></span>
+
+    <!-- 1. Add × multiply; state in ?r=&n=. -->
+    <section class="calc intro" id="comparar" aria-labelledby="comp-title">
+      <h2 id="comp-title">Simple and compound interest</h2>
+      <p class="calc-lede">Starting with 100, apply the same rate per period in two ways: always on the initial 100 (simple interest, dashed orange line) or on the current value (compound interest, solid blue line).</p>
+      <div class="vars">
+        <label class="var">
+          <i>rate</i>
+          <input name="r" type="range" min="-30" max="50" step="5" value="20" aria-label="Rate per period, in percent">
+          <output class="out-r">20%</output>
+        </label>
+        <label class="var var-b">
+          <i>periods</i>
+          <input name="n" type="range" min="1" max="20" step="1" value="10" aria-label="Number of periods">
+          <output class="out-n">10</output>
+        </label>
+      </div>
+      <div class="calc-result"></div>
+      <div class="intro-figure exp-fig" aria-hidden="true"></div>
+      <table class="exp-tabela">
+        <thead><tr><th>period</th><th class="is-lin">adding</th><th class="is-exp">multiplying</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="formulas-title">
+      <h2 id="formulas-title">The two formulas</h2>
+      <span class="tex-block" data-tex="\text{simple: } V = V_0\,(1 + n\,r) \qquad \text{compound: } V = V_0\,(1 + r)^n"></span>
+      <p>Here V₀ is the starting value, r is the rate per period written as a decimal (20% = 0.2), n is the number of periods and V is the value at the end. With simple interest, the rate r is added n times: it is a <a href="/matematica-basica/funcao-1grau.html">linear function</a> (in Portuguese) of n. With compound interest, the factor (1 + r) is multiplied n times — the same idea as <a href="percentages.html#sucessivos">successive increases</a>, which is why n goes in the <a href="exponents.html">exponent</a>. To find the n that leads to a given value, as with the doubling time, you have to get n out of the exponent, and that is what <a href="logarithms.html">logarithms</a> are for.</p>
+    </section>
+
+    <!-- 2. y = a·bˣ; state in ?fa=&fb=&esc=. -->
+    <section class="calc intro" id="funcao" aria-labelledby="func-title">
+      <h2 id="func-title">The function y = a·bˣ</h2>
+      <p class="calc-lede">a is the starting value, at x = 0; b is the factor per step. With a positive, it grows when b is greater than 1 and decays when b is between 0 and 1 (with b = 1 it stays constant; b must be positive).</p>
+      <div class="vars">
+        <label class="var var-b">
+          <i>a</i>
+          <input name="fa" type="range" min="1" max="5" step="1" value="2" aria-label="Starting value a">
+          <output class="out-fa">2</output>
+        </label>
+        <label class="var">
+          <i>b</i>
+          <input name="fb" type="range" min="0.25" max="3" step="0.25" value="1.5" aria-label="Factor b">
+          <output class="out-fb">1.5</output>
+        </label>
+      </div>
+      <div class="seg" role="group" aria-label="Scale of the y-axis">
+        <button type="button" data-escala="comum" aria-pressed="true">linear scale</button>
+        <button type="button" data-escala="log" aria-pressed="false">logarithmic scale</button>
+      </div>
+      <div class="calc-result"></div>
+      <div class="intro-figure exp-fig" aria-hidden="true"></div>
+      <ol class="ladder-steps" aria-label="Values of y for x from 0 to 4"></ol>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" id="decai" aria-labelledby="decai-title">
+      <h2 id="decai-title">Decay and half-life</h2>
+      <p>With b between 0 and 1, the same formula describes things that <strong>shrink</strong> by a fixed fraction: a car that loses 20% of its value each year (b = 0.8), a medicine the body clears by half every 6 hours (b = 0.5 per half-life). These are made-up numbers for illustration, not data about a real medicine. The <strong>half-life</strong> is the time to drop to half, and it does not depend on how much there was at the start: going from 80 to 40 takes as long as going from 40 to 20.</p>
+      <p>It is the mirror image of the doubling time, and the calculation is the same: see <a href="logarithms.html#dobrar">how long it takes to double</a> and the <a href="/formulas/tempo-duplicacao.html">doubling time and half-life</a> calculator (in Portuguese).</p>
+      <div class="tip">
+        <strong>The number e.</strong> At a rate of 100% a year, interest compounded once a year multiplies the value by 2. Compounded n times a year (monthly, daily, every second…), the year’s factor is (1 + 1/n)ⁿ: 2.613… monthly, 2.7146… daily, and it approaches 2.71828…, the number e on the <a href="/matematica-basica/constantes.html">constants</a> page (in Portuguese). That is why continuous growth is written as y = a·eᵏˣ — still an exponential, just with another base. The full version, with the logarithmic inverse, is in <a href="/formulas/funcao-exponencial.html">exponential function</a> (in Portuguese).
+      </div>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>R$ 2,000 is invested for 12 months at 1% a month. How much does it come to with compound interest? And with simple interest? (Made-up numbers to illustrate the arithmetic; this is not investment advice.)</p>
+      <p><strong>Data</strong> (from the problem): starting value V₀ = R$ 2,000; rate r = 1% a month = 0.01; n = 12 months. The rate and the period are in the same unit (month), as the formula requires.</p>
+      <p><strong>Formula</strong> for compound interest, with the substitution:</p>
+      <span class="tex-block" data-tex="V = V_0\,(1 + r)^n = 2000 \cdot (1 + 0.01)^{12} = 2000 \cdot 1.01^{12}"></span>
+      <p><strong>Arithmetic.</strong> First the power, then the product. 1.01¹² is 1.01 multiplied by itself 12 times (with a calculator):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 1.01^{12} &= 1.126825\ldots \\ V &= 2000 \cdot 1.126825\ldots \\ V &= 2253.650\ldots \end{aligned}"></span>
+      <p><strong>Result:</strong> <strong>R$ 2,253.65</strong>, rounded to the cent only at the end (with 1.01¹² cut to 1.1268, it would give 2,253.60).</p>
+      <p><strong>With simple interest</strong>, the same rate only applies to the initial R$ 2,000:</p>
+      <span class="tex-block" data-tex="V = 2000 \cdot (1 + 12 \cdot 0.01) = 2000 \cdot 1.12 = 2240"></span>
+      <p><strong>Interpretation.</strong> In one year, compound interest earns R$ 253.65 and simple interest R$ 240: the extra R$ 13.65 is interest on interest. It is little in 12 months, but the gap grows over time, because with compound interest each month’s increase is bigger than the month before. The same 1% a month gives 12.68% in a year, not 12%.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="(1.1)^2 = 1.21 \ne 1.2"></span>
+          <p><strong>Two 10% increases make 21%.</strong> The second applies to a value that has already gone up.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0.5 \times 1.5 = 0.75"></span>
+          <p><strong>Losing 50% and gaining 50% does not break even.</strong> 75% is left: the gain applies to the half.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2^{10} = 1024"></span>
+          <p><strong>Doubling 10 times multiplies by 1,024</strong>, not by 20. Intuition thinks in sums; the exponential multiplies.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x^2 \ne 2^x"></span>
+          <p><strong>A power with x in the base is not an exponential.</strong> In x², the exponent is fixed; in 2ˣ, x is in the exponent. For large enough x, 2ˣ overtakes any fixed power, such as x¹⁰ or x¹⁰⁰.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">In statistics</h2>
+      <p><strong>Transforming with log.</strong> When data grow roughly exponentially — like a population or the cases at the start of an epidemic —, an ordinary graph turns into a wall at the end. Taking the log of y turns the curve into a line, and then <a href="/formulas/regressao-linear.html">linear regression</a> (in Portuguese) works: the slope of the line on the log scale is the log of the factor b. That is what the logarithmic scale in the second graph shows.</p>
+      <p><strong>Waiting time.</strong> In the <a href="/formulas/distribuicao-exponencial.html">exponential distribution</a> (in Portuguese), the chance that nothing has happened yet after a time t is e<sup>−λt</sup> (λ is the average rate of occurrences per unit of time): an exponential decay. Each unit of time, the chance of still waiting is multiplied by the same factor, e<sup>−λ</sup>.</p>
+      <p><strong>Growing up to a ceiling.</strong> Nothing grows exponentially forever: a population runs into resources, the adoption of a product runs into the size of the market. The <a href="/formulas/funcao-logistica.html">logistic function</a> (in Portuguese) starts like an exponential and then slows down, and it is the basis of logistic regression.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> A culture starts with 50 bacteria and doubles every hour. How many are there after 6 hours?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>That is 6 doublings: 50 · 2⁶, with 2⁶ = 64, and 50 · 64 = <strong>3,200</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> R$ 1,000 earns 10% a year for 3 years. How much does it come to with simple interest? And with compound interest?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Simple: 1,000 · (1 + 3 · 0.1) = 1,000 · 1.3 = <strong>R$ 1,300</strong>. Compound: 1.1³ = 1.1 · 1.1 · 1.1 = 1.331, and 1,000 · 1.331 = <strong>R$ 1,331</strong>. The extra R$ 31 is interest on interest.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Starting from 100, which is bigger after 10 periods: adding 15 per period or multiplying by 1.15?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Adding: 100 + 10 · 15 = 250. Multiplying: 1.15¹⁰ ≈ 4.0456 (with a calculator), and 100 · 1.15¹⁰ ≈ <strong>404.56</strong>, more than one and a half times the 250 (404.56 ÷ 250 ≈ 1.62).</p>
+            <p><a href="?r=15&amp;n=10#comparar">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> A R$ 50,000 car loses 20% of its value each year. What is it worth after 3 years?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>50,000 · 0.8³ = 50,000 · 0.512 = <strong>R$ 25,600</strong>. Not 50,000 − 3 · 10,000 = 20,000: the loss is 20% of each year’s value, which keeps shrinking.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> A substance has a half-life of 5 years. Out of 80 g, how much is left after 15 years?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>15 years are 15 ÷ 5 = 3 half-lives: 80 → 40 → 20 → <strong>10 g</strong>. As a formula, 80 · 0.5³ = 80 · 0.125 = 10.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Why does y = 3 · 0.5ˣ never reach zero, however large x is?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Each step halves the value, and half of a positive number is still positive. y gets closer and closer to zero (3, 1.5, 0.75, 0.375…), but never gets there.</p>
+            <p><a href="?fa=3&amp;fb=0.5#funcao">See it on the graph →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Sections 6.3, “Simple Interest”, and 6.4, “Compound Interest”: the simple and compound interest formulas. <a href="https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest">openstax.org</a></li>
+        <li>Marecek, L. and Honeycutt Mathis, A. (2020). <i>Intermediate Algebra 2e</i>. OpenStax. Section 10.2, “Evaluate and Graph Exponential Functions”: the exponential function, the graph that never touches the x-axis, the number e as the limit of (1 + 1/n)ⁿ, and growth and decay models. <a href="https://openstax.org/books/intermediate-algebra-2e/pages/10-2-evaluate-and-graph-exponential-functions">openstax.org</a></li>
+        <li>Illowsky, B. and Dean, S. (2023). <i>Introductory Statistics 2e</i>. OpenStax. Section 5.3, “The Exponential Distribution”: P(X &gt; x) = e<sup>−mx</sup>. <a href="https://openstax.org/books/introductory-statistics-2e/pages/5-3-the-exponential-distribution">openstax.org</a></li>
+      </ul>
+      <p>The interest formulas, that compound interest is never below simple interest at a positive rate, the properties of a·bˣ (starting value, each step multiplies by b, never reaches zero, grows or decays, becomes a line on the log scale), that the half-life does not depend on the starting value, the limit that defines e, that 2ˣ overtakes any fixed power, and every number on the page are proved in the Lean proof assistant (<code>provas/Provas/Exponencial.lean</code>, in the site’s repository).</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="logarithms.html" rel="prev"><span>Previous</span>Logarithms — The Missing Exponent</a>
+      <a class="pager-next" href="/matematica-basica/expressoes-algebricas.html" rel="next"><span>Next</span>Algebraic Expressions (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1838,6 +1838,37 @@ pt:
       - { t: "Razão e Proporção — Na estatística", u: "/matematica-basica/razao-proporcao.html#estatistica" }
       - { t: "Razão de chances", u: "/formulas/razao-chances.html" }
 
+  - termo: "Função exponencial"
+    slug: funcao-exponencial
+    ordem: "funcao exponencial"
+    tambem: ["crescimento exponencial", "decaimento exponencial"]
+    def: "Função y = a·bˣ, com b positivo e diferente de 1: cada passo de 1 em x multiplica y pelo mesmo fator b. Com a positivo, cresce se b > 1 e decai se 0 < b < 1."
+    veja:
+      - { t: "Crescimento Exponencial", u: "/matematica-basica/exponencial.html#funcao" }
+      - { t: "Função exponencial", u: "/formulas/funcao-exponencial.html" }
+
+  - termo: "Juros simples"
+    slug: juros-simples
+    ordem: "juros simples"
+    def: "Juros calculados sempre sobre o valor inicial: depois de n períodos à taxa r, o valor é V₀·(1 + n·r). O valor cresce como uma reta."
+    veja:
+      - { t: "Crescimento Exponencial — Juros simples e compostos", u: "/matematica-basica/exponencial.html#comparar" }
+
+  - termo: "Juros compostos"
+    slug: juros-compostos
+    ordem: "juros compostos"
+    def: "Juros calculados sobre o valor do momento, que já inclui os juros anteriores: depois de n períodos à taxa r, o valor é V₀·(1 + r)ⁿ. Juros sobre juros."
+    veja:
+      - { t: "Crescimento Exponencial — Juros simples e compostos", u: "/matematica-basica/exponencial.html#comparar" }
+
+  - termo: "Meia-vida"
+    slug: meia-vida
+    ordem: "meia-vida"
+    def: "Tempo para uma quantidade que decai exponencialmente cair à metade. Não depende de quanto havia no começo: de 80 para 40 leva o mesmo que de 40 para 20."
+    veja:
+      - { t: "Crescimento Exponencial — Decaimento", u: "/matematica-basica/exponencial.html#decai" }
+      - { t: "Tempo de duplicação e meia-vida", u: "/formulas/tempo-duplicacao.html" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3656,3 +3687,32 @@ en:
     def: "The ratio of the cases for an event to the cases against it: “3 to 1”. Unlike probability, which divides the cases for by the total (3/4)."
     veja:
       - { t: "Ratio and Proportion — In statistics", u: "/en/elementary-math/ratio-proportion.html#estatistica" }
+
+  - termo: "Exponential function"
+    slug: exponential-function
+    ordem: "exponential function"
+    tambem: ["exponential growth", "exponential decay"]
+    def: "The function y = a·bˣ, with b positive and not 1: each step of 1 in x multiplies y by the same factor b. With a positive, it grows if b > 1 and decays if 0 < b < 1."
+    veja:
+      - { t: "Exponential Growth", u: "/en/elementary-math/exponential-growth.html#funcao" }
+
+  - termo: "Simple interest"
+    slug: simple-interest
+    ordem: "simple interest"
+    def: "Interest always calculated on the starting value: after n periods at rate r, the value is V₀·(1 + n·r). The value grows along a straight line."
+    veja:
+      - { t: "Exponential Growth — Simple and compound interest", u: "/en/elementary-math/exponential-growth.html#comparar" }
+
+  - termo: "Compound interest"
+    slug: compound-interest
+    ordem: "compound interest"
+    def: "Interest calculated on the current value, which already includes earlier interest: after n periods at rate r, the value is V₀·(1 + r)ⁿ. Interest on interest."
+    veja:
+      - { t: "Exponential Growth — Simple and compound interest", u: "/en/elementary-math/exponential-growth.html#comparar" }
+
+  - termo: "Half-life"
+    slug: half-life
+    ordem: "half-life"
+    def: "The time for an exponentially decaying quantity to drop to half. It does not depend on how much there was at the start: 80 to 40 takes as long as 40 to 20."
+    veja:
+      - { t: "Exponential Growth — Decay", u: "/en/elementary-math/exponential-growth.html#decai" }

@@ -693,6 +693,9 @@ mesmo commit, sem esperar pedido:
 | grandezas diretamente / inversamente proporcionais | directly / inversely proportional quantities |
 | constante de proporcionalidade | constant of proportionality |
 | chances | odds |
+| função exponencial | exponential function |
+| juros simples / juros compostos | simple interest / compound interest |
+| meia-vida | half-life |
 | teorema fundamental da aritmética | fundamental theorem of arithmetic |
 | porcentagem | percentage |
 | fator de aumento / fator de desconto | growth factor / discount factor |

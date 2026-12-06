@@ -1,10 +1,11 @@
 /* Crescimento exponencial: somar a mesma quantia (juros simples, reta)
  * contra multiplicar pelo mesmo fator (juros compostos, exponencial), com o
  * gráfico e a tabela; e a função y = a·bˣ com o eixo y em escala comum ou
- * logarítmica, onde a curva vira reta. Os utilitários vêm de licao.js.
+ * logarítmica, onde a curva vira reta. Os utilitários vêm de licao.js, e as
+ * frases saem na língua da página (Licao.t).
  */
 (() => {
-  const { fmt, texNum, tone, math, el, svg, saveParams } = Licao;
+  const { t, fmt, texNum, tone, math, el, svg, saveParams } = Licao;
   const f2 = v => fmt(v, 2);
 
   // Um passo "redondo" para as marcas de um eixo que vai de lo a hi.
@@ -61,8 +62,8 @@
       let y0 = Math.min(0, ...ys), y1 = Math.max(...ys);
       if (y1 - y0 < 1e-9) y1 = y0 + 1;
       const pad = (y1 - y0) * 0.06;
-      const g = svg("svg", { viewBox: "0 0 420 300", class: "plot exp-plot", role: "img", "aria-label": `Juros simples e compostos de ${rp}% em ${n} períodos` });
-      const { X, Y } = eixos(g, 0, n, y0, y1 + pad, { rotX: "período" });
+      const g = svg("svg", { viewBox: "0 0 420 300", class: "plot exp-plot", role: "img", "aria-label": t(`Juros simples e compostos de ${fmt(rp)}% em ${n} períodos`, `Simple and compound interest at ${fmt(rp)}% over ${n} periods`) });
+      const { X, Y } = eixos(g, 0, n, y0, y1 + pad, { rotX: t("período", "period") });
       // Simples: reta. Composto: pontos ligados (cresce aos saltos, um por período).
       svg("line", { x1: X(0), y1: Y(simples(0)), x2: X(n), y2: Y(simples(n)), class: "exp-lin" }, g);
       let d = "";
@@ -76,8 +77,8 @@
 
       const fator = texNum(1 + r, 2);
       const a = el("span", "res-part"), b = el("span", "res-part");
-      math(a, `\\displaystyle \\text{soma: } 100 ${r < 0 ? "-" : "+"} ${n} \\cdot ${texNum(Math.abs(V0 * r), 2)} = ${tone(texNum(simples(n), 2), 2)}`);
-      math(b, `\\displaystyle \\text{multiplica: } 100 \\cdot ${fator}^{${n}} = ${tone(texNum(composto(n), 2), 1)}`);
+      math(a, `\\displaystyle \\text{${t("soma", "add")}: } 100 ${r < 0 ? "-" : "+"} ${n} \\cdot ${texNum(Math.abs(V0 * r), 2)} = ${tone(texNum(simples(n), 2), 2)}`);
+      math(b, `\\displaystyle \\text{${t("multiplica", "multiply")}: } 100 \\cdot ${fator}^{${n}} = ${tone(texNum(composto(n), 2), 1)}`);
       eq.replaceChildren(a, b);
 
       // Tabela: até 8 linhas; com mais períodos, as primeiras e a última.
@@ -92,13 +93,18 @@
 
       const passo = f2(V0 * Math.abs(r));
       const partes = [];
-      if (r === 0) partes.push("<p>Com taxa zero, nada muda: somar 0 e multiplicar por 1 dão o mesmo.</p>");
+      // Valores mostrados com 2 casas; as contas usam o valor completo.
+      const razao = composto(n) / simples(n);
+      if (r === 0) partes.push(t("<p>Com taxa zero, nada muda: somar 0 e multiplicar por 1 dão o mesmo.</p>", "<p>With a zero rate, nothing changes: adding 0 and multiplying by 1 give the same.</p>"));
       else if (r > 0) {
-        partes.push(`<p><strong>Somar</strong> (juros simples) acrescenta sempre ${passo}, ${fmt(rp)}% dos 100 iniciais: o gráfico é uma <strong>reta</strong>. <strong>Multiplicar</strong> por ${f2(1 + r)} (juros compostos) acrescenta ${rp}% do valor <em>atual</em>, que já cresceu: o acréscimo aumenta a cada período, e a curva se descola da reta.</p>`);
-        partes.push(`<p>No 1º período os dois dão ${f2(composto(1))}. No ${n}º, a diferença já é de ${f2(composto(n) - simples(n))}${composto(n) / simples(n) >= 1.5 ? ` — o composto vale ${f2(composto(n) / simples(n))} vezes o simples` : ""}.</p>`);
+        partes.push(t(`<p><strong>Somar</strong> (juros simples, linha tracejada) acrescenta sempre ${passo}, ${fmt(rp)}% dos 100 iniciais: o gráfico é uma <strong>reta</strong>. <strong>Multiplicar</strong> por ${f2(1 + r)} (juros compostos, linha cheia) acrescenta ${fmt(rp)}% do valor <em>atual</em>, que já cresceu: o acréscimo aumenta a cada período, e a curva se descola da reta.</p>`,
+          `<p><strong>Adding</strong> (simple interest, dashed line) always adds ${passo}, ${fmt(rp)}% of the initial 100: the graph is a <strong>straight line</strong>. <strong>Multiplying</strong> by ${f2(1 + r)} (compound interest, solid line) adds ${fmt(rp)}% of the <em>current</em> value, which has already grown: the increase gets bigger every period, and the curve pulls away from the line.</p>`));
+        partes.push(t(`<p>No 1º período os dois dão ${f2(composto(1))}. No ${n}º, a diferença já é de ${f2(composto(n) - simples(n))}${razao >= 1.5 ? ` — o composto vale ${f2(razao)} vezes o simples` : ""}.</p>`,
+          `<p>In period 1 both give ${f2(composto(1))}. In period ${n}, the difference is already ${f2(composto(n) - simples(n))}${razao >= 1.5 ? ` — compound is ${f2(razao)} times simple` : ""}.</p>`));
       } else {
         const zera = simples(n) <= 0;
-        partes.push(`<p>Com taxa negativa, <strong>somar</strong> tira sempre ${passo}: a reta desce no mesmo ritmo${zera ? " e cruza o zero — tirar a mesma quantia fixa uma hora esgota tudo" : ""}. <strong>Multiplicar</strong> por ${f2(1 + r)} tira ${Math.abs(rp)}% do que <em>sobrou</em>, cada vez menos: a curva desce e se aproxima do zero, mas nunca chega nele.</p>`);
+        partes.push(t(`<p>Com taxa negativa, <strong>somar</strong> tira sempre ${passo}: a reta desce no mesmo ritmo${zera ? " e chega ao zero ou passa dele — tirar a mesma quantia fixa uma hora esgota tudo" : ""}. <strong>Multiplicar</strong> por ${f2(1 + r)} tira ${fmt(Math.abs(rp))}% do que <em>sobrou</em>, cada vez menos: a curva desce e se aproxima do zero, mas nunca chega nele.</p>`,
+          `<p>With a negative rate, <strong>adding</strong> always takes away ${passo}: the line goes down at the same pace${zera ? " and reaches or passes zero — taking away the same fixed amount eventually uses everything up" : ""}. <strong>Multiplying</strong> by ${f2(1 + r)} takes away ${fmt(Math.abs(rp))}% of what is <em>left</em>, less and less each time: the curve goes down and approaches zero, but never reaches it.</p>`));
       }
       text.innerHTML = partes.join("");
       saveParams({ r: rp, n });
@@ -128,7 +134,7 @@
       btns.forEach(x => x.setAttribute("aria-pressed", x.dataset.escala === escala));
       const f = x => a * b ** x, lo = -4, hi = 4;
       const vals = []; for (let x = lo; x <= hi; x += 0.05) vals.push(f(x));
-      const g = svg("svg", { viewBox: "0 0 420 300", class: "plot exp-plot", role: "img", "aria-label": `Gráfico de y = ${a}·${b}^x em escala ${escala}` });
+      const g = svg("svg", { viewBox: "0 0 420 300", class: "plot exp-plot", role: "img", "aria-label": t(`Gráfico de y = ${fmt(a)}·${f2(b)}^x em escala ${escala === "log" ? "logarítmica" : "comum"}`, `Graph of y = ${fmt(a)}·${f2(b)}^x on a ${escala === "log" ? "logarithmic" : "linear"} scale`) });
       let P;
       if (escala === "comum") {
         const y1 = Math.max(...vals);
@@ -160,13 +166,15 @@
         const bot = el("span", "ladder-val"); math(bot, texNum(f(x), 3));
         li.append(top, bot); escada.appendChild(li);
       }
-      const tipo = b > 1 ? `<strong>cresce</strong>: cada passo para a direita multiplica o y por ${f2(b)}, e os saltos ficam cada vez maiores`
-        : b < 1 ? `<strong>decai</strong>: cada passo multiplica por ${f2(b)}, que é menor que 1, e o y vai encolhendo — perde ${fmt((1 - b) * 100, 1)}% a cada passo`
-        : "fica <strong>constante</strong>: multiplicar por 1 não muda nada";
-      const partes = [`<p>Em x = 0, y = ${fmt(a)}: o <strong>a</strong> é o valor inicial (o ponto roxo), porque b⁰ = 1. A função ${tipo}.${b !== 1 ? " Ela nunca toca o zero: multiplicar um número positivo por outro positivo nunca dá zero, e a curva só se aproxima do eixo x." : ""}</p>`];
+      const tipo = b > 1 ? t(`<strong>cresce</strong>: cada passo para a direita multiplica o y por ${f2(b)}, e os saltos ficam cada vez maiores`, `<strong>grows</strong>: each step to the right multiplies y by ${f2(b)}, and the jumps get bigger and bigger`)
+        : b < 1 ? t(`<strong>decai</strong>: cada passo multiplica por ${f2(b)}, que é menor que 1, e o y vai encolhendo — perde ${fmt((1 - b) * 100, 1)}% a cada passo`, `<strong>decays</strong>: each step multiplies by ${f2(b)}, which is less than 1, and y keeps shrinking — it loses ${fmt((1 - b) * 100, 1)}% at each step`)
+        : t("fica <strong>constante</strong>: multiplicar por 1 não muda nada", "stays <strong>constant</strong>: multiplying by 1 changes nothing");
+      const partes = [t(`<p>Em x = 0, y = ${fmt(a)}: o <strong>a</strong> é o valor inicial (o ponto roxo, maior), porque b⁰ = 1. A função ${tipo}.${b !== 1 ? " Ela nunca toca o zero: com a e b positivos, b elevado a qualquer x é positivo, e a vezes um positivo também; a curva só se aproxima do eixo x." : ""} Os valores da escada estão arredondados em 3 casas.</p>`,
+        `<p>At x = 0, y = ${fmt(a)}: <strong>a</strong> is the starting value (the larger purple dot), because b⁰ = 1. The function ${tipo}.${b !== 1 ? " It never touches zero: with a and b positive, b to any power x is positive, and so is a times a positive number; the curve only gets closer to the x-axis." : ""} The values in the ladder are rounded to 3 places.</p>`)];
       partes.push(escala === "log"
-        ? `<p>Na <strong>escala logarítmica</strong>, cada linha de grade é <strong>uma multiplicação</strong>, não uma soma. Como a exponencial multiplica sempre pelo mesmo fator, nessa escala ela vira uma <strong>reta</strong>: log y = log a + x · log b, uma <a href="funcao-1grau.html">função do 1º grau</a> em x.</p>`
-        : "<p>Troque para a escala logarítmica e veja a curva virar reta.</p>");
+        ? t(`<p>Na <strong>escala logarítmica</strong>, subir o mesmo tanto no eixo y é <strong>multiplicar</strong> pelo mesmo fator, não somar. Como a exponencial multiplica sempre pelo mesmo fator, nessa escala ela vira uma <strong>reta</strong>: log y = log a + x · log b, uma <a href="funcao-1grau.html">função do 1º grau</a> em x.</p>`,
+          `<p>On a <strong>logarithmic scale</strong>, going up the same distance on the y-axis means <strong>multiplying</strong> by the same factor, not adding. Since the exponential always multiplies by the same factor, on this scale it becomes a <strong>straight line</strong>: log y = log a + x · log b, a <a href="/matematica-basica/funcao-1grau.html">linear function</a> (in Portuguese) of x.</p>`)
+        : t("<p>Troque para a escala logarítmica e veja a curva virar reta.</p>", "<p>Switch to the logarithmic scale and watch the curve turn into a straight line.</p>"));
       text.innerHTML = partes.join("");
       saveParams({ fa: a, fb: b, esc: escala });
     }

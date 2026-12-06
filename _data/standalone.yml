@@ -1358,7 +1358,7 @@
 
 - title: "Crescimento Exponencial — Somar ou Multiplicar"
   url: "/matematica-basica/exponencial.html"
-  description: "Crescimento exponencial explicado do zero: juros simples contra compostos num gráfico e numa tabela, a função y = a·bˣ que cresce ou decai com os seus valores de a e b, por que ela nunca chega a zero, a escala logarítmica em que a curva vira reta, e onde isso aparece na estatística."
+  description: "Crescimento exponencial do zero: juros simples contra compostos, a função y = a·bˣ que cresce ou decai, por que nunca chega a zero e a escala logarítmica."
   tags: "crescimento exponencial função exponencial juros simples juros compostos decaimento meia-vida fator de crescimento escala logarítmica número e"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Exponential Growth — Add or Multiply"
+  url: "/en/elementary-math/exponential-growth.html"
+  description: "Exponential growth from scratch: simple versus compound interest, the function y = a·bˣ that grows or decays, why it never reaches zero, and the log scale."
+  tags: "exponential growth exponential decay exponential function simple interest compound interest half-life doubling number e logarithmic scale"
   lang: en
 
 - title: "Ratio and Proportion — Direct and Inverse"
