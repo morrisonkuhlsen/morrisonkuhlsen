@@ -556,6 +556,16 @@
   font-style: italic;
 }
 
+/* Nome da rede de anúncios do site, numa linha própria abaixo de
+   "Publicidade" (o card é estreito demais para os dois numa linha só):
+   mesmo tom do rótulo, sem itálico, para ler como marca. */
+.adcard__rede {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .adcard,
   .adcard__slot,

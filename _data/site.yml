@@ -31,7 +31,8 @@ ui:
   copy_link:  { pt: "Copiar link",      en: "Copy link" }
   published:  { pt: "Publicado em",     en: "Published on" }
   back_top:   { pt: "Voltar ao topo",   en: "Back to top" }
-  ads:        { pt: "Publicidade",      en: "Ads" }
+  ads:        { pt: "Publicidade",      en: "Advertisement" }
+  ads_rede:   { pt: "MorrisonKühlsen Ads", en: "MorrisonKühlsen Ads" }
   read_next:  { pt: "Leia também",      en: "Read next" }
 
 seo:
@@ -57,7 +58,12 @@ announcement:
 # `images` sorteia a capa a cada visita; `image` fixa uma só.
 ads:
   rotate: 9000   # ms entre um slot e o próximo
+  # Campos de cada slot: url, site, image ou images, headline e text (pt/en);
+  # external: true para link de fora; patrocinado: true para anúncio pago
+  # (rel="sponsored"); temas: lista de tags/categorias para a segmentação.
   slots:
+    # Slot sem `temas`: genérico, só aparece quando nenhum slot temático casa
+    # com as tags/categorias do post (ver _includes/ad-widget.html).
     - url: /blog
       site: "morrisonkuhlsen.com"
       images:
@@ -74,6 +80,10 @@ ads:
       external: true
       site: "greekalpha.bet"
       image: /assets/images/athena.avif
+      # Posts de matemática e de notação pesada (PT e EN).
+      temas: [matematica, mathematics, probabilidade, probability, algebra,
+              calculo, calculus, combinatoria, combinatorics, inferencia,
+              inference, inferencia-estatistica, statistical-inference, lean]
       headline:
         pt: ["Alfabeto", "Grego"]
         en: ["Greek", "Alphabet"]
