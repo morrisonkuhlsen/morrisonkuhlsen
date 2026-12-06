@@ -1720,6 +1720,46 @@ pt:
       - { t: "Primos e Divisibilidade — Por que os critérios funcionam", u: "/matematica-basica/primos.html#criterios" }
       - { t: "Divisão de Cabeça — Conferir", u: "/matematica-basica/divisao-mental.html#conferir" }
 
+  - termo: "Número primo"
+    slug: numero-primo
+    ordem: "numero primo"
+    tambem: ["primo", "primos", "números primos"]
+    auto: false
+    def: "Número inteiro maior que 1 cujos únicos divisores são 1 e ele mesmo: 2, 3, 5, 7, 11… O 1 não é primo."
+    veja:
+      - { t: "Primos e Divisibilidade", u: "/matematica-basica/primos.html" }
+
+  - termo: "Número composto"
+    slug: numero-composto
+    ordem: "numero composto"
+    tambem: ["composto"]
+    auto: false
+    def: "Número inteiro maior que 1 que não é primo, ou seja, tem algum divisor além de 1 e dele mesmo: 91 = 7 × 13. O 1 não é primo nem composto."
+    veja:
+      - { t: "Primos e Divisibilidade", u: "/matematica-basica/primos.html" }
+
+  - termo: "Fatoração em primos"
+    slug: fatoracao-em-primos
+    ordem: "fatoracao em primos"
+    tambem: ["decomposição em fatores primos"]
+    def: "Escrever um inteiro maior que 1 como produto de números primos, como 360 = 2³ × 3² × 5. Cada número tem uma só, a menos da ordem."
+    veja:
+      - { t: "Primos e Divisibilidade — Fatorar e testar", u: "/matematica-basica/primos.html#calc" }
+
+  - termo: "Crivo de Eratóstenes"
+    slug: crivo-de-eratostenes
+    ordem: "crivo de eratostenes"
+    def: "Jeito de listar os primos até um número: escreva todos os números e, para cada primo ainda não riscado, risque os múltiplos dele. O que sobra são os primos."
+    veja:
+      - { t: "Primos e Divisibilidade — O crivo", u: "/matematica-basica/primos.html#crivo" }
+
+  - termo: "Teorema fundamental da aritmética"
+    slug: teorema-fundamental-da-aritmetica
+    ordem: "teorema fundamental da aritmetica"
+    def: "Todo inteiro maior que 1 se escreve como produto de primos de um único jeito, a menos da ordem dos fatores."
+    veja:
+      - { t: "Primos e Divisibilidade — Fatos", u: "/matematica-basica/primos.html#fatos" }
+
   - termo: "Metades seguidas"
     slug: metades-seguidas
     ordem: "metades seguidas"
@@ -3428,7 +3468,46 @@ en:
     def: "A rule that tells whether a number is divisible by another without doing the division. By 3: the sum of the digits is divisible by 3 (618: 6 + 1 + 8 = 15). By 5: it ends in 0 or 5."
     veja:
       - { t: "Mental Division — Checking", u: "/en/elementary-math/mental-division.html#conferir" }
-      - { t: "Primes and divisibility (in Portuguese)", u: "/matematica-basica/primos.html#criterios" }
+      - { t: "Primes and Divisibility — Why the rules work", u: "/en/elementary-math/primes.html#criterios" }
+
+  - termo: "Prime number"
+    slug: prime-number
+    ordem: "prime number"
+    tambem: ["prime", "primes", "prime numbers"]
+    auto: false
+    def: "A whole number greater than 1 whose only divisors are 1 and itself: 2, 3, 5, 7, 11… The number 1 is not prime."
+    veja:
+      - { t: "Primes and Divisibility", u: "/en/elementary-math/primes.html" }
+
+  - termo: "Composite number"
+    slug: composite-number
+    ordem: "composite number"
+    tambem: ["composite"]
+    auto: false
+    def: "A whole number greater than 1 that is not prime, so it has a divisor other than 1 and itself: 91 = 7 × 13. The number 1 is neither prime nor composite."
+    veja:
+      - { t: "Primes and Divisibility", u: "/en/elementary-math/primes.html" }
+
+  - termo: "Prime factorization"
+    slug: prime-factorization
+    ordem: "prime factorization"
+    def: "Writing a whole number greater than 1 as a product of primes, such as 360 = 2³ × 3² × 5. Every such number has exactly one, apart from the order."
+    veja:
+      - { t: "Primes and Divisibility — Factor and test", u: "/en/elementary-math/primes.html#calc" }
+
+  - termo: "Sieve of Eratosthenes"
+    slug: sieve-of-eratosthenes
+    ordem: "sieve of eratosthenes"
+    def: "A way to list the primes up to a number: write all the numbers, then for each prime not yet crossed out, cross out its multiples. What is left are the primes."
+    veja:
+      - { t: "Primes and Divisibility — The sieve", u: "/en/elementary-math/primes.html#crivo" }
+
+  - termo: "Fundamental theorem of arithmetic"
+    slug: fundamental-theorem-of-arithmetic
+    ordem: "fundamental theorem of arithmetic"
+    def: "Every whole number greater than 1 can be written as a product of primes in exactly one way, apart from the order of the factors."
+    veja:
+      - { t: "Primes and Divisibility — Facts", u: "/en/elementary-math/primes.html#fatos" }
 
   - termo: "Repeated halving"
     slug: repeated-halving

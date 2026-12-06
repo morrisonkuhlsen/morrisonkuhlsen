@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Primos e Divisibilidade</title>
-  <meta name="description" content="Números primos explicados do zero: o crivo de Eratóstenes passo a passo, os critérios de divisibilidade aplicados ao seu número e por que funcionam, e a fatoração em divisões sucessivas com a lista de divisores.">
+  <meta name="description" content="Números primos do zero: o crivo de Eratóstenes passo a passo, os critérios de divisibilidade e por que funcionam, e a fatoração com a lista de divisores.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/primos.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/primos.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/primes.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/primos.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/primos.html">
   <meta property="og:title" content="Primos e Divisibilidade">
-  <meta property="og:description" content="Números primos explicados do zero: o crivo de Eratóstenes passo a passo, os critérios de divisibilidade aplicados ao seu número e por que funcionam, e a fatoração em divisões sucessivas com a lista de divisores.">
+  <meta property="og:description" content="Números primos do zero: o crivo de Eratóstenes passo a passo, os critérios de divisibilidade e por que funcionam, e a fatoração com a lista de divisores.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Primos e Divisibilidade">
-  <meta name="twitter:description" content="Números primos explicados do zero: o crivo de Eratóstenes passo a passo, os critérios de divisibilidade aplicados ao seu número e por que funcionam, e a fatoração em divisões sucessivas com a lista de divisores.">
+  <meta name="twitter:description" content="Números primos do zero: o crivo de Eratóstenes passo a passo, os critérios de divisibilidade e por que funcionam, e a fatoração com a lista de divisores.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -43,16 +46,20 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/primes.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Primos e Divisibilidade</h1>
-    <p class="page-lede">Um número primo é um inteiro maior que 1 que <strong>só é divisível por 1 e por ele mesmo</strong>: 2, 3, 5, 7, 11… Todos os outros se escrevem como produto de primos, de um jeito só — os primos são os átomos da multiplicação.</p>
+    <p class="page-lede">Um número primo é um inteiro maior que 1 que <strong>só é divisível por 1 e por ele mesmo</strong>: 2, 3, 5, 7, 11… Um inteiro maior que 1 que não é primo se chama <strong>composto</strong>, e todo composto se escreve como produto de primos, de um jeito só — os primos são os átomos da multiplicação. O 1 não é primo nem composto.</p>
 
     <nav class="toc" aria-label="Nesta página">
       <a href="#crivo">O crivo</a>
       <a href="#calc">Fatorar e testar</a>
       <a href="#criterios">Critérios</a>
       <a href="#fatos">Fatos</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#cuidados">Cuidados</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <span class="rule-tex" data-tex="360 = 2^3 \times 3^2 \times 5"></span>
@@ -120,8 +127,9 @@
         <li><strong>3 e 9:</strong> 10 = 9 + 1, 100 = 99 + 1, 1000 = 999 + 1. Tirando os múltiplos de 9, sobra 1 + 4 + 5 + 2: a <strong>soma dos algarismos</strong> deixa o mesmo resto que o número na divisão por 3 e por 9.</li>
         <li><strong>11:</strong> 10 = 11 − 1, 100 = 99 + 1, 1000 = 1001 − 1. As casas alternam +1 e −1: decide a <strong>soma alternada</strong>, 2 − 5 + 4 − 1 = 0.</li>
       </ul>
+      <p>O 6 junta dois critérios: um número é divisível por 6 quando é divisível por 2 <em>e</em> por 3. Isso funciona porque 2 e 3 não têm fator comum (veja o cuidado com 4 e 6, abaixo).</p>
       <div class="tip">
-        <strong>Para testar se é primo, basta ir até a raiz.</strong> Se n = a × b, um dos dois fatores é no máximo √n. Para 97, basta testar 2, 3, 5 e 7 (√97 ≈ 9,8): nenhum divide, então 97 é primo.
+        <strong>Para testar se é primo, basta ir até a raiz.</strong> Se n = a × b e os dois fatores fossem maiores que √n, o produto a × b passaria de n. Então um deles é no máximo √n. Se esse fator não for primo, um primo menor que ele também divide n. Por isso basta testar os <strong>primos</strong> até √n, inclusive. Para 97, basta testar 2, 3, 5 e 7 (√97 ≈ 9,85, entre 9 e 10): nenhum divide, então 97 é primo.
       </div>
     </section>
 
@@ -138,7 +146,7 @@
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="\text{infinitos}"></span>
-          <p><strong>Os primos não acabam</strong> (Euclides). Multiplique todos os primos de uma lista e some 1: o resultado não é divisível por nenhum deles, então há um primo fora da lista.</p>
+          <p><strong>Os primos não acabam.</strong> Multiplique todos os primos de uma lista e some 1. O resultado deixa resto 1 na divisão por cada primo da lista, então nenhum deles o divide. Mas ele é maior que 1, então tem algum fator primo — e esse primo está fora da lista. Repare: o resultado não precisa ser primo (veja os cuidados).</p>
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="1001 = 7 \times 11 \times 13"></span>
@@ -155,7 +163,29 @@
       <h2 id="depois-title">Para onde os primos levam</h2>
       <p><strong>MDC e MMC.</strong> Com os dois números fatorados, o <a href="mdc.html">MDC</a> fica com os primos comuns no menor expoente, e o <a href="mmc.html">MMC</a>, com todos os primos no maior expoente.</p>
       <p><strong>Frações.</strong> <a href="fracoes.html">Simplificar uma fração</a> é cancelar os primos que o numerador e o denominador têm em comum.</p>
-      <p><strong>Segurança na internet.</strong> A criptografia RSA usa o fato de que multiplicar dois primos grandes é fácil, mas descobrir quais foram multiplicados, só tendo o produto, é dificílimo.</p>
+    </section>
+
+    <!-- Exemplo resolvido: dados, regra, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>221 é primo? Ele não é par, não termina em 0 nem em 5, e a soma dos algarismos (2 + 2 + 1 = 5) não é múltiplo de 3. Parece primo — mas os critérios só testaram 2, 3 e 5.</p>
+      <p><strong>Dados</strong> (do enunciado): <i>n</i> = 221.</p>
+      <p><strong>Regra.</strong> Basta testar os primos <i>p</i> com <i>p</i> × <i>p</i> ≤ 221, ou seja, os primos até √221. Como 14 × 14 = 196 ≤ 221 e 15 × 15 = 225 &gt; 221, a raiz fica entre 14 e 15, e os primos a testar são 2, 3, 5, 7, 11 e 13.</p>
+      <p><strong>Conta.</strong> Cada divisão, com o quociente e o resto (dividendo = quociente × divisor + resto):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 221 &= 110 \cdot 2 + 1 \\ 221 &= 73 \cdot 3 + 2 \\ 221 &= 44 \cdot 5 + 1 \\ 221 &= 31 \cdot 7 + 4 \\ 221 &= 20 \cdot 11 + 1 \\ 221 &= 17 \cdot 13 + 0 \end{aligned}"></span>
+      <p>O 13 divide: 221 = 13 × 17, e 17 também é primo.</p>
+      <p><strong>Resultado:</strong> <strong>221 não é primo</strong>; 221 = 13 × 17.</p>
+      <p><strong>Interpretação.</strong> Passar nos critérios de 2, 3 e 5 não basta: eles só descartam esses três primos. O teste só termina quando chega à raiz. E repare que o fator encontrado, 13, é menor que √221, como a regra garante; o outro, 17, é maior.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Cuidados</h2>
+      <ul>
+        <li><strong>Até a raiz, inclusive.</strong> 49 = 7 × 7: quem para antes do 7 (√49 = 7) conclui, errado, que 49 é primo.</li>
+        <li><strong>Divisível por 4 e por 6 não quer dizer divisível por 24.</strong> O 12 é divisível por 4 e por 6, mas não por 24. Juntar critérios só funciona com números sem fator comum: 6 = 2 × 3, 12 = 4 × 3, 15 = 3 × 5.</li>
+        <li><strong>Produto de primos mais 1 nem sempre é primo.</strong> 2 × 3 × 5 × 7 × 11 × 13 + 1 = 30.031 = 59 × 509. O argumento dos infinitos primos só diz que os fatores primos dele estão fora da lista.</li>
+        <li><strong>0 e 1 não são primos.</strong> E os critérios desta página valem para números escritos em base 10, a numeração de sempre.</li>
+      </ul>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -199,7 +229,7 @@
         <details>
           <summary>Ver resposta</summary>
           <div>
-            <p>72 = 2³ × 3². Expoentes 3 e 2: (3 + 1) × (2 + 1) = <strong>12 divisores</strong>.</p>
+            <p>72 = 2³ × 3². Cada divisor escolhe o expoente do 2 entre 0 e 3 (4 opções) e o do 3 entre 0 e 2 (3 opções): (3 + 1) × (2 + 1) = <strong>12 divisores</strong>.</p>
             <p><a href="?num=72#calc">Veja a lista →</a></p>
           </div>
         </details>
@@ -209,9 +239,18 @@
         <p><strong>5.</strong> Qual algarismo pode ocupar o lugar do ? em 52?4 para o número ser divisível por 9?</p>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>5 + 2 + ? + 4 = 11 + ? tem de ser múltiplo de 9: 18, então <strong>? = 7</strong> (5274 = 9 × 586).</p></div>
+          <div><p>5 + 2 + ? + 4 = 11 + ? tem de ser múltiplo de 9. Como ? vai de 0 a 9, 11 + ? vai de 11 a 20, e o único múltiplo de 9 nesse trecho é 18: <strong>? = 7</strong> (5274 = 9 × 586).</p></div>
         </details>
       </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Em inglês. Seção 2.4, “Find Multiples and Factors”: definição de número primo e composto, o 1 não é primo nem composto, e os critérios de divisibilidade por 2, 3, 5, 6 e 10. <a href="https://openstax.org/books/prealgebra-2e/pages/2-4-find-multiples-and-factors">openstax.org</a></li>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Em inglês. Seção 3.1, “Prime and Composite Numbers”: critérios por 4 e 9, o teorema fundamental da aritmética e o teste só até a raiz quadrada. <a href="https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers">openstax.org</a></li>
+      </ul>
+      <p>Todos os critérios desta página (2, 3, 4, 5, 6, 8, 9, 10 e 11), o teste até a raiz, que 0 e 1 não são primos, que 2 é o único primo par, o argumento dos infinitos primos, a unicidade da fatoração, a contagem de divisores, os cuidados, o exemplo resolvido, os 25 primos até 100 e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/Primos.lean</code>, no repositório do site). A calculadora foi conferida por computador contra a força bruta.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Primes and Divisibility</title>
+  <meta name="description" content="Prime numbers from scratch: the Sieve of Eratosthenes step by step, the divisibility rules and why they work, and prime factorization with all divisors.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/primes.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/primos.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/primes.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/primos.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/primes.html">
+  <meta property="og:title" content="Primes and Divisibility">
+  <meta property="og:description" content="Prime numbers from scratch: the Sieve of Eratosthenes step by step, the divisibility rules and why they work, and prime factorization with all divisors.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Primes and Divisibility">
+  <meta name="twitter:description" content="Prime numbers from scratch: the Sieve of Eratosthenes step by step, the divisibility rules and why they work, and prime factorization with all divisors.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/primos.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/primos.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Primes and Divisibility</h1>
+    <p class="page-lede">A prime number is a whole number greater than 1 that <strong>is divisible only by 1 and by itself</strong>: 2, 3, 5, 7, 11… A whole number greater than 1 that is not prime is called <strong>composite</strong>, and every composite number can be written as a product of primes, in only one way — primes are the atoms of multiplication. The number 1 is neither prime nor composite.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#crivo">The sieve</a>
+      <a href="#calc">Factor and test</a>
+      <a href="#criterios">Rules</a>
+      <a href="#fatos">Facts</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#cuidados">Watch out</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="360 = 2^3 \times 3^2 \times 5"></span>
+
+    <!-- 1. The Sieve of Eratosthenes; state in ?crivo=. -->
+    <section class="calc intro" id="crivo" aria-labelledby="crivo-title">
+      <h2 id="crivo-title">The Sieve of Eratosthenes</h2>
+      <ol class="crivo" aria-label="Numbers from 1 to 100"></ol>
+      <div class="intro-text crivo-text" aria-live="polite"></div>
+      <div class="ld-nav">
+        <button type="button" data-nav="first" aria-label="Back to the start">⏮</button>
+        <button type="button" data-nav="prev">◀ Back</button>
+        <span class="ld-count crivo-count"></span>
+        <button type="button" data-nav="next" class="is-main">Next ▶</button>
+        <button type="button" data-nav="last" aria-label="Show the finished sieve">⏭</button>
+      </div>
+    </section>
+
+    <!-- 2. Calculator; state in ?num=. -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Factor and test a number</h2>
+      <p class="calc-lede">Type a whole number: it is broken down into primes by repeated division, and each divisibility rule is applied to it.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Number</span>
+          <input name="num" type="text" inputmode="numeric" value="360" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="360">360</button>
+        <button type="button" data-exemplo="97">97</button>
+        <button type="button" data-exemplo="1452">1452</button>
+        <button type="button" data-exemplo="1001">1001</button>
+        <button type="button" data-exemplo="2024">2024</button>
+        <button type="button" data-exemplo="65536">65536</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <div class="fat-cols">
+        <div>
+          <h3>Repeated division</h3>
+          <div class="ladder-box"></div>
+        </div>
+        <div class="fat-crit">
+          <h3>Divisibility rules</h3>
+          <div class="crit-box"></div>
+        </div>
+      </div>
+      <div class="divisors-box"></div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="criterios" aria-labelledby="crit-title">
+      <h2 id="crit-title">Why the rules work</h2>
+      <p>Every rule comes from writing the number by its place values. With 1452 = 1 × 1000 + 4 × 100 + 5 × 10 + 2:</p>
+      <ul>
+        <li><strong>2, 5 and 10:</strong> 10, 100, 1000 are already divisible by 2, 5 and 10. Only the last digit decides.</li>
+        <li><strong>4 and 8:</strong> 100 is a multiple of 4, and 1000 is a multiple of 8. The last two and the last three digits decide.</li>
+        <li><strong>3 and 9:</strong> 10 = 9 + 1, 100 = 99 + 1, 1000 = 999 + 1. Taking away the multiples of 9 leaves 1 + 4 + 5 + 2: the <strong>digit sum</strong> leaves the same remainder as the number when divided by 3 and by 9.</li>
+        <li><strong>11:</strong> 10 = 11 − 1, 100 = 99 + 1, 1000 = 1001 − 1. The places alternate +1 and −1: the <strong>alternating sum</strong> decides, 2 − 5 + 4 − 1 = 0.</li>
+      </ul>
+      <p>The rule for 6 combines two rules: a number is divisible by 6 when it is divisible by 2 <em>and</em> by 3. This works because 2 and 3 have no common factor (see the warning about 4 and 6 below).</p>
+      <div class="tip">
+        <strong>To test whether a number is prime, go only up to the square root.</strong> If n = a × b and both factors were larger than √n, the product a × b would be more than n. So one of them is at most √n. If that factor is not prime, a smaller prime divides it and therefore divides n too. That is why it is enough to test the <strong>primes</strong> up to √n, inclusive. For 97, test only 2, 3, 5 and 7 (√97 ≈ 9.85, between 9 and 10): none divides, so 97 is prime.
+      </div>
+    </section>
+
+    <section class="lesson" id="fatos" aria-labelledby="fatos-title">
+      <h2 id="fatos-title">Facts about primes</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="1 \text{ is not prime}"></span>
+          <p><strong>By convention — and for a good reason.</strong> If 1 were prime, 6 = 2 × 3 = 1 × 2 × 3 = 1 × 1 × 2 × 3… and factorization would no longer be unique.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2"></span>
+          <p><strong>The only even prime.</strong> Every other even number is divisible by 2.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\text{infinitely many}"></span>
+          <p><strong>The primes never run out.</strong> Multiply all the primes on a list and add 1. The result leaves remainder 1 when divided by each prime on the list, so none of them divides it. But it is greater than 1, so it has some prime factor — and that prime is not on the list. Note: the result itself need not be prime (see the warnings).</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="1001 = 7 \times 11 \times 13"></span>
+          <p><strong>Looks prime, isn’t.</strong> “Round” numbers are deceptive: test before concluding.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\text{unique}"></span>
+          <p><strong>Fundamental theorem of arithmetic:</strong> every whole number greater than 1 has exactly one factorization into primes, apart from the order.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where primes lead</h2>
+      <p><strong>GCD and LCM.</strong> With both numbers factored, the <a href="gcd.html">GCD</a> keeps the common primes with the smallest exponent, and the <a href="lcm.html">LCM</a> keeps every prime with the largest exponent.</p>
+      <p><strong>Fractions.</strong> <a href="fractions.html">Simplifying a fraction</a> means cancelling the primes the numerator and the denominator have in common.</p>
+    </section>
+
+    <!-- Worked example: data, rule, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>Is 221 prime? It is not even, it does not end in 0 or 5, and its digit sum (2 + 2 + 1 = 5) is not a multiple of 3. It looks prime — but the rules only tested 2, 3 and 5.</p>
+      <p><strong>Data</strong> (from the problem): <i>n</i> = 221.</p>
+      <p><strong>Rule.</strong> It is enough to test the primes <i>p</i> with <i>p</i> × <i>p</i> ≤ 221, that is, the primes up to √221. Since 14 × 14 = 196 ≤ 221 and 15 × 15 = 225 &gt; 221, the square root is between 14 and 15, and the primes to test are 2, 3, 5, 7, 11 and 13.</p>
+      <p><strong>Arithmetic.</strong> Each division, with its quotient and remainder (dividend = quotient × divisor + remainder):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 221 &= 110 \cdot 2 + 1 \\ 221 &= 73 \cdot 3 + 2 \\ 221 &= 44 \cdot 5 + 1 \\ 221 &= 31 \cdot 7 + 4 \\ 221 &= 20 \cdot 11 + 1 \\ 221 &= 17 \cdot 13 + 0 \end{aligned}"></span>
+      <p>13 divides it: 221 = 13 × 17, and 17 is prime too.</p>
+      <p><strong>Result:</strong> <strong>221 is not prime</strong>; 221 = 13 × 17.</p>
+      <p><strong>Interpretation.</strong> Passing the rules for 2, 3 and 5 is not enough: they only rule out those three primes. The test is finished only when it reaches the square root. And note that the factor found, 13, is smaller than √221, as the rule guarantees; the other one, 17, is larger.</p>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Watch out</h2>
+      <ul>
+        <li><strong>Up to the square root, inclusive.</strong> 49 = 7 × 7: if you stop before 7 (√49 = 7), you wrongly conclude that 49 is prime.</li>
+        <li><strong>Divisible by 4 and by 6 does not mean divisible by 24.</strong> 12 is divisible by 4 and by 6, but not by 24. Combining rules only works with numbers that share no factor: 6 = 2 × 3, 12 = 4 × 3, 15 = 3 × 5.</li>
+        <li><strong>A product of primes plus 1 is not always prime.</strong> 2 × 3 × 5 × 7 × 11 × 13 + 1 = 30,031 = 59 × 509. The argument for infinitely many primes only says that its prime factors are not on the list.</li>
+        <li><strong>0 and 1 are not prime.</strong> And the rules on this page hold for numbers written in base 10, the usual way of writing numbers.</li>
+      </ul>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Is 91 prime?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>No: <strong>91 = 7 × 13</strong>. It is not even, its digit sum 10 is not a multiple of 3, it does not end in 0 or 5 — but 7 divides it.</p>
+            <p><a href="?num=91#calc">See the factorization →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Factor 504.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>504 ÷ 2 = 252, ÷ 2 = 126, ÷ 2 = 63, ÷ 3 = 21, ÷ 3 = 7, ÷ 7 = 1. <strong>504 = 2³ × 3² × 7</strong>.</p>
+            <p><a href="?num=504#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Without dividing, say whether 7326 is divisible by 3, by 6 and by 9.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Digit sum: 7 + 3 + 2 + 6 = 18. It is a multiple of 3 and of 9, and the number is even: <strong>divisible by 3, 6 and 9</strong>.</p>
+            <p><a href="?num=7326#calc">Check →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> How many divisors does 72 have?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>72 = 2³ × 3². Each divisor picks the exponent of 2 from 0 to 3 (4 choices) and the exponent of 3 from 0 to 2 (3 choices): (3 + 1) × (2 + 1) = <strong>12 divisors</strong>.</p>
+            <p><a href="?num=72#calc">See the list →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Which digit can replace the ? in 52?4 so that the number is divisible by 9?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>5 + 2 + ? + 4 = 11 + ? has to be a multiple of 9. Since ? goes from 0 to 9, 11 + ? goes from 11 to 20, and the only multiple of 9 in that range is 18: <strong>? = 7</strong> (5274 = 9 × 586).</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Section 2.4, “Find Multiples and Factors”: definition of prime and composite numbers, 1 is neither prime nor composite, and the divisibility tests for 2, 3, 5, 6 and 10. <a href="https://openstax.org/books/prealgebra-2e/pages/2-4-find-multiples-and-factors">openstax.org</a></li>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Section 3.1, “Prime and Composite Numbers”: rules for 4 and 9, the fundamental theorem of arithmetic and testing only up to the square root. <a href="https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers">openstax.org</a></li>
+      </ul>
+      <p>All the rules on this page (2, 3, 4, 5, 6, 8, 9, 10 and 11), testing up to the square root, that 0 and 1 are not prime, that 2 is the only even prime, the argument for infinitely many primes, the uniqueness of factorization, the divisor count, the warnings, the worked example, the 25 primes up to 100 and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Primos.lean</code>, in the site’s repository). The calculator was checked by computer against brute force.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/arredondamento.html" rel="prev"><span>Previous</span>Rounding and Significant Figures (in Portuguese)</a>
+      <a class="pager-next" href="gcd.html" rel="next"><span>Next</span>GCD — Greatest Common Divisor</a>
+    </nav>
+  </main>
+</body>
+</html>

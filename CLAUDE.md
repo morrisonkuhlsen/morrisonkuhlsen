@@ -683,6 +683,10 @@ mesmo commit, sem esperar pedido:
 | MMC (mínimo múltiplo comum) | LCM (least common multiple) |
 | algoritmo de Euclides | Euclidean algorithm |
 | primos entre si | coprime (relatively prime) |
+| número primo / número composto | prime number / composite number |
+| fatoração em primos | prime factorization |
+| crivo de Eratóstenes | Sieve of Eratosthenes |
+| teorema fundamental da aritmética | fundamental theorem of arithmetic |
 | porcentagem | percentage |
 | fator de aumento / fator de desconto | growth factor / discount factor |
 | logaritmo | logarithm |
