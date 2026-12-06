@@ -9,17 +9,24 @@ layout: base
 <div class="home">
 {%- include hero.html -%}
 
+{%- comment -%}
+  Com anúncio, a faixa de acesso rápido fica só na coluna do destaque e o
+  card do anúncio (ad-home.html) ocupa a coluna lateral na mesma linha. Na
+  coluna de cima ele faria o destaque esticar, com um vão branco dentro.
+{%- endcomment -%}
+{%- include ad-escolha.html home=true -%}
 <div class="container">
-  <div class="home-lead">
+  <div class="home-lead{% if ad_escolhidos.size > 0 %} home-lead--anuncio{% endif %}">
     <div class="home-lead__main">{{ content }}</div>
     {%- include home-aside.html -%}
     {%- include home-tools.html -%}
+    {%- include ad-home.html formato="lateral" -%}
   </div>
 </div>
 
 <section class="section">
   <div class="container">
-    {%- include post-list.html limit=6 skip_featured=true -%}
+    {%- include post-list.html limit=6 skip_featured=true anuncio=true -%}
   </div>
 </section>
 

@@ -8,13 +8,7 @@
 
   Configurado em _data/site.yml → ads. Sem `slots`, nada é renderizado.
 
-  Segmentação por tema (no build, sem cookie nem dado do leitor): cada slot
-  pode trazer `temas:`, uma lista de tags/categorias. Os temas da página são
-  as suas `tags` e `categories`; os dois lados passam por `slugify: 'latin'`,
-  então "Análise de dados" casa com `analise-de-dados`. Cada slot ganha um
-  ponto por tema em comum. Entram no card só os slots com a maior pontuação
-  (empates se revezam). Se nenhum slot temático casar, entram os slots sem
-  `temas` (genéricos); se não houver genérico, o card não aparece.
+  A escolha dos slots (segmentação por tema) fica em ad-escolha.html.
 
   Slot pago (anunciante externo) leva `patrocinado: true`: o link ganha
   rel="sponsored", como o Google pede para links de publicidade. Divulgação
@@ -24,32 +18,8 @@
 {%- assign ui = site.data.site.ui -%}
 {%- assign ads = site.data.site.ads -%}
 
-{%- assign temas_pagina = "" | split: "" -%}
-{%- for t in page.tags -%}{%- assign t_slug = t | slugify: 'latin' -%}{%- assign temas_pagina = temas_pagina | push: t_slug -%}{%- endfor -%}
-{%- for t in page.categories -%}{%- assign t_slug = t | slugify: 'latin' -%}{%- assign temas_pagina = temas_pagina | push: t_slug -%}{%- endfor -%}
-
-{%- comment -%} Pontuação de cada slot, na mesma ordem de ads.slots. {%- endcomment -%}
-{%- assign pontos = "" | split: "" -%}
-{%- assign melhor = 0 -%}
-{%- for slot in ads.slots -%}
-  {%- assign n = 0 -%}
-  {%- for tema in slot.temas -%}
-    {%- assign tema_slug = tema | slugify: 'latin' -%}
-    {%- if temas_pagina contains tema_slug -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
-  {%- endfor -%}
-  {%- assign pontos = pontos | push: n -%}
-  {%- if n > melhor -%}{%- assign melhor = n -%}{%- endif -%}
-{%- endfor -%}
-
-{%- assign escolhidos = "" | split: "" -%}
-{%- for slot in ads.slots -%}
-  {%- assign n = pontos[forloop.index0] -%}
-  {%- if melhor > 0 -%}
-    {%- if n == melhor -%}{%- assign escolhidos = escolhidos | push: slot -%}{%- endif -%}
-  {%- elsif slot.temas == nil or slot.temas.size == 0 -%}
-    {%- assign escolhidos = escolhidos | push: slot -%}
-  {%- endif -%}
-{%- endfor -%}
+{%- include ad-escolha.html -%}
+{%- assign escolhidos = ad_escolhidos -%}
 
 {%- if escolhidos.size > 0 -%}
 <aside class="adcard" id="adcard" data-adcard data-rotate="{{ ads.rotate | default: 9000 }}"

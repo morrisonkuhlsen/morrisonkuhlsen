@@ -17,6 +17,20 @@
 {%- assign blog = site.pages | where: "ref", "blog" | where: "lang", lang | first -%}
 {%- assign blog_url = blog.url | default: "/blog/" -%}
 {%- assign shown = 0 -%}
+{%- comment -%}
+  Com anuncio=true (só na home), um card de anúncio nativo (ad-home.html,
+  formato "grade") entra como 4º item: no desktop abre a segunda linha, no
+  celular vem depois do 3º post. Ele ocupa o lugar de um post, para a grade
+  continuar com o mesmo número de células. Sem slot para a grade, nada muda.
+{%- endcomment -%}
+{%- assign com_anuncio = false -%}
+{%- if include.anuncio -%}
+  {%- include ad-escolha.html home=true -%}
+  {%- if ad_escolhidos.size > 1 -%}
+    {%- assign com_anuncio = true -%}
+    {%- assign initial = initial | minus: 1 -%}
+  {%- endif -%}
+{%- endif -%}
 
 <div class="section-head">
   <h2 class="section-head__title">{{ ui.recent[lang] }}</h2>
@@ -31,6 +45,7 @@
     {%- if post.url == skip_url -%}{%- continue -%}{%- endif -%}
     {%- if shown >= initial -%}{%- break -%}{%- endif -%}
     {%- assign shown = shown | plus: 1 -%}
+    {%- if com_anuncio and shown == 4 -%}{%- include ad-home.html formato="grade" -%}{%- endif -%}
     {%- assign read_min = post.content | number_of_words | divided_by: 200 | plus: 1 -%}
     <article class="post-card">
       {%- if post.image -%}

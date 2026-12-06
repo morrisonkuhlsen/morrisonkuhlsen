@@ -1,0 +1,51 @@
+{%- comment -%}
+  Escolhe os slots de anúncio (_data/site.yml → ads.slots) para a página e
+  deixa a lista em `ad_escolhidos`. Um include do Jekyll compartilha as
+  variáveis com quem o chama, por isso os nomes começam com `ad_`.
+
+  Segmentação por tema (no build, sem cookie nem dado do leitor): cada slot
+  pode trazer `temas:`, uma lista de tags/categorias. Os temas da página são
+  as suas `tags` e `categories`; os dois lados passam por `slugify: 'latin'`,
+  então "Análise de dados" casa com `analise-de-dados`. Cada slot ganha um
+  ponto por tema em comum. Entram só os slots com a maior pontuação (empates
+  se revezam). Se nenhum slot temático casar, entram os slots sem `temas`
+  (genéricos); se não houver genérico, a lista sai vazia.
+
+  Com `home=true` (a home não tem tema), entram todos os slots, menos os que
+  trazem `home: false` (a divulgação do próprio blog, que na home repetiria o
+  "Ver todos no blog"), na ordem do arquivo.
+{%- endcomment -%}
+{%- assign ad_slots = site.data.site.ads.slots -%}
+{%- assign ad_escolhidos = "" | split: "" -%}
+
+{%- if include.home -%}
+  {%- for slot in ad_slots -%}
+    {%- unless slot.home == false -%}{%- assign ad_escolhidos = ad_escolhidos | push: slot -%}{%- endunless -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign ad_temas_pagina = "" | split: "" -%}
+  {%- for t in page.tags -%}{%- assign ad_t = t | slugify: 'latin' -%}{%- assign ad_temas_pagina = ad_temas_pagina | push: ad_t -%}{%- endfor -%}
+  {%- for t in page.categories -%}{%- assign ad_t = t | slugify: 'latin' -%}{%- assign ad_temas_pagina = ad_temas_pagina | push: ad_t -%}{%- endfor -%}
+
+  {%- comment -%} Pontuação de cada slot, na mesma ordem de ads.slots. {%- endcomment -%}
+  {%- assign ad_pontos = "" | split: "" -%}
+  {%- assign ad_melhor = 0 -%}
+  {%- for slot in ad_slots -%}
+    {%- assign ad_n = 0 -%}
+    {%- for tema in slot.temas -%}
+      {%- assign ad_tema = tema | slugify: 'latin' -%}
+      {%- if ad_temas_pagina contains ad_tema -%}{%- assign ad_n = ad_n | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign ad_pontos = ad_pontos | push: ad_n -%}
+    {%- if ad_n > ad_melhor -%}{%- assign ad_melhor = ad_n -%}{%- endif -%}
+  {%- endfor -%}
+
+  {%- for slot in ad_slots -%}
+    {%- assign ad_n = ad_pontos[forloop.index0] -%}
+    {%- if ad_melhor > 0 -%}
+      {%- if ad_n == ad_melhor -%}{%- assign ad_escolhidos = ad_escolhidos | push: slot -%}{%- endif -%}
+    {%- elsif slot.temas == nil or slot.temas.size == 0 -%}
+      {%- assign ad_escolhidos = ad_escolhidos | push: slot -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
