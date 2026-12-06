@@ -1768,6 +1768,28 @@ pt:
     veja:
       - { t: "Divisão de Cabeça", u: "/matematica-basica/divisao-mental.html#tecnicas" }
 
+  - termo: "Dízima periódica"
+    slug: dizima-periodica
+    ordem: "dizima periodica"
+    def: "Decimal infinito em que um bloco de algarismos se repete para sempre, como 0,333… = 1/3. Toda dízima periódica é uma fração, a fração geratriz."
+    veja:
+      - { t: "Dízimas Periódicas", u: "/matematica-basica/dizimas.html" }
+
+  - termo: "Período (de uma dízima)"
+    slug: periodo-dizima
+    ordem: "periodo de uma dizima"
+    auto: false
+    def: "O bloco de algarismos que se repete numa dízima periódica. Em 0,1666…, o período é 6; escreve-se 0,1(6) ou com um traço sobre o 6."
+    veja:
+      - { t: "Dízimas Periódicas — Os nomes", u: "/matematica-basica/dizimas.html#nomes-title" }
+
+  - termo: "Anteperíodo"
+    slug: anteperiodo
+    ordem: "anteperiodo"
+    def: "Os algarismos depois da vírgula que vêm antes do período e não se repetem. Em 0,1666…, é o 1. Aparece quando o denominador irredutível tem fator 2 ou 5."
+    veja:
+      - { t: "Dízimas Periódicas — Os nomes", u: "/matematica-basica/dizimas.html#nomes-title" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3516,3 +3538,26 @@ en:
     def: "A mental arithmetic technique: dividing by 4 is halving twice; by 8, three times. 104 ÷ 8: 104 → 52 → 26 → 13."
     veja:
       - { t: "Mental Division", u: "/en/elementary-math/mental-division.html#tecnicas" }
+
+  - termo: "Repeating decimal"
+    slug: repeating-decimal
+    ordem: "repeating decimal"
+    def: "An infinite decimal in which a block of digits repeats forever, like 0.333… = 1/3. Every repeating decimal is a fraction."
+    veja:
+      - { t: "Repeating Decimals", u: "/en/elementary-math/repeating-decimals.html" }
+
+  - termo: "Repeating block"
+    slug: repeating-block
+    ordem: "repeating block"
+    auto: false
+    def: "The block of digits that repeats in a repeating decimal, also called the repetend or period. In 0.1666…, it is 6; it is written 0.1(6) or with a bar over the 6."
+    veja:
+      - { t: "Repeating Decimals — The names", u: "/en/elementary-math/repeating-decimals.html#nomes-title" }
+
+  - termo: "Non-repeating part"
+    slug: non-repeating-part
+    ordem: "non-repeating part"
+    auto: false
+    def: "The digits after the decimal point that come before the repeating block and do not repeat. In 0.1666…, it is the 1. It appears when the denominator in lowest terms has a factor 2 or 5."
+    veja:
+      - { t: "Repeating Decimals — The names", u: "/en/elementary-math/repeating-decimals.html#nomes-title" }

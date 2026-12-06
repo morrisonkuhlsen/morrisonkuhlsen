@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Repeating Decimals — Back to a Fraction</title>
+  <meta name="description" content="Repeating decimals from scratch: why the digits repeat, the repeating block, turning a repeating decimal into a fraction step by step, and why 0.999… = 1.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/repeating-decimals.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/dizimas.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/repeating-decimals.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/dizimas.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/repeating-decimals.html">
+  <meta property="og:title" content="Repeating Decimals — Back to a Fraction">
+  <meta property="og:description" content="Repeating decimals from scratch: why the digits repeat, the repeating block, turning a repeating decimal into a fraction step by step, and why 0.999… = 1.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Repeating Decimals — Back to a Fraction">
+  <meta name="twitter:description" content="Repeating decimals from scratch: why the digits repeat, the repeating block, turning a repeating decimal into a fraction step by step, and why 0.999… = 1.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/dizimas.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/dizimas.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Repeating Decimals — Back to a Fraction</h1>
+    <p class="page-lede">A repeating decimal is an infinite decimal in which a block of digits <strong>repeats forever</strong>: 1/3 = 0.333…, 1/7 = 0.142857142857… Every fraction of whole numbers becomes either a terminating decimal or a repeating one — and every repeating decimal turns back into a fraction.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#restos">Why it repeats</a>
+      <a href="#calc">Back to a fraction</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#noves">0.999… = 1</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="0.1\overline{6} = 0.1666\ldots = \frac{1}{6}"></span>
+
+    <!-- 1. The remainders of the division; state in ?dn=&dd=. -->
+    <section class="calc intro" id="restos" aria-labelledby="restos-title">
+      <h2 id="restos-title">Why the digits repeat</h2>
+      <div class="vars">
+        <label class="var">
+          <i>n</i>
+          <input name="dn" type="range" min="1" max="12" step="1" value="1" aria-label="Numerator">
+          <output class="out-dn">1</output>
+        </label>
+        <label class="var var-b">
+          <i>d</i>
+          <input name="dd" type="range" min="2" max="17" step="1" value="7" aria-label="Denominator">
+          <output class="out-dd">7</output>
+        </label>
+      </div>
+      <div class="diz-eq calc-result"></div>
+      <ol class="restos" aria-label="Remainders of the division, one per digit"></ol>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="nomes-title">
+      <h2 id="nomes-title">The names</h2>
+      <ul>
+        <li><strong>Repeating block</strong> (also called the repetend or the period): the block that repeats. In 0.1666…, it is the 6. It is written with a bar on top, 0.1<span style="text-decoration: overline">6</span>, or in parentheses, 0.1(6).</li>
+        <li><strong>Non-repeating part:</strong> what comes after the decimal point and before the repeating block, and does not repeat. In 0.1666…, it is the 1.</li>
+        <li><strong>Purely repeating or not:</strong> with no non-repeating part, the decimal is purely repeating (0.333…); with one, it is not (0.1666…).</li>
+      </ul>
+      <p>The denominator of the fraction in lowest terms decides. With only the factors 2 and 5 (like 8 = 2³ or 20 = 2² × 5), the decimal terminates. With any other prime, it repeats — and if there is also a 2 or a 5, it has a non-repeating part; with neither 2 nor 5, it is purely repeating. Factor the denominator on the <a href="primes.html">primes</a> page to predict what comes. Examples: 1/6 (6 = 2 × 3) gives 0.1666…, not purely repeating; 1/3 gives 0.333…, purely repeating; 3/8 gives 0.375, terminating.</p>
+    </section>
+
+    <!-- 2. Back to a fraction; state in ?diz=. -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Back to a fraction</h2>
+      <p class="calc-lede">The way back: from a repeating decimal to the fraction that produces it. Write the repeating block in parentheses — 0.(3), 0.1(6), 2.1(45) — or with an ellipsis after a few repetitions, like 0.1666...</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Repeating decimal</span>
+          <input name="diz" type="text" inputmode="decimal" value="0.1(6)" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="0.(3)">0.333…</button>
+        <button type="button" data-exemplo="0.1(6)">0.1666…</button>
+        <button type="button" data-exemplo="0.(142857)">0.142857…</button>
+        <button type="button" data-exemplo="2.1(45)">2.14545…</button>
+        <button type="button" data-exemplo="0.58333...">0.58333…</button>
+        <button type="button" data-exemplo="0.(9)">0.999…</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <!-- Worked example: data, formula, substitution, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>Find the fraction for 2.1454545…, or 2.1(45).</p>
+      <p><strong>Data</strong> (from the problem): whole part 2; non-repeating part 1 (one digit, <i>a</i> = 1); repeating block 45 (two digits, <i>p</i> = 2).</p>
+      <p><strong>Idea.</strong> Multiplying by powers of 10 only moves the decimal point. Pick two powers that leave exactly the same tail 4545… after the point: then subtracting cancels the infinite part.</p>
+      <p><strong>Arithmetic.</strong> Call the decimal <i>x</i>:</p>
+      <span class="tex-block" data-tex="x = 2.1454545\ldots"></span>
+      <p>Multiply by 10¹ = 10 (one place, the length of the non-repeating part), so the 1 moves in front of the point:</p>
+      <span class="tex-block" data-tex="10x = 21.454545\ldots"></span>
+      <p>Multiply by 10³ = 1,000 (the non-repeating part plus one repeating block, 1 + 2 = 3 places):</p>
+      <span class="tex-block" data-tex="1{,}000x = 2{,}145.4545\ldots"></span>
+      <p>Both have the same tail after the point. Subtract the second from the third:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 1{,}000x - 10x &= 2{,}145.4545\ldots \\ &\phantom{=}\; - 21.4545\ldots \\ 990x &= 2{,}124 \\ x &= \frac{2{,}124}{990} \end{aligned}"></span>
+      <p>Simplify: GCD(2,124, 990) = 18, so 2,124 ÷ 18 = 118 and 990 ÷ 18 = 55.</p>
+      <span class="tex-block" data-tex="x = \frac{2{,}124}{990} = \frac{118}{55}"></span>
+      <p><strong>Result:</strong> <strong>2.1(45) = 118/55</strong>.</p>
+      <p><strong>Check.</strong> 118 ÷ 55 = 2, remainder 8; and 8/55 = 0.14545…, because, when dividing 8 by 55, after the first digit the remainders 25 and 30 alternate forever. The denominator 55 = 5 × 11 explains everything: the 11 makes the decimal repeat, and the 5 makes the one-digit non-repeating part.</p>
+      <p><strong>Interpretation.</strong> The repeating decimal and the fraction are the same number, written two ways. For exact arithmetic with 2.1454…, use 118/55: any cut-off decimal (2.145 or 2.1455) is only an approximation.</p>
+    </section>
+
+    <section class="lesson" id="noves" aria-labelledby="noves-title">
+      <h2 id="noves-title">0.999… equals 1</h2>
+      <p>Not “almost 1”: it is the same number written another way. What gives meaning to an infinite decimal is the infinite sum of its places:</p>
+      <span class="tex-block" data-tex="0.999\ldots = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + \cdots"></span>
+      <p>It is the sum of an infinite geometric series, with first term 9/10 and ratio 1/10; since the ratio is between −1 and 1, the sum is the first term divided by 1 minus the ratio (see <a href="/formulas/dizima-periodica.html">repeating decimals as an infinite geometric series</a>, in Portuguese):</p>
+      <span class="tex-block" data-tex="\frac{9/10}{1 - 1/10} = \frac{9/10}{9/10} = 1"></span>
+      <p>Three ways to see the same thing without the formula:</p>
+      <ul>
+        <li><strong>By distance:</strong> with <i>n</i> nines, 1 − 0.99…9 = 1/10<sup><i>n</i></sup> (with 3 nines, 1 − 0.999 = 0.001). So the gap between 1 and 0.999… is smaller than 0.1, than 0.01, than 0.001… — smaller than any positive number. The only possibility is that it is 0.</li>
+        <li><strong>By the fraction method:</strong> x = 0.999…, 10x = 9.999…; subtracting, 9x = 9, so x = 1.</li>
+        <li><strong>By a fraction:</strong> 1/3 = 0.333…, and 3 × 1/3 = 1, while 3 × 0.333… = 0.999… place by place.</li>
+      </ul>
+      <p>The last two are good for intuition, but they use arithmetic with infinitely many places (multiplying and subtracting place by place); what guarantees that this arithmetic is valid is the infinite sum above.</p>
+      <p>That is why every nonzero terminating decimal has two ways of being written: 0.5 = 0.4999… The strangeness comes from picturing the “…” as a process that never ends; it is really the whole number, with all its infinitely many places already there.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="0.\overline{3} \ne 0.33"></span>
+          <p><strong>Rounding is not equality.</strong> 0.33 is 33/100; 1/3 is a little more. For exact arithmetic, use the fraction.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0.1\overline{6} \ne \tfrac{16}{99}"></span>
+          <p><strong>The non-repeating part changes the fraction.</strong> 16/99 = 0.1616…; for 0.1666… it is (16 − 1)/90 = 1/6.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\pi = 3.14159\ldots"></span>
+          <p><strong>Infinite is not repeating.</strong> π and √2 have infinitely many places, but no block repeats: they are not fractions. See the <a href="/matematica-basica/constantes.html">constants</a> (in Portuguese).</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="1 \div 3 \approx 0.3333333"></span>
+          <p><strong>The calculator cuts off.</strong> It shows a limited number of places and rounds (or cuts) the last one; the rest of the repeating decimal disappears. See <a href="/matematica-basica/arredondamento.html">rounding</a> (in Portuguese).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Find the fraction for 0.777…</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>x = 0.777…, 10x = 7.777…; subtracting, 9x = 7: <strong>x = 7/9</strong>.</p>
+            <p><a href="?diz=0.(7)#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Find the fraction for 0.2(36) = 0.23636…</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Non-repeating part 2 (one place), repeating block 36 (two places). 1000x = 236.3636… and 10x = 2.3636…; subtracting, 990x = 236 − 2 = 234. So x = 234/990, and dividing by GCD(234, 990) = 18, <strong>13/55</strong>.</p>
+            <p><a href="?diz=0.2(36)#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Without dividing, say whether 7/40, 5/12 and 9/14 give a terminating or a repeating decimal.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>40 = 2³ × 5: <strong>terminating</strong> (0.175). 12 = 2² × 3: the 3 makes it <strong>repeating</strong>, and the 2² gives a non-repeating part (0.41666…). 14 = 2 × 7: <strong>repeating</strong> with a non-repeating part (0.6428571…).</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> How many digits does the repeating block of 1/7 have? And that of 1/13?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>1/7 = 0.(142857): <strong>6</strong>, the most possible for 7 (there are 6 nonzero remainders). 1/13 = 0.(076923): also <strong>6</strong>, fewer than the 12 possible.</p>
+            <p><a href="?dn=1&amp;dd=13#restos">See the remainders of 1/13 →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Work out 0.333… + 0.666… and explain the result.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>1/3 + 2/3 = 3/3 = <strong>1</strong>. Adding place by place gives 0.999…, which is the same number.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Section 5.3, “Decimals and Fractions”: converting a fraction to a decimal by dividing the numerator by the denominator, and repeating decimals, with a bar over the digits that repeat. <a href="https://openstax.org/books/prealgebra-2e/pages/5-3-decimals-and-fractions">openstax.org</a></li>
+        <li>Marecek, L. and Honeycutt Mathis, A. (2020). <i>Intermediate Algebra 2e</i>. OpenStax. Section 12.3, “Geometric Sequences and Series”: the sum of an infinite geometric series with |<i>r</i>| &lt; 1, and a repeating decimal written as a fraction with that sum (Example 12.28). <a href="https://openstax.org/books/intermediate-algebra-2e/pages/12-3-geometric-sequences-and-series">openstax.org</a></li>
+      </ul>
+      <p>The fraction formula (the repeating block as a geometric series, and the same fraction by subtraction), 0.999… = 1, 0.4999… = 1/2, the gap 1 − 0.99…9 = 1/10<sup><i>n</i></sup>, the traps (including that π and √2 are not fractions), the worked example and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Dizimas.lean</code>, in the site’s repository); the rule for terminating decimals (only factors 2 and 5) is in <code>provas/Provas/Fracoes.lean</code>. The rule for the non-repeating part (it appears if and only if the denominator in lowest terms has a factor 2 or 5) and both calculators were checked by computer against exact division.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="fractions.html" rel="prev"><span>Previous</span>Fractions — Simplify, Add and Convert</a>
+      <a class="pager-next" href="/matematica-basica/razao-proporcao.html" rel="next"><span>Next</span>Ratio and Proportion (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

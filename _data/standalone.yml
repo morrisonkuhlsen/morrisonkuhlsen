@@ -1340,7 +1340,7 @@
 
 - title: "Dízimas Periódicas — A Fração Geratriz"
   url: "/matematica-basica/dizimas.html"
-  description: "Dízimas periódicas explicadas do zero: a divisão que mostra por que os algarismos se repetem, período e anteperíodo, uma calculadora da fração geratriz passo a passo e por que 0,999… é igual a 1."
+  description: "Dízimas periódicas do zero: por que os algarismos se repetem, período e anteperíodo, a fração geratriz passo a passo e por que 0,999… é igual a 1."
   tags: "dízima periódica fração geratriz período anteperíodo decimal infinito 0,999 igual a 1 calculadora"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Repeating Decimals — Back to a Fraction"
+  url: "/en/elementary-math/repeating-decimals.html"
+  description: "Repeating decimals from scratch: why the digits repeat, the repeating block, turning a repeating decimal into a fraction step by step, and why 0.999… = 1."
+  tags: "repeating decimal recurring decimal repetend repeating block non-repeating part decimal to fraction 0.999 equals 1 terminating decimal calculator"
   lang: en
 
 - title: "Primes and Divisibility"

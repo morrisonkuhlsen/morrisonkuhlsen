@@ -44,3 +44,4 @@ import Provas.LimiteFormal
 import Provas.Limite
 import Provas.MdcMmc
 import Provas.Primos
+import Provas.Dizimas

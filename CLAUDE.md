@@ -686,6 +686,9 @@ mesmo commit, sem esperar pedido:
 | número primo / número composto | prime number / composite number |
 | fatoração em primos | prime factorization |
 | crivo de Eratóstenes | Sieve of Eratosthenes |
+| dízima periódica | repeating decimal |
+| período (de uma dízima) | repeating block |
+| anteperíodo | non-repeating part |
 | teorema fundamental da aritmética | fundamental theorem of arithmetic |
 | porcentagem | percentage |
 | fator de aumento / fator de desconto | growth factor / discount factor |
