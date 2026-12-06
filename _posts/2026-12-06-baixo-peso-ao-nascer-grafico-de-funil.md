@@ -133,7 +133,7 @@ $$
 z = \frac{0{,}008708}{0{,}00081635} = 10{,}67.
 $$
 
-**Interpretação.** A taxa de São Paulo está a **10,67 erros padrão** acima da nacional. Pela binomial exata, a chance de chegar a 13.318 ou mais só pelo acaso é da ordem de $3 \times 10^{-26}$. A diferença é pequena em tamanho (menos de 1 ponto percentual), mas **não é acaso**. Isso não quer dizer que ela seja grave nem diz o que a causa. Quer dizer só que o acaso, sozinho, não explica.
+**Interpretação.** A taxa de São Paulo está a **10,67 erros padrão** acima da nacional. Pela binomial exata, a chance de chegar a 13.318 ou mais só pelo acaso é da ordem de $3 \times 10^{-26}$. A diferença é pequena em tamanho (menos de 1 ponto percentual), mas **não é acaso**. Isso não quer dizer que ela seja grave nem diz o que a causa. Quer dizer só que o acaso, sozinho, não explica. Também não quer dizer que São Paulo seja fora do comum entre as cidades grandes; volto a isso na seção 8.
 
 As duas contas, lado a lado: o município com a maior taxa do país pode ser acaso, e a maior cidade, com uma taxa só um pouco acima da média, quase certamente não é.
 
@@ -141,7 +141,7 @@ As duas contas, lado a lado: o município com a maior taxa do país pode ser aca
 
 O **gráfico de funil** organiza essa comparação para todos os municípios de uma vez [5]. No eixo horizontal vai o número de nascidos vivos (em escala logarítmica, porque vai de 3 a 128.717); no vertical, a taxa de baixo peso. Cada ponto é um município.
 
-Em torno da taxa nacional desenhamos os **limites de controle**: para cada tamanho $n$, a faixa em que a taxa de um município cai 99,8% das vezes se só o acaso agir. Usei os quantis exatos da binomial, 0,1% e 99,9%:
+Em torno da taxa nacional desenhamos os **limites de controle**: para cada tamanho $n$, a faixa em que a taxa de um município cai pelo menos 99,8% das vezes se só o acaso agir. Usei os quantis exatos da binomial, 0,1% e 99,9%:
 
 - **limite inferior**: o menor número de casos $a$ com $P(X \le a) \ge 0{,}001$;
 - **limite superior**: o menor número de casos $b$ com $P(X \le b) \ge 0{,}999$.
@@ -153,7 +153,7 @@ Como os limites se abrem quando $n$ diminui, a figura tem forma de funil deitado
 O resultado para 2023:
 
 - **126 municípios** ficam fora dos limites de 99,8%.
-- Se só o acaso agisse, esperaríamos cerca de **6** fora (6,27, somando para cada município a chance de cair fora dos seus limites).
+- Se só o acaso agisse, esperaríamos cerca de **6** fora (6,27, somando para cada município a chance de cair fora dos seus limites). Não são 0,2% de 5.569, que dariam 11: como o número de casos é inteiro, a faixa de cada município cobre um pouco mais que 99,8%, e a chance de cair fora fica abaixo de 0,2%.
 
 Esses dois números dizem coisas diferentes, e as duas importam. Primeiro, **a maior parte da variação entre municípios pequenos é acaso**: o ranking engana. Segundo, há **mais variação do que o acaso explica**: 126 contra 6. Existem diferenças reais entre municípios (ou na forma como os nascimentos são registrados), e o funil aponta onde olhar primeiro. Esse excesso de variação além da binomial tem nome, **sobredispersão**, e Spiegelhalter discute como tratá-lo [5].
 
@@ -454,10 +454,10 @@ Os números batem com as contas à mão: $P(X \ge 7) = 0{,}0024$, limite superio
 
 - **Fora do funil não quer dizer atendimento pior.** O funil diz que a taxa dificilmente é acaso. A causa pode estar na população (idade das mães, gravidez de gêmeos, condições de vida), no acesso ao pré-natal, na qualidade do registro ou em outra coisa. Separar essas explicações pede outros dados.
 - **Dentro do funil não quer dizer que está tudo bem.** Com 21 nascimentos, o funil é tão largo que só uma diferença enorme sairia dele. Um município pequeno pode ter um problema real e continuar dentro. O funil detecta pouco onde há poucos dados.
-- **Muitos municípios, muitos testes.** Olhar 5.569 municípios é fazer 5.569 testes. Com limites de 99,8%, uns 6 ficam fora por puro azar. Por isso não usei limites de 95%: com eles seriam 564 municípios fora, dos quais cerca de 187 esperados só pelo acaso, um terço do total. Com 99,8%, são 126 fora e 6 esperados, menos de 5%. É o problema das [comparações múltiplas](/bh-fdr-contraexemplo/).
-- **A binomial é uma simplificação.** Ela supõe nascimentos independentes e a mesma chance para todos. Gêmeos geram dois registros do mesmo parto, que não são independentes. E a chance real varia entre mães; é parte do que a sobredispersão está captando.
+- **Muitos municípios, muitos testes.** Olhar 5.569 municípios é fazer 5.569 testes. Com limites de 99,8%, uns 6 ficam fora por puro azar. Por isso não usei limites de 95%: com eles seriam 564 municípios fora, contra cerca de 187 esperados só pelo acaso: um terço do total. Com 99,8%, são 126 fora contra 6 esperados, menos de 5%. É o problema das [comparações múltiplas](/bh-fdr-contraexemplo/).
+- **A binomial é uma simplificação.** Ela supõe nascimentos independentes e a mesma chance para todos. Gêmeos geram dois registros do mesmo parto, que não são independentes. E a chance real varia entre mães e entre municípios; é isso que a sobredispersão está captando. Com ela, os limites binomiais ficam estreitos demais para os municípios grandes: estar fora do funil quer dizer "diferente da taxa nacional além do que o acaso explica", e não "fora do comum entre municípios do mesmo tamanho". Tratar a sobredispersão, como discute Spiegelhalter [5], alarga os limites, e municípios grandes que hoje estão fora podem passar para dentro.
 - **Baixo peso mistura prematuridade e crescimento restrito** [4]. Duas taxas iguais podem esconder composições diferentes. As semanas de gestação, que também estão no SINASC, ajudariam a separar.
-- **Qualidade do registro.** 268 registros não têm peso. Cinco têm 7.000 g ou mais, valor quase certamente errado na digitação; eles entram como "não baixo peso" e mudam a taxa nacional na sétima casa decimal, mas lembram que dado administrativo tem erro.
+- **Qualidade do registro.** 268 registros não têm peso. Cinco têm 7.000 g ou mais, valor quase certamente errado na digitação. Eles entram na conta como "não baixo peso". Tirá-los mudaria a taxa nacional só na sétima casa decimal; mesmo que os cinco fossem, na verdade, bebês com baixo peso, ela passaria de 0,094759 para 0,094761. O efeito é desprezível, mas lembra que dado administrativo tem erro.
 - **Um ano só.** Para município pequeno, juntar vários anos aumenta o $n$ e estreita o funil. Com um ano, quase todos os pequenos ficam dentro por falta de informação.
 - **Regiões.** No painel, o Sudeste (10,14%) aparece acima do Norte (8,70%). Esse painel não explica a diferença, e ela pode refletir tanto saúde quanto registro e acesso a serviços. Não tire conclusão causal daqui.
 

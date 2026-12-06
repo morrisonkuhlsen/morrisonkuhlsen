@@ -132,7 +132,7 @@ $$
 z = \frac{0.008708}{0.00081635} = 10.67.
 $$
 
-**Interpretation.** São Paulo's rate is **10.67 standard errors** above the national one. Using the exact binomial, the chance of reaching 13,318 or more by chance alone is of the order of $3 \times 10^{-26}$. The difference is small in size (less than 1 percentage point), but it is **not chance**. That does not make it serious, and it says nothing about the cause. It only says that chance, by itself, does not explain it.
+**Interpretation.** São Paulo's rate is **10.67 standard errors** above the national one. Using the exact binomial, the chance of reaching 13,318 or more by chance alone is of the order of $3 \times 10^{-26}$. The difference is small in size (less than 1 percentage point), but it is **not chance**. That does not make it serious, and it says nothing about the cause. It only says that chance, by itself, does not explain it. Nor does it mean São Paulo is unusual among large cities; more on that in section 8.
 
 The two calculations side by side: the municipality with the highest rate in the country may be chance, and the largest city, with a rate only slightly above average, almost certainly is not.
 
@@ -140,7 +140,7 @@ The two calculations side by side: the municipality with the highest rate in the
 
 The **funnel plot** organizes this comparison for every municipality at once [5]. The horizontal axis shows the number of live births (on a logarithmic scale, because it runs from 3 to 128,717); the vertical axis shows the low birth weight rate. Each dot is a municipality.
 
-Around the national rate we draw the **control limits**: for each size $n$, the band in which a municipality's rate falls 99.8% of the time if only chance is at work. I used the exact binomial quantiles, 0.1% and 99.9%:
+Around the national rate we draw the **control limits**: for each size $n$, the band in which a municipality's rate falls at least 99.8% of the time if only chance is at work. I used the exact binomial quantiles, 0.1% and 99.9%:
 
 - **lower limit**: the smallest number of cases $a$ with $P(X \le a) \ge 0.001$;
 - **upper limit**: the smallest number of cases $b$ with $P(X \le b) \ge 0.999$.
@@ -152,7 +152,7 @@ Because the limits widen as $n$ shrinks, the figure looks like a funnel on its s
 The result for 2023:
 
 - **126 municipalities** fall outside the 99.8% limits.
-- If only chance were at work, we would expect about **6** outside (6.27, adding up each municipality's chance of falling outside its own limits).
+- If only chance were at work, we would expect about **6** outside (6.27, adding up each municipality's chance of falling outside its own limits). That is not 0.2% of 5,569, which would give 11: since the number of cases is a whole number, each municipality's band covers a little more than 99.8%, and the chance of falling outside is below 0.2%.
 
 These two numbers say different things, and both matter. First, **most of the variation among small municipalities is chance**: the ranking misleads. Second, there is **more variation than chance explains**: 126 against 6. There are real differences between municipalities (or in how births are recorded), and the funnel points to where to look first. This excess of variation beyond the binomial has a name, **overdispersion**, and Spiegelhalter discusses how to deal with it [5].
 
@@ -456,10 +456,10 @@ The numbers match the hand calculations: $P(X \ge 7) = 0.0024$, an upper limit o
 
 - **Outside the funnel does not mean worse care.** The funnel says the rate is unlikely to be chance. The cause may lie in the population (mothers' age, twin pregnancies, living conditions), in access to prenatal care, in the quality of the records or in something else. Telling these explanations apart takes other data.
 - **Inside the funnel does not mean all is well.** With 21 births, the funnel is so wide that only a huge difference would get out. A small municipality can have a real problem and still sit inside. The funnel detects little where there is little data.
-- **Many municipalities, many tests.** Looking at 5,569 municipalities means running 5,569 tests. With 99.8% limits, about 6 fall outside by sheer bad luck. That is why I did not use 95% limits: with them, 564 municipalities would be outside, of which about 187 would be expected by chance alone, a third of the total. With 99.8%, 126 are outside and 6 are expected, under 5%. This is the problem of multiple comparisons ([an example, in Portuguese](/bh-fdr-contraexemplo/)).
-- **The binomial is a simplification.** It assumes independent births and the same chance for everyone. Twins produce two records from the same delivery, which are not independent. And the real chance varies between mothers; that is part of what the overdispersion picks up.
+- **Many municipalities, many tests.** Looking at 5,569 municipalities means running 5,569 tests. With 99.8% limits, about 6 fall outside by sheer bad luck. That is why I did not use 95% limits: with them, 564 municipalities would be outside, against about 187 expected by chance alone: a third of the total. With 99.8%, 126 are outside against 6 expected, under 5%. This is the problem of multiple comparisons ([an example, in Portuguese](/bh-fdr-contraexemplo/)).
+- **The binomial is a simplification.** It assumes independent births and the same chance for everyone. Twins produce two records from the same delivery, which are not independent. And the real chance varies between mothers and between municipalities; that is what the overdispersion picks up. Because of it, the binomial limits are too narrow for large municipalities: being outside the funnel means "different from the national rate beyond what chance explains", not "unusual among municipalities of the same size". Dealing with overdispersion, as Spiegelhalter discusses [5], widens the limits, and large municipalities that are outside now may move inside.
 - **Low birth weight mixes prematurity and restricted growth** [4]. Two equal rates can hide different mixes. Gestational age, which is also in SINASC, would help separate them.
-- **Record quality.** 268 records have no weight. Five show 7,000 g or more, almost certainly a typing error; they count as "not low weight" and change the national rate in the seventh decimal place, but they are a reminder that administrative data have errors.
+- **Record quality.** 268 records have no weight. Five show 7,000 g or more, almost certainly a typing error. They count as "not low weight". Removing them would change the national rate only in the seventh decimal place; even if all five were actually low birth weight babies, it would go from 0.094759 to 0.094761. The effect is negligible, but it is a reminder that administrative data have errors.
 - **A single year.** For a small municipality, pooling several years raises $n$ and narrows the funnel. With one year, almost all the small ones stay inside for lack of information.
 - **Regions.** In the dashboard, the Southeast (10.14%) comes out above the North (8.70%). This dashboard does not explain the difference, and it may reflect health as much as record-keeping and access to services. Do not draw a causal conclusion from it.
 
