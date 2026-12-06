@@ -10,35 +10,48 @@
  * escreveu; implicit marca o produto sem sinal, como 2(3 + 4) ou 3x.
  *
  * lin reduz um lado de equação ou inequação do 1º grau a a·x + b.
+ *
+ * As contas das frações são feitas em BigInt e só voltam a Number depois de
+ * simplificadas: um produto intermediário acima de 2⁵³ não perde algarismos.
+ * O texto e o LaTeX dos decimais também saem dos inteiros, sem ponto
+ * flutuante. As mensagens e o separador decimal seguem a língua da página.
  */
 window.Expr = (() => {
-  const { fmt, tone } = Licao;
+  const { t, tone, EN } = Licao;
+  const B = BigInt;
 
   /* ---------------------------------------------------------------- frações */
 
-  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const MAX = B(Number.MAX_SAFE_INTEGER);
+  const babs = v => (v < 0n ? -v : v);
+  const bgcd = (a, b) => { a = babs(a); b = babs(b); while (b) [a, b] = [b, a % b]; return a || 1n; };
+  // n e d podem chegar como Number (inteiro) ou BigInt.
   function Q(n, d = 1) {
-    if (d === 0) throw new Error("Divisão por zero: nenhum número vezes 0 dá um número diferente de 0, então a conta não tem resultado.");
-    if (d < 0) { n = -n; d = -d; }
-    const g = gcd(n, d);
+    n = B(n); d = B(d);
+    if (d === 0n) throw new Error(t("Divisão por zero: nenhum número vezes 0 dá um número diferente de 0, então a conta não tem resultado.",
+      "Division by zero: no number times 0 gives a nonzero number, so the calculation has no result."));
+    if (d < 0n) { n = -n; d = -d; }
+    const g = bgcd(n, d);
     n /= g; d /= g;
-    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d)) throw new Error("Os números ficaram grandes demais para a conta exata. Tente números menores.");
-    return { n: n === 0 ? 0 : n, d };
+    if (babs(n) > MAX || d > MAX) throw new Error(t("Os números ficaram grandes demais para a conta exata. Tente números menores.",
+      "The numbers got too large for exact arithmetic. Try smaller numbers."));
+    return { n: Number(n), d: Number(d) };
   }
-  const add = (p, q) => Q(p.n * q.d + q.n * p.d, p.d * q.d);
-  const sub = (p, q) => Q(p.n * q.d - q.n * p.d, p.d * q.d);
-  const mul = (p, q) => Q(p.n * q.n, p.d * q.d);
-  const div = (p, q) => Q(p.n * q.d, p.d * q.n);
+  const add = (p, q) => Q(B(p.n) * B(q.d) + B(q.n) * B(p.d), B(p.d) * B(q.d));
+  const sub = (p, q) => Q(B(p.n) * B(q.d) - B(q.n) * B(p.d), B(p.d) * B(q.d));
+  const mul = (p, q) => Q(B(p.n) * B(q.n), B(p.d) * B(q.d));
+  const div = (p, q) => Q(B(p.n) * B(q.d), B(p.d) * B(q.n));
   const neg = p => Q(-p.n, p.d);
   const isZero = p => p.n === 0;
   const isInt = p => p.d === 1;
   const val = p => p.n / p.d;
   function pow(p, e) {
-    if (!isInt(e)) throw new Error("Expoente fracionário é raiz, não potência inteira — veja a página de raízes.");
+    if (!isInt(e)) throw new Error(t("Expoente fracionário é raiz, não potência inteira — veja a página de raízes.",
+      "A fractional exponent is a root, not a whole-number power — see the roots page."));
     const k = e.n;
-    if (Math.abs(k) > 60) throw new Error("Expoente grande demais para a conta exata.");
-    if (k < 0 && isZero(p)) throw new Error("Zero elevado a expoente negativo seria 1 ÷ 0: não existe.");
-    if (k === 0 && isZero(p)) throw new Error("0⁰ é indeterminado: a regra a⁰ = 1 pede 1, e a regra 0ⁿ = 0 pede 0.");
+    if (Math.abs(k) > 60) throw new Error(t("Expoente grande demais para a conta exata.", "Exponent too large for exact arithmetic."));
+    if (k < 0 && isZero(p)) throw new Error(t("Zero elevado a expoente negativo seria 1 ÷ 0: não existe.", "Zero to a negative exponent would be 1 ÷ 0: it does not exist."));
+    if (k === 0 && isZero(p)) throw new Error(t("0⁰ é indeterminado: a regra a⁰ = 1 pede 1, e a regra 0ⁿ = 0 pede 0.", "0⁰ is indeterminate: the rule a⁰ = 1 asks for 1, and the rule 0ⁿ = 0 asks for 0."));
     let r = Q(1);
     for (let i = 0; i < Math.abs(k); i++) r = mul(r, p);
     return k < 0 ? div(Q(1), r) : r;
@@ -54,40 +67,54 @@ window.Expr = (() => {
     return d === 1 && k <= max ? k : -1;
   }
 
+  // O decimal exato com k casas, a partir dos inteiros: 1.234,5 (PT) ou
+  // 1,234.5 (EN). Só para frações que terminam em k casas (ver casas).
+  function decimal(p, k) {
+    const N = B(p.n) * 10n ** B(k) / B(p.d);
+    const s = babs(N).toString().padStart(k + 1, "0");
+    const ip = B(s.slice(0, s.length - k)).toLocaleString(EN ? "en-US" : "pt-BR");
+    const fp = s.slice(s.length - k);
+    return `${N < 0n ? "−" : ""}${ip}${k ? (EN ? "." : ",") + fp : ""}`;
+  }
+
   // Em texto: 3, −2, 0,25, 1/3.
   function text(p) {
     const k = casas(p);
-    return k >= 0 ? fmt(val(p), k) : `${p.n < 0 ? "−" : ""}${Math.abs(p.n)}/${p.d}`;
+    return k >= 0 ? decimal(p, k) : `${p.n < 0 ? "−" : ""}${Math.abs(p.n)}/${p.d}`;
   }
 
   // Em LaTeX: 3, -2, 0{,}25, \frac{1}{3}.
   function tex(p) {
     const k = casas(p);
-    if (k >= 0) return fmt(val(p), k).replace("−", "-").replace(/[.,]/g, c => `{${c}}`);
+    if (k >= 0) return decimal(p, k).replace("−", "-").replace(/[.,]/g, c => `{${c}}`);
     return `${p.n < 0 ? "-" : ""}\\frac{${Math.abs(p.n)}}{${p.d}}`;
   }
 
   /* ---------------------------------------------------------------- parser */
 
   const CLOSE = { "(": ")", "[": "]", "{": "}" };
-  const NOME = { "(": "parênteses", "[": "colchetes", "{": "chaves" };
+  const NOME = EN ? { "(": "parentheses", "[": "brackets", "{": "braces" } : { "(": "parênteses", "[": "colchetes", "{": "chaves" };
+  // Na página em português a vírgula é o separador decimal; na inglesa, o ponto.
+  const DEC = EN ? "." : ",";
+  const NUM = EN ? /^\d+(\.\d+)?/ : /^\d+(,\d+)?/;
+  const SEP_MSG = () => t("Use vírgula para os decimais (3,5) e não use ponto de milhar.", "Use a point for decimals (3.5) and no thousands separator.");
 
   function tokens(src, allowX) {
     const out = [];
     const s = src.replace(/\s+/g, "");
-    if (!s) throw new Error("Digite uma expressão.");
+    if (!s) throw new Error(t("Digite uma expressão.", "Type an expression."));
     for (let i = 0; i < s.length;) {
       const c = s[i];
-      const m = /^\d+(,\d+)?/.exec(s.slice(i));
+      const m = NUM.exec(s.slice(i));
       if (m) {
-        const [ip, fp = ""] = m[0].split(",");
-        if (ip.length + fp.length > 12) throw new Error("Números com no máximo 12 algarismos.");
-        out.push({ t: "num", q: Q(Number(ip + fp), 10 ** fp.length) });
+        const [ip, fp = ""] = m[0].split(DEC);
+        if (ip.length + fp.length > 12) throw new Error(t("Números com no máximo 12 algarismos.", "Numbers with at most 12 digits."));
+        out.push({ t: "num", q: Q(B(ip + fp), 10n ** B(fp.length)) });
         i += m[0].length;
-        if (s[i] === ".") throw new Error("Use vírgula para os decimais (3,5) e não use ponto de milhar.");
+        if (s[i] === "." || s[i] === ",") throw new Error(SEP_MSG());
         continue;
       }
-      if (c === ".") throw new Error("Use vírgula para os decimais (3,5) e não use ponto de milhar.");
+      if (c === "." || c === ",") throw new Error(SEP_MSG());
       if (allowX && /[xX]/.test(c)) { out.push({ t: "x" }); i++; continue; }
       if ("+".includes(c)) out.push({ t: "op", op: "+" });
       else if ("-−–".includes(c)) out.push({ t: "op", op: "-" });
@@ -97,8 +124,9 @@ window.Expr = (() => {
       else if ("([{".includes(c)) out.push({ t: "open", kind: c });
       else if (")]}".includes(c)) out.push({ t: "close", kind: c });
       else if ("²³".includes(c)) { out.push({ t: "op", op: "^" }, { t: "num", q: Q(c === "²" ? 2 : 3) }); }
-      else if (!allowX && /[xX]/.test(c)) throw new Error("Para multiplicar, use * ou ×. Para resolver uma equação com x, veja a página da equação do 1º grau.");
-      else throw new Error(`Não reconheci o símbolo “${c}”. Use números, + − × ÷ ^ e parênteses.`);
+      else if (!allowX && /[xX]/.test(c)) throw new Error(t("Para multiplicar, use * ou ×. Para resolver uma equação com x, veja a página da equação do 1º grau.",
+        "To multiply, use * or ×. To solve an equation in x, see the linear equations page."));
+      else throw new Error(t(`Não reconheci o símbolo “${c}”. Use números, + − × ÷ ^ e parênteses.`, `I did not recognize the symbol “${c}”. Use numbers, + − × ÷ ^ and parentheses.`));
       i++;
     }
     return out;
@@ -143,28 +171,29 @@ window.Expr = (() => {
     }
     function primary() {
       const tk = ts[i++];
-      if (!tk) throw new Error("A expressão terminou no meio: falta um número depois do último sinal.");
+      if (!tk) throw new Error(t("A expressão terminou no meio: falta um número depois do último sinal.", "The expression stopped halfway: a number is missing after the last sign."));
       if (tk.t === "num") return { t: "num", q: tk.q };
       if (tk.t === "x") return { t: "x" };
       if (tk.t === "open") {
-        if (peek()?.t === "close") throw new Error(`Há ${NOME[tk.kind]} vazios.`);
+        if (peek()?.t === "close") throw new Error(t(`Há ${NOME[tk.kind]} vazios.`, `There are empty ${NOME[tk.kind]}.`));
         const a = expr();
         const c = ts[i++];
-        if (!c || c.t !== "close") throw new Error(`Faltou fechar ${NOME[tk.kind] === "chaves" ? "as" : "os"} ${NOME[tk.kind]} com “${CLOSE[tk.kind]}”.`);
-        if (c.kind !== CLOSE[tk.kind]) throw new Error(`Abriu com “${tk.kind}” e fechou com “${c.kind}”: feche com “${CLOSE[tk.kind]}”.`);
+        if (!c || c.t !== "close") throw new Error(t(`Faltou fechar ${NOME[tk.kind] === "chaves" ? "as" : "os"} ${NOME[tk.kind]} com “${CLOSE[tk.kind]}”.`, `The ${NOME[tk.kind]} were not closed with “${CLOSE[tk.kind]}”.`));
+        if (c.kind !== CLOSE[tk.kind]) throw new Error(t(`Abriu com “${tk.kind}” e fechou com “${c.kind}”: feche com “${CLOSE[tk.kind]}”.`, `Opened with “${tk.kind}” and closed with “${c.kind}”: close with “${CLOSE[tk.kind]}”.`));
         return { t: "grp", kind: tk.kind, a };
       }
-      if (tk.t === "close") throw new Error(`Há um “${tk.kind}” fechando sem ter sido aberto.`);
-      throw new Error(`Faltou um número antes de “${{ "*": "×", "/": "÷" }[tk.op] || tk.op}”.`);
+      if (tk.t === "close") throw new Error(fechouSemAbrir(tk.kind));
+      throw new Error(t(`Faltou um número antes de “${{ "*": "×", "/": "÷" }[tk.op] || tk.op}”.`, `A number is missing before “${{ "*": "×", "/": "÷" }[tk.op] || tk.op}”.`));
     }
 
     const tree = expr();
     if (i < ts.length) {
       const tk = ts[i];
-      throw new Error(tk.t === "close" ? `Há um “${tk.kind}” fechando sem ter sido aberto.` : "Sobrou alguma coisa no fim da expressão: confira os sinais.");
+      throw new Error(tk.t === "close" ? fechouSemAbrir(tk.kind) : t("Sobrou alguma coisa no fim da expressão: confira os sinais.", "Something is left over at the end of the expression: check the signs."));
     }
     return tree;
   }
+  const fechouSemAbrir = k => t(`Há um “${k}” fechando sem ter sido aberto.`, `There is a closing “${k}” that was never opened.`);
 
   /* ---------------------------------------------------------------- LaTeX */
 
@@ -198,7 +227,8 @@ window.Expr = (() => {
 
   // Para a equação e a inequação do 1º grau.
 
-  const DOIS = "Aparece x vezes x, que é x²: isso já é do 2º grau. Veja a página da equação do 2º grau.";
+  const DOIS = () => t("Aparece x vezes x, que é x²: isso já é do 2º grau. Veja a página da equação do 2º grau.",
+    "There is x times x, which is x²: that is already quadratic. See the quadratic equations page.");
 
   // Cada lado vira a·x + b, com a e b frações exatas.
   function lin(n) {
@@ -210,20 +240,21 @@ window.Expr = (() => {
     if (n.op === "+") return { a: add(p.a, q.a), b: add(p.b, q.b) };
     if (n.op === "-") return { a: sub(p.a, q.a), b: sub(p.b, q.b) };
     if (n.op === "*") {
-      if (!isZero(p.a) && !isZero(q.a)) throw new Error(DOIS);
+      if (!isZero(p.a) && !isZero(q.a)) throw new Error(DOIS());
       return { a: add(mul(p.a, q.b), mul(q.a, p.b)), b: mul(p.b, q.b) };
     }
     if (n.op === "/") {
-      if (!isZero(q.a)) throw new Error("Há x no denominador: isso não é do 1º grau como está. Multiplique os dois lados pelo denominador antes.");
-      if (isZero(q.b)) throw new Error("Divisão por zero: a conta não tem sentido.");
+      if (!isZero(q.a)) throw new Error(t("Há x no denominador: isso não é do 1º grau como está. Multiplique os dois lados pelo denominador antes.",
+        "There is x in the denominator: that is not linear as written. Multiply both sides by the denominator first."));
+      if (isZero(q.b)) throw new Error(t("Divisão por zero: a conta não tem sentido.", "Division by zero: the calculation makes no sense."));
       return { a: div(p.a, q.b), b: div(p.b, q.b) };
     }
     // Potência: o expoente tem de ser um número; com x na base, só 0 ou 1.
-    if (!isZero(q.a)) throw new Error("Há x no expoente: isso é exponencial, não do 1º grau.");
+    if (!isZero(q.a)) throw new Error(t("Há x no expoente: isso é exponencial, não do 1º grau.", "There is x in the exponent: that is exponential, not linear."));
     if (isZero(p.a)) return { a: Q(0), b: pow(p.b, q.b) };
     if (q.b.n === 1 && q.b.d === 1) return p;
     if (q.b.n === 0) return { a: Q(0), b: Q(1) };
-    throw new Error(DOIS);
+    throw new Error(DOIS());
   }
 
   // 3x + 5, -x - 2, \frac{1}{2}x, 0.

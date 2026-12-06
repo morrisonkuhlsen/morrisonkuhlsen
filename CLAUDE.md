@@ -721,6 +721,8 @@ mesmo commit, sem esperar pedido:
 | prova real | inverse check |
 | critério de divisibilidade | divisibility rule |
 | metades seguidas | repeated halving |
+| equação do 1º grau | linear equation |
+| incógnita | unknown |
 | equação do 2º grau | quadratic equation |
 | discriminante | discriminant |
 | parábola | parabola |

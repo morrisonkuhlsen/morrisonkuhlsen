@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linear Equations — The Balance Scale</title>
+  <meta name="description" content="Linear equations from scratch: the balance scale, where “move it to the other side” comes from, how to set up the equation of a word problem, and a solver.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/linear-equations.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/equacao-1grau.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/linear-equations.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/equacao-1grau.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/linear-equations.html">
+  <meta property="og:title" content="Linear Equations — The Balance Scale">
+  <meta property="og:description" content="Linear equations from scratch: the balance scale, where “move it to the other side” comes from, how to set up the equation of a word problem, and a solver.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Linear Equations — The Balance Scale">
+  <meta name="twitter:description" content="Linear equations from scratch: the balance scale, where “move it to the other side” comes from, how to set up the equation of a word problem, and a solver.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/expressao.js"></script>
+  <script defer src="/matematica-basica/equacao-1grau.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/equacao-1grau.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Linear Equations — The Balance Scale</h1>
+    <p class="page-lede">An equation is a <strong>balanced scale</strong> with an unknown weight, x. Solving it means finding x without unbalancing the scale: whatever you do to one side, you do to the other.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#balanca">The scale</a>
+      <a href="#calc">Solve</a>
+      <a href="#passar">“Move it to the other side”</a>
+      <a href="#problemas">Setting up the equation</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="ax + b = c \;\Rightarrow\; x = \frac{c - b}{a} \qquad (a \ne 0)"></span>
+
+    <!-- 1. The scale; state in ?ba=&bb=&bx=. -->
+    <section class="calc intro" id="balanca" aria-labelledby="bal-title">
+      <h2 id="bal-title">Whatever you do to one side, you do to the other</h2>
+      <div class="vars">
+        <label class="var">
+          <i>a</i>
+          <input name="ba" type="range" min="1" max="4" step="1" value="3" aria-label="How many x boxes">
+          <output class="out-ba">3</output>
+        </label>
+        <label class="var var-b">
+          <i>b</i>
+          <input name="bb" type="range" min="0" max="8" step="1" value="5" aria-label="Balls next to the boxes">
+          <output class="out-bb">5</output>
+        </label>
+        <label class="var">
+          <i>x</i>
+          <input name="bx" type="range" min="1" max="6" step="1" value="4" aria-label="The hidden weight of each box">
+          <output class="out-bx">4</output>
+        </label>
+      </div>
+      <p class="bal-hint">Choose how many boxes (a), how many loose balls (b) and the secret weight of each box (x). Then solve with the buttons.</p>
+      <div class="seg" role="group" aria-label="Step">
+        <button type="button" data-passo="0" aria-pressed="true">1. the equation</button>
+        <button type="button" data-passo="1" aria-pressed="false">2. take away b</button>
+        <button type="button" data-passo="2" aria-pressed="false">3. divide by a</button>
+      </div>
+      <div class="intro-figure bal-figure" aria-hidden="true"></div>
+      <div class="bal-eq calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Solver; state in ?eq=. -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Solve an equation step by step</h2>
+      <p class="calc-lede">Type a linear equation in x. It can have parentheses, fractions (with /), decimals (with a point) and x on both sides. At the end, the check confirms the answer.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Equation</span>
+          <input name="eq" type="text" value="5x - 7 = 2x + 8" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="3x + 5 = 20">3x + 5 = 20</button>
+        <button type="button" data-exemplo="5x - 7 = 2x + 8">5x − 7 = 2x + 8</button>
+        <button type="button" data-exemplo="2(x - 3) = x + 4">2(x − 3) = x + 4</button>
+        <button type="button" data-exemplo="x/2 + 1 = 5">x/2 + 1 = 5</button>
+        <button type="button" data-exemplo="4 - x = 10">4 − x = 10</button>
+        <button type="button" data-exemplo="3x = 2">3x = 2</button>
+        <button type="button" data-exemplo="2x + 1 = 2x + 3">no solution</button>
+        <button type="button" data-exemplo="2(x + 1) = 2x + 2">infinitely many</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="passar" aria-labelledby="passar-title">
+      <h2 id="passar-title">“Move it to the other side and change the sign”</h2>
+      <p>It is the shortcut everyone learns — and it is just the scale written more briefly. In 3x + 5 = 20, “moving the 5 to the other side with the opposite sign” is subtracting 5 from both sides:</p>
+      <span class="tex-block" data-tex="3x + 5 - 5 = 20 - 5 \quad\Longrightarrow\quad 3x = 20 - 5"></span>
+      <p>On the left, the + 5 and the − 5 cancel; on the right, the − 5 stays. It looks as if the 5 “jumped” and changed sign. In the same way, the 3 that multiplies x “moves over dividing”: that is dividing both sides by 3.</p>
+      <p>Underneath both pictures are two rules: adding or subtracting the same number on both sides does not change the solutions, and multiplying or dividing both sides by the same number does not change them either, <strong>as long as that number is not zero</strong>. Dividing by zero does not exist, and multiplying both sides by zero gives 0 = 0, which holds for any x and wipes out the equation.</p>
+      <p>The scale is a picture for positive weights. With negative numbers or fractions it can no longer be drawn, but the two rules still work in exactly the same way.</p>
+      <p>Knowing where the shortcut comes from avoids its mistakes: what is <strong>added</strong> moves over <strong>subtracting</strong>, what <strong>multiplies</strong> moves over <strong>dividing</strong> — and the 3 in 3x divides the whole other side, not just one term.</p>
+
+      <div class="tip">
+        <strong>The order: undo from last to first.</strong> In 3x + 5, x was first multiplied by 3 and then 5 was added. To get to x, undo in reverse: take away the 5, then divide by 3 — like taking off your shoes before your socks.
+      </div>
+    </section>
+
+    <section class="lesson" id="problemas" aria-labelledby="problemas-title">
+      <h2 id="problemas-title">Setting up the equation from a word problem</h2>
+      <p>Almost always the hard part is writing the equation; solving it is the mechanical part. The recipe:</p>
+      <ol>
+        <li><strong>Call x</strong> whatever the problem asks for.</li>
+        <li><strong>Translate</strong> each sentence into arithmetic: “twice” is 2x, “5 more” is + 5, “the total is 41” is = 41.</li>
+        <li><strong>Solve</strong> and <strong>check</strong> the answer against the text of the problem, not just the equation.</li>
+      </ol>
+      <h3 id="exemplo">Worked example</h3>
+      <p>A taxi charges a flat fee of R$ 5.00 plus R$ 3.00 per kilometer (made-up prices, so the arithmetic stays simple; the currency is the Brazilian real). A ride cost R$ 41.00. How many kilometers was it?</p>
+      <p><strong>Data</strong> (from the problem): flat fee R$ 5.00; price per kilometer R$ 3.00; total R$ 41.00.</p>
+      <p><strong>Unknown:</strong> x = the distance traveled, in kilometers.</p>
+      <p><strong>Equation:</strong> the price is the flat fee plus 3 reais per kilometer, 3x + 5, and it came to 41:</p>
+      <span class="tex-block" data-tex="3x + 5 = 41"></span>
+      <p><strong>Arithmetic.</strong> Subtract 5 from both sides, then divide both sides by 3:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 3x + 5 - 5 &= 41 - 5 \\ 3x &= 36 \\ \frac{3x}{3} &= \frac{36}{3} \\ x &= 12 \end{aligned}"></span>
+      <p><strong>Result:</strong> <strong>x = 12 km</strong>.</p>
+      <p><strong>Check against the problem:</strong> 12 km at R$ 3.00 is R$ 36.00; with the flat fee, 5 + 36 = R$ 41.00, the price of the ride. <a href="?eq=3x+%2B+5+%3D+41#calc">See it in the solver →</a></p>
+      <p><strong>Interpretation.</strong> The ride was 12 km. The equation only works because the price always rises by the same amount per kilometer; a real taxi also charges for waiting time and has different fares by time of day, and then the equation would be different.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="3x + 6 = 12 \;\Rightarrow\; x + 2 = 4"></span>
+          <p><strong>Dividing means dividing everything.</strong> When you divide by 3, every term on both sides is divided — not just the 3x.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="-x = 6 \;\Rightarrow\; x = -6"></span>
+          <p><strong>Do not stop at −x.</strong> −x is −1 times x: multiply both sides by −1.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="2(x - 3) = 2x - 6"></span>
+          <p><strong>The distributive property takes every term.</strong> The 2 multiplies the x and the 3. Forgetting the second gives 2x − 3.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="5 - (x + 2) = 3 - x"></span>
+          <p><strong>A minus before parentheses flips every sign</strong> inside — see <a href="/matematica-basica/negativos.html">negative numbers</a> (in Portuguese) and, with letters, <a href="algebraic-expressions.html">algebraic expressions</a>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="0 \cdot x = 5"></span>
+          <p><strong>When x disappears.</strong> If you are left with something like 0 = 5, there is no solution; if you are left with 0 = 0, any x works.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where linear equations lead</h2>
+      <p><strong>Quadratic equations.</strong> When x² shows up, the scale is no longer enough, but the idea of doing the same thing to both sides carries on — it is what derives the quadratic formula in <a href="quadratic-equations.html">quadratic equations</a>.</p>
+      <p><strong>Z-score.</strong> The formula z = (x − μ)/σ, with mean μ and standard deviation σ (positive), is a linear equation in x. To find the value that sits 2 standard deviations above the mean, you isolate x: multiplying both sides by σ and adding μ, x = μ + zσ. The <a href="/formulas/z-score.html">Z-score</a> page (in Portuguese) does this in both directions.</p>
+      <p><strong>Regression.</strong> A regression line y = a + bx predicts y from x. To find which x leads to a desired y, you solve a linear equation (with b ≠ 0) — see <a href="/formulas/regressao-linear.html">linear regression</a> (in Portuguese). The arithmetic is just algebra: the line was fitted to predict y from x, and using it backwards does not give the best prediction of x.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Solve 4x − 3 = 25.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Add 3 to both sides: 4x = 25 + 3 = 28. Divide by 4: x = 28 ÷ 4 = <strong>7</strong>. Check: 4 × 7 − 3 = 28 − 3 = 25.</p>
+            <p><a href="?eq=4x+-+3+%3D+25#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Solve 7x + 2 = 3x + 18.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Subtract 3x from both sides: 7x − 3x = 4x, leaving 4x + 2 = 18. Subtract 2: 4x = 16. Divide by 4: <strong>x = 4</strong>. Check: 7 × 4 + 2 = 30 and 3 × 4 + 18 = 30.</p>
+            <p><a href="?eq=7x+%2B+2+%3D+3x+%2B+18#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Solve 3(x + 2) = 5x − 4.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Distribute: 3x + 6 = 5x − 4. Subtract 5x: −2x + 6 = −4. Subtract 6: −2x = −10. Divide by −2: <strong>x = 5</strong>. Check: 3 × (5 + 2) = 21 and 5 × 5 − 4 = 21.</p>
+            <p><a href="?eq=3(x+%2B+2)+%3D+5x+-+4#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Solve x/3 − 1 = 4.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Add 1 to both sides: x/3 = 5. Multiply both sides by 3: <strong>x = 15</strong>. Check: 15 ÷ 3 − 1 = 5 − 1 = 4.</p>
+            <p><a href="?eq=x%2F3+-+1+%3D+4#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> The sum of three consecutive numbers is 72. What are they?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Calling the first one x: x + (x + 1) + (x + 2) = 72, or 3x + 3 = 72. So 3x = 72 − 3 = 69 and x = 69 ÷ 3 = 23. The numbers are <strong>23, 24 and 25</strong>. Check: 23 + 24 + 25 = 72.</p>
+            <p><a href="?eq=x+%2B+(x+%2B+1)+%2B+(x+%2B+2)+%3D+72#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> With an exam weighted 2 and a project weighted 1, the weighted mean is (2 × exam + project) ÷ 3. Someone who got 6 on the project needs what on the exam to end up with a mean of 7?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>(2x + 6) ÷ 3 = 7. Multiply both sides by 3: 2x + 6 = 21. Subtract 6: 2x = 15. Divide by 2: <strong>x = 7.5</strong>. Check: (2 × 7.5 + 6) ÷ 3 = 21 ÷ 3 = 7. See also the <a href="/formulas/media-ponderada.html">weighted mean</a> (in Portuguese).</p>
+            <p><a href="?eq=(2x+%2B+6)+%2F+3+%3D+7#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Sections 2.1 and 2.2 (adding, subtracting, multiplying or dividing both sides by the same number — nonzero, for division — keeps the equality; solution, and checking by substitution), 2.3 (collecting the x terms on one side) and 2.4 (an equation with infinitely many solutions, called an identity, and with no solution, called a contradiction). <a href="https://openstax.org/books/elementary-algebra-2e/pages/2-1-solve-equations-using-the-subtraction-and-addition-properties-of-equality">openstax.org</a></li>
+      </ul>
+      <p>The rules of the scale (each operation on both sides does not change the solutions, with a nonzero divisor), the formula x = (c − b)/a with a ≠ 0, the no-solution and infinitely-many-solutions cases, the taxi example, the traps, the inverted z-score and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Equacao1Grau.lean</code>, in the site’s repository).</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="algebraic-expressions.html" rel="prev"><span>Previous</span>Algebraic Expressions — Parentheses, Brackets and Braces</a>
+      <a class="pager-next" href="/matematica-basica/inequacoes.html" rel="next"><span>Next</span>Linear Inequalities (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

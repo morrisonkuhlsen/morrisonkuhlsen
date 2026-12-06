@@ -48,3 +48,4 @@ import Provas.Dizimas
 import Provas.Razao
 import Provas.Exponencial
 import Provas.Expressoes
+import Provas.Equacao1Grau

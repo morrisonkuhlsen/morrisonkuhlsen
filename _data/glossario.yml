@@ -1885,6 +1885,21 @@ pt:
       - { t: "Expressões Algébricas", u: "/matematica-basica/expressoes-algebricas.html#semelhantes" }
       - { t: "Monômios, polinômios e coeficientes", u: "/linguagem-basica-algebra/" }
 
+  - termo: "Equação do 1º grau"
+    slug: equacao-do-1-grau
+    ordem: "equacao do 1 grau"
+    tambem: ["equação do primeiro grau", "equação linear"]
+    def: "Equação que pode ser escrita como ax + b = c, com a ≠ 0. Tem exatamente uma solução, x = (c − b)/a, achada fazendo a mesma operação nos dois lados."
+    veja:
+      - { t: "Equação do 1º Grau", u: "/matematica-basica/equacao-1grau.html" }
+
+  - termo: "Incógnita"
+    slug: incognita
+    ordem: "incognita"
+    def: "O número desconhecido que uma equação procura, em geral chamado de x. Resolver a equação é achar o valor da incógnita que torna a igualdade verdadeira."
+    veja:
+      - { t: "Equação do 1º Grau", u: "/matematica-basica/equacao-1grau.html" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3747,3 +3762,19 @@ en:
     def: "The number that multiplies the letter part of a term: in −5a², the coefficient is −5. A letter on its own has coefficient 1 (a = 1a)."
     veja:
       - { t: "Algebraic Expressions", u: "/en/elementary-math/algebraic-expressions.html#semelhantes" }
+
+  - termo: "Linear equation"
+    slug: linear-equation
+    ordem: "linear equation"
+    tambem: ["first-degree equation"]
+    def: "An equation that can be written as ax + b = c, with a ≠ 0. It has exactly one solution, x = (c − b)/a, found by doing the same operation to both sides."
+    veja:
+      - { t: "Linear Equations", u: "/en/elementary-math/linear-equations.html" }
+
+  - termo: "Unknown"
+    slug: unknown
+    ordem: "unknown"
+    auto: false
+    def: "The unknown number an equation is looking for, usually called x. Solving the equation means finding the value of the unknown that makes the equality true."
+    veja:
+      - { t: "Linear Equations", u: "/en/elementary-math/linear-equations.html" }

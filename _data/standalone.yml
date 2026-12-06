@@ -1370,7 +1370,7 @@
 
 - title: "Equação do 1º Grau — A Balança"
   url: "/matematica-basica/equacao-1grau.html"
-  description: "Equação do 1º grau explicada do zero: a balança em que o que se faz de um lado se faz do outro, de onde vem o “passar para o outro lado”, como montar a equação de um problema e uma calculadora que resolve qualquer equação do 1º grau passo a passo, com a prova."
+  description: "Equação do 1º grau do zero: a balança, de onde vem o “passar para o outro lado”, como montar a equação de um problema e uma calculadora passo a passo."
   tags: "equação do primeiro grau equação linear balança isolar o x incógnita passar para o outro lado calculadora passo a passo"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Linear Equations — The Balance Scale"
+  url: "/en/elementary-math/linear-equations.html"
+  description: "Linear equations from scratch: the balance scale, where “move it to the other side” comes from, how to set up the equation of a word problem, and a solver."
+  tags: "linear equation first degree equation solve for x balance scale move to the other side equation solver word problems identity contradiction no solution"
   lang: en
 
 - title: "Algebraic Expressions — Parentheses, Brackets and Braces"
