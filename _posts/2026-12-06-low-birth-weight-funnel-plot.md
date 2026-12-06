@@ -15,7 +15,7 @@ In 2023, the Brazilian municipality with the highest share of babies born with l
 
 I spent a long time thinking that ranking municipalities was a fair way to compare places. It isn't, and this post shows why with real data from Brazil's public health system (SUS). You will see where the problem comes from, work the numbers by hand for two municipalities (the top of the ranking and the country's largest city), meet the **funnel plot**, which is the right tool for this comparison, and finish with what the funnel does *not* tell you.
 
-The dashboard below sums it all up. Its numbers are computed in your browser from the counts in the microdata.
+The dashboard below sums it all up. Its numbers are computed in your browser from the counts in the microdata. It also responds: look up your municipality, hover over the dots of the funnel, click a state or a region to highlight it, and switch the funnel limits between 99.8% and 95% to see what that choice does (section 8 explains why I used 99.8%).
 
 {% include dashboard-baixo-peso.html lang="en" %}
 

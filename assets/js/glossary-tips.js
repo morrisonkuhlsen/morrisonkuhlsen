@@ -168,7 +168,9 @@
   const mjScript = document.getElementById("MathJax-script");
   const whenMath = () => window.MathJax.startup.promise.then(mark, mark);
   if (!mjScript) mark();
-  else if (window.MathJax && window.MathJax.startup) whenMath();
+  // A configuração (window.MathJax = { startup: … }) existe antes do script
+  // carregar; a promessa só aparece depois. Sem ela, espera o "load".
+  else if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) whenMath();
   else {
     mjScript.addEventListener("load", whenMath);
     // CDN fora do ar: marca assim mesmo; as fórmulas não vão virar nada.

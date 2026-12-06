@@ -16,7 +16,7 @@ Em 2023, o município brasileiro com a maior proporção de bebês nascidos com 
 
 Eu passei um bom tempo achando que ranking de municípios era um jeito honesto de comparar lugares. Não é, e este post mostra por quê com dados reais do SUS. Você vai ver de onde vem o problema, fazer a conta à mão para dois municípios (o primeiro do ranking e a maior cidade do país), conhecer o **gráfico de funil**, que é a ferramenta certa para essa comparação, e terminar com o que o funil *não* diz.
 
-O painel abaixo resume tudo. Os números dele são calculados no seu navegador a partir das contagens dos microdados.
+O painel abaixo resume tudo. Os números dele são calculados no seu navegador a partir das contagens dos microdados. Ele também responde: procure o seu município, passe o mouse sobre os pontos do funil, clique num estado ou numa região para destacá-los e troque os limites do funil entre 99,8% e 95% para ver o efeito da escolha (a seção 8 explica por que usei 99,8%).
 
 {% include dashboard-baixo-peso.html %}
 

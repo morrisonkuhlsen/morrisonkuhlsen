@@ -52,6 +52,33 @@
 .prose .bpn .bpn-small, .bpn-small { color: var(--bpn-soft); font-size: 12.5px; line-height: 1.45; }
 .prose .bpn .bpn-note, .bpn-note { color: var(--bpn-soft); font-size: 12px; line-height: 1.5; padding: 12px 0 0; border-top: 1px solid var(--bpn-line); margin-top: 12px; }
 .prose .bpn .bpn-note code { font-size: inherit; background: none; padding: 0; color: inherit; }
+.bpn-ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin: 0 0 14px; }
+.bpn-ctrl label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--bpn-soft); }
+.bpn-ctrl input, .bpn-ctrl select { font: 14px "Source Sans 3", system-ui, sans-serif; color: var(--bpn-ink); background: var(--bpn-paper);
+  border: 1px solid var(--bpn-faint); border-radius: 4px; padding: 5px 8px; min-width: 0; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.bpn-ctrl input { width: 15rem; max-width: 100%; }
+.bpn-seg { display: inline-flex; border: 1px solid var(--bpn-faint); border-radius: 4px; overflow: hidden; }
+.bpn-seg button { font: 600 13px "Source Sans 3", system-ui, sans-serif; color: var(--bpn-ink); background: var(--bpn-paper); border: 0; padding: 6px 11px; cursor: pointer; }
+.bpn-seg button + button { border-left: 1px solid var(--bpn-faint); }
+.bpn-seg button[aria-pressed="true"] { background: var(--bpn-ink); color: var(--bpn-paper); }
+.bpn-ctrl .bpn-seg-l { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--bpn-soft); margin-bottom: 3px; }
+.bpn-limpar { font: 600 13px "Source Sans 3", system-ui, sans-serif; color: var(--bpn-blue); background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; }
+.bpn-limpar[hidden] { display: none; }
+.bpn :focus-visible { outline: 2px solid var(--bpn-blue); outline-offset: 2px; }
+.bpn-funil-box { position: relative; }
+.bpn-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--bpn-ink); color: var(--bpn-paper); border-radius: 4px;
+  padding: 6px 9px; font-size: 12.5px; line-height: 1.35; max-width: 15rem; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.bpn-tip[hidden] { display: none; }
+.bpn-tip b { display: block; }
+.bpn-status { color: var(--bpn-soft); font-size: 12.5px; margin-top: 6px; min-height: 1.2em; }
+.bpn-sel { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--bpn-line); border-left: 3px solid var(--bpn-ink); border-radius: 4px; background: var(--bpn-paper); }
+.bpn-sel[hidden] { display: none; }
+.bpn-sel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.bpn-sel .bpn-name { font-weight: 700; }
+.bpn-sel .bpn-big { font-size: 28px; font-weight: 500; line-height: 1.1; margin: 4px 0; }
+.bpn-sel-x { font: 700 18px/1 system-ui, sans-serif; color: var(--bpn-soft); background: none; border: 0; cursor: pointer; padding: 0 2px; }
+.bpn svg [data-filtro] { cursor: pointer; }
+.bpn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
   .bpn-s3 { grid-column: span 6; }
   .bpn-s4, .bpn-s8 { grid-column: span 12; }
@@ -64,20 +91,43 @@
     <p>{% if en %}Live births under 2,500 g, by municipality of the mother's residence · SINASC/DATASUS{% else %}Nascidos vivos com menos de 2.500 g, por município de residência da mãe · SINASC/DATASUS{% endif %}</p>
   </div>
 
+  <div class="bpn-ctrl">
+    <label>{% if en %}Find a municipality{% else %}Buscar município{% endif %}
+      <input type="search" data-bpn="busca" list="bpn-lista" autocomplete="off" placeholder="{% if en %}e.g. Campinas (SP){% else %}ex.: Campinas (SP){% endif %}">
+    </label>
+    <datalist id="bpn-lista"></datalist>
+    <label>{% if en %}State or region{% else %}Estado ou região{% endif %}
+      <select data-bpn="filtro"><option value="">{% if en %}All of Brazil{% else %}Brasil inteiro{% endif %}</option></select>
+    </label>
+    <div>
+      <div class="bpn-seg-l" id="bpn-nivel-l">{% if en %}Funnel limits{% else %}Limites do funil{% endif %}</div>
+      <div class="bpn-seg" role="group" aria-labelledby="bpn-nivel-l">
+        <button type="button" data-nivel="998" aria-pressed="true">99{% if en %}.{% else %},{% endif %}8%</button>
+        <button type="button" data-nivel="95" aria-pressed="false">95%</button>
+      </div>
+    </div>
+    <button type="button" class="bpn-limpar" data-bpn="limpar" hidden>{% if en %}Clear selection{% else %}Limpar seleção{% endif %}</button>
+  </div>
+
   <div class="bpn-grid">
     <div class="bpn-box bpn-kpi bpn-s3"><div class="bpn-v bpn-num" data-bpn="nascidos">…</div><div class="bpn-l">{% if en %}live births{% else %}nascidos vivos{% endif %}</div></div>
     <div class="bpn-box bpn-kpi is-orange bpn-s3"><div class="bpn-v bpn-num" data-bpn="taxa">…</div><div class="bpn-l">{% if en %}with low birth weight{% else %}com baixo peso{% endif %} (<span class="bpn-num" data-bpn="k">…</span>)</div></div>
-    <div class="bpn-box bpn-kpi is-blue bpn-s3"><div class="bpn-v bpn-num" data-bpn="fora">…</div><div class="bpn-l">{% if en %}municipalities outside the funnel{% else %}municípios fora do funil{% endif %}</div></div>
+    <div class="bpn-box bpn-kpi is-blue bpn-s3"><div class="bpn-v bpn-num" data-bpn="fora">…</div><div class="bpn-l">{% if en %}municipalities outside the funnel{% else %}municípios fora do funil{% endif %} (<span data-bpn="nivel-txt">…</span>)</div></div>
     <div class="bpn-box bpn-kpi bpn-s3"><div class="bpn-v bpn-num" data-bpn="esperado">…</div><div class="bpn-l">{% if en %}expected outside by chance alone{% else %}esperados fora só pelo acaso{% endif %}</div></div>
 
-    <div class="bpn-box bpn-s8">
+    <div class="bpn-box bpn-s8 bpn-funil-box">
       <h4>{% if en %}Funnel plot: each dot is a municipality{% else %}Gráfico de funil: cada ponto é um município{% endif %}</h4>
-      <svg viewBox="0 0 560 330" data-bpn="funil" role="img"></svg>
+      <svg viewBox="0 0 560 330" data-bpn="funil" role="img" tabindex="0"></svg>
+      <div class="bpn-tip" data-bpn="tip" hidden></div>
       <div class="bpn-legend">
-        <span><i style="background:var(--bpn-blue-soft)"></i>{% if en %}inside the 99.8% limits{% else %}dentro dos limites de 99,8%{% endif %}</span>
+        <span><i style="background:var(--bpn-blue-soft)"></i><span data-bpn="leg-dentro">…</span></span>
         <span><i style="background:var(--bpn-orange)"></i>{% if en %}outside (larger dot){% else %}fora (ponto maior){% endif %}</span>
         <span>{% if en %}dashed line: national rate{% else %}tracejado: taxa nacional{% endif %}</span>
       </div>
+      <p class="bpn-status" data-bpn="status" aria-live="polite"></p>
+      <p class="bpn-small">{% if en %}Hover over or tap a dot to see the municipality; click it to pin it. With the keyboard, focus the chart and use the arrow keys (Enter pins).{% else %}Passe o mouse ou toque num ponto para ver o município; clique para fixá-lo. Pelo teclado, selecione o gráfico e use as setas (Enter fixa).{% endif %}</p>
+      <div class="bpn-sel" data-bpn="sel" hidden aria-live="polite"></div>
+      <p class="bpn-sr" data-bpn="anuncio" aria-live="polite"></p>
     </div>
 
     <div class="bpn-box bpn-s4">
@@ -95,7 +145,7 @@
     <div class="bpn-box bpn-s4">
       <h4>{% if en %}Rate by region{% else %}Taxa por região{% endif %}</h4>
       <svg viewBox="0 0 280 150" data-bpn="regioes" role="img"></svg>
-      <p class="bpn-small" style="margin-top:6px">{% if en %}Bars start at zero.{% else %}Barras começando em zero.{% endif %}</p>
+      <p class="bpn-small" style="margin-top:6px">{% if en %}Bars start at zero. Click a region to highlight it in the funnel.{% else %}Barras começando em zero. Clique numa região para destacá-la no funil.{% endif %}</p>
     </div>
 
     <div class="bpn-box bpn-s4">
@@ -107,6 +157,7 @@
     <div class="bpn-box bpn-s12">
       <h4>{% if en %}Rate by state{% else %}Taxa por estado{% endif %}</h4>
       <svg viewBox="0 0 760 96" data-bpn="ufs" role="img"></svg>
+      <p class="bpn-small" style="margin-top:6px">{% if en %}Click a state to highlight its municipalities in the funnel.{% else %}Clique num estado para destacar os municípios dele no funil.{% endif %}</p>
     </div>
   </div>
 
@@ -115,15 +166,15 @@
     Source: SINASC 2023 (DATASUS), DNRES files by state of residence, downloaded on 6 Dec 2026; municipality
     names from the IBGE localities API. Counts recomputed from the microdata and checked against TabNet.
     Records without birth weight (<span class="bpn-num" data-bpn="sem-peso">…</span>) are left out.
-    Funnel: 99.8% limits of the binomial distribution around the national rate; being outside them is
-    unlikely by chance alone, but says nothing about the cause.
+    Funnel: 99.8% limits (or 95%, with the button) of the binomial distribution around the national rate; being
+    outside them is unlikely by chance alone, but says nothing about the cause.
     Script: <code>scripts/dados/baixo-peso-sinasc-2023.jl</code>.
     {%- else %}
     Fonte: SINASC 2023 (DATASUS), arquivos DNRES por UF de residência, baixados em 06/12/2026; nomes dos
     municípios pela API de localidades do IBGE. Contagens refeitas a partir dos microdados e conferidas
     contra o TabNet. Registros sem peso (<span class="bpn-num" data-bpn="sem-peso">…</span>) ficam de fora.
-    Funil: limites de 99,8% da distribuição binomial em torno da taxa nacional; ficar fora deles é
-    improvável só pelo acaso, mas não diz a causa.
+    Funil: limites de 99,8% (ou de 95%, pelo botão) da distribuição binomial em torno da taxa nacional; ficar
+    fora deles é improvável só pelo acaso, mas não diz a causa.
     Script: <code>scripts/dados/baixo-peso-sinasc-2023.jl</code>.
     {%- endif %}
   </figcaption>
@@ -142,20 +193,42 @@
     dentro: 'inside the funnel', foraTag: 'outside the funnel', de: 'of', baixo: 'with low birth weight',
     waffle: function (a, b, m) { return a + ' of the ' + b + ' municipalities in the 5% with the highest rates or the 5% with the lowest had fewer than ' + m + ' births (the median). Each square is one municipality; orange = small.'; },
     hist: function (me, md) { return 'Mean ' + me + ', median ' + md + '. Orange: under 2,500 g. Classes of 250 g; the last one groups 5,000 g or more.'; },
-    funilAria: function (f) { return 'Funnel plot of the low birth weight rate of each of the 5,569 municipalities against its number of births. ' + f + ' fall outside the 99.8% limits.'; },
-    nacional: 'Brazil'
+    funilAria: function (f, nv) { return 'Funnel plot of the low birth weight rate of each of the 5,569 municipalities against its number of births. ' + f + ' fall outside the ' + nv + ' limits. Use the arrow keys to go through the municipalities.'; },
+    nacional: 'Brazil', legDentro: function (nv) { return 'inside the ' + nv + ' limits'; },
+    regiaoGrupo: 'Regions', ufGrupo: 'States',
+    status: function (nome, m, f, e, nv) { return nome + ': ' + m + (m === '1' ? ' municipality; ' : ' municipalities; ') + f + ' outside the ' + nv + ' limits (≈ ' + e + ' expected by chance alone).'; },
+    nascidosN: function (k, n) { return k + ' of ' + n + ' live births with low birth weight'; },
+    faixa: function (p, lo, hi, plo, phi, nv) { return 'If the true rate were the national one (' + p + '), chance alone would keep the count between ' + lo + ' and ' + hi + ' (' + plo + ' to ' + phi + ') at least ' + nv + ' of the time.'; },
+    foraObs: 'Being outside is unlikely by chance alone, but the funnel does not say why: it may be health, record-keeping or access to care.',
+    dentroObs: 'Inside the funnel: the gap from the national rate fits what chance alone produces with this many births.',
+    fechar: 'Close', naoAchou: 'No municipality with that name. Pick one from the list.'
   } : {
     regioes: { 'Norte': 'Norte', 'Nordeste': 'Nordeste', 'Sudeste': 'Sudeste', 'Sul': 'Sul', 'Centro-Oeste': 'Centro-Oeste' },
     nascidos: 'nascidos vivos (escala log)', taxaEixo: '% com baixo peso',
     dentro: 'dentro do funil', foraTag: 'fora do funil', de: 'de', baixo: 'com baixo peso',
     waffle: function (a, b, m) { return a + ' dos ' + b + ' municípios entre os 5% de taxa mais alta e os 5% de taxa mais baixa tiveram menos de ' + m + ' nascidos (a mediana). Cada quadrado é um município; laranja = pequeno.'; },
     hist: function (me, md) { return 'Média de ' + me + ', mediana de ' + md + '. Laranja: abaixo de 2.500 g. Classes de 250 g; a última junta 5.000 g ou mais.'; },
-    funilAria: function (f) { return 'Gráfico de funil da taxa de baixo peso de cada um dos 5.569 municípios contra o número de nascidos. ' + f + ' ficam fora dos limites de 99,8%.'; },
-    nacional: 'Brasil'
+    funilAria: function (f, nv) { return 'Gráfico de funil da taxa de baixo peso de cada um dos 5.569 municípios contra o número de nascidos. ' + f + ' ficam fora dos limites de ' + nv + '. Use as setas para percorrer os municípios.'; },
+    nacional: 'Brasil', legDentro: function (nv) { return 'dentro dos limites de ' + nv; },
+    regiaoGrupo: 'Regiões', ufGrupo: 'Estados',
+    status: function (nome, m, f, e, nv) { return nome + ': ' + m + (m === '1' ? ' município; ' : ' municípios; ') + f + ' fora dos limites de ' + nv + ' (≈ ' + e + ' esperados só pelo acaso).'; },
+    nascidosN: function (k, n) { return k + ' de ' + n + ' nascidos vivos com baixo peso'; },
+    faixa: function (p, lo, hi, plo, phi, nv) { return 'Se a taxa verdadeira fosse a nacional (' + p + '), o acaso deixaria a contagem entre ' + lo + ' e ' + hi + ' (de ' + plo + ' a ' + phi + ') em pelo menos ' + nv + ' das vezes.'; },
+    foraObs: 'Ficar fora é improvável só pelo acaso, mas o funil não diz o porquê: pode ser saúde, registro ou acesso a serviços.',
+    dentroObs: 'Dentro do funil: a distância até a taxa nacional cabe no que o acaso produz com esse número de nascidos.',
+    fechar: 'Fechar', naoAchou: 'Nenhum município com esse nome. Escolha um da lista.'
+  };
+  var UF_NOME = {
+    RO: 'Rondônia', AC: 'Acre', AM: 'Amazonas', RR: 'Roraima', PA: 'Pará', AP: 'Amapá', TO: 'Tocantins',
+    MA: 'Maranhão', PI: 'Piauí', CE: 'Ceará', RN: 'Rio Grande do Norte', PB: 'Paraíba', PE: 'Pernambuco',
+    AL: 'Alagoas', SE: 'Sergipe', BA: 'Bahia', MG: 'Minas Gerais', ES: 'Espírito Santo', RJ: 'Rio de Janeiro',
+    SP: 'São Paulo', PR: 'Paraná', SC: 'Santa Catarina', RS: 'Rio Grande do Sul', MS: 'Mato Grosso do Sul',
+    MT: 'Mato Grosso', GO: 'Goiás', DF: 'Distrito Federal'
   };
 
   function nf(x, casas) { return x.toLocaleString(LOC, { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
   function pct(k, n, casas) { return nf(100 * k / n, casas) + '%'; }
+  function casasDe(n) { return n < 100 ? 1 : 2; }
   function el(nome) { return raiz.querySelector('[data-bpn="' + nome + '"]'); }
   function txt(nome, v) { raiz.querySelectorAll('[data-bpn="' + nome + '"]').forEach(function (e) { e.textContent = v; }); }
   function s(pai, tag, attrs, texto) {
@@ -165,6 +238,8 @@
     pai.appendChild(e); return e;
   }
   function cor(v) { return 'var(' + v + ')'; }
+  // Sem acento e em minúsculas, para a busca achar "sao paulo".
+  function chave(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
 
   // Quantil da binomial (menor x com P(X ≤ x) ≥ q): mesmo critério de quantile(Binomial(n, p), q)
   // no Julia e de scipy.stats.binom.ppf; testado contra o SciPy nos 5.569 municípios.
@@ -184,46 +259,80 @@
     for (var x = 0; x <= n; x++) { acum += pmf(n, x); if (acum >= q - 1e-12) return x; }
     return n;
   }
-  var P = null, cache = {};
+  // Os dois níveis do funil: 99,8% (caudas de 0,1%) e 95% (caudas de 2,5%).
+  var NIVEIS = { '998': { q: [0.001, 0.999], rotulo: EN ? '99.8%' : '99,8%' }, '95': { q: [0.025, 0.975], rotulo: '95%' } };
+  var nivel = '998', P = null, cache = { '998': {}, '95': {} }, cacheFora = { '998': {}, '95': {} };
   function limites(n) {
-    if (!(n in cache)) cache[n] = [quantilBinom(n, 0.001), quantilBinom(n, 0.999)];
-    return cache[n];
+    var c = cache[nivel];
+    if (!(n in c)) c[n] = [quantilBinom(n, NIVEIS[nivel].q[0]), quantilBinom(n, NIVEIS[nivel].q[1])];
+    return c[n];
   }
   function fora(k, n) { var l = limites(n); return k < l[0] || k > l[1]; }
   // P(fora) quando só o acaso age: 1 − P(limite inferior ≤ X ≤ limite superior)
   function probFora(n) {
-    var l = limites(n), dentro = 0;
-    for (var x = l[0]; x <= l[1]; x++) dentro += pmf(n, x);
-    return Math.max(0, 1 - dentro);
+    var c = cacheFora[nivel];
+    if (!(n in c)) {
+      var l = limites(n), dentro = 0;
+      for (var x = l[0]; x <= l[1]; x++) dentro += pmf(n, x);
+      c[n] = Math.max(0, 1 - dentro);
+    }
+    return c[n];
   }
 
-  fetch('{{ "/assets/data/baixo-peso-sinasc-2023.json" | relative_url }}')
-    .then(function (r) { return r.json(); })
-    .then(desenha)
+  // O CSV publicado com o post traz nome e UF na mesma ordem do JSON.
+  function lerCSV(texto) {
+    var linhas = texto.replace(/\r/g, '').split('\n').filter(Boolean), cab = linhas.shift().split(',');
+    return linhas.map(function (l) {
+      var campos = [], atual = '', aspas = false;
+      for (var i = 0; i < l.length; i++) {
+        var ch = l[i];
+        if (ch === '"') { if (aspas && l[i + 1] === '"') { atual += '"'; i++; } else aspas = !aspas; }
+        else if (ch === ',' && !aspas) { campos.push(atual); atual = ''; }
+        else atual += ch;
+      }
+      campos.push(atual);
+      var o = {}; cab.forEach(function (c, j) { o[c] = campos[j]; }); return o;
+    });
+  }
+
+  Promise.all([
+    fetch('{{ "/assets/data/baixo-peso-sinasc-2023.json" | relative_url }}').then(function (r) { if (!r.ok) throw r; return r.json(); }),
+    fetch('{{ "/assets/data/baixo-peso-sinasc-2023-municipios.csv" | relative_url }}').then(function (r) { if (!r.ok) throw r; return r.text(); })
+  ]).then(function (res) { desenha(res[0], lerCSV(res[1])); })
     .catch(function () {
       raiz.querySelector('.bpn-grid').insertAdjacentHTML('beforebegin',
         '<p class="bpn-small">' + (EN ? 'The dashboard data could not be loaded.' : 'Não foi possível carregar os dados do painel.') + '</p>');
     });
 
-  function desenha(d) {
-    P = d.p;
+  var D, MUN = [], REG_DE = {}, filtro = '', sel = null, foco = -1, ordem = [];
+
+  function desenha(d, linhas) {
+    D = d; P = d.p;
+    d.uf.forEach(function (u) { REG_DE[u.uf] = u.regiao; });
+    // Confere a ordem: o CSV e o JSON precisam ter as mesmas contagens, linha a linha.
+    var ok = linhas.length === d.funil.length && linhas.every(function (l, i) { return +l.nascidos === d.funil[i].n && +l.baixo_peso === d.funil[i].k; });
+    d.funil.forEach(function (p, i) {
+      var l = ok ? linhas[i] : null;
+      MUN.push({ i: i, n: p.n, k: p.k, nome: l ? l.municipio : '', uf: l ? l.uf : '', reg: l ? REG_DE[l.uf] : '' });
+    });
     txt('nascidos', nf(d.total_registros));
     txt('taxa', pct(d.k, d.n, 2));
     txt('k', nf(d.k));
-    txt('fora', nf(d.fora998));
     txt('sem-peso', nf(d.sem_peso));
-    var esperado = 0;
-    d.funil.forEach(function (m) { esperado += probFora(m.n); });
-    txt('esperado', '≈ ' + nf(Math.round(esperado)));
-    funil(d); casos(d); waffle(d); regioes(d); hist(d); ufs(d);
+    funilBase(d); casos(d); waffle(d); regioes(d); hist(d); ufs(d);
+    if (ok) controles(); else raiz.querySelector('.bpn-ctrl').hidden = true;
+    atualiza();
   }
 
-  function funil(d) {
-    var g = el('funil'), W = 560, H = 330, m = { l: 46, r: 14, t: 10, b: 38 };
-    var xmax = 5.3, ymax = 0.36;
-    function X(n) { return m.l + (W - m.l - m.r) * Math.log10(n) / xmax; }
-    function Y(t) { return H - m.b - (H - m.t - m.b) * Math.min(t, ymax) / ymax; }
-    g.setAttribute('aria-label', T.funilAria(nf(d.fora998)));
+  /* ---------------------------------------------------------------- funil */
+
+  var G = { W: 560, H: 330, m: { l: 46, r: 14, t: 10, b: 38 }, xmax: 5.3, ymax: 0.36 };
+  function X(n) { return G.m.l + (G.W - G.m.l - G.m.r) * Math.log10(n) / G.xmax; }
+  function Y(t) { return G.H - G.m.b - (G.H - G.m.t - G.m.b) * Math.min(t, G.ymax) / G.ymax; }
+  var camPontos, camCurvas, camSel;
+
+  function funilBase(d) {
+    var g = el('funil'), W = G.W, H = G.H, m = G.m;
     [0, 0.1, 0.2, 0.3].forEach(function (t) {
       s(g, 'line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: cor('--bpn-line') });
       s(g, 'text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, nf(100 * t) + '%');
@@ -235,39 +344,253 @@
     s(g, 'text', { x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle' }, T.nascidos);
     var ym = (m.t + H - m.b) / 2;
     s(g, 'text', { x: 10, y: ym, 'text-anchor': 'middle', transform: 'rotate(-90 10 ' + ym + ')' }, T.taxaEixo);
-    var foraPts = [];
-    d.funil.forEach(function (p) {
-      if (fora(p.k, p.n)) { foraPts.push(p); return; }
-      s(g, 'circle', { cx: X(p.n).toFixed(1), cy: Y(p.k / p.n).toFixed(1), r: 1.7, fill: cor('--bpn-blue-soft'), 'fill-opacity': 0.6 });
+    camPontos = s(g, 'g', {});
+    MUN.forEach(function (p) {
+      p.x = X(p.n); p.y = Y(p.k / p.n);
+      p.el = s(camPontos, 'circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1) });
     });
-    foraPts.forEach(function (p) {
-      s(g, 'circle', { cx: X(p.n).toFixed(1), cy: Y(p.k / p.n).toFixed(1), r: 2.8, fill: cor('--bpn-orange') });
-    });
-    ['l998', 'u998'].forEach(function (c) {
-      s(g, 'polyline', { fill: 'none', stroke: cor('--bpn-ink'), 'stroke-width': 1.1,
-        points: d.curva.filter(function (q) { return q[c] <= ymax; })
-          .map(function (q) { return X(q.n).toFixed(1) + ',' + Y(q[c]).toFixed(1); }).join(' ') });
-    });
+    camCurvas = s(g, 'g', {});
     s(g, 'line', { x1: m.l, x2: W - m.r, y1: Y(d.p), y2: Y(d.p), stroke: cor('--bpn-ink'), 'stroke-dasharray': '4 3' });
     [[d.mais_alta, 'start', 9, 4], [d.maior_n, 'end', -9, -9]].forEach(function (c) {
       var a = c[0], x = X(a.n), y = Y(a.k / a.n);
       s(g, 'circle', { cx: x, cy: y, r: 5.5, fill: 'none', stroke: cor('--bpn-ink'), 'stroke-width': 1.3 });
       s(g, 'text', { x: x + c[2], y: y + c[3], 'text-anchor': c[1], 'class': 'bpn-strong' }, a.nome + ' (' + a.uf + ')');
     });
+    camSel = s(g, 'g', {});
+    // A ordem do teclado: da esquerda para a direita (nascidos), depois de baixo para cima.
+    ordem = MUN.slice().sort(function (a, b) { return a.n - b.n || a.k - b.k || a.i - b.i; });
   }
 
+  function noFiltro(p) { return !filtro || (filtro.charAt(0) === 'r' ? p.reg === filtro.slice(2) : p.uf === filtro.slice(2)); }
+
+  function pintaFunil() {
+    var foraPts = [];
+    MUN.forEach(function (p) {
+      p.fora = fora(p.k, p.n);
+      var ativo = noFiltro(p);
+      p.el.setAttribute('r', p.fora ? 2.8 : 1.7);
+      p.el.setAttribute('fill', p.fora ? cor('--bpn-orange') : cor('--bpn-blue-soft'));
+      p.el.setAttribute('fill-opacity', !ativo ? 0.07 : p.fora ? 1 : 0.6);
+      if (p.fora && ativo) foraPts.push(p.el);
+    });
+    // Os de fora (do filtro) por cima dos outros.
+    foraPts.forEach(function (e) { camPontos.appendChild(e); });
+    camCurvas.textContent = '';
+    var lo = nivel === '998' ? 'l998' : 'l95', hi = nivel === '998' ? 'u998' : 'u95';
+    [lo, hi].forEach(function (c) {
+      s(camCurvas, 'polyline', { fill: 'none', stroke: cor('--bpn-ink'), 'stroke-width': 1.1,
+        points: D.curva.filter(function (q) { return q[c] <= G.ymax; })
+          .map(function (q) { return X(q.n).toFixed(1) + ',' + Y(q[c]).toFixed(1); }).join(' ') });
+    });
+  }
+
+  /* ---------------------------------------------------------------- estado geral */
+
+  function atualiza() {
+    var nv = NIVEIS[nivel].rotulo, nFora = 0, esperado = 0;
+    pintaFunil();
+    MUN.forEach(function (p) { if (p.fora) nFora++; esperado += probFora(p.n); });
+    txt('fora', nf(nFora));
+    txt('esperado', '≈ ' + nf(Math.round(esperado)));
+    txt('nivel-txt', nv);
+    txt('leg-dentro', T.legDentro(nv));
+    el('funil').setAttribute('aria-label', T.funilAria(nf(nFora), nv));
+    raiz.querySelectorAll('[data-nivel]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-nivel') === nivel); });
+    // Resumo do filtro.
+    var st = el('status');
+    if (filtro && MUN[0].nome) {
+      var sub = MUN.filter(noFiltro), f = 0, e = 0;
+      sub.forEach(function (p) { if (p.fora) f++; e += probFora(p.n); });
+      var nome = filtro.charAt(0) === 'r' ? T.regioes[filtro.slice(2)] : UF_NOME[filtro.slice(2)] + ' (' + filtro.slice(2) + ')';
+      st.textContent = T.status(nome, nf(sub.length), nf(f), nf(e, e < 10 ? 1 : 0), nv);
+    } else st.textContent = '';
+    el('limpar').hidden = !filtro && sel === null;
+    destacaFiltro();
+    casosTags();
+    mostraSel();
+  }
+
+  /* ---------------------------------------------------------------- controles */
+
+  function controles() {
+    var lista = document.getElementById('bpn-lista'), busca = el('busca'), sf = el('filtro');
+    var porNome = {}, frag = document.createDocumentFragment();
+    MUN.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR') || a.uf.localeCompare(b.uf); }).forEach(function (p) {
+      var o = document.createElement('option'); o.value = p.nome + ' (' + p.uf + ')'; frag.appendChild(o);
+      porNome[chave(o.value)] = p;
+      // Nome sem UF também vale, se for único.
+      var k = chave(p.nome); porNome[k] = k in porNome ? null : p;
+    });
+    lista.appendChild(frag);
+    function escolhe() {
+      var p = porNome[chave(busca.value)];
+      if (p) { sel = p.i; foco = ordem.indexOf(p); busca.setCustomValidity(''); atualiza(); }
+      else if (busca.value.trim()) { busca.setCustomValidity(T.naoAchou); busca.reportValidity(); }
+    }
+    busca.addEventListener('change', escolhe);
+    busca.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); escolhe(); } });
+    busca.addEventListener('input', function () { busca.setCustomValidity(''); if (porNome[chave(busca.value)]) escolhe(); });
+
+    var og = document.createElement('optgroup'); og.label = T.regiaoGrupo;
+    D.regioes.forEach(function (r) { var o = document.createElement('option'); o.value = 'r:' + r; o.textContent = T.regioes[r]; og.appendChild(o); });
+    sf.appendChild(og);
+    og = document.createElement('optgroup'); og.label = T.ufGrupo;
+    D.uf.slice().sort(function (a, b) { return UF_NOME[a.uf].localeCompare(UF_NOME[b.uf], 'pt-BR'); }).forEach(function (u) {
+      var o = document.createElement('option'); o.value = 'u:' + u.uf; o.textContent = UF_NOME[u.uf] + ' (' + u.uf + ')'; og.appendChild(o);
+    });
+    sf.appendChild(og);
+    sf.addEventListener('change', function () { filtro = sf.value; atualiza(); });
+
+    raiz.querySelectorAll('[data-nivel]').forEach(function (b) {
+      b.addEventListener('click', function () { nivel = b.getAttribute('data-nivel'); atualiza(); });
+    });
+    el('limpar').addEventListener('click', function () {
+      filtro = ''; sf.value = ''; sel = null; busca.value = ''; escondeTip(); atualiza();
+    });
+    // Cliques nos gráficos de região e de estado.
+    raiz.addEventListener('click', function (e) {
+      var alvo = e.target.closest && e.target.closest('[data-filtro]');
+      if (!alvo) return;
+      var v = alvo.getAttribute('data-filtro');
+      filtro = filtro === v ? '' : v; sf.value = filtro; atualiza();
+    });
+    ponteiro();
+  }
+
+  function destacaFiltro() {
+    raiz.querySelectorAll('[data-filtro]').forEach(function (e) {
+      var v = e.getAttribute('data-filtro');
+      // Com uma região escolhida, os estados dela também acendem.
+      var ativo = !filtro || v === filtro || (filtro.charAt(0) === 'r' && v.charAt(0) === 'u' && REG_DE[v.slice(2)] === filtro.slice(2));
+      e.setAttribute('opacity', ativo ? 1 : 0.35);
+    });
+  }
+
+  /* ---------------------------------------------------------------- dica, teclado e seleção */
+
+  function textoTip(p) {
+    return '<b></b>' + '<span></span><br><span></span>';
+  }
+  function preencheTip(box, p) {
+    box.innerHTML = textoTip(p);
+    box.children[0].textContent = p.nome + ' (' + p.uf + ')';
+    box.children[1].textContent = T.nascidosN(nf(p.k), nf(p.n)) + ' · ' + pct(p.k, p.n, casasDe(p.n));
+    box.children[3].textContent = p.fora ? T.foraTag : T.dentro;
+  }
+  function mostraTip(p) {
+    var tip = el('tip'), svgEl = el('funil'), box = svgEl.parentNode;
+    preencheTip(tip, p);
+    tip.hidden = false;
+    var r = svgEl.getBoundingClientRect(), rb = box.getBoundingClientRect();
+    var esc = r.width / G.W, px = r.left - rb.left + p.x * esc, py = r.top - rb.top + p.y * esc;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = px + 12 + w > rb.width ? px - 12 - w : px + 12;
+    tip.style.left = Math.max(0, left) + 'px';
+    tip.style.top = Math.max(0, py - h - 8) + 'px';
+    anel(p, 'foco');
+  }
+  function escondeTip() { el('tip').hidden = true; anel(null, 'foco'); }
+
+  // Anéis: um para o ponto sob o mouse/teclado, outro para o fixado.
+  var aneis = {};
+  function anel(p, tipo) {
+    if (aneis[tipo]) { aneis[tipo].remove(); aneis[tipo] = null; }
+    if (!p) return;
+    aneis[tipo] = s(camSel, 'circle', { cx: p.x, cy: p.y, r: tipo === 'sel' ? 7 : 5, fill: 'none',
+      stroke: cor(tipo === 'sel' ? '--bpn-ink' : '--bpn-blue'), 'stroke-width': tipo === 'sel' ? 2 : 1.6 });
+  }
+
+  function maisPerto(cx, cy) {
+    var melhor = null, dm = 64; // até 8 unidades do SVG
+    MUN.forEach(function (p) {
+      if (!noFiltro(p)) return;
+      var dx = p.x - cx, dy = p.y - cy, d2 = dx * dx + dy * dy;
+      if (d2 < dm) { dm = d2; melhor = p; }
+    });
+    return melhor;
+  }
+
+  function ponteiro() {
+    var svgEl = el('funil');
+    function coord(e) {
+      var pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      return pt.matrixTransform(svgEl.getScreenCTM().inverse());
+    }
+    svgEl.addEventListener('pointermove', function (e) {
+      var c = coord(e), p = maisPerto(c.x, c.y);
+      svgEl.style.cursor = p ? 'pointer' : '';
+      if (p) mostraTip(p); else escondeTip();
+    });
+    svgEl.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') escondeTip(); });
+    svgEl.addEventListener('click', function (e) {
+      var c = coord(e), p = maisPerto(c.x, c.y);
+      if (p) { sel = p.i; foco = ordem.indexOf(p); mostraTip(p); atualiza(); }
+    });
+    svgEl.addEventListener('keydown', function (e) {
+      var vis = ordem.filter(noFiltro);
+      if (!vis.length) return;
+      var atual = foco >= 0 ? vis.indexOf(ordem[foco]) : -1, novo = atual;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') novo = atual + 1;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') novo = atual - 1;
+      else if (e.key === 'PageUp') novo = atual + 50;
+      else if (e.key === 'PageDown') novo = atual - 50;
+      else if (e.key === 'Home') novo = 0;
+      else if (e.key === 'End') novo = vis.length - 1;
+      else if (e.key === 'Enter' && atual >= 0) { sel = vis[atual].i; atualiza(); e.preventDefault(); return; }
+      else if (e.key === 'Escape') { escondeTip(); return; }
+      else return;
+      e.preventDefault();
+      novo = Math.max(0, Math.min(vis.length - 1, novo < 0 && atual < 0 ? 0 : novo));
+      var p = vis[novo];
+      foco = ordem.indexOf(p);
+      mostraTip(p);
+      el('anuncio').textContent = p.nome + ' (' + p.uf + '): ' + T.nascidosN(nf(p.k), nf(p.n)) + ', ' + pct(p.k, p.n, casasDe(p.n)) + ', ' + (p.fora ? T.foraTag : T.dentro) + '.';
+    });
+    svgEl.addEventListener('blur', escondeTip);
+  }
+
+  function mostraSel() {
+    var box = el('sel');
+    if (sel === null || !MUN[sel]) { box.hidden = true; anel(null, 'sel'); return; }
+    var p = MUN[sel], l = limites(p.n), c = casasDe(p.n), nv = NIVEIS[nivel].rotulo;
+    box.hidden = false;
+    box.innerHTML = '<div class="bpn-sel-top"><div class="bpn-name"></div><button type="button" class="bpn-sel-x"></button></div>' +
+      '<div class="bpn-big bpn-num"></div><div class="bpn-small bpn-num"></div><span class="bpn-tag"></span>' +
+      '<p class="bpn-small" style="margin-top:6px"></p><p class="bpn-small" style="margin-top:4px"></p>';
+    var f = p.fora;
+    box.querySelector('.bpn-name').textContent = p.nome + ' (' + p.uf + ')';
+    var x = box.querySelector('.bpn-sel-x'); x.textContent = '×'; x.setAttribute('aria-label', T.fechar);
+    x.addEventListener('click', function () { sel = null; atualiza(); });
+    box.querySelector('.bpn-big').textContent = pct(p.k, p.n, c);
+    box.querySelector('.bpn-small.bpn-num').textContent = T.nascidosN(nf(p.k), nf(p.n));
+    var tag = box.querySelector('.bpn-tag'); tag.textContent = f ? T.foraTag : T.dentro; tag.className = 'bpn-tag ' + (f ? 'is-out' : 'is-in');
+    var ps = box.querySelectorAll('p');
+    ps[0].textContent = T.faixa(pct(D.k, D.n, 2), nf(l[0]), nf(l[1]), pct(l[0], p.n, c), pct(l[1], p.n, c), nv);
+    ps[1].textContent = f ? T.foraObs : T.dentroObs;
+    anel(p, 'sel');
+  }
+
+  /* ---------------------------------------------------------------- quadros fixos */
+
+  var casosEls = [];
   function casos(d) {
     var box = el('casos');
     [d.mais_alta, d.maior_n].forEach(function (a) {
-      var f = fora(a.k, a.n), div = document.createElement('div');
+      var div = document.createElement('div');
       div.className = 'bpn-case';
       div.innerHTML = '<div class="bpn-name"></div><div class="bpn-big bpn-num"></div><div class="bpn-small bpn-num"></div><span class="bpn-tag"></span>';
       div.children[0].textContent = a.nome + ' (' + a.uf + ')';
-      div.children[1].textContent = pct(a.k, a.n, a.n < 100 ? 1 : 2);
+      div.children[1].textContent = pct(a.k, a.n, casasDe(a.n));
       div.children[2].textContent = nf(a.k) + ' ' + T.de + ' ' + nf(a.n) + ' ' + T.baixo;
-      div.children[3].textContent = f ? T.foraTag : T.dentro;
-      div.children[3].className = 'bpn-tag ' + (f ? 'is-out' : 'is-in');
       box.appendChild(div);
+      casosEls.push({ a: a, tag: div.children[3] });
+    });
+  }
+  function casosTags() {
+    casosEls.forEach(function (c) {
+      var f = fora(c.a.k, c.a.n);
+      c.tag.textContent = f ? T.foraTag : T.dentro;
+      c.tag.className = 'bpn-tag ' + (f ? 'is-out' : 'is-in');
     });
   }
 
@@ -286,15 +609,17 @@
     var g = el('regioes');
     var reg = d.regioes.map(function (r, i) {
       var v = d.regiao_faixa[i], n = v.reduce(function (a, b) { return a + b; }, 0);
-      return { nome: T.regioes[r], n: n, k: v[0] + v[1] };
+      return { nome: T.regioes[r], n: n, k: v[0] + v[1], chave: 'r:' + r };
     });
     reg.push({ nome: T.nacional, n: d.n, k: d.k, br: true });
     var x0 = 82, x1 = 232, tmax = 0.12;
     reg.forEach(function (r, i) {
       var y = 4 + i * 23, w = (x1 - x0) * (r.k / r.n) / tmax;
-      s(g, 'text', { x: x0 - 6, y: y + 12, 'text-anchor': 'end', 'class': r.br ? 'bpn-strong' : '' }, r.nome);
-      s(g, 'rect', { x: x0, y: y + 2, width: w.toFixed(1), height: 13, fill: r.br ? cor('--bpn-orange') : cor('--bpn-blue') });
-      s(g, 'text', { x: (x0 + w + 5).toFixed(1), y: y + 13, 'class': 'bpn-strong' }, pct(r.k, r.n, 2));
+      var gr = s(g, 'g', r.br ? {} : { 'data-filtro': r.chave });
+      if (!r.br) s(gr, 'rect', { x: 0, y: y, width: 276, height: 19, fill: 'transparent' });
+      s(gr, 'text', { x: x0 - 6, y: y + 12, 'text-anchor': 'end', 'class': r.br ? 'bpn-strong' : '' }, r.nome);
+      s(gr, 'rect', { x: x0, y: y + 2, width: w.toFixed(1), height: 13, fill: r.br ? cor('--bpn-orange') : cor('--bpn-blue') });
+      s(gr, 'text', { x: (x0 + w + 5).toFixed(1), y: y + 13, 'class': 'bpn-strong' }, pct(r.k, r.n, 2));
     });
     s(g, 'line', { x1: x0, x2: x0, y1: 2, y2: 4 + reg.length * 23 - 4, stroke: cor('--bpn-faint') });
     g.setAttribute('aria-label', reg.map(function (r) { return r.nome + ' ' + pct(r.k, r.n, 2); }).join('; '));
@@ -322,26 +647,28 @@
 
   function ufs(d) {
     var g = el('ufs'), x0 = 30, x1 = 740, lo = 0.08, hi = 0.11, eixo = 48;
-    function X(t) { return x0 + (x1 - x0) * (t - lo) / (hi - lo); }
+    function Xu(t) { return x0 + (x1 - x0) * (t - lo) / (hi - lo); }
     s(g, 'line', { x1: x0, x2: x1, y1: eixo, y2: eixo, stroke: cor('--bpn-line') });
     [0.08, 0.09, 0.10, 0.11].forEach(function (t) {
-      s(g, 'line', { x1: X(t), x2: X(t), y1: eixo - 3, y2: eixo + 3, stroke: cor('--bpn-faint') });
-      s(g, 'text', { x: X(t), y: 92, 'text-anchor': 'middle' }, nf(100 * t) + '%');
+      s(g, 'line', { x1: Xu(t), x2: Xu(t), y1: eixo - 3, y2: eixo + 3, stroke: cor('--bpn-faint') });
+      s(g, 'text', { x: Xu(t), y: 92, 'text-anchor': 'middle' }, nf(100 * t) + '%');
     });
-    s(g, 'line', { x1: X(d.p), x2: X(d.p), y1: 12, y2: eixo + 6, stroke: cor('--bpn-ink'), 'stroke-dasharray': '4 3' });
-    s(g, 'text', { x: X(d.p) + 5, y: 10, 'class': 'bpn-strong' }, T.nacional + ' ' + pct(d.k, d.n, 2));
+    s(g, 'line', { x1: Xu(d.p), x2: Xu(d.p), y1: 12, y2: eixo + 6, stroke: cor('--bpn-ink'), 'stroke-dasharray': '4 3' });
+    s(g, 'text', { x: Xu(d.p) + 5, y: 10, 'class': 'bpn-strong' }, T.nacional + ' ' + pct(d.k, d.n, 2));
     var ordenadas = d.uf.slice().sort(function (a, b) { return a.k / a.n - b.k / b.n; });
     // rótulos em quatro alturas (duas acima, duas abaixo do eixo), escolhidas para não se sobreporem
-    var niveis = [eixo - 10, eixo + 18, eixo - 22, eixo + 30], fim = [-1e9, -1e9, -1e9, -1e9], largura = 15;
+    var niveis = [eixo - 10, eixo + 18, eixo - 22, eixo + 30], fim = [-1e9, -1e9, -1e9, -1e9], largura = 15, grupos = {};
     ordenadas.forEach(function (u) {
-      var x = X(u.k / u.n), nv = 0;
+      var x = Xu(u.k / u.n), nv = 0;
       while (nv < 3 && fim[nv] > x - largura) nv++;
       fim[nv] = x;
-      s(g, 'line', { x1: x, x2: x, y1: eixo, y2: niveis[nv] + (niveis[nv] < eixo ? 2 : -9), stroke: cor('--bpn-line') });
-      s(g, 'text', { x: x, y: niveis[nv], 'text-anchor': 'middle', 'font-size': 10 }, u.uf);
+      var gr = grupos[u.uf] = s(g, 'g', { 'data-filtro': 'u:' + u.uf });
+      s(gr, 'line', { x1: x, x2: x, y1: eixo, y2: niveis[nv] + (niveis[nv] < eixo ? 2 : -9), stroke: cor('--bpn-line') });
+      s(gr, 'text', { x: x, y: niveis[nv], 'text-anchor': 'middle', 'font-size': 10 }, u.uf);
+      s(gr, 'title', {}, UF_NOME[u.uf] + ': ' + pct(u.k, u.n, 2));
     });
     ordenadas.forEach(function (u) {
-      s(g, 'circle', { cx: X(u.k / u.n), cy: eixo, r: 4.5, fill: cor('--bpn-blue'), stroke: cor('--bpn-panel'), 'stroke-width': 1.2 });
+      s(grupos[u.uf], 'circle', { cx: Xu(u.k / u.n), cy: eixo, r: 4.5, fill: cor('--bpn-blue'), stroke: cor('--bpn-panel'), 'stroke-width': 1.2 });
     });
     g.setAttribute('aria-label', ordenadas.map(function (u) { return u.uf + ' ' + pct(u.k, u.n, 2); }).join('; '));
   }
