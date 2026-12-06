@@ -181,11 +181,16 @@ a.home-aside__card:hover { transform: translateY(-3px); }
 }
 .home-area__icon * { transform-box: fill-box; }
 
-/* Preenchimento leve nas formas: o traço sozinho ficava ralo a 44 px. */
-.ai-bar, .ai-face { fill: currentColor; fill-opacity: 0.14; }
-.ai-tail { opacity: 0.3; }
-/* Os pontos levam um contorno da cor do card, que os separa da reta. */
-.ai-dot { stroke: var(--paper); stroke-width: 1.25; }
+/* Preenchimento leve nas formas: o traço sozinho ficava ralo a 44 px. O
+   mesmo 0,16 nas barras, no dado e na área da normal, para os ícones pesarem
+   igual; a cauda, mais forte, é o que a curva quer mostrar. */
+.ai-bar, .ai-face { fill: currentColor; fill-opacity: 0.16; }
+.ai-area { opacity: 0.16; }
+.ai-tail { opacity: 0.5; }
+/* Eixos mais claros que o desenho: são o chão, não o assunto. */
+.ai-axis { stroke-opacity: 0.45; }
+/* Os pontos não tocam a reta (ver area-icon.html), então dispensam contorno. */
+.ai-dot { stroke: none; }
 
 .ai-bar { transform-origin: 50% 100%; }
 .ai-die, .ai-dot { transform-origin: 50% 50%; }
@@ -202,6 +207,7 @@ a.home-aside__card:hover { transform: translateY(-3px); }
     .ai-pip { animation: ai-pip 0.8s ease both; }
 
     .ai-curve { animation: ai-draw 0.9s var(--ease) both; }
+    .ai-area { animation: ai-area 0.5s 0.5s ease both; }
     .ai-tail { animation: ai-tail 0.5s 0.7s ease both; }
     .ai-cut { animation: ai-fade 0.4s 0.6s ease both; }
 
@@ -223,7 +229,8 @@ a.home-aside__card:hover { transform: translateY(-3px); }
 }
 @keyframes ai-pip  { 0%, 100% { opacity: 1; } 30%, 60% { opacity: 0.2; } }
 @keyframes ai-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ai-tail { from { opacity: 0; } to { opacity: 0.3; } }
+@keyframes ai-tail { from { opacity: 0; } to { opacity: 0.5; } }
+@keyframes ai-area { from { opacity: 0; } to { opacity: 0.16; } }
 @keyframes ai-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ai-pop  { from { transform: scale(0); } to { transform: scale(1); } }
 
