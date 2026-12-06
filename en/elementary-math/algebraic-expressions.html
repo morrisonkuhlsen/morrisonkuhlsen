@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Algebraic Expressions — Parentheses, Brackets and Braces</title>
+  <meta name="description" content="Simplifying expressions with parentheses, brackets and braces: the minus sign that flips every sign in a group, the distributive property and like terms.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/algebraic-expressions.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/expressoes-algebricas.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/algebraic-expressions.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/expressoes-algebricas.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/algebraic-expressions.html">
+  <meta property="og:title" content="Algebraic Expressions — Parentheses, Brackets and Braces">
+  <meta property="og:description" content="Simplifying expressions with parentheses, brackets and braces: the minus sign that flips every sign in a group, the distributive property and like terms.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Algebraic Expressions — Parentheses, Brackets and Braces">
+  <meta name="twitter:description" content="Simplifying expressions with parentheses, brackets and braces: the minus sign that flips every sign in a group, the distributive property and like terms.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/expressoes-algebricas.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/expressoes-algebricas.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Algebraic Expressions — Parentheses, Brackets and Braces</h1>
+    <p class="page-lede">Simplifying an expression like 5a − [2b + (3a − b) − (a − 2b)] means rewriting it in a shorter way <strong>without changing its value</strong>. Three tools are enough: remove the groups from the inside out, take care of the minus sign, and combine like terms.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#passos">Step by step</a>
+      <a href="#semelhantes">Like terms</a>
+      <a href="#regras">Rules</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="-(a - b) = -a + b"></span>
+
+    <!-- 1. Step by step; state in ?ex=&pa=&pb=. -->
+    <section class="calc" id="passos" aria-labelledby="passos-title">
+      <h2 id="passos-title">Simplify an expression step by step</h2>
+      <p class="calc-lede">Pick an expression and give values to <i>a</i> and <i>b</i>. Each line of the step-by-step is rewritten from the one before, and below it you see what it equals with your numbers: the value does not change from one line to the next.</p>
+
+      <div class="calc-examples">Expressions: </div>
+      <div class="vars">
+        <label class="var">
+          <i>a</i>
+          <input name="pa" type="range" min="-9" max="9" step="1" value="4" aria-label="Value of a">
+          <output class="out-pa">4</output>
+        </label>
+        <label class="var var-b">
+          <i>b</i>
+          <input name="pb" type="range" min="-9" max="9" step="1" value="-2" aria-label="Value of b">
+          <output class="out-pb">−2</output>
+        </label>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" aria-labelledby="ordem-title">
+      <h2 id="ordem-title">From the inside out</h2>
+      <p>Parentheses ( ), brackets [ ] and braces { } do the same job: they gather a piece of the expression into a group. The three names only help you see which group is inside which. It is the same convention as in <a href="/matematica-basica/expressoes.html">numerical expressions</a> (in Portuguese); the difference is that, with letters, the inside does not turn into a single number, and the group has to be <strong>opened</strong>.</p>
+      <p>To open a group, look at what comes right before it:</p>
+      <ul>
+        <li><strong>A +</strong> (or nothing, at the start): the group goes and the signs inside stay as they are. 2b + (3a − b) = 2b + 3a − b.</li>
+        <li><strong>A −</strong>: the group goes and <strong>all</strong> the signs inside flip. 5a − (a − 2b) = 5a − a + 2b.</li>
+        <li><strong>A number</strong>: it multiplies each term inside, sign included. −2(2a − b) = −4a + 2b.</li>
+      </ul>
+      <p>After opening a group, combine whatever can be combined before opening the next one. That way the expression shrinks at each step and there are fewer signs to get wrong.</p>
+
+      <div class="tip">
+        <strong>Can you start from the outside?</strong> Yes: the result is the same, as long as each sign is applied to every term of the group, including those inside another group. Starting from the inside is just the route with fewer signs to keep track of at once.
+      </div>
+    </section>
+
+    <section class="lesson" id="semelhantes" aria-labelledby="semelhantes-title">
+      <h2 id="semelhantes-title">Like terms</h2>
+      <p>Two terms are <strong>like terms</strong> when they have exactly the same letter part: 3a and −a are like terms; so are 2b and 5b. But 3a and 3b are not, and neither are a and a². Combining like terms means adding the numbers in front (the <em>coefficients</em>) and keeping the letter:</p>
+      <span class="tex-block" data-tex="3a - a + 2b - b + 2b = (3 - 1)\,a + (2 - 1 + 2)\,b = 2a + 3b"></span>
+      <p>It is like counting things: 3 apples minus 1 apple are 2 apples, but 3 apples plus 2 oranges are not 5 “applanges”. A letter on its own has coefficient 1: <strong>a = 1a</strong> and <strong>−a = −1a</strong>.</p>
+      <p>Coefficient, monomial, term and degree are the vocabulary of algebra; the post <a href="/linguagem-basica-algebra/">Monomials, polynomials and coefficients</a> (in Portuguese) explains each one slowly.</p>
+    </section>
+
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">The rules, with your numbers</h2>
+      <p>A simplification rule only holds if both sides give the same number for any values of the letters. Drag <i>a</i> and <i>b</i>: the values are the same in every card. Trying a few values helps you find a mistake, but it does not prove a rule holds; the rules on this page are proved for all numbers (see the references).</p>
+
+      <article class="rule">
+        <header><h3>Plus before the group: nothing changes</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="+(a - b) = a - b"></span>
+        <div class="rule-try" data-rule="mais" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Minus before the group: flip every sign</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="-(a - b) = -a + b"></span>
+        <div class="rule-try" data-rule="menos" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Number before the group: distributive property</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="-2(a - b) = -2a + 2b"></span>
+        <div class="rule-try" data-rule="distribui" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Combine like terms</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="5a - 2a = 3a"></span>
+        <div class="rule-try" data-rule="junta" data-vars="a"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Flip only the first sign</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="-(a - b) \ne -a - b"></span>
+        <div class="rule-try" data-rule="erroMenos" data-vars="a b"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Combine terms that are not alike</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="3a + 2b \ne 5ab"></span>
+        <div class="rule-try" data-rule="erroJunta" data-vars="a b"></div>
+      </article>
+    </section>
+
+    <!-- Worked example: data, rule, arithmetic, result, check. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>Simplify 4a − 3(a − 2b) − (b − a) and check the result with a = 2 and b = 3.</p>
+      <p><strong>What comes before each group:</strong> before (a − 2b), the number −3; before (b − a), a minus sign.</p>
+      <p><strong>Open the groups.</strong> The −3 multiplies each term, sign included: −3 · a = −3a and −3 · (−2b) = +6b. The minus flips both signs of (b − a): −b + a.</p>
+      <span class="tex-block" data-tex="4a - 3(a - 2b) - (b - a) = 4a - 3a + 6b - b + a"></span>
+      <p><strong>Combine like terms</strong>, a with a and b with b:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 4a - 3a + a &= (4 - 3 + 1)\,a = 2a \\ 6b - b &= (6 - 1)\,b = 5b \end{aligned}"></span>
+      <p><strong>Result:</strong> <strong>2a + 5b</strong>.</p>
+      <p><strong>Check</strong> with a = 2 and b = 3. In the original expression: 4 · 2 − 3 · (2 − 2 · 3) − (3 − 2) = 8 − 3 · (−4) − 1 = 8 + 12 − 1 = 19. In the simplified one: 2 · 2 + 5 · 3 = 4 + 15 = 19. Both sides give 19.</p>
+      <p><strong>Interpretation.</strong> The two expressions are the same number for any a and b; the simplified one just takes less arithmetic. Checking with one pair of values catches most sign mistakes, but it does not prove the simplification: a mistake can, by chance, give the same number for some pair. That is why, when checking, you should avoid 0 and 1: 0 wipes out whole terms and 1 hides coefficients, and a mistake slips through.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="-(2a - 3b + 1) = -2a + 3b - 1"></span>
+          <p><strong>The minus takes the whole group.</strong> Not just the first term: the last one flips too, even when it is a number without a letter.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="4(a + 3) = 4a + 12"></span>
+          <p><strong>The distributive property takes them all, too.</strong> Writing 4a + 3 multiplies only the first term.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="6a - a = 5a"></span>
+          <p><strong>A letter on its own counts as 1.</strong> 6a − a is not 6, nor 6a − 1: it is taking one a away from six.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="a + a = 2a \qquad a \cdot a = a^2"></span>
+          <p><strong>Adding is not multiplying.</strong> Adding equal terms increases the coefficient; multiplying them increases the exponent.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="3b - 3b = 0"></span>
+          <p><strong>A letter can disappear.</strong> If its terms cancel out, the result does not depend on it. That is not a mistake; see the example 7a − [4b − (2a + b) + (a − 3b)] above.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where this leads</h2>
+      <p><strong>Equations.</strong> Before isolating x in a <a href="/matematica-basica/equacao-1grau.html">linear equation</a> (in Portuguese), the first step is almost always this one: remove the parentheses and combine like terms on each side.</p>
+      <p><strong>Special products.</strong> When one group multiplies another, as in (a + b)(a − b), the distributive property applies term by term. The cases that come up all the time are in <a href="/matematica-basica/produtos-notaveis.html">special products</a> (in Portuguese).</p>
+      <p><strong>Deviations add up to zero.</strong> In statistics, the deviation of a value is the difference between it and the mean. With three values and mean x̄ = (x₁ + x₂ + x₃)/3, removing the parentheses and combining like terms shows that the deviations cancel out (and the same holds for any number of values):</p>
+      <span class="tex-block" data-tex="(x_1 - \bar x) + (x_2 - \bar x) + (x_3 - \bar x) = x_1 + x_2 + x_3 - 3\bar x = 0"></span>
+      <p>Because 3x̄ is exactly x₁ + x₂ + x₃. That is why the <a href="/formulas/desvio-padrao.html">variance</a> (in Portuguese) squares the deviations before adding them.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Simplify 4a − [b + (3a − 2b) − (a + b)].</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Parentheses: b + 3a − 2b − a − b. Combining, 3a − a = 2a and b − 2b − b = −2b: that leaves 2a − 2b. Removing the brackets, the minus flips both signs: 4a − 2a + 2b = <strong>2a + 2b</strong>.</p>
+            <p><a href="?ex=ex1#passos">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Simplify 6a − {2b − [a − (3b − a)]}.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>From the inside out: a − (3b − a) = a − 3b + a = 2a − 3b; then 2b − (2a − 3b) = 2b − 2a + 3b = 5b − 2a; finally 6a − (5b − 2a) = 6a − 5b + 2a = <strong>8a − 5b</strong>.</p>
+            <p><a href="?ex=ex2#passos">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Simplify 2(3a − b) − 3[a − (2b − a)].</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The brackets: a − (2b − a) = a − 2b + a = 2a − 2b. Distributing, 2 · (3a − b) = 6a − 2b and −3 · (2a − 2b) = −6a + 6b. Combining: 6a − 6a = 0 and −2b + 6b = 4b, so the result is <strong>4b</strong>. The a terms cancel out.</p>
+            <p><a href="?ex=ex3#passos">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Work out 5a − [2b + (3a − b) − (a − 2b)] for a = 7 and b = 5. Simplify before plugging in the numbers.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The simplified expression is 3a − 3b. With a = 7 and b = 5: 3 · 7 − 3 · 5 = 21 − 15 = <strong>6</strong>. The original expression gives the same, but with much more arithmetic: 35 − [10 + (21 − 5) − (7 − 10)] = 35 − [10 + 16 + 3] = 35 − 29 = 6.</p>
+            <p><a href="?ex=colchete&amp;pa=7&amp;pb=5#passos">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> A student wrote 8a − (3a − 2b) = 5a − 2b. Where is the mistake?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>They flipped only the sign of 3a. The minus flips both: 8a − 3a + 2b = <strong>5a + 2b</strong>. Test with a = 1 and b = 1: the original expression gives 8 − (3 − 2) = 7; the student’s answer gives 3, and the correct one, 7.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> A rectangle has sides 2a + b and a − b. Write the perimeter in its simplest form and work it out for a = 5 and b = 2.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Perimeter: 2(2a + b) + 2(a − b) = 4a + 2b + 2a − 2b = <strong>6a</strong>. With a = 5, it is 6 · 5 = <strong>30</strong>, whatever b is, as long as both sides, 2a + b and a − b, are positive so the rectangle exists (with a = 5 and b = 2, they are 12 and 3).</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra 2e</i>. OpenStax. Section 2.1, “Use the Language of Algebra” (parentheses, brackets and braces, and simplifying from the innermost group outward); Section 2.2, “Evaluate, Simplify, and Translate Expressions” (coefficient, like terms and combining them by adding coefficients); Section 7.3, “Distributive Property” (the distributive property and the minus before a group as −1). <a href="https://openstax.org/books/prealgebra-2e/pages/2-2-evaluate-simplify-and-translate-expressions">openstax.org</a></li>
+      </ul>
+      <p>Every rule and trap, all the calculator’s examples line by line, the worked example, the answers to the exercises and the sum of deviations (for any number of values) are proved in the Lean proof assistant (<code>provas/Provas/Expressoes.lean</code>, in the site’s repository), for any real numbers a and b.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="exponential-growth.html" rel="prev"><span>Previous</span>Exponential Growth — Add or Multiply</a>
+      <a class="pager-next" href="/matematica-basica/equacao-1grau.html" rel="next"><span>Next</span>Linear Equations (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

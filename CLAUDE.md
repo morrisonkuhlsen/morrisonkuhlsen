@@ -713,6 +713,8 @@ mesmo commit, sem esperar pedido:
 | quase dobro | near double |
 | noves fora | casting out nines |
 | propriedade distributiva | distributive property |
+| termos semelhantes | like terms |
+| coeficiente | coefficient |
 | dobrar e dividir pela metade | doubling and halving |
 | modelo de área | area model |
 | divisão com resto | division with remainder |

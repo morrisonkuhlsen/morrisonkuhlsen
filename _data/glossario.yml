@@ -1869,6 +1869,22 @@ pt:
       - { t: "Crescimento Exponencial — Decaimento", u: "/matematica-basica/exponencial.html#decai" }
       - { t: "Tempo de duplicação e meia-vida", u: "/formulas/tempo-duplicacao.html" }
 
+  - termo: "Termos semelhantes"
+    slug: termos-semelhantes
+    ordem: "termos semelhantes"
+    def: "Termos com exatamente a mesma parte com letras, inclusive os expoentes: 3a e −a são semelhantes; 3a e 3b, ou a e a², não são. Juntam-se somando os coeficientes: 3a − a = 2a."
+    veja:
+      - { t: "Expressões Algébricas", u: "/matematica-basica/expressoes-algebricas.html#semelhantes" }
+
+  - termo: "Coeficiente"
+    slug: coeficiente
+    ordem: "coeficiente"
+    auto: false
+    def: "O número que multiplica a parte com letras de um termo: em −5a², o coeficiente é −5. Uma letra sozinha tem coeficiente 1 (a = 1a)."
+    veja:
+      - { t: "Expressões Algébricas", u: "/matematica-basica/expressoes-algebricas.html#semelhantes" }
+      - { t: "Monômios, polinômios e coeficientes", u: "/linguagem-basica-algebra/" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3716,3 +3732,18 @@ en:
     def: "The time for an exponentially decaying quantity to drop to half. It does not depend on how much there was at the start: 80 to 40 takes as long as 40 to 20."
     veja:
       - { t: "Exponential Growth — Decay", u: "/en/elementary-math/exponential-growth.html#decai" }
+
+  - termo: "Like terms"
+    slug: like-terms
+    ordem: "like terms"
+    def: "Terms with exactly the same letter part, exponents included: 3a and −a are like terms; 3a and 3b, or a and a², are not. They combine by adding the coefficients: 3a − a = 2a."
+    veja:
+      - { t: "Algebraic Expressions", u: "/en/elementary-math/algebraic-expressions.html#semelhantes" }
+
+  - termo: "Coefficient"
+    slug: coefficient
+    ordem: "coefficient"
+    auto: false
+    def: "The number that multiplies the letter part of a term: in −5a², the coefficient is −5. A letter on its own has coefficient 1 (a = 1a)."
+    veja:
+      - { t: "Algebraic Expressions", u: "/en/elementary-math/algebraic-expressions.html#semelhantes" }

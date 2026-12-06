@@ -1364,7 +1364,7 @@
 
 - title: "Expressões Algébricas — Parênteses, Colchetes e Chaves"
   url: "/matematica-basica/expressoes-algebricas.html"
-  description: "Como simplificar expressões algébricas com parênteses, colchetes e chaves: o sinal de menos que troca todos os termos do grupo, a distributiva, os termos semelhantes e um passo a passo que mostra, com os seus valores de a e b, que cada linha vale o mesmo que a anterior."
+  description: "Simplificar expressões com parênteses, colchetes e chaves: o menos que troca todos os sinais do grupo, a distributiva e os termos semelhantes, passo a passo."
   tags: "expressões algébricas simplificar eliminar parênteses colchetes chaves sinal de menos antes dos parênteses termos semelhantes distributiva redução passo a passo"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Algebraic Expressions — Parentheses, Brackets and Braces"
+  url: "/en/elementary-math/algebraic-expressions.html"
+  description: "Simplifying expressions with parentheses, brackets and braces: the minus sign that flips every sign in a group, the distributive property and like terms."
+  tags: "algebraic expressions simplify remove parentheses brackets braces minus sign before parentheses like terms coefficient distributive property step by step"
   lang: en
 
 - title: "Exponential Growth — Add or Multiply"
