@@ -1900,6 +1900,22 @@ pt:
     veja:
       - { t: "Equação do 1º Grau", u: "/matematica-basica/equacao-1grau.html" }
 
+  - termo: "Inequação do 1º grau"
+    slug: inequacao-do-1-grau
+    ordem: "inequacao do 1 grau"
+    tambem: ["inequação"]
+    def: "Desigualdade como ax + b < c (ou com >, ≤, ≥). Resolve-se como a equação, mas multiplicar ou dividir por um número negativo vira o sinal."
+    veja:
+      - { t: "Inequação do 1º Grau", u: "/matematica-basica/inequacoes.html" }
+
+  - termo: "Conjunto solução"
+    slug: conjunto-solucao
+    ordem: "conjunto solucao"
+    auto: false
+    def: "Todos os números que tornam uma equação ou inequação verdadeira. Na inequação x > 2, é o intervalo (2, +∞)."
+    veja:
+      - { t: "Inequação do 1º Grau", u: "/matematica-basica/inequacoes.html#intervalos" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3778,3 +3794,19 @@ en:
     def: "The unknown number an equation is looking for, usually called x. Solving the equation means finding the value of the unknown that makes the equality true."
     veja:
       - { t: "Linear Equations", u: "/en/elementary-math/linear-equations.html" }
+
+  - termo: "Linear inequality"
+    slug: linear-inequality
+    ordem: "linear inequality"
+    tambem: ["inequality"]
+    def: "An inequality like ax + b < c (or with >, ≤, ≥). It is solved like an equation, but multiplying or dividing by a negative number flips the sign."
+    veja:
+      - { t: "Linear Inequalities", u: "/en/elementary-math/linear-inequalities.html" }
+
+  - termo: "Solution set"
+    slug: solution-set
+    ordem: "solution set"
+    auto: false
+    def: "All the numbers that make an equation or inequality true. For the inequality x > 2, it is the interval (2, +∞)."
+    veja:
+      - { t: "Linear Inequalities", u: "/en/elementary-math/linear-inequalities.html#intervalos" }

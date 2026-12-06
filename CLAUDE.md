@@ -723,6 +723,8 @@ mesmo commit, sem esperar pedido:
 | metades seguidas | repeated halving |
 | equação do 1º grau | linear equation |
 | incógnita | unknown |
+| inequação do 1º grau | linear inequality |
+| conjunto solução | solution set |
 | equação do 2º grau | quadratic equation |
 | discriminante | discriminant |
 | parábola | parabola |

@@ -1376,7 +1376,7 @@
 
 - title: "Inequação do 1º Grau — Quando o Sinal Vira"
   url: "/matematica-basica/inequacoes.html"
-  description: "Inequação do 1º grau explicada do zero: por que o sinal vira ao multiplicar por um número negativo, a solução na reta e em intervalo, e uma calculadora que resolve passo a passo e testa um número de cada lado."
+  description: "Inequação do 1º grau do zero: por que o sinal vira ao multiplicar por negativo, a solução na reta e em intervalo, e uma calculadora passo a passo."
   tags: "inequação do primeiro grau desigualdade menor maior inverter o sinal intervalo conjunto solução reta calculadora passo a passo"
   lang: pt
 
@@ -1606,6 +1606,12 @@
   url: "/en/elementary-math/quadratic-equations.html"
   description: "Quadratic equations from scratch: the parabola that changes with a, b and c, the discriminant, the quadratic formula and where it comes from, sum and product."
   tags: "quadratic equation quadratic formula discriminant delta parabola vertex roots double root sum and product of roots vieta completing the square factored form"
+  lang: en
+
+- title: "Linear Inequalities — When the Sign Flips"
+  url: "/en/elementary-math/linear-inequalities.html"
+  description: "Linear inequalities from scratch: why the sign flips when you multiply by a negative, the solution on the number line and in interval notation, and a solver."
+  tags: "linear inequality inequalities solve inequality sign flips multiply by negative number line interval notation solution set always true never true"
   lang: en
 
 - title: "Linear Equations — The Balance Scale"

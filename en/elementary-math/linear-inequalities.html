@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linear Inequalities — When the Sign Flips</title>
+  <meta name="description" content="Linear inequalities from scratch: why the sign flips when you multiply by a negative, the solution on the number line and in interval notation, and a solver.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/linear-inequalities.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/inequacoes.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/linear-inequalities.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/inequacoes.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/linear-inequalities.html">
+  <meta property="og:title" content="Linear Inequalities — When the Sign Flips">
+  <meta property="og:description" content="Linear inequalities from scratch: why the sign flips when you multiply by a negative, the solution on the number line and in interval notation, and a solver.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Linear Inequalities — When the Sign Flips">
+  <meta name="twitter:description" content="Linear inequalities from scratch: why the sign flips when you multiply by a negative, the solution on the number line and in interval notation, and a solver.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/expressao.js"></script>
+  <script defer src="/matematica-basica/inequacoes.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/inequacoes.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Linear Inequalities — When the Sign Flips</h1>
+    <p class="page-lede">An inequality swaps the = for &lt;, &gt;, ≤ or ≥, and the answer stops being a single number and becomes a <strong>stretch of the number line</strong>. You solve it just like an equation, with one extra rule: multiplying or dividing by a negative number <strong>flips the sign</strong>.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#vira">Why the sign flips</a>
+      <a href="#calc">Solve</a>
+      <a href="#intervalos">Intervals</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="-2x < 6 \;\Rightarrow\; x > -3"></span>
+
+    <!-- 1. Why the sign flips; state in ?vp=&vq=&vk=. -->
+    <section class="calc intro" id="vira" aria-labelledby="vira-title">
+      <h2 id="vira-title">Why the sign flips</h2>
+      <div class="vars">
+        <label class="var">
+          <i>p</i>
+          <input name="vp" type="range" min="-6" max="6" step="1" value="2" aria-label="First number">
+          <output class="out-vp">2</output>
+        </label>
+        <label class="var var-b">
+          <i>q</i>
+          <input name="vq" type="range" min="-6" max="6" step="1" value="5" aria-label="Second number">
+          <output class="out-vq">5</output>
+        </label>
+        <label class="var">
+          <i>×</i>
+          <input name="vk" type="range" min="-3" max="3" step="1" value="-2" aria-label="Factor that multiplies both">
+          <output class="out-vk">−2</output>
+        </label>
+      </div>
+      <div class="intro-figure vira-figure" aria-hidden="true"></div>
+      <div class="vira-eq calc-result"></div>
+      <div class="intro-text" aria-live="polite"></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="regras-title">
+      <h2 id="regras-title">What touches the sign and what does not</h2>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="a < b \Rightarrow a + c < b + c"></span>
+          <p><strong>Adding or subtracting</strong> any number on both sides: the sign stays. It is moving both points together along the line.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="a < b,\ c > 0 \Rightarrow ac < bc"></span>
+          <p><strong>Multiplying or dividing by a positive number:</strong> the sign stays. The line stretches or shrinks, but does not turn around.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="a < b,\ c < 0 \Rightarrow ac > bc"></span>
+          <p><strong>Multiplying or dividing by a negative number:</strong> the sign flips. The line is mirrored around zero. (Multiplying by zero does not work: both sides become 0, and the inequality is gone.)</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="3 < x \iff x > 3"></span>
+          <p><strong>Swapping the sides:</strong> read it backwards. The point of the sign still points at the smaller one.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Solver; state in ?ineq=. -->
+    <section class="calc" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Solve an inequality step by step</h2>
+      <p class="calc-lede">Type a linear inequality in x, with &lt;, &gt;, &lt;= (≤) or &gt;= (≥), and decimals with a point. The answer appears on the number line and as an interval, and the check tests a number on each side and the endpoint itself.</p>
+
+      <div class="calc-fields">
+        <label class="calc-field wide" data-tone="2">
+          <span>Inequality</span>
+          <input name="ineq" type="text" value="4 - 2x >= 10" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="3x + 5 < 20">3x + 5 &lt; 20</button>
+        <button type="button" data-exemplo="4 - 2x >= 10">4 − 2x ≥ 10</button>
+        <button type="button" data-exemplo="5x - 3 > 2x + 9">5x − 3 &gt; 2x + 9</button>
+        <button type="button" data-exemplo="-x <= 3">−x ≤ 3</button>
+        <button type="button" data-exemplo="2(x + 1) <= 2x + 3">always true</button>
+        <button type="button" data-exemplo="x + 1 > x + 2">never true</button>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="ineq-figure" aria-hidden="true"></div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="intervalos" aria-labelledby="int-title">
+      <h2 id="int-title">Three ways to write the answer</h2>
+      <p>The solution of x ≥ −3 is the same thing written in three ways:</p>
+      <ul>
+        <li><strong>Inequality:</strong> x ≥ −3.</li>
+        <li><strong>On the number line:</strong> a <strong>filled</strong> dot at −3 (it is included) and an arrow to the right. With &gt; instead of ≥, the dot would be <strong>open</strong>.</li>
+        <li><strong>Interval:</strong> [−3, +∞). A <strong>bracket</strong> includes the endpoint; a <strong>parenthesis</strong> excludes it. Infinity is not a number, so it is never included: it always takes a parenthesis.</li>
+      </ul>
+      <span class="tex-block" data-tex="x > 2 \;\leftrightarrow\; (2,\ +\infty) \qquad x \le 5 \;\leftrightarrow\; (-\infty,\ 5] \qquad -1 \le x < 4 \;\leftrightarrow\; [-1,\ 4)"></span>
+      <p>Some books write an outward-facing bracket instead of the parenthesis, as in ]2, +∞[; it is the same interval in another notation.</p>
+    </section>
+
+    <!-- Worked example: data, inequality, arithmetic, result, interpretation. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Worked example</h2>
+      <p>Gym A charges a R$ 60 sign-up fee and R$ 45 a month; gym B has no sign-up fee and charges R$ 55 a month (made-up prices, so the arithmetic stays simple; the currency is the Brazilian real). From how many months on is A cheaper?</p>
+      <p><strong>Data</strong> (from the problem): A, sign-up R$ 60 and monthly fee R$ 45; B, sign-up R$ 0 and monthly fee R$ 55.</p>
+      <p><strong>Unknown:</strong> x = the number of months.</p>
+      <p><strong>Inequality:</strong> A’s total, 60 + 45x, must be less than B’s, 55x:</p>
+      <span class="tex-block" data-tex="60 + 45x < 55x"></span>
+      <p><strong>Arithmetic.</strong> Subtract 45x from both sides (the sign stays), then divide both sides by 10, which is positive (the sign stays again):</p>
+      <span class="tex-block" data-tex="\begin{aligned} 60 + 45x - 45x &< 55x - 45x \\ 60 &< 10x \\ \frac{60}{10} &< \frac{10x}{10} \\ 6 &< x \end{aligned}"></span>
+      <p>Reading it backwards: <strong>x &gt; 6</strong>, or (6, +∞). <a href="?ineq=60+%2B+45x+%3C+55x#calc">See it in the solver →</a></p>
+      <p><strong>Check.</strong> At 6 months, A costs 60 + 45 × 6 = 60 + 270 = R$ 330 and B costs 55 × 6 = R$ 330: a tie, which is why 6 is left out. At 7 months, A costs 60 + 315 = R$ 375 and B, R$ 385: A is already cheaper.</p>
+      <p><strong>Interpretation.</strong> Since months are whole numbers, A becomes cheaper from the <strong>7th month</strong> on; up to 5 months B is cheaper, and at month 6 they tie. The calculation only compares price: it does not say which gym is better, and it would change with a cancellation fee or a price increase.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="-x < 4 \;\Rightarrow\; x > -4"></span>
+          <p><strong>The −x counts too.</strong> Removing the minus sign from x is multiplying by −1: it flips.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="-2x < 6 \not\Rightarrow x < -3"></span>
+          <p><strong>Forgetting to flip</strong> gives exactly the wrong side of the line. Test: x = 0 satisfies −2x &lt; 6, but not x &lt; −3.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x + 5 > 2 \;\Rightarrow\; x > -3"></span>
+          <p><strong>A negative answer does not flip the sign.</strong> Only multiplying or dividing by a negative flips it; here 5 was only subtracted.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x > 3 \ne x \ge 3"></span>
+          <p><strong>The endpoint matters.</strong> “More than 3” leaves 3 out; “at least 3” includes it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="depois-title">
+      <h2 id="depois-title">Where inequalities show up in statistics</h2>
+      <p><strong>Confidence interval.</strong> “The sample mean, x̄, is less than 2 away from the population mean, μ” is |x̄ − μ| &lt; 2, which opens up into two inequalities: x̄ − 2 &lt; μ &lt; x̄ + 2. It is the shape of <a href="/formulas/intervalo-confianca.html">confidence intervals</a> (in Portuguese) that are symmetric around the estimate, the most common kind. The page on <a href="/formulas/modulo-inequacao.html">absolute value and inequalities</a> (in Portuguese) shows that step.</p>
+      <p><strong>Hypothesis test.</strong> At a 5% significance level, the null hypothesis is rejected when the <a href="/formulas/valor-p.html">p-value</a> (in Portuguese) &lt; 0.05 — in a two-sided z-test, the same as |z| &gt; 1.96: the test’s decision is an inequality.</p>
+      <p><strong>Sample size.</strong> “How many people should we interview for the margin of error to stay below 3 points?” is an inequality in n, solved with the <a href="/formulas/margem-de-erro.html">margin of error</a> (in Portuguese).</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Solve 2x + 3 &lt; 11.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Subtract 3 from both sides: 2x &lt; 11 − 3 = 8. Divide by 2 (positive, the sign stays): <strong>x &lt; 4</strong>, or (−∞, 4). Check: x = 3 gives 2 × 3 + 3 = 9 &lt; 11; x = 4 gives 11, which is not less than 11.</p>
+            <p><a href="?ineq=2x+%2B+3+%3C+11#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Solve 7 − 3x ≥ 1.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Subtract 7 from both sides: −3x ≥ 1 − 7 = −6. Dividing by −3, a negative number, the sign flips: x ≤ (−6) ÷ (−3), that is, <strong>x ≤ 2</strong>, or (−∞, 2]. Check: x = 2 gives 7 − 6 = 1 ≥ 1; x = 3 gives 7 − 9 = −2, which is not ≥ 1.</p>
+            <p><a href="?ineq=7+-+3x+%3E%3D+1#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Solve 4x − 1 &gt; 2x + 7.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Subtract 2x from both sides: 2x − 1 &gt; 7. Add 1: 2x &gt; 8. Divide by 2: <strong>x &gt; 4</strong>, or (4, +∞). Check: x = 5 gives 19 &gt; 17.</p>
+            <p><a href="?ineq=4x+-+1+%3E+2x+%2B+7#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> A phone plan charges R$ 30 a month plus R$ 0.50 per extra gigabyte (made-up prices). With a R$ 45 budget, how many extra gigabytes can you use?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>30 + 0.5x ≤ 45. Subtract 30: 0.5x ≤ 15. Divide by 0.5 (positive): x ≤ 30. Since you cannot use a negative amount of data, the answer is <strong>0 ≤ x ≤ 30</strong>: up to 30 GB extra. Check: 30 + 0.5 × 30 = 30 + 15 = 45.</p>
+            <p><a href="?ineq=30+%2B+0.5x+%3C%3D+45#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> To pass, the mean of two tests must be at least 6. Someone who got 4.5 on the first needs what on the second?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>(4.5 + x) ÷ 2 ≥ 6. Multiply by 2 (positive): 4.5 + x ≥ 12. Subtract 4.5: <strong>x ≥ 7.5</strong>. On a test graded from 0 to 10, the answer is 7.5 ≤ x ≤ 10, or [7.5, 10]. Check: (4.5 + 7.5) ÷ 2 = 12 ÷ 2 = 6.</p>
+            <p><a href="?ineq=(4.5+%2B+x)+%2F+2+%3E%3D+6#calc">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Section 2.7, “Solve Linear Inequalities” (adding or subtracting keeps the sign; multiplying or dividing by a positive number keeps it and by a negative number reverses it; the solution on the number line and in interval notation; inequalities that are always or never true). <a href="https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities">openstax.org</a></li>
+      </ul>
+      <p>The sign rules, swapping sides, the solution of ax + b &lt; c for positive and negative a (and with ≤), the always/never cases, the gym example, the traps, |x̄ − μ| &lt; 2 ⇔ x̄ − 2 &lt; μ &lt; x̄ + 2 and the answers to the exercises are proved in the Lean proof assistant (<code>provas/Provas/Inequacoes.lean</code>, in the site’s repository).</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="linear-equations.html" rel="prev"><span>Previous</span>Linear Equations — The Balance Scale</a>
+      <a class="pager-next" href="/matematica-basica/modulo.html" rel="next"><span>Next</span>Absolute Value (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>
