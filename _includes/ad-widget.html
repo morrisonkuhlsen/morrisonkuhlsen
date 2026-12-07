@@ -1,6 +1,5 @@
 {%- comment -%}
   Card de anúncio do post. Fixo no canto inferior direito, só em telas largas.
-  Identidade visual ("Fio") em _sass/_mkads.scss, a mesma dos anúncios da home.
   Nasce escondido e só aparece se ainda não foi dispensado — como a barra de
   anúncio e o aviso de cookies, para não piscar para quem já o fechou.
 
@@ -23,9 +22,8 @@
 {%- assign escolhidos = ad_escolhidos -%}
 
 {%- if escolhidos.size > 0 -%}
-<aside class="adcard mkad mkad--vertical" id="adcard" data-adcard data-rotate="{{ ads.rotate | default: 9000 }}"
-       aria-label="{{ ui.ads[lang] }} · {{ ui.ads_rede[lang] }}" hidden>
-  <div class="mkad__topo"><span>{{ ui.ads[lang] }}</span></div>
+<aside class="adcard" id="adcard" data-adcard data-rotate="{{ ads.rotate | default: 9000 }}"
+       aria-label="{{ ui.ads[lang] }}" hidden>
   <button class="adcard__close" type="button" data-adcard-close
           aria-label="{{ ui.close[lang] }}">&#x2715;</button>
 
@@ -37,19 +35,21 @@
          {% if slot.external %}target="_blank"{% endif %}
          {% if slot.patrocinado %}rel="sponsored noopener noreferrer"{% elsif slot.external %}rel="noopener noreferrer"{% endif %}>
         {%- if cover -%}
-          <img class="mkad__img" src="{{ cover | relative_url }}" alt="" loading="lazy"
-               width="184" height="104"
+          <img class="adcard__img" src="{{ cover | relative_url }}" alt="" loading="lazy"
+               width="185" height="150"
                {% if slot.images.size > 1 %}data-images='{{ slot.images | jsonify }}'{% endif %}>
         {%- endif -%}
-        <span class="mkad__conteudo">
-          <span class="mkad__titulo">{{ slot.headline[lang] | join: " " }}</span>
-          <span class="mkad__texto">{{ slot.text[lang] }}</span>
-          <span class="mkad__site">{{ slot.site }}{% if slot.external %} ↗{% endif %}</span>
+        <span class="adcard__headline">
+          {%- for linha in slot.headline[lang] -%}
+            <span>{{ linha }}</span>
+          {%- endfor -%}
         </span>
+        <span class="adcard__text">{{ slot.text[lang] }}</span>
+        <span class="adcard__site">{{ slot.site }}</span>
       </a>
     {%- endfor -%}
   </div>
 
-  <p class="mkad__marca"><span class="mkad__selo" aria-hidden="true">mk</span>{{ ui.ads_rede[lang] }}</p>
+  <p class="adcard__label">{{ ui.ads[lang] }} <span class="adcard__rede">{{ ui.ads_rede[lang] }}</span></p>
 </aside>
 {%- endif -%}
