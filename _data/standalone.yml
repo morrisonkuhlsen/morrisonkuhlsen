@@ -1394,8 +1394,8 @@
 
 - title: "Matrizes — Tabelas que se Multiplicam"
   url: "/matematica-basica/matrizes.html"
-  description: "Matrizes explicadas do zero: o que são linhas, colunas e o elemento aᵢⱼ, a multiplicação linha por coluna com as matrizes que você digita e a conta de cada casa a um clique, por que AB ≠ BA, a identidade, o determinante e a inversa 2×2, e a regressão escrita em forma de matriz."
-  tags: "matrizes matriz multiplicação de matrizes linha por coluna produto de matrizes identidade determinante matriz inversa 2x2 ordem da matriz matriz de dados regressão matricial"
+  description: "Matrizes do zero: linhas e colunas, o produto linha por coluna com a conta de cada casa, por que AB ≠ BA, o determinante e a inversa 2 × 2."
+  tags: "matrizes matriz multiplicação de matrizes linha por coluna produto de matrizes identidade determinante matriz inversa 2x2 transposta sistema pela inversa matriz de dados regressão matricial equações normais"
   lang: pt
 
 - title: "Produtos Notáveis e Fatoração"
@@ -1612,6 +1612,12 @@
   url: "/en/elementary-math/systems-of-equations.html"
   description: "Systems of two linear equations: the two lines on the plane, when there is one, no or infinitely many solutions, and substitution and elimination step by step."
   tags: "system of equations linear system two unknowns substitution method elimination method addition method intersecting parallel coincident lines consistent inconsistent dependent normal equations regression solver step by step"
+  lang: en
+
+- title: "Matrices — Tables That Multiply"
+  url: "/en/elementary-math/matrices.html"
+  description: "Matrices from scratch: rows and columns, the row-by-column product with the sum behind each cell, why AB ≠ BA, the determinant and the 2 × 2 inverse."
+  tags: "matrices matrix matrix multiplication row by column matrix product identity matrix determinant inverse matrix 2x2 transpose solving systems with inverses data matrix regression normal equations"
   lang: en
 
 - title: "Absolute Value — Distance on the Number Line"

@@ -1980,6 +1980,43 @@ pt:
     veja:
       - { t: "Baixo peso ao nascer e o gráfico de funil", u: "/baixo-peso-ao-nascer-grafico-de-funil/#6-o-gráfico-de-funil" }
 
+  - termo: "Matriz"
+    slug: matriz
+    ordem: "matriz"
+    auto: false
+    def: "Tabela de números arrumados em linhas e colunas; uma matriz m × n tem m linhas e n colunas. O produto de duas matrizes é feito linha por coluna."
+    veja:
+      - { t: "Matrizes", u: "/matematica-basica/matrizes.html" }
+
+  - termo: "Matriz identidade"
+    slug: matriz-identidade
+    ordem: "matriz identidade"
+    def: "Matriz quadrada com 1 na diagonal principal e 0 no resto. Multiplicar por ela não muda nada: A · I = I · A = A, como o 1 nos números."
+    veja:
+      - { t: "Matrizes", u: "/matematica-basica/matrizes.html#porque" }
+
+  - termo: "Determinante"
+    slug: determinante
+    ordem: "determinante"
+    def: "Número calculado a partir de uma matriz quadrada; numa 2 × 2 com linhas (a b) e (c d), é ad − bc. A matriz tem inversa exatamente quando o determinante não é zero."
+    veja:
+      - { t: "Matrizes", u: "/matematica-basica/matrizes.html#inversa" }
+
+  - termo: "Matriz inversa"
+    slug: matriz-inversa
+    ordem: "matriz inversa"
+    def: "A matriz A⁻¹ que desfaz A: A · A⁻¹ = A⁻¹ · A = I. Só matrizes quadradas podem ter inversa, e só as de determinante diferente de zero têm."
+    veja:
+      - { t: "Matrizes", u: "/matematica-basica/matrizes.html#inversa" }
+      - { t: "Inversa 2 × 2", u: "/formulas/matriz-inversa-2x2.html" }
+
+  - termo: "Matriz transposta"
+    slug: matriz-transposta
+    ordem: "matriz transposta"
+    def: "A matriz Aᵀ que se obtém virando as linhas de A em colunas: a casa (i, j) de Aᵀ é a casa (j, i) de A, e uma matriz m × n vira n × m."
+    veja:
+      - { t: "Matrizes", u: "/matematica-basica/matrizes.html#estatistica" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -3939,3 +3976,40 @@ en:
     def: "A band around a reference value where a result falls with high probability if only chance is at work. Falling outside it suggests a cause worth investigating."
     veja:
       - { t: "Low birth weight and the funnel plot", u: "/low-birth-weight-funnel-plot/#6-the-funnel-plot" }
+
+  - termo: "Matrix"
+    slug: matrix
+    ordem: "matrix"
+    auto: false
+    def: "A table of numbers arranged in rows and columns; an m × n matrix has m rows and n columns. The product of two matrices is computed row by column."
+    veja:
+      - { t: "Matrices", u: "/en/elementary-math/matrices.html" }
+
+  - termo: "Identity matrix"
+    slug: identity-matrix
+    ordem: "identity matrix"
+    def: "A square matrix with 1 on the main diagonal and 0 everywhere else. Multiplying by it changes nothing: A · I = I · A = A, like 1 among numbers."
+    veja:
+      - { t: "Matrices", u: "/en/elementary-math/matrices.html#porque" }
+
+  - termo: "Determinant"
+    slug: determinant
+    ordem: "determinant"
+    def: "A number computed from a square matrix; for a 2 × 2 with rows (a b) and (c d), it is ad − bc. The matrix has an inverse exactly when the determinant is not zero."
+    veja:
+      - { t: "Matrices", u: "/en/elementary-math/matrices.html#inversa" }
+
+  - termo: "Inverse matrix"
+    slug: inverse-matrix
+    ordem: "inverse matrix"
+    def: "The matrix A⁻¹ that undoes A: A · A⁻¹ = A⁻¹ · A = I. Only square matrices can have an inverse, and only those with a nonzero determinant do."
+    veja:
+      - { t: "Matrices", u: "/en/elementary-math/matrices.html#inversa" }
+      - { t: "Inverse of a 2×2 Matrix", u: "/en/formulas/inverse-2x2-matrix.html" }
+
+  - termo: "Transpose"
+    slug: transpose
+    ordem: "transpose"
+    def: "The matrix Aᵀ obtained by turning the rows of A into columns: cell (i, j) of Aᵀ is cell (j, i) of A, and an m × n matrix becomes n × m."
+    veja:
+      - { t: "Matrices", u: "/en/elementary-math/matrices.html#estatistica" }

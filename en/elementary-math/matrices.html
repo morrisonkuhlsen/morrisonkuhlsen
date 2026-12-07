@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Matrices — Tables That Multiply</title>
+  <meta name="description" content="Matrices from scratch: rows and columns, the row-by-column product with the sum behind each cell, why AB ≠ BA, the determinant and the 2 × 2 inverse.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/matrices.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/matrizes.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/matrices.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/matrizes.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/matrices.html">
+  <meta property="og:title" content="Matrices — Tables That Multiply">
+  <meta property="og:description" content="Matrices from scratch: rows and columns, the row-by-column product with the sum behind each cell, why AB ≠ BA, the determinant and the 2 × 2 inverse.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Matrices — Tables That Multiply">
+  <meta name="twitter:description" content="Matrices from scratch: rows and columns, the row-by-column product with the sum behind each cell, why AB ≠ BA, the determinant and the 2 × 2 inverse.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/matrizes.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/matrizes.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Matrices — Tables That Multiply</h1>
+    <p class="page-lede">A matrix is a table of numbers arranged in <strong>rows</strong> and <strong>columns</strong>. A spreadsheet holding only numbers can be read as a matrix. What makes matrices a tool, and not just a table, is their own way of multiplying: <strong>row by column</strong>.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#nomes">Rows and columns</a>
+      <a href="#produto">Multiplying</a>
+      <a href="#porque">Why this way</a>
+      <a href="#inversa">Inverse</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ik}b_{kj}"></span>
+
+    <section class="lesson" id="nomes" aria-labelledby="nomes-title">
+      <h2 id="nomes-title">Rows, columns and the entry a<sub>ij</sub></h2>
+      <p>A matrix with m rows and n columns is <strong>m × n</strong> (read “m by n”). The number in row i and column j is called a<sub>ij</sub>: row first, then column, as in the pair (x, y) of the <a href="/matematica-basica/plano-cartesiano.html">coordinate plane</a> (in Portuguese), where order matters too. The grades of 3 students on 2 tests (made-up grades) form a 3 × 2 matrix:</p>
+      <span class="tex-block" data-tex="A = \begin{pmatrix} 7 & 8 \\ 5 & 9 \\ 6 & 6 \end{pmatrix} \qquad a_{21} = 5 \ (\text{2nd student, 1st test})"></span>
+      <p>When the number of rows equals the number of columns (2 × 2, 3 × 3), the matrix is <strong>square</strong>. The <strong>main diagonal</strong> of a square matrix runs from the top-left corner to the bottom-right corner: a<sub>11</sub>, a<sub>22</sub>, …</p>
+      <p><strong>Adding</strong> two matrices of the same size means adding cell by cell, and <strong>multiplying by a number</strong> means multiplying every cell by it: if the tests were out of 10 and are now out of 100, the whole matrix is multiplied by 10. So far, nothing different from a table. The new thing is the product of one matrix by another.</p>
+    </section>
+
+    <!-- 1. Product; state in ?m=&k=&n=&A=&B=. -->
+    <section class="calc" id="produto" aria-labelledby="prod-title">
+      <h2 id="prod-title">Multiplying is row by column</h2>
+      <p class="calc-lede">Pick the sizes and type whole numbers from −99 to 99. Each cell of the result is a row of A “times” a column of B: multiply number by number, in order, and add everything up. Click a cell of the result to see its sum.</p>
+      <div class="vars mat-vars">
+        <label class="var">
+          <i>m</i>
+          <input name="m" type="range" min="1" max="3" step="1" value="2" aria-label="Rows of A">
+          <output class="out-m">2</output>
+        </label>
+        <label class="var var-c">
+          <i>k</i>
+          <input name="k" type="range" min="1" max="3" step="1" value="2" aria-label="Columns of A and rows of B">
+          <output class="out-k">2</output>
+        </label>
+        <label class="var var-b">
+          <i>n</i>
+          <input name="n" type="range" min="1" max="3" step="1" value="2" aria-label="Columns of B">
+          <output class="out-n">2</output>
+        </label>
+      </div>
+      <div class="calc-examples">
+        Examples:
+        <button type="button" data-exemplo="2|3|1|2,1,0,1,3,2|4,5,7">orders × prices</button>
+        <button type="button" data-exemplo="2|2|2|1,2,3,4|5,6,7,8">2 × 2</button>
+        <button type="button" data-exemplo="2|2|2|1,2,3,4|0,1,1,0">AB ≠ BA</button>
+        <button type="button" data-exemplo="2|2|2|3,-1,2,5|1,0,0,1">identity</button>
+      </div>
+
+      <div class="mat-linha">
+        <div class="mat-bloco"><span class="mat-nome is-a">A</span><div class="mat-grade mat-a"></div></div>
+        <span class="mat-op">×</span>
+        <div class="mat-bloco"><span class="mat-nome is-b">B</span><div class="mat-grade mat-b"></div></div>
+        <span class="mat-op">=</span>
+        <div class="mat-bloco"><span class="mat-nome is-c">AB</span><div class="mat-grade mat-c"></div></div>
+      </div>
+      <div class="calc-result mat-conta" data-tone="1" aria-live="polite"></div>
+      <p class="calc-note mat-dims"></p>
+
+      <h3>And in the other order?</h3>
+      <div class="mat-ba"></div>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="pq-title">
+      <h2 id="pq-title">Why multiply this way</h2>
+      <p>Because this is the way that shows up on its own in problems. Two orders at a snack bar (made-up prices, to keep the arithmetic simple): the first has 2 juices and 1 pastry; the second, 1 juice, 3 pastries and 2 cakes. A juice costs R$ 4, a pastry R$ 5 and a cake R$ 7. The total of each order is quantity times price, added item by item: exactly row by column.</p>
+      <span class="tex-block" data-tex="\begin{pmatrix} 2 & 1 & 0 \\ 1 & 3 & 2 \end{pmatrix} \begin{pmatrix} 4 \\ 5 \\ 7 \end{pmatrix} = \begin{pmatrix} 2 \cdot 4 + 1 \cdot 5 + 0 \cdot 7 \\ 1 \cdot 4 + 3 \cdot 5 + 2 \cdot 7 \end{pmatrix} = \begin{pmatrix} 8 + 5 + 0 \\ 4 + 15 + 14 \end{pmatrix} = \begin{pmatrix} 13 \\ 33 \end{pmatrix}"></span>
+      <p>The first order costs R$ 13 and the second, R$ 33. The sizes match: (2 × 3)(3 × 1) = 2 × 1, one total per order.</p>
+      <p>The same goes for a system of equations: the two equations of a <a href="systems-of-equations.html">system</a> are a matrix of coefficients times the vector (x, y).</p>
+      <span class="tex-block" data-tex="\begin{cases} 2x + y = 5 \\ 5x + 3y = 13 \end{cases} \iff \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 5 \\ 13 \end{pmatrix}"></span>
+      <p>The <strong>identity matrix</strong> I, square, with 1 on the main diagonal and 0 everywhere else, is the matrix that changes nothing: for every square matrix A of the same size, A · I = I · A = A, like 1 among numbers.</p>
+    </section>
+
+    <!-- 2. Inverse; state in ?ia=&ib=&ic=&id=. -->
+    <section class="calc" id="inversa" aria-labelledby="inv-title">
+      <h2 id="inv-title">Determinant and 2 × 2 inverse</h2>
+      <p class="calc-lede">The inverse A⁻¹ is the matrix that undoes A: A · A⁻¹ = A⁻¹ · A = I. Only a square matrix can have an inverse, and not every one does. For a 2 × 2 matrix, the <strong>determinant</strong> decides, det A = ad − bc: if it is not zero, the inverse exists and comes from the formula below; if it is zero, there is none. Pick the four numbers of A.</p>
+      <div class="vars">
+        <label class="var">
+          <i>a</i>
+          <input name="ia" type="range" min="-5" max="5" step="1" value="2" aria-label="a, row 1, column 1">
+          <output class="out-ia">2</output>
+        </label>
+        <label class="var">
+          <i>b</i>
+          <input name="ib" type="range" min="-5" max="5" step="1" value="1" aria-label="b, row 1, column 2">
+          <output class="out-ib">1</output>
+        </label>
+        <label class="var var-b">
+          <i>c</i>
+          <input name="ic" type="range" min="-5" max="5" step="1" value="5" aria-label="c, row 2, column 1">
+          <output class="out-ic">5</output>
+        </label>
+        <label class="var var-b">
+          <i>d</i>
+          <input name="id" type="range" min="-5" max="5" step="1" value="3" aria-label="d, row 2, column 2">
+          <output class="out-id">3</output>
+        </label>
+      </div>
+      <span class="rule-tex" data-tex="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \ ad - bc \ne 0 \ \Rightarrow \ A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}"></span>
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Worked example: a system through the inverse</h2>
+      <p>Solve the system 2x + y = 5 and 5x + 3y = 13 using the inverse of the coefficient matrix.</p>
+      <p><strong>Data</strong> (from the problem): the coefficient matrix A, with the numbers that multiply x and y in each equation, and the right-hand side vector.</p>
+      <span class="tex-block" data-tex="A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \qquad \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 5 \\ 13 \end{pmatrix}"></span>
+      <p><strong>Idea.</strong> The system is A · (x, y) = (5, 13). Multiplying both sides by A⁻¹ on the left, A⁻¹A becomes I, and I changes nothing:</p>
+      <span class="tex-block" data-tex="\begin{pmatrix} x \\ y \end{pmatrix} = A^{-1} \begin{pmatrix} 5 \\ 13 \end{pmatrix}"></span>
+      <p><strong>Step 1, the determinant</strong>, with a = 2, b = 1, c = 5 and d = 3:</p>
+      <span class="tex-block" data-tex="\det A = ad - bc = 2 \cdot 3 - 1 \cdot 5 = 6 - 5 = 1"></span>
+      <p>Since 1 ≠ 0, the inverse exists.</p>
+      <p><strong>Step 2, the inverse.</strong> Swap the 2 and the 3, change the sign of the 1 and the 5, and divide by 1:</p>
+      <span class="tex-block" data-tex="A^{-1} = \frac{1}{1} \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}"></span>
+      <p><strong>Step 3, the multiplication</strong>, row by column:</p>
+      <span class="tex-block" data-tex="\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} \begin{pmatrix} 5 \\ 13 \end{pmatrix} = \begin{pmatrix} 3 \cdot 5 + (-1) \cdot 13 \\ (-5) \cdot 5 + 2 \cdot 13 \end{pmatrix} = \begin{pmatrix} 15 - 13 \\ -25 + 26 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}"></span>
+      <p><strong>Result:</strong> <strong>x = 2</strong> and <strong>y = 1</strong>.</p>
+      <p><strong>Check</strong>, in the original equations: 2 · 2 + 1 = 4 + 1 = 5 ✓ and 5 · 2 + 3 · 1 = 10 + 3 = 13 ✓.</p>
+      <p><strong>Interpretation.</strong> (2, 1) is the only point where the two lines cross. The inverse pays off when the right-hand side changes: with the same A⁻¹, the system with right-hand side (6, 16) is solved with just one more multiplication, 3 · 6 − 16 = 2 and −5 · 6 + 2 · 16 = 2.</p>
+      <p><a href="?ia=2&amp;ib=1&amp;ic=5&amp;id=3#inversa">See the inverse step by step →</a></p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="AB \ne BA"></span>
+          <p><strong>Order matters.</strong> Sometimes BA does not even exist; when it does, it is in general a different matrix. With A = (1 2 / 3 4) and B = (0 1 / 1 0), AB = (2 1 / 4 3) and BA = (3 4 / 1 2).</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(2 \times 3)(3 \times 4) = 2 \times 4"></span>
+          <p><strong>The inner numbers must match.</strong> Columns of A = rows of B. The result keeps the outer ones.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\begin{pmatrix} 1 & 2 \end{pmatrix} \begin{pmatrix} 3 & 4 \end{pmatrix} = \, ?"></span>
+          <p><strong>It is not cell by cell.</strong> Both are 1 × 2, and 2&nbsp;≠&nbsp;1: the matrix product does not exist. Multiplying cell by cell, which would give (3 8), is a different operation.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(A + B)^2 = A^2 + AB + BA + B^2"></span>
+          <p><strong>Special products change.</strong> AB and BA do not merge into 2AB; the formula for numbers, A² + 2AB + B², holds only when AB = BA.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\det A = 0 \ \Rightarrow \ \text{no } A^{-1}"></span>
+          <p><strong>Not every matrix has an inverse.</strong> With (2 4 / 1 2), det = 2 · 2 − 4 · 1 = 0, and no matrix B gives A · B = I.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">In statistics</h2>
+      <p><strong>The data matrix.</strong> A spreadsheet with n observations and p numeric variables is an n × p matrix: each row is a person (or a day, or a store), each column is a variable.</p>
+      <p><strong>Regression in matrix form.</strong> In <a href="/en/formulas/linear-regression.html">regression</a> with one variable, the prediction for each observation is ŷ = b<sub>0</sub> + b<sub>1</sub>x. Put in a matrix X a column of 1s (for b<sub>0</sub>) and the column of x values; then each row of X times the vector b = (b<sub>0</sub>, b<sub>1</sub>) is a prediction, and all of them together are ŷ = Xb. With the three points (1, 2), (2, 3) and (3, 5) from the <a href="systems-of-equations.html#estatistica">systems</a> example:</p>
+      <span class="tex-block" data-tex="X = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix} \qquad y = \begin{pmatrix} 2 \\ 3 \\ 5 \end{pmatrix}"></span>
+      <p>The <strong>transpose</strong> Xᵀ is X with its rows turned into columns (here, 2 × 3). The normal equations from that page are, in matrix form, XᵀX b = Xᵀy:</p>
+      <span class="tex-block" data-tex="X^{\mathsf T} X = \begin{pmatrix} 1+1+1 & 1+2+3 \\ 1+2+3 & 1+4+9 \end{pmatrix} = \begin{pmatrix} 3 & 6 \\ 6 & 14 \end{pmatrix}"></span>
+      <span class="tex-block" data-tex="X^{\mathsf T} y = \begin{pmatrix} 2+3+5 \\ 2+6+15 \end{pmatrix} = \begin{pmatrix} 10 \\ 23 \end{pmatrix}"></span>
+      <p>They are the same equations 3b<sub>0</sub> + 6b<sub>1</sub> = 10 and 6b<sub>0</sub> + 14b<sub>1</sub> = 23. Here det(XᵀX) = 3 · 14 − 6 · 6 = 6&nbsp;≠&nbsp;0, the inverse exists, and b = (XᵀX)⁻¹Xᵀy = (1/3, 3/2), the same line ŷ = 1/3 + (3/2)x as on that page. The advantage of the matrix form is that it does not change with more variables: only X gains columns.</p>
+      <p><strong>Covariance matrix.</strong> With several variables, the <a href="/en/formulas/covariance.html">covariance</a> of each pair goes into a square p × p matrix, symmetric (cell (i, j) equals cell (j, i)), with the variances on the main diagonal.</p>
+      <p>The <a href="/en/formulas/matrix-multiplication-2x2.html">matrix multiplication</a> and <a href="/en/formulas/inverse-2x2-matrix.html">2 × 2 inverse</a> calculators show each term of the formula.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+      <p>Matrices written row by row: (1 2 / 3 4) has the row 1 2 on top and 3 4 below.</p>
+
+      <div class="exercise">
+        <p><strong>1.</strong> A is 2 × 3 and B is 3 × 4. Does AB exist? What size is it? What about BA?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>AB: (2 × <strong>3</strong>)(<strong>3</strong> × 4), the inner numbers match (3 = 3), so AB exists and is <strong>2 × 4</strong> (the outer ones). BA: (3 × <strong>4</strong>)(<strong>2</strong> × 3), and 4 ≠ 2, so <strong>BA does not exist</strong>.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Compute the product of (1 2 / 3 4) and (5 6 / 7 8).</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Cell (1, 1): row 1 times column 1, 1 · 5 + 2 · 7 = 5 + 14 = 19. Cell (1, 2): 1 · 6 + 2 · 8 = 6 + 16 = 22. Cell (2, 1): 3 · 5 + 4 · 7 = 15 + 28 = 43. Cell (2, 2): 3 · 6 + 4 · 8 = 18 + 32 = 50. Result: <strong>(19 22 / 43 50)</strong>.</p>
+            <p><a href="?m=2&amp;k=2&amp;n=2&amp;A=1,2,0,3,4,0,0,0,0&amp;B=5,6,0,7,8,0,0,0,0#produto">See it cell by cell →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> With A = (1 2 / 3 4) and B = (0 1 / 1 0), compute AB and BA.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>AB: 1 · 0 + 2 · 1 = 2, 1 · 1 + 2 · 0 = 1, 3 · 0 + 4 · 1 = 4, 3 · 1 + 4 · 0 = 3, so AB = <strong>(2 1 / 4 3)</strong>: B swaps the columns of A. BA: 0 · 1 + 1 · 3 = 3, 0 · 2 + 1 · 4 = 4, 1 · 1 + 0 · 3 = 1, 1 · 2 + 0 · 4 = 2, so BA = <strong>(3 4 / 1 2)</strong>: B swaps the rows of A. The two are different.</p>
+            <p><a href="?m=2&amp;k=2&amp;n=2&amp;A=1,2,0,3,4,0,0,0,0&amp;B=0,1,0,1,0,0,0,0,0#produto">See both →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Find the inverse of (3 1 / 4 2).</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>det = 3 · 2 − 1 · 4 = 6 − 4 = 2, which is not zero. Swapping 3 and 2 and changing the sign of 1 and 4: (2 −1 / −4 3). Dividing each cell by 2: A⁻¹ = <strong>(1 −1/2 / −2 3/2)</strong>.</p>
+            <p>Check, cell (1, 1) of A · A⁻¹: 3 · 1 + 1 · (−2) = 1; cell (1, 2): 3 · (−1/2) + 1 · 3/2 = 0; cell (2, 1): 4 · 1 + 2 · (−2) = 0; cell (2, 2): 4 · (−1/2) + 2 · 3/2 = 1. It gives I ✓.</p>
+            <p><a href="?ia=3&amp;ib=1&amp;ic=4&amp;id=2#inversa">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Does the matrix (2 4 / 1 2) have an inverse?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>det = 2 · 2 − 4 · 1 = 4 − 4 = 0: <strong>it does not</strong>. The first row (2 4) is twice the second (1 2).</p>
+            <p><a href="?ia=2&amp;ib=4&amp;ic=1&amp;id=2#inversa">See it →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> At the snack bar above, a third order has 0 juices, 2 pastries and 1 cake. How much does it cost?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>The row (0 2 1) times the price column (4 5 7): 0 · 4 + 2 · 5 + 1 · 7 = 0 + 10 + 7 = <strong>R$ 17</strong>.</p>
+            <p><a href="?m=3&amp;k=3&amp;n=1&amp;A=2,1,0,1,3,2,0,2,1&amp;B=4,0,0,5,0,0,7,0,0#produto">See it with the three orders →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Section 7.5, “Matrices and Matrix Operations” (an m × n matrix and the entry a<sub>ij</sub>; cell-by-cell addition and scalar multiplication; the product AB exists when A has as many columns as B has rows, is row by column and is not commutative). <a href="https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations">openstax.org</a></li>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Section 7.7, “Solving Systems with Inverses” (the identity, AI = IA = A; the inverse, only for square matrices; the 2 × 2 inverse formula and no inverse when ad − bc = 0; the system AX = B solved by X = A⁻¹B). <a href="https://openstax.org/books/college-algebra-2e/pages/7-7-solving-systems-with-inverses">openstax.org</a></li>
+      </ul>
+      <p>The 2 × 2 inverse formula (A · A⁻¹ = A⁻¹ · A = I when ad − bc ≠ 0), that with ad − bc = 0 no matrix B gives A · B = I and the rows are proportional, that A · I = I · A = A, the expansion (A + B)² = A² + AB + BA + B² and that A² + 2AB + B² holds only when AB = BA, the worked example, the regression arithmetic and the exercise answers are proved in the Lean proof assistant (<code>provas/Provas/Matrizes.lean</code>, in the site's repository).</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="systems-of-equations.html" rel="prev"><span>Previous</span>Systems of Linear Equations — Where the Lines Cross</a>
+      <a class="pager-next" href="/matematica-basica/produtos-notaveis.html" rel="next" hreflang="pt-BR"><span>Next</span>Special Products and Factoring (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

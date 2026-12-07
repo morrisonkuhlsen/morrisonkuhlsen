@@ -729,6 +729,11 @@ mesmo commit, sem esperar pedido:
 | desvio médio absoluto | mean absolute deviation |
 | sistema de equações do 1º grau | system of linear equations |
 | método da substituição / da adição | substitution / elimination method |
+| matriz | matrix |
+| matriz identidade | identity matrix |
+| determinante | determinant |
+| matriz inversa | inverse matrix |
+| matriz transposta | transpose |
 | equação do 2º grau | quadratic equation |
 | discriminante | discriminant |
 | parábola | parabola |

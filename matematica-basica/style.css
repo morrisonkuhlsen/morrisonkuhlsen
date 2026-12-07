@@ -2614,6 +2614,9 @@
 .mat-cell::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
 .mat-cell.is-res { cursor: pointer; font-weight: 600; }
+.mat-cell.is-res:disabled { cursor: default; color: var(--text-muted); }
+.mat-cell.is-bad { border-color: var(--tone-4); box-shadow: inset 0 0 0 1px var(--tone-4); }
+.mat-aviso { margin: 0; font-size: .95rem; text-align: center; }
 .mat-a .mat-cell.is-on { border-color: var(--tone-2); box-shadow: inset 0 0 0 1px var(--tone-2); }
 .mat-b .mat-cell.is-on { border-color: var(--tone-5); box-shadow: inset 0 0 0 1px var(--tone-5); }
 .mat-c .mat-cell.is-on { background: var(--tone-1); border-color: var(--tone-1); color: var(--surface); }
