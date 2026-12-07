@@ -19,9 +19,10 @@
   {%- capture ad_href -%}{% if slot.external %}{{ slot.url }}{% else %}{{ slot.url | relative_url }}{% endif %}{%- endcapture -%}
   {%- capture ad_attrs -%}{% if slot.external %} target="_blank"{% endif %}{% if slot.patrocinado %} rel="sponsored noopener noreferrer"{% elsif slot.external %} rel="noopener noreferrer"{% endif %}{%- endcapture -%}
   {%- assign ad_titulo = slot.headline[lang] | join: " " -%}
+  {%- assign ad_id = slot.id | default: slot.site | slugify: 'latin' -%}
 
   {%- if include.formato == "grade" -%}
-    <article class="post-card home-ad home-ad--grade" aria-label="{{ ui.ads[lang] }}">
+    <article class="post-card home-ad home-ad--grade" data-mkad-local="home-grade" data-mkad-slot="{{ ad_id }}" aria-label="{{ ui.ads[lang] }}">
       {%- if ad_capa -%}
         <a href="{{ ad_href }}"{{ ad_attrs }} tabindex="-1" aria-hidden="true">
           <img class="post-card__img" src="{{ ad_capa | relative_url }}" alt="" loading="lazy" width="800" height="500">
@@ -37,7 +38,7 @@
       </div>
     </article>
   {%- else -%}
-    <a class="home-aside__card home-ad home-ad--lateral" href="{{ ad_href }}"{{ ad_attrs }} aria-label="{{ ui.ads[lang] }}: {{ ad_titulo }}">
+    <a class="home-aside__card home-ad home-ad--lateral" data-mkad-local="home-lateral" data-mkad-slot="{{ ad_id }}" href="{{ ad_href }}"{{ ad_attrs }} aria-label="{{ ui.ads[lang] }}: {{ ad_titulo }}">
       <span class="home-aside__kicker home-ad__rotulo"><span>{{ ui.ads[lang] }}</span><span>{{ ui.ads_rede[lang] }}</span></span>
       <span class="home-ad__corpo">
         {%- if ad_capa -%}<img class="home-ad__img" src="{{ ad_capa | relative_url }}" alt="" loading="lazy" width="64" height="64">{%- endif -%}

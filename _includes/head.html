@@ -32,6 +32,9 @@
 <meta name="description" content="{{ meta_description | truncate: 155 | escape }}">
 <meta name="author" content="{{ seo.author }}">
 <meta name="theme-color" content="{{ seo.theme_color }}">
+{%- if site.data.site.ads.contagem and site.data.site.ads.contagem != "" %}
+<meta name="mkad-contagem" content="{{ site.data.site.ads.contagem }}">
+{%- endif %}
 {%- if site.noindex %}
 <meta name="robots" content="noindex, nofollow">
 {%- endif %}

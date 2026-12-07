@@ -22,7 +22,7 @@
 {%- assign escolhidos = ad_escolhidos -%}
 
 {%- if escolhidos.size > 0 -%}
-<aside class="adcard" id="adcard" data-adcard data-rotate="{{ ads.rotate | default: 9000 }}"
+<aside class="adcard" id="adcard" data-adcard data-mkad-local="post" data-rotate="{{ ads.rotate | default: 9000 }}"
        aria-label="{{ ui.ads[lang] }}" hidden>
   <button class="adcard__close" type="button" data-adcard-close
           aria-label="{{ ui.close[lang] }}">&#x2715;</button>
@@ -31,6 +31,7 @@
     {%- for slot in escolhidos -%}
       {%- assign cover = slot.image | default: slot.images[0] -%}
       <a class="adcard__slot{% if forloop.first %} is-on{% endif %}"
+         data-mkad-slot="{{ slot.id | default: slot.site | slugify: 'latin' }}"
          href="{% if slot.external %}{{ slot.url }}{% else %}{{ slot.url | relative_url }}{% endif %}"
          {% if slot.external %}target="_blank"{% endif %}
          {% if slot.patrocinado %}rel="sponsored noopener noreferrer"{% elsif slot.external %}rel="noopener noreferrer"{% endif %}>

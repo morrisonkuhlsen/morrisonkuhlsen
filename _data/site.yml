@@ -58,13 +58,18 @@ announcement:
 # `images` sorteia a capa a cada visita; `image` fixa uma só.
 ads:
   rotate: 9000   # ms entre um slot e o próximo
-  # Campos de cada slot: url, site, image ou images, headline e text (pt/en);
+  # Endereço que recebe a contagem de impressões e cliques (o Worker no
+  # Cloudflare). Vazio = contagem desligada: o site não envia nada.
+  contagem: ""
+  # Campos de cada slot: id (fixo: é o nome do anúncio na contagem), url,
+  # site, image ou images, headline e text (pt/en);
   # external: true para link de fora; patrocinado: true para anúncio pago
   # (rel="sponsored"); temas: lista de tags/categorias para a segmentação.
   slots:
     # Slot sem `temas`: genérico, só aparece quando nenhum slot temático casa
     # com as tags/categorias do post (ver _includes/ad-widget.html).
-    - url: /blog
+    - id: blog
+      url: /blog
       home: false   # na home, repetiria o "Ver todos no blog"
       site: "morrisonkuhlsen.com"
       images:
@@ -77,7 +82,8 @@ ads:
       text:
         pt: "Artigos, fórmulas e tabelas para estudantes e profissionais."
         en: "Articles, formulas and tables for students and professionals."
-    - url: "https://greekalpha.bet/"
+    - id: alfabeto-grego
+      url: "https://greekalpha.bet/"
       external: true
       site: "greekalpha.bet"
       image: /assets/images/athena.avif

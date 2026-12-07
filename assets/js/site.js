@@ -638,6 +638,7 @@
         slots[atual].classList.remove('is-on');
         atual = (atual + 1) % slots.length;
         slots[atual].classList.add('is-on');
+        card.dispatchEvent(new CustomEvent('mkad:troca'));
       }, espera);
 
       var segurar = function () { parado = true; };
@@ -652,6 +653,72 @@
       card.hidden = true;
       if (relogio) clearInterval(relogio);
       try { localStorage.setItem('mk-adcard', '1'); } catch (e) {}
+    });
+  }
+
+  /* ── Contagem dos anúncios (MorrisonKühlsen Ads) ─────────────────────────
+     Ligada só quando o <head> traz <meta name="mkad-contagem"> com o
+     endereço que recebe os eventos (_data/site.yml → ads.contagem). Sem ele,
+     nada é enviado.
+
+     Mesmas regras das redes de referência (EthicalAds): a impressão só conta
+     quando pelo menos metade do anúncio fica na tela por 1 segundo seguido,
+     uma vez por anúncio e por página aberta; o clique conta no clique. Cada
+     evento leva só o tipo, o anúncio, o lugar e o caminho da página. Nada do
+     leitor: sem cookie, sem identificador, sem localStorage. Navegador
+     automatizado (navigator.webdriver) não conta. */
+  function initAdContagem() {
+    var meta = document.querySelector('meta[name="mkad-contagem"]');
+    var destino = meta && meta.content;
+    if (!destino || !navigator.sendBeacon || navigator.webdriver) return;
+
+    function enviar(tipo, local, slot) {
+      if (!slot) return;
+      var dados = JSON.stringify({ e: tipo, s: slot, l: local, p: location.pathname });
+      try { navigator.sendBeacon(destino, dados); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-mkad-local]').forEach(function (box) {
+      var local = box.dataset.mkadLocal;
+      var contados = {};
+      var visivel = false;
+      var relogio = null;
+
+      /* No card flutuante, o anúncio da vez é o slot com is-on. */
+      function slotDaVez() {
+        if (box.dataset.mkadSlot) return box.dataset.mkadSlot;
+        var on = box.querySelector('.is-on[data-mkad-slot]');
+        return on && on.dataset.mkadSlot;
+      }
+
+      function armar() {
+        clearTimeout(relogio);
+        if (!visivel || document.hidden) return;
+        relogio = setTimeout(function () {
+          var s = slotDaVez();
+          if (s && !contados[s]) { contados[s] = true; enviar('i', local, s); }
+        }, 1000);
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (vistos) {
+          visivel = vistos[0].intersectionRatio >= 0.5;
+          armar();
+        }, { threshold: [0, 0.5, 1] }).observe(box);
+      }
+      box.addEventListener('mkad:troca', armar);
+      document.addEventListener('visibilitychange', armar);
+
+      /* Clique e clique do meio (abrir em nova aba). */
+      function clicou(ev) {
+        if (ev.type === 'auxclick' && ev.button !== 1) return;
+        var a = ev.target.closest('a[href]');
+        if (!a || !box.contains(a)) return;
+        var s = (a.closest('[data-mkad-slot]') || box).dataset.mkadSlot;
+        enviar('c', local, s);
+      }
+      box.addEventListener('click', clicou);
+      box.addEventListener('auxclick', clicou);
     });
   }
 
@@ -803,6 +870,7 @@
     initSearch();
     initDismissables();
     initAdCard();
+    initAdContagem();
     initRail();
     initTables();
     initGlossary();
