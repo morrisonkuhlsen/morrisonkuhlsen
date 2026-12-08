@@ -1916,6 +1916,54 @@ pt:
     veja:
       - { t: "Inequação do 1º Grau", u: "/matematica-basica/inequacoes.html#intervalos" }
 
+  - termo: "Transposição de termos"
+    slug: transposicao-de-termos
+    ordem: "transposicao de termos"
+    tambem: ["passar para o outro lado"]
+    def: "O atalho de “passar um número para o outro lado” da equação, trocando a operação. É só um jeito curto de fazer a mesma conta dos dois lados."
+    veja:
+      - { t: "Regras dos Dois Lados", u: "/matematica-basica/regras-dois-lados.html#nomes" }
+      - { t: "Equação do 1º Grau", u: "/matematica-basica/equacao-1grau.html" }
+
+  - termo: "Equações equivalentes"
+    slug: equacoes-equivalentes
+    ordem: "equacoes equivalentes"
+    def: "Equações que têm exatamente as mesmas soluções, como 3x + 5 = 20 e x = 5. Resolver é trocar uma equação por outra equivalente e mais simples."
+    veja:
+      - { t: "Regras dos Dois Lados", u: "/matematica-basica/regras-dois-lados.html#nomes" }
+
+  - termo: "Raiz estranha"
+    slug: raiz-estranha
+    ordem: "raiz estranha"
+    tambem: ["solução estranha", "raízes estranhas"]
+    def: "Solução que aparece depois de um passo que não volta, como elevar os dois lados ao quadrado, mas que não serve na equação original. Só a prova a revela."
+    veja:
+      - { t: "Regras dos Dois Lados", u: "/matematica-basica/regras-dois-lados.html#equacoes" }
+
+  - termo: "Propriedade do produto nulo"
+    slug: produto-nulo
+    ordem: "produto nulo"
+    tambem: ["produto igual a zero"]
+    def: "Um produto é zero se, e só se, um dos fatores é zero: a · b = 0 quando a = 0 ou b = 0. É o que faz a fatoração resolver equações."
+    veja:
+      - { t: "Regras dos Dois Lados", u: "/matematica-basica/regras-dois-lados.html#equacoes" }
+
+  - termo: "Multiplicação cruzada"
+    slug: multiplicacao-cruzada
+    ordem: "multiplicacao cruzada"
+    tambem: ["produto dos meios e dos extremos"]
+    def: "Numa proporção a/b = c/d, com b e d diferentes de zero, vale a · d = b · c. É multiplicar os dois lados por b e por d de uma vez."
+    veja:
+      - { t: "Regras dos Dois Lados", u: "/matematica-basica/regras-dois-lados.html#equacoes" }
+      - { t: "Razão e Proporção", u: "/matematica-basica/razao-proporcao.html" }
+
+  - termo: "Estudo de sinal"
+    slug: estudo-de-sinal
+    ordem: "estudo de sinal"
+    def: "Resolver uma inequação separando os intervalos em que cada fator é positivo ou negativo. É o caminho quando não se sabe o sinal da expressão que multiplicaria os dois lados."
+    veja:
+      - { t: "Regras dos Dois Lados", u: "/matematica-basica/regras-dois-lados.html#inequacoes" }
+
   - termo: "Desigualdade triangular"
     slug: desigualdade-triangular
     ordem: "desigualdade triangular"
@@ -3912,6 +3960,52 @@ en:
     def: "All the numbers that make an equation or inequality true. For the inequality x > 2, it is the interval (2, +∞)."
     veja:
       - { t: "Linear Inequalities", u: "/en/elementary-math/linear-inequalities.html#intervalos" }
+
+  - termo: "Transposing terms"
+    slug: transposing-terms
+    ordem: "transposing terms"
+    tambem: ["moving to the other side"]
+    def: "The shortcut of “moving a number to the other side” of an equation, switching the operation. It is just a short way of doing the same thing to both sides."
+    veja:
+      - { t: "Both Sides Rules", u: "/en/elementary-math/both-sides-rules.html#nomes" }
+      - { t: "Linear Equations", u: "/en/elementary-math/linear-equations.html" }
+
+  - termo: "Equivalent equations"
+    slug: equivalent-equations
+    ordem: "equivalent equations"
+    def: "Equations with exactly the same solutions, like 3x + 5 = 20 and x = 5. Solving means trading an equation for a simpler equivalent one."
+    veja:
+      - { t: "Both Sides Rules", u: "/en/elementary-math/both-sides-rules.html#nomes" }
+
+  - termo: "Extraneous solution"
+    slug: extraneous-solution
+    ordem: "extraneous solution"
+    tambem: ["extraneous root"]
+    def: "A solution that appears after a step that cannot be undone, such as squaring both sides, but does not satisfy the original equation. Only checking reveals it."
+    veja:
+      - { t: "Both Sides Rules", u: "/en/elementary-math/both-sides-rules.html#equacoes" }
+
+  - termo: "Zero product property"
+    slug: zero-product-property
+    ordem: "zero product property"
+    def: "A product is zero if and only if one of the factors is zero: a · b = 0 when a = 0 or b = 0. It is what makes factoring solve equations."
+    veja:
+      - { t: "Both Sides Rules", u: "/en/elementary-math/both-sides-rules.html#equacoes" }
+
+  - termo: "Cross multiplication"
+    slug: cross-multiplication
+    ordem: "cross multiplication"
+    def: "In a proportion a/b = c/d, with b and d nonzero, a · d = b · c. It is multiplying both sides by b and by d at once."
+    veja:
+      - { t: "Both Sides Rules", u: "/en/elementary-math/both-sides-rules.html#equacoes" }
+      - { t: "Ratio and Proportion", u: "/en/elementary-math/ratio-proportion.html" }
+
+  - termo: "Sign analysis"
+    slug: sign-analysis
+    ordem: "sign analysis"
+    def: "Solving an inequality by splitting it into intervals where each factor is positive or negative. It is the way to go when the sign of the expression you would multiply by is unknown."
+    veja:
+      - { t: "Both Sides Rules", u: "/en/elementary-math/both-sides-rules.html#inequacoes" }
 
   - termo: "Triangle inequality"
     slug: triangle-inequality

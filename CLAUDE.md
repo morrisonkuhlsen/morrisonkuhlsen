@@ -725,6 +725,12 @@ mesmo commit, sem esperar pedido:
 | incógnita | unknown |
 | inequação do 1º grau | linear inequality |
 | conjunto solução | solution set |
+| transposição de termos | transposing terms |
+| equações equivalentes | equivalent equations |
+| raiz estranha | extraneous solution |
+| propriedade do produto nulo | zero product property |
+| multiplicação cruzada | cross multiplication |
+| estudo de sinal | sign analysis |
 | desigualdade triangular | triangle inequality |
 | desvio médio absoluto | mean absolute deviation |
 | sistema de equações do 1º grau | system of linear equations |

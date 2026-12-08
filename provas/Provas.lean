@@ -50,5 +50,6 @@ import Provas.Exponencial
 import Provas.Expressoes
 import Provas.Equacao1Grau
 import Provas.Inequacoes
+import Provas.RegrasDoisLados
 import Provas.Modulo
 import Provas.Sistemas

@@ -3217,3 +3217,13 @@
 .mt-form .calc-field + .calc-field {
   flex-basis: 140px;
 }
+
+/* ================================================================ regras dos dois lados */
+
+/* "O sinal virou" não é erro: fica no tom de atenção, entre o ok e o erro. */
+.rule-verdict.is-flip { color: var(--tone-2); }
+
+#lab .calc-examples { margin-top: .4rem; }
+#lab .lab-lines { margin-top: .8rem; }
+#lab .lab-note { margin: .4rem 0 0; font-size: .92rem; line-height: 1.5; }
+#lab .var[hidden] { display: none; }

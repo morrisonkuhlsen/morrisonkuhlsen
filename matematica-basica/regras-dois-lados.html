@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Regras dos Dois Lados — O Que Vale em Equações e Inequações</title>
+  <meta name="description" content="As regras de fazer a mesma conta dos dois lados de uma equação ou inequação: quando o sinal fica, quando vira e quando aparece uma solução falsa.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/regras-dois-lados.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/regras-dois-lados.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/both-sides-rules.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/regras-dois-lados.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/regras-dois-lados.html">
+  <meta property="og:title" content="Regras dos Dois Lados — O Que Vale em Equações e Inequações">
+  <meta property="og:description" content="As regras de fazer a mesma conta dos dois lados de uma equação ou inequação: quando o sinal fica, quando vira e quando aparece uma solução falsa.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Regras dos Dois Lados — O Que Vale em Equações e Inequações">
+  <meta name="twitter:description" content="As regras de fazer a mesma conta dos dois lados de uma equação ou inequação: quando o sinal fica, quando vira e quando aparece uma solução falsa.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="licao.js"></script>
+  <script defer src="regras-dois-lados.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/both-sides-rules.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Regras dos Dois Lados — O Que Vale em Equações e Inequações</h1>
+    <p class="page-lede">Resolver uma equação é trocá-la por outra mais simples que tenha <strong>as mesmas soluções</strong>. Cada passo é uma conta feita <strong>dos dois lados</strong>. Algumas contas sempre podem ser feitas; outras só com uma condição; e algumas criam ou apagam soluções sem avisar. Esta página reúne todas, com o que cada uma exige.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#lab">Teste uma regra</a>
+      <a href="#nomes">“Passar para o outro lado”</a>
+      <a href="#igualdade">Propriedades da igualdade</a>
+      <a href="#equacoes">Regras das equações</a>
+      <a href="#inequacoes">Regras das inequações</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="a < b \;\xrightarrow{\;\times(-2)\;}\; -2a > -2b"></span>
+
+    <!-- 1. Laboratório; estado em ?a=&b=&c=&op=. -->
+    <section class="calc" id="lab" aria-labelledby="lab-title">
+      <h2 id="lab-title">Teste uma regra</h2>
+      <p class="calc-lede">Escolha dois números, <i>a</i> e <i>b</i>, e uma conta para fazer nos dois. A página faz a conta e compara de novo: o sinal se mantém, vira ou some?</p>
+      <div class="vars">
+        <label class="var">
+          <i>a</i>
+          <input name="a" type="range" min="-6" max="6" step="1" value="2" aria-label="Valor de a">
+          <output class="out-a">2</output>
+        </label>
+        <label class="var var-b">
+          <i>b</i>
+          <input name="b" type="range" min="-6" max="6" step="1" value="5" aria-label="Valor de b">
+          <output class="out-b">5</output>
+        </label>
+        <label class="var">
+          <i>c</i>
+          <input name="c" type="range" min="-6" max="6" step="1" value="-2" aria-label="Valor de c">
+          <output class="out-c">−2</output>
+        </label>
+      </div>
+      <div class="calc-examples" role="group" aria-label="Conta feita nos dois lados">
+        Conta:
+        <button type="button" data-op="soma">+ c</button>
+        <button type="button" data-op="sub">− c</button>
+        <button type="button" data-op="mul">× c</button>
+        <button type="button" data-op="div">÷ c</button>
+        <button type="button" data-op="neg">× (−1)</button>
+        <button type="button" data-op="inv">inverter (1/…)</button>
+        <button type="button" data-op="quad">ao quadrado</button>
+        <button type="button" data-op="raiz">raiz quadrada</button>
+        <button type="button" data-op="exp2">2 elevado a …</button>
+        <button type="button" data-op="expmeio">(1/2) elevado a …</button>
+      </div>
+      <div class="rule-lines lab-lines"></div>
+      <p class="rule-verdict" aria-live="polite"></p>
+      <p class="lab-note"></p>
+    </section>
+
+    <!-- 2. Os nomes do atalho. -->
+    <section class="lesson" id="nomes" aria-labelledby="nomes-title">
+      <h2 id="nomes-title">O que é “passar para o outro lado”</h2>
+      <p>Em 3x + 5 = 20, todo mundo aprende a “passar o 5 para o outro lado trocando o sinal” e a “passar o 3 dividindo”. Nenhum número pula de lado. O que acontece é uma conta feita dos dois lados ao mesmo tempo:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 3x + 5 &= 20 \\ 3x + 5 - 5 &= 20 - 5 &&\text{(subtrair 5 dos dois lados)} \\ 3x &= 15 \\ \frac{3x}{3} &= \frac{15}{3} &&\text{(dividir os dois lados por 3)} \\ x &= 5 \end{aligned}"></span>
+      <p>Do lado esquerdo, o +5 e o −5 se anulam, e o 3 de cima com o 3 de baixo também. Do lado direito, eles ficam. Por isso parece que pularam.</p>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="a = b \iff a + c = b + c"></span>
+          <p><strong>Princípio aditivo.</strong> Somar ou subtrair o mesmo número dos dois lados. É ele que está por trás de “passa trocando o sinal”.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="a = b \iff a \cdot c = b \cdot c \quad (c \ne 0)"></span>
+          <p><strong>Princípio multiplicativo.</strong> Multiplicar ou dividir os dois lados pelo mesmo número diferente de zero. É o “passa dividindo” e o “passa multiplicando”.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="+5 \;\leftrightarrow\; -5 \qquad \times 3 \;\leftrightarrow\; \div 3"></span>
+          <p><strong>Operação inversa.</strong> Para tirar um número de perto do x, faça a conta que desfaz a dele: soma desfaz subtração, divisão desfaz multiplicação.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="3x + 5 = 20 \iff x = 5"></span>
+          <p><strong>Equações equivalentes.</strong> Duas equações com as mesmas soluções. Cada passo bem feito troca a equação por uma equivalente, até sobrar o x sozinho.</p>
+        </div>
+      </div>
+      <p>O nome antigo do atalho é <strong>transposição de termos</strong>. Ele funciona porque é só um jeito curto de escrever os dois princípios. A lição da <a href="equacao-1grau.html">equação do 1º grau</a> mostra isso com a balança.</p>
+    </section>
+
+    <!-- 3. Propriedades da igualdade. -->
+    <section class="lesson" id="igualdade" aria-labelledby="igualdade-title">
+      <h2 id="igualdade-title">Propriedades da igualdade</h2>
+      <p>Você usa estas quatro o tempo todo, quase sem perceber:</p>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="a = a"></span>
+          <p><strong>Reflexiva:</strong> todo número é igual a si mesmo.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="a = b \;\Rightarrow\; b = a"></span>
+          <p><strong>Simétrica:</strong> pode ler a equação ao contrário. 15 = 3x é a mesma coisa que 3x = 15.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="a = b,\ b = c \;\Rightarrow\; a = c"></span>
+          <p><strong>Transitiva:</strong> é o que permite escrever uma conta em cadeia, 2 + 3 = 5 = 10 ÷ 2.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x = 5 \;\Rightarrow\; 2x + 1 = 2 \cdot 5 + 1"></span>
+          <p><strong>Substituição:</strong> se dois valores são iguais, um pode tomar o lugar do outro em qualquer conta. É a base da prova e do <a href="sistemas.html">método da substituição</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Regras das equações. -->
+    <section class="lesson" id="equacoes" aria-labelledby="eq-title">
+      <h2 id="eq-title">Regras das equações</h2>
+      <p>Cada regra diz o que você pode fazer dos dois lados e o que ela exige. O selo diz se a volta também vale: quando vale, a equação nova tem exatamente as mesmas soluções.</p>
+
+      <article class="rule">
+        <header><h3>Somar ou subtrair o mesmo número</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a = b \iff a + c = b + c"></span>
+        <p>Sempre vale, com qualquer número <i>c</i>, inclusive uma expressão com x: em 5x − 7 = 2x + 8, subtrair 2x dos dois lados dá 3x − 7 = 8.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiplicar ou dividir pelo mesmo número</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a = b \iff a \cdot c = b \cdot c \iff \frac{a}{c} = \frac{b}{c} \quad (c \ne 0)"></span>
+        <p>Vale com uma condição: <i>c</i> diferente de zero. Dividir por zero não existe. E multiplicar por zero leva qualquer equação a 0 = 0: 1 ≠ 2, mas 1 · 0 = 2 · 0. Depois disso, não há como voltar.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Dividir por uma expressão com x</h3><span class="badge is-bad">cuidado</span></header>
+        <span class="rule-tex" data-tex="3x^2 + 12x = 0 \;\xrightarrow{\;\div\, x\;}\; 3x + 12 = 0"></span>
+        <p>A primeira equação tem duas raízes, 0 e −4. A segunda só tem −4. Dividir por x supõe x ≠ 0, e assim a raiz 0 se perde. O jeito seguro é pôr o x em evidência: 3x(x + 4) = 0.</p>
+        <p>É o mesmo erro da “prova” de que 1 = 2: começa com a = b, chega a (a + b)(a − b) = b(a − b) e corta o (a − b) dos dois lados. Só que a − b = 0, porque a = b. Cortar esse fator é dividir por zero.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Produto igual a zero</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a \cdot b = 0 \iff a = 0 \;\text{ ou }\; b = 0"></span>
+        <p>Um produto só dá zero quando um dos fatores é zero. É por isso que fatorar resolve equações: 3x(x + 4) = 0 quer dizer 3x = 0 ou x + 4 = 0, ou seja, x = 0 ou x = −4. Só funciona com <strong>zero</strong> do outro lado: x(x − 1) = 6 não diz que x = 6 ou x − 1 = 6. Veja <a href="produtos-notaveis.html">produtos notáveis</a>.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiplicação cruzada</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="\frac{a}{b} = \frac{c}{d} \iff a \cdot d = b \cdot c \quad (b \ne 0,\ d \ne 0)"></span>
+        <p>É multiplicar os dois lados por <i>b</i> e por <i>d</i> de uma vez. Por isso exige os dois diferentes de zero. Na <a href="razao-proporcao.html">razão e proporção</a> ela aparece como “produto dos meios é igual ao produto dos extremos”.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Tirar os denominadores pelo MMC</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="\frac{x}{2} + \frac{x}{3} = 5 \;\xrightarrow{\;\times\, 6\;}\; 3x + 2x = 30"></span>
+        <p>Multiplique os dois lados pelo <a href="mmc.html">MMC</a> dos denominadores (aqui, 6). Cada termo é multiplicado, inclusive o 5 do lado direito: 6 · x/2 = 3x, 6 · x/3 = 2x e 6 · 5 = 30. Então 5x = 30 e x = 6. Prova: 6/2 + 6/3 = 3 + 2 = 5.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Elevar os dois lados ao quadrado</h3><span class="badge is-bad">não volta</span></header>
+        <span class="rule-tex" data-tex="a = b \;\Rightarrow\; a^2 = b^2 \qquad \text{mas} \qquad (-3)^2 = 3^2 \;\text{ e }\; -3 \ne 3"></span>
+        <p>A ida vale; a volta, não. Elevar ao quadrado junta um número com o seu oposto, e a equação nova pode ganhar soluções que a original não tem: as <strong>raízes estranhas</strong>. Exemplo: √(x + 2) = x.</p>
+        <span class="tex-block" data-tex="\begin{aligned} \sqrt{x + 2} &= x \\ x + 2 &= x^2 &&\text{(elevar os dois lados ao quadrado)} \\ 0 &= x^2 - x - 2 &&\text{(subtrair } x + 2 \text{ dos dois lados)} \\ 0 &= (x - 2)(x + 1) &&\text{(fatorar)} \\ x = 2 \;&\text{ ou }\; x = -1 &&\text{(produto igual a zero)} \end{aligned}"></span>
+        <p><strong>Prova:</strong> com x = 2, √(2 + 2) = √4 = 2. Serve. Com x = −1, √(−1 + 2) = √1 = 1, e 1 ≠ −1. Não serve: −1 é raiz estranha. A resposta é só <strong>x = 2</strong>. Depois de elevar ao quadrado, a prova deixa de ser opcional.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Tirar a raiz dos dois lados</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a^2 = b^2 \iff a = b \;\text{ ou }\; a = -b"></span>
+        <p>Vale, desde que você não esqueça o ±. x² = 9 dá x = 3 <strong>ou</strong> x = −3, porque (−3)² também é 9. Escrever só x = 3 perde uma solução. A fórmula quadrática sai exatamente desse passo; veja a <a href="equacao-2grau.html">equação do 2º grau</a>.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Tirar o logaritmo dos dois lados</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a = b \iff \log a = \log b \quad (a > 0,\ b > 0)"></span>
+        <p>É como se resolve uma equação com x no expoente. Em 2<sup>x</sup> = 50, tire o log dos dois lados e use a regra da potência, log 2<sup>x</sup> = x · log 2:</p>
+        <span class="tex-block" data-tex="x = \frac{\log 50}{\log 2} \approx \frac{1{,}69897}{0{,}30103} \approx 5{,}6439"></span>
+        <p>Os dois lados precisam ser positivos, porque não existe logaritmo de zero nem de negativo. Mais na lição de <a href="logaritmos.html">logaritmos</a>.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Inverter os dois lados</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a = b \iff \frac{1}{a} = \frac{1}{b} \quad (a \ne 0,\ b \ne 0)"></span>
+        <p>Numa igualdade, pode. Em 1/x = 4, inverter dá x = 1/4. Só não vale quando um dos lados é zero, porque 1/0 não existe.</p>
+      </article>
+    </section>
+
+    <!-- 5. Regras das inequações. -->
+    <section class="lesson" id="inequacoes" aria-labelledby="ineq-title">
+      <h2 id="ineq-title">Regras das inequações</h2>
+      <p>Numa inequação, além de manter as soluções, cada passo tem de dizer o que acontece com o sinal. Há três respostas possíveis: <strong>fica</strong>, <strong>vira</strong> (&lt; passa a &gt;) ou <strong>depende</strong>, e aí a regra não serve. As regras abaixo usam &lt;; com ≤, ≥ e &gt; é igual.</p>
+
+      <article class="rule">
+        <header><h3>Somar ou subtrair</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a < b \iff a + c < b + c"></span>
+        <p>O sinal fica, com qualquer <i>c</i>: os dois pontos andam juntos na reta.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiplicar ou dividir</h3><span class="badge is-warn">depende</span></header>
+        <span class="rule-tex" data-tex="a < b \;\Rightarrow\; \begin{cases} a \cdot c < b \cdot c & \text{se } c > 0 \\ a \cdot c > b \cdot c & \text{se } c < 0 \end{cases}"></span>
+        <p>Positivo: o sinal fica. Negativo: <strong>o sinal vira</strong>, porque multiplicar por negativo espelha a reta em torno do zero. Zero: não pode, porque 2 &lt; 5 vira 0 = 0. A lição de <a href="inequacoes.html">inequações</a> mostra o espelho em movimento.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Inverter os dois lados</h3><span class="badge is-warn">depende</span></header>
+        <span class="rule-tex" data-tex="\begin{aligned} 0 < a < b &\;\Rightarrow\; \tfrac{1}{a} > \tfrac{1}{b} \\ a < b < 0 &\;\Rightarrow\; \tfrac{1}{a} > \tfrac{1}{b} \\ a < 0 < b &\;\Rightarrow\; \tfrac{1}{a} < \tfrac{1}{b} \end{aligned}"></span>
+        <p>Com os dois lados do mesmo sinal, inverter <strong>vira</strong>: 2 &lt; 5, mas 1/2 = 0,5 &gt; 0,2 = 1/5. Com −5 &lt; −2, os inversos são −0,2 e −0,5, e −0,2 &gt; −0,5. Também vira. Com sinais opostos, <strong>não vira</strong>: −2 &lt; 3 e −1/2 &lt; 1/3, porque o inverso de um negativo continua negativo.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Elevar ao quadrado</h3><span class="badge is-warn">depende</span></header>
+        <span class="rule-tex" data-tex="0 \le a < b \;\Rightarrow\; a^2 < b^2"></span>
+        <p>Só com os dois lados ≥ 0. Com negativos, não: −3 &lt; 2, mas (−3)² = 9 &gt; 4 = 2². Com os dois lados ≤ 0, o sinal vira. Com um lado negativo e o outro positivo, não há regra; só a conta diz.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Tirar a raiz quadrada</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="0 \le a < b \;\Rightarrow\; \sqrt{a} < \sqrt{b}"></span>
+        <p>O sinal fica, desde que os dois lados sejam ≥ 0 (senão a raiz nem existe). Exemplo: 4 &lt; 9 e √4 = 2 &lt; 3 = √9.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Logaritmo e exponencial</h3><span class="badge is-warn">depende</span></header>
+        <span class="rule-tex" data-tex="a < b \iff 2^a < 2^b \qquad a < b \iff \left(\tfrac{1}{2}\right)^a > \left(\tfrac{1}{2}\right)^b"></span>
+        <p>Uma conta que sempre aumenta quando o número aumenta (uma <strong>função crescente</strong>) mantém o sinal. Uma que sempre diminui (<strong>decrescente</strong>) vira. Com base maior que 1, a exponencial e o logaritmo são crescentes. Com base entre 0 e 1, são decrescentes. Por isso:</p>
+        <span class="tex-block" data-tex="\left(\tfrac{1}{2}\right)^x > \tfrac{1}{8} = \left(\tfrac{1}{2}\right)^3 \iff x < 3"></span>
+        <p>Confira: com x = 2, (1/2)² = 1/4 &gt; 1/8. Com x = 3, (1/2)³ = 1/8, que não é maior que 1/8. Com x = 4, (1/2)⁴ = 1/16 &lt; 1/8.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Somar duas desigualdades</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a < b \;\text{ e }\; c < d \;\Rightarrow\; a + c < b + d"></span>
+        <p>Desigualdades no mesmo sentido podem ser somadas. <strong>Subtrair não vale:</strong> 1 &lt; 5 e 0 &lt; 4, mas 1 − 0 = 1 e 5 − 4 = 1, e 1 &lt; 1 é falso.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Encadear e trocar os lados</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="a < b,\ b < c \;\Rightarrow\; a < c \qquad\qquad 3 < x \iff x > 3"></span>
+        <p>A desigualdade é transitiva, como a igualdade. E pode ser lida ao contrário, desde que a ponta do sinal continue apontando para o menor.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiplicar por uma expressão com x</h3><span class="badge is-bad">cuidado</span></header>
+        <span class="rule-tex" data-tex="\frac{1}{x} < 2 \;\not\Rightarrow\; 1 < 2x"></span>
+        <p>Multiplicar por x só mantém o sinal se x for positivo, e você não sabe o sinal de x. O atalho dá x &gt; 1/2 e perde todos os negativos: x = −1 dá 1/(−1) = −1 &lt; 2, e serve. O jeito certo é separar os casos.</p>
+        <ul>
+          <li><strong>x &gt; 0:</strong> multiplicar por x mantém o sinal: 1 &lt; 2x, ou seja, x &gt; 1/2.</li>
+          <li><strong>x &lt; 0:</strong> 1/x é negativo, logo menor que 2. Todo x negativo serve.</li>
+          <li><strong>x = 0:</strong> 1/0 não existe.</li>
+        </ul>
+        <p>Resposta: <strong>x &lt; 0 ou x &gt; 1/2</strong>, ou (−∞, 0) ∪ (1/2, +∞). Prova: x = 1/4 dá 4, que não é menor que 2; x = 1 dá 1 &lt; 2. Com expressões maiores, separar os casos vira o <strong>estudo de sinal</strong>.</p>
+      </article>
+
+      <article class="rule">
+        <header><h3>Abrir o módulo</h3><span class="badge is-ok">vale</span></header>
+        <span class="rule-tex" data-tex="|u| < a \iff -a < u < a"></span>
+        <p>“Estar a menos de <i>a</i> do zero” é estar entre −a e a. A lição de <a href="modulo.html">módulo</a> mostra o caso |u| &gt; a, que vira duas inequações separadas por “ou”.</p>
+      </article>
+    </section>
+
+    <!-- 6. Exemplo resolvido: dados, fórmula, substituição, conta, resultado, interpretação. -->
+    <section class="lesson" id="exemplo" aria-labelledby="caso-title">
+      <h2 id="caso-title">Exemplo resolvido</h2>
+      <p>Uma máquina enche pacotes de café com peso médio de 500 g e desvio padrão de 4 g (números ilustrativos). O controle de qualidade aceita um pacote quando o <a href="/formulas/z-score.html">escore z</a> dele fica entre −2 e 2. Que pesos são aceitos?</p>
+      <p><strong>Dados</strong> (do enunciado): média μ = 500 g; desvio padrão σ = 4 g; faixa aceita −2 ≤ z ≤ 2.</p>
+      <p><strong>Fórmula.</strong> O escore z diz quantos desvios padrão o peso x está da média:</p>
+      <span class="tex-block" data-tex="z = \frac{x - \mu}{\sigma}"></span>
+      <p><strong>Substituição:</strong></p>
+      <span class="tex-block" data-tex="-2 \le \frac{x - 500}{4} \le 2"></span>
+      <p><strong>Conta.</strong> São duas inequações ao mesmo tempo; cada passo é feito nas três partes. Primeiro, multiplique tudo por 4. O 4 é positivo, então o sinal fica. Depois, some 500 em tudo, o que também mantém o sinal:</p>
+      <span class="tex-block" data-tex="\begin{aligned} -2 \cdot 4 &\le x - 500 \le 2 \cdot 4 \\ -8 &\le x - 500 \le 8 \\ -8 + 500 &\le x \le 8 + 500 \\ 492 &\le x \le 508 \end{aligned}"></span>
+      <p><strong>Resultado:</strong> são aceitos os pacotes de <strong>492 g a 508 g</strong>, pontas incluídas: [492, 508], em gramas.</p>
+      <p><strong>Prova.</strong> Com 508 g, z = (508 − 500)/4 = 8/4 = 2, na ponta. Com 492 g, z = −8/4 = −2, na outra ponta. Com 510 g, z = 10/4 = 2,5, fora.</p>
+      <p><strong>Interpretação.</strong> A faixa aceita vai de 2 desvios padrão abaixo da média a 2 acima. O sinal ficou porque σ é positivo, e um desvio padrão nunca é negativo. A conta não diz quantos pacotes caem nessa faixa: isso depende da forma da distribuição dos pesos, que o enunciado não deu. Se ela for <a href="/formulas/distribuicao-normal.html">normal</a>, são cerca de 95,45% dos pacotes.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Armadilhas</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\frac{2x + 6}{2} \ne x + 6"></span>
+          <p><strong>Dividir só um termo.</strong> Dividir o lado por 2 divide cada termo: (2x + 6)/2 = x + 3.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x^2 = 5x \;\not\Rightarrow\; x = 5"></span>
+          <p><strong>Cortar o x.</strong> Dividir por x perde a raiz 0. Fatore: x(x − 5) = 0.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x^2 = 9 \;\not\Rightarrow\; x = 3"></span>
+          <p><strong>Esquecer o ±.</strong> O −3 também é solução.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\sqrt{x + 2} = x \;\not\Rightarrow\; x = -1"></span>
+          <p><strong>Não fazer a prova</strong> depois de elevar ao quadrado. A raiz estranha passa despercebida.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="-2x < 6 \;\not\Rightarrow\; x < -3"></span>
+          <p><strong>Esquecer de virar</strong> ao dividir por negativo.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x < 3 \;\not\Rightarrow\; x^2 < 9"></span>
+          <p><strong>Elevar ao quadrado</strong> uma inequação com negativos: x = −5 é menor que 3, mas 25 &gt; 9.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Resolva 5x − 7 = 2x + 8 e diga qual regra usou em cada passo.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Subtraia 2x dos dois lados (princípio aditivo): 3x − 7 = 8. Some 7 (princípio aditivo): 3x = 15. Divida por 3, que é diferente de zero (princípio multiplicativo): <strong>x = 5</strong>. Prova: 5 · 5 − 7 = 18 e 2 · 5 + 8 = 18.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Resolva √(2x + 3) = x.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Eleve os dois lados ao quadrado: 2x + 3 = x². Passe tudo para um lado: x² − 2x − 3 = 0, que fatora em (x − 3)(x + 1) = 0. Pelo produto igual a zero, x = 3 ou x = −1. Agora a prova, obrigatória: com x = 3, √(6 + 3) = √9 = 3. Serve. Com x = −1, √(−2 + 3) = √1 = 1 ≠ −1. É raiz estranha. Resposta: <strong>x = 3</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Um colega resolveu x² = 5x dividindo os dois lados por x e chegou a x = 5. O que está errado?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Dividir por x só vale se x ≠ 0, e o 0 é justamente uma das soluções: 0² = 0 = 5 · 0. Subtraia 5x dos dois lados e fatore: x² − 5x = 0, x(x − 5) = 0. Resposta: <strong>x = 0 ou x = 5</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> Resolva 3/x &gt; 1.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>O sinal de x é desconhecido, então separe os casos. Com <strong>x &gt; 0</strong>, multiplicar por x mantém o sinal: 3 &gt; x. Junto com x &gt; 0, dá 0 &lt; x &lt; 3. Com <strong>x &lt; 0</strong>, 3/x é negativo e não pode ser maior que 1: nenhum serve. Com x = 0, 3/0 não existe. Resposta: <strong>0 &lt; x &lt; 3</strong>, ou (0, 3). Prova: x = 1 dá 3 &gt; 1; x = 4 dá 0,75, que não é maior que 1; x = −1 dá −3, que também não é.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> Verdadeiro ou falso: “se x &lt; 3, então x² &lt; 9”.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p><strong>Falso.</strong> Basta um contraexemplo: x = −5 é menor que 3, mas (−5)² = 25, que não é menor que 9. Elevar ao quadrado só mantém o sinal quando os dois lados são ≥ 0.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Resolva (1/3)<sup>x</sup> ≤ 9.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Escreva o 9 como potência de 1/3: (1/3)<sup>−2</sup> = 3² = 9. A inequação fica (1/3)<sup>x</sup> ≤ (1/3)<sup>−2</sup>. A base 1/3 está entre 0 e 1, então a exponencial é decrescente e o sinal vira ao comparar os expoentes: <strong>x ≥ −2</strong>, ou [−2, +∞). Prova: x = −2 dá 9 ≤ 9; x = −3 dá 27, que não é ≤ 9; x = 0 dá 1 ≤ 9.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Em inglês. Seções 2.1 e 2.2 (somar, subtrair, multiplicar e dividir os dois lados de uma equação; na divisão, por número diferente de zero), 2.5 (tirar as frações multiplicando os dois lados pelo MMC dos denominadores) e 2.7 (as mesmas operações nas inequações, com a inversão do sinal ao multiplicar ou dividir por negativo). <a href="https://openstax.org/books/elementary-algebra-2e/pages/2-1-solve-equations-using-the-subtraction-and-addition-properties-of-equality">openstax.org</a></li>
+        <li>Marecek, L. e Honeycutt Mathis, A. (2020). <i>Intermediate Algebra 2e</i>. OpenStax. Em inglês. Seções 6.5 (propriedade do produto nulo), 7.6 (inequações com x no denominador, resolvidas pelo sinal de cada fator em cada intervalo), 8.6 (equações com raiz: elevar ao quadrado e conferir as soluções estranhas) e 10.5 (equações exponenciais e logarítmicas). <a href="https://openstax.org/books/intermediate-algebra-2e/pages/8-6-solve-radical-equations">openstax.org</a></li>
+        <li>Abramson, J. (2021). <i>College Algebra 2e</i>. OpenStax. Em inglês. Seção 2.7, “Linear Inequalities and Absolute Value Inequalities” (propriedades das desigualdades). <a href="https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities">openstax.org</a></li>
+      </ul>
+      <p>Todas as regras da página, com as mesmas condições, os contraexemplos, o exemplo dos pacotes e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/RegrasDoisLados.lean</code>, no repositório do site). A lógica do laboratório foi conferida contra força bruta em todos os valores dos controles.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="inequacoes.html" rel="prev"><span>Anterior</span>Inequação do 1º Grau — Quando o Sinal Vira</a>
+      <a class="pager-next" href="modulo.html" rel="next"><span>Próximo</span>Módulo e Valor Absoluto — A Distância na Reta</a>
+    </nav>
+  </main>
+</body>
+</html>

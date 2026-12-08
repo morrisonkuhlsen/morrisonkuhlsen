@@ -1380,6 +1380,12 @@
   tags: "inequação do primeiro grau desigualdade menor maior inverter o sinal intervalo conjunto solução reta calculadora passo a passo"
   lang: pt
 
+- title: "Regras dos Dois Lados — O Que Vale em Equações e Inequações"
+  url: "/matematica-basica/regras-dois-lados.html"
+  description: "As regras de fazer a mesma conta dos dois lados de uma equação ou inequação: quando o sinal fica, quando vira e quando aparece uma solução falsa."
+  tags: "passar para o outro lado transposição de termos princípio aditivo princípio multiplicativo operação inversa equações equivalentes propriedades da igualdade produto nulo multiplicação cruzada raiz estranha inverter desigualdade elevar ao quadrado estudo de sinal"
+  lang: pt
+
 - title: "Módulo e Valor Absoluto — A Distância na Reta"
   url: "/matematica-basica/modulo.html"
   description: "Módulo como distância: |x| até o zero, |x − a| entre dois números. Equações e inequações com módulo resolvidas na reta, propriedades e a margem de erro."
@@ -1630,6 +1636,12 @@
   url: "/en/elementary-math/linear-inequalities.html"
   description: "Linear inequalities from scratch: why the sign flips when you multiply by a negative, the solution on the number line and in interval notation, and a solver."
   tags: "linear inequality inequalities solve inequality sign flips multiply by negative number line interval notation solution set always true never true"
+  lang: en
+
+- title: "Both Sides Rules — What Works in Equations and Inequalities"
+  url: "/en/elementary-math/both-sides-rules.html"
+  description: "The rules for doing the same thing to both sides of an equation or inequality: when the sign stays, when it flips and when a false solution appears."
+  tags: "both sides move to the other side transposing terms addition property multiplication property of equality inverse operation equivalent equations zero product property cross multiplication extraneous solution reciprocal inequality squaring sign analysis"
   lang: en
 
 - title: "Linear Equations — The Balance Scale"
