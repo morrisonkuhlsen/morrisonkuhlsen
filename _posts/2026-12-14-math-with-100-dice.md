@@ -1,22 +1,22 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dice, 13 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
+title: "100 dice, 14 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
 categories: [PROBABILITY, STATISTICS, JULIA]
 tags: [Probability, Simulation, Julia, R, Python]
 lang: en
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Thirteen calculations by hand with six-sided dice: mean, variance, binomial, geometric, sum of 100 dice, chi-square, half-life and two 6s in a row."
+description: "Fourteen calculations by hand with dice: mean, variance, binomial, geometric, sum of 100 dice, chi-square, half-life, two 6s in a row and Bayes' theorem."
 mathjax: true
 slug: math-with-100-dice
 ---
 
-I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 13 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
+I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 14 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
 
 Every calculation follows the same script: the data of the problem, the formula, the numbers in place of the letters, the arithmetic one operation at a time, the result and what it means. The code, in Julia, R and Python, checks the arithmetic.
 
-**Assumptions used throughout the post:** each die is fair (all six faces have the same chance, $\frac{1}{6}$) and the rolls are independent (the result of one die changes nothing about the others). Section 11 shows how to test the first assumption with your own dice.
+**Assumptions used throughout the post:** each die is fair (all six faces have the same chance, $\frac{1}{6}$) and the rolls are independent (the result of one die changes nothing about the others). Section 11 shows how to test the first assumption with your own dice, and section 14 is the exception: there, one of the 100 dice is loaded.
 
 ---
 
@@ -1485,11 +1485,229 @@ Mean wait: 42.00 rolls</pre>
   </div>
 </div>
 
+## 14) Which die is in your hand? Bayes' theorem
+
+**The question in reverse.** Up to section 13, almost every calculation assumed a fair die and found the chance of the results. Now it is the other way around: the results are already in, and the question is the chance that the **die** is fair.
+
+**Data** (numbers made up to keep the arithmetic simple). Among the 100 dice, 99 are fair and 1 is loaded: on it, a 6 comes up with chance $\frac{1}{2}$. You pick a die at random, without knowing which one it is, roll it 3 times and get three 6s. What is the chance that it is the loaded one?
+
+Let $L$ be the event "the die is the loaded one", $F$ "the die is fair" and $D$ what was observed, "three 6s in three rolls":
+
+- before rolling (the **prior** probability): $P(L) = \dfrac{1}{100}$ and $P(F) = \dfrac{99}{100}$
+- chance of three 6s with the loaded die: $P(D \mid L) = \left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$
+- chance of three 6s with a fair die: $P(D \mid F) = \left(\dfrac{1}{6}\right)^3 = \dfrac{1}{216}$
+
+The bar reads "given that". The powers are valid because, once the die is chosen, the rolls are independent.
+
+**Formula.** Bayes' theorem compares one path (being the loaded die **and** giving three 6s) with all the paths that lead to three 6s.
+
+Let $c_L$ and $c_F$ be the chances of the two paths, through the loaded die and through a fair one:
+
+$$
+\begin{aligned}
+c_L &= P(D \mid L)\, P(L) \\
+c_F &= P(D \mid F)\, P(F)
+\end{aligned}
+$$
+
+With them, the formula becomes:
+
+$$
+P(L \mid D) = \frac{c_L}{c_L + c_F}.
+$$
+
+**Calculation:**
+
+$$
+\begin{aligned}
+c_L &= \frac{1}{8} \cdot \frac{1}{100} \\
+&= \frac{1}{800} = \frac{3}{2{,}400} \\[6pt]
+c_F &= \frac{1}{216} \cdot \frac{99}{100} \\
+&= \frac{99}{21{,}600} = \frac{11}{2{,}400} \\[6pt]
+c_L + c_F &= \frac{3}{2{,}400} + \frac{11}{2{,}400} \\
+&= \frac{14}{2{,}400} \\[6pt]
+P(L \mid D) &= \frac{3}{2{,}400} \div \frac{14}{2{,}400} \\
+&= \frac{3}{14} = 0.2143
+\end{aligned}
+$$
+
+**Result:** 21.43% (the **posterior** probability, after seeing the rolls).
+
+**Interpretation.** Three 6s in a row seem to give the die away, but it is still probably fair: $\frac{11}{14} = 78.57\%$. The loaded die gives three 6s far more easily, but there are 99 fair dice for each loaded one. Forgetting that starting proportion is a common mistake in this kind of calculation, and confusing $P(D \mid F)$, which is $0.46\%$, with $P(F \mid D)$, which is 78.57%, is another form of the same mistake.
+
+**What about more rolls?** Each 6 multiplies by 3 the ratio between the chance of being loaded and the chance of being fair, because $\frac{1}{2} \div \frac{1}{6} = 3$. That ratio starts at 1 to 99; after $k$ rolls, all 6s, it is $3^k$ to 99, and
+
+$$
+P(L \mid k \text{ sixes}) = \frac{3^k}{3^k + 99}.
+$$
+
+| 6s in a row $k$ | $3^k$ | Chance of being the loaded die |
+|---:|---:|---:|
+| 0 | 1 | 1.00% |
+| 1 | 3 | 2.94% |
+| 2 | 9 | 8.33% |
+| 3 | 27 | 21.43% |
+| 4 | 81 | 45.00% |
+| 5 | 243 | 71.05% |
+
+Only with five 6s in a row does it become more likely that the die is the loaded one. The calculation also goes backward: if, after the three 6s, the fourth roll is **not** a 6, the chance drops from 21.43% to 14.06%, because not rolling a 6 is more common with the fair die ($\frac{5}{6}$) than with the loaded one ($\frac{1}{2}$).
+
+**Limits.** The result depends on what was assumed beforehand: how many loaded dice there are and how they are loaded. With other numbers, the answer changes. That is the difference from section 11: the chi-square test says whether the frequencies are compatible with a fair die, but it does not give the probability that the die is fair; Bayes does, as long as you supply the starting chance.
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Printf
+
+# Bayes' theorem: chance that the die is the loaded one after k rolls, all 6s
+function chance_loaded(k)
+    loaded = (1 // 2)^k * (1 // 100)     # k 6s in a row AND the die is loaded
+    fair = (1 // 6)^k * (99 // 100)      # k 6s in a row AND the die is fair
+    return loaded / (loaded + fair)
+end
+
+for k in 0:5
+    @printf("6s in a row: %d -&gt; %.4f\n", k, chance_loaded(k))
+end
+
+# The same, one roll at a time: the chance after one roll is the chance before the next
+function update(p, got_six)
+    on_loaded = 1 // 2                   # on the loaded die, a 6 and no 6 are equally likely
+    on_fair = got_six ? 1 // 6 : 5 // 6
+    return on_loaded * p / (on_loaded * p + on_fair * (1 - p))
+end
+
+p = 1 // 100
+println()
+for got_six in [true, true, true, false]
+    global p = update(p, got_six)
+    @printf("%s -&gt; %.4f\n", got_six ? "rolled a 6" : "no 6      ", p)
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6s in a row: 0 -&gt; 0.0100
+6s in a row: 1 -&gt; 0.0294
+6s in a row: 2 -&gt; 0.0833
+6s in a row: 3 -&gt; 0.2143
+6s in a row: 4 -&gt; 0.4500
+6s in a row: 5 -&gt; 0.7105
+
+rolled a 6 -&gt; 0.0294
+rolled a 6 -&gt; 0.0833
+rolled a 6 -&gt; 0.2143
+no 6       -&gt; 0.1406</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Bayes' theorem: chance that the die is the loaded one after k rolls, all 6s
+for (k in 0:5) {
+  loaded &lt;- (1 / 2)^k * (1 / 100)     # k 6s in a row AND the die is loaded
+  fair &lt;- (1 / 6)^k * (99 / 100)      # k 6s in a row AND the die is fair
+  cat(sprintf("6s in a row: %d -&gt; %.4f\n", k, loaded / (loaded + fair)))
+}
+
+# The same, one roll at a time: the chance after one roll is the chance before the next
+update &lt;- function(p, got_six) {
+  on_loaded &lt;- 1 / 2                  # on the loaded die, a 6 and no 6 are equally likely
+  on_fair &lt;- if (got_six) 1 / 6 else 5 / 6
+  on_loaded * p / (on_loaded * p + on_fair * (1 - p))
+}
+
+p &lt;- 1 / 100
+cat("\n")
+for (got_six in c(TRUE, TRUE, TRUE, FALSE)) {
+  p &lt;- update(p, got_six)
+  cat(sprintf("%s -&gt; %.4f\n", if (got_six) "rolled a 6" else "no 6      ", p))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6s in a row: 0 -&gt; 0.0100
+6s in a row: 1 -&gt; 0.0294
+6s in a row: 2 -&gt; 0.0833
+6s in a row: 3 -&gt; 0.2143
+6s in a row: 4 -&gt; 0.4500
+6s in a row: 5 -&gt; 0.7105
+
+rolled a 6 -&gt; 0.0294
+rolled a 6 -&gt; 0.0833
+rolled a 6 -&gt; 0.2143
+no 6       -&gt; 0.1406</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from fractions import Fraction
+
+# Bayes' theorem: chance that the die is the loaded one after k rolls, all 6s
+for k in range(6):
+    loaded = Fraction(1, 2) ** k * Fraction(1, 100)     # k 6s in a row AND the die is loaded
+    fair = Fraction(1, 6) ** k * Fraction(99, 100)      # k 6s in a row AND the die is fair
+    print(f"6s in a row: {k} -&gt; {float(loaded / (loaded + fair)):.4f}")
+
+# The same, one roll at a time: the chance after one roll is the chance before the next
+def update(p, got_six):
+    on_loaded = Fraction(1, 2)        # on the loaded die, a 6 and no 6 are equally likely
+    on_fair = Fraction(1, 6) if got_six else Fraction(5, 6)
+    return on_loaded * p / (on_loaded * p + on_fair * (1 - p))
+
+p = Fraction(1, 100)
+print()
+for got_six in [True, True, True, False]:
+    p = update(p, got_six)
+    print(f"{'rolled a 6' if got_six else 'no 6      '} -&gt; {float(p):.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6s in a row: 0 -&gt; 0.0100
+6s in a row: 1 -&gt; 0.0294
+6s in a row: 2 -&gt; 0.0833
+6s in a row: 3 -&gt; 0.2143
+6s in a row: 4 -&gt; 0.4500
+6s in a row: 5 -&gt; 0.7105
+
+rolled a 6 -&gt; 0.0294
+rolled a 6 -&gt; 0.0833
+rolled a 6 -&gt; 0.2143
+no 6       -&gt; 0.1406</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## What these calculations do not say
 
-- **Real dice may not be fair.** Every calculation assumes faces with chance $\dfrac{1}{6}$. Cheap dice may have some faces slightly more likely than others; the test in section 11 helps investigate, but it needs many rolls to see small biases.
+- **Real dice may not be fair.** The calculations in sections 1 to 13 assume faces with chance $\dfrac{1}{6}$. Cheap dice may have some faces slightly more likely than others; the test in section 11 helps investigate, but it needs many rolls to see small biases.
 - **A mean is not a prediction.** "On average 6 rolls until the first 6" does not guarantee a 6 on the sixth roll, and "16.67 sixes in 100 dice" is not a possible result.
 - **The die has no memory.** After five rolls without a 6, the chance of a 6 on the next roll is still $\dfrac{1}{6}$: the rolls are independent, and an "overdue" 6 does not become more likely (the gambler's fallacy).
 - **Approximations have limits.** The normal worked well for the sum of 100 dice, but it was checked against the exact calculation; with few dice, or for values far from the mean, it can be further off.
@@ -1511,12 +1729,14 @@ Mean wait: 42.00 rolls</pre>
 | 11 | Chi-square of the simulated roll | 2.72 (p-value 0.7431) |
 | 12 | Half-life removing the 6s | 3.80 rounds |
 | 13 | Two 6s in a row in 100 rolls | 91.29% |
+| 14 | Chance of holding the loaded die (1 in 100) after three 6s | 21.43% |
 
 ## Formal proofs
 
 The statements in this post that always hold are proved in Lean 4 with Mathlib, in the site's repository:
 
-- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42;
+- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42; in section 14, the formula $\dfrac{3^k}{3^k + 99}$ and the crossing of 50% at the fifth 6;
+- in `provas/Provas/Condicional.lean`: Bayes' theorem;
 - in `provas/Provas/VariaveisAleatorias.lean`: the mean 3.5 and the variance $\dfrac{35}{12}$ of one die;
 - in `provas/Provas/Distribuicoes.lean`: the mean $np$ and the variance $np(1-p)$ of the binomial;
 - in `provas/Provas/Aniversario.lean`: the pigeonhole principle.
@@ -1529,4 +1749,5 @@ The calculations in this post were done and checked here, without relying on an 
 - [Coupon Collector's Problem](/en/formulas/coupon-collector-problem.html) (section 8);
 - [Central Limit Theorem](/en/probability/central-limit-theorem) (section 9);
 - [Chi-Square Test](/en/formulas/chi-square-test.html) (section 11);
-- [Exponential Growth](/en/elementary-math/exponential-growth.html) (section 12).
+- [Exponential Growth](/en/elementary-math/exponential-growth.html) (section 12);
+- [Bayes' Theorem](/en/formulas/bayes-theorem.html) (section 14).

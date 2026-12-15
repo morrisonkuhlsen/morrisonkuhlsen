@@ -1,22 +1,22 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dados, 13 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
+title: "100 dados, 14 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
 categories: [PROBABILIDADE, ESTATÍSTICA, JULIA]
 tags: [Probabilidade, Simulação, Julia, R, Python]
 lang: pt
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Treze contas à mão com dados de seis faces: média, variância, binomial, geométrica, soma de 100 dados, qui-quadrado, meia-vida e dois 6 seguidos."
+description: "Catorze contas à mão com dados: média, variância, binomial, geométrica, soma de 100 dados, qui-quadrado, meia-vida, dois 6 seguidos e Teorema de Bayes."
 mathjax: true
 slug: contas-com-100-dados
 ---
 
-Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 13 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
+Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 14 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
 
 Cada conta segue o mesmo roteiro: os dados do problema, a fórmula, os números no lugar das letras, a conta uma operação por vez, o resultado e o que ele quer dizer. O código, em Julia, R e Python, confere as contas.
 
-**Hipóteses usadas em todo o post:** cada dado é honesto (as seis faces têm a mesma chance, $\frac{1}{6}$) e os lançamentos são independentes (o resultado de um dado não muda nada nos outros). A seção 11 mostra como testar a primeira hipótese com os seus próprios dados.
+**Hipóteses usadas em todo o post:** cada dado é honesto (as seis faces têm a mesma chance, $\frac{1}{6}$) e os lançamentos são independentes (o resultado de um dado não muda nada nos outros). A seção 11 mostra como testar a primeira hipótese com os seus próprios dados, e a seção 14 é a exceção: nela, um dos 100 dados é viciado.
 
 ---
 
@@ -1485,11 +1485,229 @@ Espera média: 42.00 lançamentos</pre>
   </div>
 </div>
 
+## 14) Qual dado está na mão? O Teorema de Bayes
+
+**A pergunta ao contrário.** Até a seção 13, quase todas as contas supunham um dado honesto e calculavam a chance dos resultados. Agora é o inverso: os resultados já saíram, e a pergunta é qual a chance de o **dado** ser honesto.
+
+**Dados** (números inventados para a conta ficar simples). Entre os 100 dados, 99 são honestos e 1 é viciado: nele, o 6 sai com chance $\frac{1}{2}$. Você pega um dado ao acaso, sem saber qual é, joga 3 vezes e saem três 6. Qual a chance de ser o viciado?
+
+Chame de $V$ o evento "o dado é o viciado", de $H$ "o dado é honesto" e de $D$ o que foi observado, "três 6 em três lançamentos":
+
+- antes de jogar (probabilidade **a priori**): $P(V) = \dfrac{1}{100}$ e $P(H) = \dfrac{99}{100}$
+- chance de três 6 com o viciado: $P(D \mid V) = \left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$
+- chance de três 6 com um honesto: $P(D \mid H) = \left(\dfrac{1}{6}\right)^3 = \dfrac{1}{216}$
+
+A barra lê-se "dado que". As potências valem porque, escolhido o dado, os lançamentos são independentes.
+
+**Fórmula.** O Teorema de Bayes compara um caminho (ser o viciado **e** dar três 6) com todos os caminhos que levam a três 6.
+
+Chame de $c_V$ e $c_H$ as chances dos dois caminhos, o do viciado e o do honesto:
+
+$$
+\begin{aligned}
+c_V &= P(D \mid V)\, P(V) \\
+c_H &= P(D \mid H)\, P(H)
+\end{aligned}
+$$
+
+Com elas, a fórmula fica:
+
+$$
+P(V \mid D) = \frac{c_V}{c_V + c_H}.
+$$
+
+**Conta:**
+
+$$
+\begin{aligned}
+c_V &= \frac{1}{8} \cdot \frac{1}{100} \\
+&= \frac{1}{800} = \frac{3}{2.400} \\[6pt]
+c_H &= \frac{1}{216} \cdot \frac{99}{100} \\
+&= \frac{99}{21.600} = \frac{11}{2.400} \\[6pt]
+c_V + c_H &= \frac{3}{2.400} + \frac{11}{2.400} \\
+&= \frac{14}{2.400} \\[6pt]
+P(V \mid D) &= \frac{3}{2.400} \div \frac{14}{2.400} \\
+&= \frac{3}{14} = 0{,}2143
+\end{aligned}
+$$
+
+**Resultado:** 21,43% (probabilidade **a posteriori**, depois de ver os lançamentos).
+
+**Interpretação.** Três 6 seguidos parecem denunciar o dado, mas ele ainda é provavelmente honesto: $\frac{11}{14} = 78{,}57\%$. O viciado dá três 6 com muito mais facilidade, só que há 99 honestos para cada viciado. Esquecer essa proporção de partida é um erro comum nesse tipo de conta, e confundir $P(D \mid H)$, que é $0{,}46\%$, com $P(H \mid D)$, que é 78,57%, é outra forma do mesmo erro.
+
+**E com mais lançamentos?** Cada 6 multiplica por 3 a razão entre a chance de ser o viciado e a de ser honesto, porque $\frac{1}{2} \div \frac{1}{6} = 3$. Essa razão começa em 1 para 99; depois de $k$ lançamentos, todos 6, ela é $3^k$ para 99, e
+
+$$
+P(V \mid k \text{ vezes } 6) = \frac{3^k}{3^k + 99}.
+$$
+
+| 6 seguidos $k$ | $3^k$ | Chance de ser o viciado |
+|---:|---:|---:|
+| 0 | 1 | 1,00% |
+| 1 | 3 | 2,94% |
+| 2 | 9 | 8,33% |
+| 3 | 27 | 21,43% |
+| 4 | 81 | 45,00% |
+| 5 | 243 | 71,05% |
+
+Só com cinco 6 seguidos passa a ser mais provável que o dado seja o viciado. A conta também anda para trás: se, depois dos três 6, o quarto lançamento **não** for 6, a chance cai de 21,43% para 14,06%, porque não sair 6 é mais comum no dado honesto ($\frac{5}{6}$) do que no viciado ($\frac{1}{2}$).
+
+**Limites.** O resultado depende do que se supôs antes: quantos viciados existem e qual é o vício. Com outros números, a resposta muda. É a diferença em relação à seção 11: o qui-quadrado diz se as frequências são compatíveis com um dado honesto, mas não dá a probabilidade de o dado ser honesto; Bayes dá, desde que você informe a chance de partida.
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Printf
+
+# Teorema de Bayes: chance de o dado ser o viciado depois de k lançamentos, todos 6
+function chance_viciado(k)
+    viciado = (1 // 2)^k * (1 // 100)     # sai k vezes 6 E o dado é o viciado
+    honesto = (1 // 6)^k * (99 // 100)    # sai k vezes 6 E o dado é honesto
+    return viciado / (viciado + honesto)
+end
+
+for k in 0:5
+    @printf("6 seguidos: %d -&gt; %.4f\n", k, chance_viciado(k))
+end
+
+# O mesmo, um lançamento por vez: a chance de depois vira a chance de antes do próximo
+function atualizar(p, saiu_seis)
+    no_viciado = 1 // 2                   # no viciado, sair 6 e não sair 6 têm a mesma chance
+    no_honesto = saiu_seis ? 1 // 6 : 5 // 6
+    return no_viciado * p / (no_viciado * p + no_honesto * (1 - p))
+end
+
+p = 1 // 100
+println()
+for saiu_seis in [true, true, true, false]
+    global p = atualizar(p, saiu_seis)
+    @printf("%s -&gt; %.4f\n", saiu_seis ? "saiu 6    " : "não saiu 6", p)
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 seguidos: 0 -&gt; 0.0100
+6 seguidos: 1 -&gt; 0.0294
+6 seguidos: 2 -&gt; 0.0833
+6 seguidos: 3 -&gt; 0.2143
+6 seguidos: 4 -&gt; 0.4500
+6 seguidos: 5 -&gt; 0.7105
+
+saiu 6     -&gt; 0.0294
+saiu 6     -&gt; 0.0833
+saiu 6     -&gt; 0.2143
+não saiu 6 -&gt; 0.1406</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Teorema de Bayes: chance de o dado ser o viciado depois de k lançamentos, todos 6
+for (k in 0:5) {
+  viciado &lt;- (1 / 2)^k * (1 / 100)     # sai k vezes 6 E o dado é o viciado
+  honesto &lt;- (1 / 6)^k * (99 / 100)    # sai k vezes 6 E o dado é honesto
+  cat(sprintf("6 seguidos: %d -&gt; %.4f\n", k, viciado / (viciado + honesto)))
+}
+
+# O mesmo, um lançamento por vez: a chance de depois vira a chance de antes do próximo
+atualizar &lt;- function(p, saiu_seis) {
+  no_viciado &lt;- 1 / 2                  # no viciado, sair 6 e não sair 6 têm a mesma chance
+  no_honesto &lt;- if (saiu_seis) 1 / 6 else 5 / 6
+  no_viciado * p / (no_viciado * p + no_honesto * (1 - p))
+}
+
+p &lt;- 1 / 100
+cat("\n")
+for (saiu_seis in c(TRUE, TRUE, TRUE, FALSE)) {
+  p &lt;- atualizar(p, saiu_seis)
+  cat(sprintf("%s -&gt; %.4f\n", if (saiu_seis) "saiu 6    " else "não saiu 6", p))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 seguidos: 0 -&gt; 0.0100
+6 seguidos: 1 -&gt; 0.0294
+6 seguidos: 2 -&gt; 0.0833
+6 seguidos: 3 -&gt; 0.2143
+6 seguidos: 4 -&gt; 0.4500
+6 seguidos: 5 -&gt; 0.7105
+
+saiu 6     -&gt; 0.0294
+saiu 6     -&gt; 0.0833
+saiu 6     -&gt; 0.2143
+não saiu 6 -&gt; 0.1406</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from fractions import Fraction
+
+# Teorema de Bayes: chance de o dado ser o viciado depois de k lançamentos, todos 6
+for k in range(6):
+    viciado = Fraction(1, 2) ** k * Fraction(1, 100)     # sai k vezes 6 E o dado é o viciado
+    honesto = Fraction(1, 6) ** k * Fraction(99, 100)    # sai k vezes 6 E o dado é honesto
+    print(f"6 seguidos: {k} -&gt; {float(viciado / (viciado + honesto)):.4f}")
+
+# O mesmo, um lançamento por vez: a chance de depois vira a chance de antes do próximo
+def atualizar(p, saiu_seis):
+    no_viciado = Fraction(1, 2)        # no viciado, sair 6 e não sair 6 têm a mesma chance
+    no_honesto = Fraction(1, 6) if saiu_seis else Fraction(5, 6)
+    return no_viciado * p / (no_viciado * p + no_honesto * (1 - p))
+
+p = Fraction(1, 100)
+print()
+for saiu_seis in [True, True, True, False]:
+    p = atualizar(p, saiu_seis)
+    print(f"{'saiu 6    ' if saiu_seis else 'não saiu 6'} -&gt; {float(p):.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 seguidos: 0 -&gt; 0.0100
+6 seguidos: 1 -&gt; 0.0294
+6 seguidos: 2 -&gt; 0.0833
+6 seguidos: 3 -&gt; 0.2143
+6 seguidos: 4 -&gt; 0.4500
+6 seguidos: 5 -&gt; 0.7105
+
+saiu 6     -&gt; 0.0294
+saiu 6     -&gt; 0.0833
+saiu 6     -&gt; 0.2143
+não saiu 6 -&gt; 0.1406</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## O que estas contas não dizem
 
-- **Dados reais podem não ser honestos.** Todas as contas supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
+- **Dados reais podem não ser honestos.** As contas das seções 1 a 13 supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
 - **Média não é previsão.** "Em média 6 lançamentos até o primeiro 6" não garante o 6 no sexto lançamento, e "16,67 seis em 100 dados" não é um resultado possível.
 - **O dado não tem memória.** Depois de cinco lançamentos sem 6, a chance de sair 6 no próximo continua $\dfrac{1}{6}$: os lançamentos são independentes, e um 6 "atrasado" não fica mais provável (a falácia do jogador).
 - **As aproximações têm limites.** A normal funcionou bem para a soma de 100 dados, mas foi conferida contra a conta exata; com poucos dados, ou para valores muito longe da média, ela pode errar mais.
@@ -1511,12 +1729,14 @@ Espera média: 42.00 lançamentos</pre>
 | 11 | Qui-quadrado do lançamento simulado | 2,72 (p-valor 0,7431) |
 | 12 | Meia-vida tirando os 6 | 3,80 rodadas |
 | 13 | Dois 6 seguidos em 100 lançamentos | 91,29% |
+| 14 | Chance de ser o dado viciado (1 em 100) após três 6 | 21,43% |
 
 ## Provas formais
 
 As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no repositório do site:
 
-- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42;
+- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42; na seção 14, a fórmula $\dfrac{3^k}{3^k + 99}$ e a passagem de 50% no quinto 6;
+- em `provas/Provas/Condicional.lean`: o Teorema de Bayes;
 - em `provas/Provas/VariaveisAleatorias.lean`: a média 3,5 e a variância $\dfrac{35}{12}$ de um dado;
 - em `provas/Provas/Distribuicoes.lean`: a média $np$ e a variância $np(1-p)$ da binomial;
 - em `provas/Provas/Aniversario.lean`: o princípio da casa dos pombos.
@@ -1529,4 +1749,5 @@ As contas deste post foram feitas e conferidas aqui, sem depender de uma fonte e
 - [Problema das Figurinhas](/formulas/problema-figurinhas.html) (seção 8);
 - [Teorema do Limite Central](/pt/probabilidade/teorema-limite-central) (seção 9);
 - [Teste Qui-Quadrado](/formulas/qui-quadrado.html) (seção 11);
-- [Crescimento Exponencial](/matematica-basica/exponencial.html) (seção 12).
+- [Crescimento Exponencial](/matematica-basica/exponencial.html) (seção 12);
+- [Teorema de Bayes](/formulas/teorema-bayes.html) (seção 14).

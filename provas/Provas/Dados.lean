@@ -309,4 +309,38 @@ theorem trinta_lancamentos : 1 - chanceSem 29 < 1 / 2 ∧ 1 / 2 < 1 - chanceSem 
   obtain ⟨h0, h1, hr⟩ := recorrencia_chance
   constructor <;> norm_num [hr, h0, h1]
 
+/-! ## Qual dado está na mão: Bayes -/
+
+/-- Com 1 viciado (6 com chance 1/2) entre 100 dados, a chance de o dado ser o viciado
+depois de k lançamentos, todos 6, é 3ᵏ/(3ᵏ + 99) (seção 14). O Teorema de Bayes em si está
+em `Provas.Condicional`. -/
+theorem bayes_viciado (k : ℕ) :
+    ((1 / 2 : ℚ) ^ k * (1 / 100)) / ((1 / 2) ^ k * (1 / 100) + (1 / 6) ^ k * (99 / 100))
+      = 3 ^ k / (3 ^ k + 99) := by
+  have h : (1 / 2 : ℚ) ^ k = 3 ^ k * (1 / 6) ^ k := by rw [← mul_pow]; norm_num
+  have h6 : (0 : ℚ) < (1 / 6) ^ k := by positivity
+  have h3 : (0 : ℚ) < 3 ^ k := by positivity
+  rw [h, div_eq_div_iff (by positivity) (by positivity)]
+  ring
+
+/-- O dado só é mais provavelmente o viciado a partir de cinco 6 seguidos (seção 14). -/
+theorem viciado_mais_provavel (k : ℕ) : (1 / 2 : ℚ) < 3 ^ k / (3 ^ k + 99) ↔ 5 ≤ k := by
+  have h3 : (0 : ℚ) < 3 ^ k := by positivity
+  rw [div_lt_div_iff₀ (by norm_num) (by positivity)]
+  constructor
+  · intro h
+    by_contra hk
+    have : (3 : ℚ) ^ k ≤ 3 ^ 4 := pow_le_pow_right₀ (by norm_num) (by omega)
+    norm_num at this
+    linarith
+  · intro hk
+    have : (3 : ℚ) ^ 5 ≤ 3 ^ k := pow_le_pow_right₀ (by norm_num) hk
+    norm_num at this
+    linarith
+
+/-- Três 6 dão 3/14; um quarto lançamento sem 6 baixa a chance para 9/64 (seção 14). -/
+theorem viciado_tres_seis : (3 : ℚ) ^ 3 / (3 ^ 3 + 99) = 3 / 14 ∧
+    (1 / 2 : ℚ) * (3 / 14) / (1 / 2 * (3 / 14) + 5 / 6 * (11 / 14)) = 9 / 64 := by
+  norm_num
+
 end Provas.Dados
