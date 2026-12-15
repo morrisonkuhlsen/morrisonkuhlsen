@@ -6369,12 +6369,57 @@
     }
 
     // replaceState, não pushState: cada tecla viraria uma entrada no histórico.
+    const buildUrl = () => {
+      const q = new URLSearchParams(location.search);
+      inputs.forEach(i => q.set(i.name, i.value.trim().replace(/%$/, "")));
+      return `${location.origin}${location.pathname}?${q}${location.hash}`;
+    };
     section.addEventListener("input", () => {
       update();
       const q = new URLSearchParams(location.search);
       inputs.forEach(i => q.set(i.name, i.value.trim().replace(/%$/, "")));
       history.replaceState(null, "", `${location.pathname}?${q}${location.hash}`);
     });
+
+    // Botão para compartilhar a conta atual com os parâmetros na URL.
+    if (inputs.length && !section.querySelector(".calc-share")) {
+      const wrap = document.createElement("div");
+      wrap.className = "calc-share";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "calc-share-btn";
+      const labelIdle = T("Copiar link desta conta", "Copy link to this calculation");
+      const labelDone = T("Link copiado!", "Link copied!");
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l1.4-1.4a1 1 0 0 1 1.4 1.4l-1.4 1.4a1 1 0 0 1-1.4 0zM8.5 17.3l-1.8 1.8a3 3 0 0 1-4.2-4.2l3.5-3.5a3 3 0 0 1 4.2 0l.4.4-1.4 1.4-.4-.4a1 1 0 0 0-1.4 0L3.9 16.3a1 1 0 0 0 1.4 1.4l1.8-1.8zm7-10.6 1.8-1.8a3 3 0 0 1 4.2 4.2l-3.5 3.5a3 3 0 0 1-4.2 0l-.4-.4 1.4-1.4.4.4a1 1 0 0 0 1.4 0l3.5-3.5a1 1 0 0 0-1.4-1.4l-1.8 1.8z"/></svg><span>' + labelIdle + '</span>';
+      const status = document.createElement("span");
+      status.className = "visually-hidden";
+      status.setAttribute("aria-live", "polite");
+      let resetTimer = null;
+      btn.addEventListener("click", () => {
+        const url = buildUrl();
+        history.replaceState(null, "", url.slice(location.origin.length));
+        const done = () => {
+          btn.querySelector("span").textContent = labelDone;
+          status.textContent = labelDone;
+          btn.classList.add("is-copied");
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.querySelector("span").textContent = labelIdle;
+            status.textContent = "";
+            btn.classList.remove("is-copied");
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, () => {
+            window.prompt(T("Copie o link:", "Copy the link:"), url);
+          });
+        } else {
+          window.prompt(T("Copie o link:", "Copy the link:"), url);
+        }
+      });
+      wrap.append(btn, status);
+      section.appendChild(wrap);
+    }
 
     // Botões que mexem num campo: data-add="campo:passo" soma ao valor,
     // data-reseed="campo" sorteia um inteiro novo, data-play="campo" soma

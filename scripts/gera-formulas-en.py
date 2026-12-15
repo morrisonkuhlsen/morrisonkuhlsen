@@ -10,6 +10,7 @@ O script também acrescenta (uma vez só) os hreflang e o link "English" nas
 páginas em português, e falha se algum texto esperado não for encontrado.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -106,9 +107,75 @@ def seq(s, pat, items, make):
     return "".join(out)
 
 
+def json_ld_formula(name, desc, url, lang, is_en):
+    app = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": name,
+        "description": desc,
+        "url": url,
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": True,
+        "inLanguage": lang,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": "MorrisonKühlsen", "url": f"{SITE}/"},
+    }
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "MorrisonKühlsen", "item": f"{SITE}/en/" if is_en else f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Formulas" if is_en else "Fórmulas", "item": f"{SITE}/en/formulas/" if is_en else f"{SITE}/formulas/"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url},
+        ],
+    }
+    return (
+        '  <script type="application/ld+json">\n'
+        + json.dumps(app, ensure_ascii=False)
+        + '\n  </script>\n'
+        + '  <script type="application/ld+json">\n'
+        + json.dumps(crumbs, ensure_ascii=False)
+        + '\n  </script>\n'
+    )
+
+
+def json_ld_index(name, desc, url, lang, is_en):
+    col = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": name,
+        "description": desc,
+        "url": url,
+        "inLanguage": lang,
+        "publisher": {"@type": "Organization", "name": "MorrisonKühlsen", "url": f"{SITE}/"},
+    }
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "MorrisonKühlsen", "item": f"{SITE}/en/" if is_en else f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Formulas" if is_en else "Fórmulas", "item": url},
+        ],
+    }
+    return (
+        '  <script type="application/ld+json">\n'
+        + json.dumps(col, ensure_ascii=False)
+        + '\n  </script>\n'
+        + '  <script type="application/ld+json">\n'
+        + json.dumps(crumbs, ensure_ascii=False)
+        + '\n  </script>\n'
+    )
+
+
+def inject_json_ld(s, block):
+    return resub(s, r'(</head>)', lambda m: block + m.group(1))
+
+
 def clean(s):
-    """Tira o que link_pt já acrescentou, para o gerador poder rodar de novo."""
+    """Tira o que link_pt e o JSON-LD já acrescentaram, para o gerador poder rodar de novo."""
     s = re.sub(r'  <link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', "", s)
+    s = re.sub(r'  <script type="application/ld\+json">\n.*?\n  </script>\n', "", s, flags=re.S)
     return re.sub(r'\n  <a class="lang-link"[^>]*>[^<]*</a>', "", s)
 
 
@@ -117,8 +184,12 @@ def build(slug, d):
     en = d["en"]
     pt_url, en_url = f"{SITE}/formulas/{slug}.html", f"{SITE}/en/formulas/{en}.html"
 
-    # A página em português ganha os links para a inglesa.
-    (PT_DIR / f"{slug}.html").write_text(link_pt(s, pt_url, en_url, f"/en/formulas/{en}.html"))
+    # A página em português ganha os links para a inglesa e JSON-LD.
+    pt_h1 = html.unescape(re.search(r'<h1 id="title" class="formula-title">([^<]*)</h1>', s).group(1))
+    pt_desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)">', s).group(1))
+    pt_out = link_pt(s, pt_url, en_url, f"/en/formulas/{en}.html")
+    pt_out = inject_json_ld(pt_out, json_ld_formula(pt_h1, pt_desc, pt_url, "pt-BR", False))
+    (PT_DIR / f"{slug}.html").write_text(pt_out)
 
     for a, b in COMMON + FORMULA_COMMON:
         s = sub1(s, a, b)
@@ -167,6 +238,7 @@ def build(slug, d):
         return f'<a class="pager-{kind}" href="{PAGES[target]["en"]}.html" rel="{kind}"><span>{word}</span>{esc(PAGES[target]["h1"])}</a>'
     s = re.sub(r'<a class="pager-(prev|next)" href="([\w-]+)\.html" rel="(?:prev|next)"><span>[^<]*</span>[^<]*</a>', pager, s)
 
+    s = inject_json_ld(s, json_ld_formula(d["h1"], d["desc"], en_url, "en", True))
     (EN_DIR / f"{en}.html").write_text(s)
     return s
 
@@ -198,7 +270,10 @@ CATALOG = {
 def build_index():
     s = clean((PT_DIR / "index.html").read_text())
     pt_url, en_url = f"{SITE}/formulas/", f"{SITE}/en/formulas/"
-    (PT_DIR / "index.html").write_text(link_pt(s, pt_url, en_url, "/en/formulas/"))
+    pt_desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)">', s).group(1))
+    pt_out = link_pt(s, pt_url, en_url, "/en/formulas/")
+    pt_out = inject_json_ld(pt_out, json_ld_index("Fórmulas — MorrisonKühlsen", pt_desc, pt_url, "pt-BR", False))
+    (PT_DIR / "index.html").write_text(pt_out)
     for a, b in COMMON:
         s = sub1(s, a, b)
     s = meta_text(s, INDEX["title"], INDEX["desc"])
@@ -249,6 +324,7 @@ def build_index():
                 f'          </a></li>')
     s = resub(s, r'<li><a class="formula-card" href="([\w-]+)\.html">\s*<span class="card-tex" data-tex="([^"]*)"></span>\s*'
                  r'<span class="card-name">[^<]*</span>\s*<span class="card-blurb">[^<]*</span>\s*</a></li>', card, count=n)
+    s = inject_json_ld(s, json_ld_index(INDEX["title"], INDEX["desc"], en_url, "en", True))
     (EN_DIR / "index.html").write_text(s)
     return s
 

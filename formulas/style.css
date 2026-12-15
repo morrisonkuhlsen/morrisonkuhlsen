@@ -517,6 +517,49 @@ body {
   display: none;
 }
 
+.calc.has-error .calc-share {
+  display: none;
+}
+
+.calc-share {
+  margin-top: 1.1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.calc-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .42rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: .84rem;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.calc-share-btn:hover {
+  border-color: var(--text-muted);
+  background: var(--bg);
+}
+
+.calc-share-btn:focus-visible {
+  outline: 2px solid var(--chart-hi);
+  outline-offset: 2px;
+}
+
+.calc-share-btn.is-copied {
+  border-color: var(--tone-2, var(--text-strong));
+}
+
+@media print {
+  .calc-share { display: none; }
+}
+
 /* ---------------------------------------------------------------- gráfico */
 
 .calc-chart {
