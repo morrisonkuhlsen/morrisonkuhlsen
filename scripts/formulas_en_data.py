@@ -883,6 +883,8 @@ PAGES = {
   lede="Example: a year's monthly inflation rates, illustrative, in %. How much did prices rise over the year, and what is a value of 1,000 from the start worth today? Change the values to work out your own case.",
   labels=["Rates per period (%)", "Value to adjust (optional)"], smalls=["In order, separated by spaces or commas.", "Blank: just the rate."],
   values={"i": ("0,42 0,83 0,16 0,38 0,46 0,26 0,12 -0,02 0,44 0,56 0,39 0,52", "0.42 0.83 0.16 0.38 0.46 0.26 0.12 -0.02 0.44 0.56 0.39 0.52")}),
+ "mini-llm": dict(
+  en="mini-llm", h1="Mini-LLM, One Computation at a Time", manual=True),
  "entropia-shannon": dict(
   en="shannon-entropy", h1="Shannon Entropy", title="Shannon Entropy — Interactive", aria="Interactive Shannon entropy formula",
   desc="Shannon entropy explained term by term, with a calculator in bits, a chart of the probabilities and its reading as average surprise and number of questions.",
@@ -1119,6 +1121,7 @@ BLURBS = {
  "lei-benford": "Why the first digit is so often 1.",
  "valor-esperado": "The long-run average of a random variable.",
  "entropia-shannon": "The average surprise of an outcome, in bits.",
+ "mini-llm": "A tiny language model opened up: click a number to see its computation.",
  "desigualdade-markov": "A ceiling on high values, knowing only the mean.",
  "teorema-chebyshev": "A bound on the share of data far from the mean, for any distribution.",
  "distribuicao-bernoulli": "A single trial with two outcomes: success or failure.",

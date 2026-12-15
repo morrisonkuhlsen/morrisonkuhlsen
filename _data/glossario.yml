@@ -2065,6 +2065,126 @@ pt:
     veja:
       - { t: "Matrizes", u: "/matematica-basica/matrizes.html#estatistica" }
 
+  - termo: "Modelo de linguagem"
+    slug: modelo-de-linguagem
+    ordem: "modelo de linguagem"
+    def: "Modelo que dá uma distribuição de probabilidade para o próximo pedaço de texto (token), dados os anteriores. Gerar texto é sortear um token dessa distribuição, acrescentá-lo e repetir."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#1-o-que-o-modelo-faz" }
+
+  - termo: "Token"
+    slug: token
+    ordem: "token"
+    def: "Pedaço de texto que o modelo de linguagem lê e prevê, um por vez: um caractere, um pedaço de palavra ou uma palavra, conforme o modelo."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#2-tokens" }
+
+  - termo: "Embedding"
+    slug: embedding
+    ordem: "embedding"
+    def: "Vetor de números aprendidos que representa um token dentro do modelo. Cada token tem a sua linha numa matriz de embeddings, e o modelo trabalha com esses vetores."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#3-do-caractere-ao-vetor" }
+
+  - termo: "Mecanismo de atenção"
+    slug: mecanismo-de-atencao
+    ordem: "mecanismo de atencao"
+    def: "Conta em que cada posição do texto faz uma média ponderada das posições até ela. Os pesos saem do softmax dos produtos escalares entre vetores de pergunta (q) e de chave (k)."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#5-atenção-conta-à-mão" }
+
+  - termo: "Softmax"
+    slug: softmax
+    ordem: "softmax"
+    def: "Função que transforma uma lista de números quaisquer em probabilidades positivas que somam 1. Cada número z vira e^z, dividido pela soma de todos os e^z da lista."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#7-da-nota-à-probabilidade-softmax-e-temperatura" }
+
+  - termo: "Temperatura (amostragem)"
+    slug: temperatura
+    ordem: "temperatura"
+    auto: false
+    def: "Número que divide as notas antes do softmax num modelo de linguagem. Abaixo de 1, concentra a probabilidade nos tokens favoritos; acima de 1, espalha entre os outros."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#7-da-nota-à-probabilidade-softmax-e-temperatura" }
+
+  - termo: "Entropia cruzada"
+    slug: entropia-cruzada
+    ordem: "entropia cruzada"
+    def: "Média de −log da probabilidade que o modelo deu ao resultado que de fato aconteceu. É a perda que o treino de um modelo de linguagem tenta diminuir; quanto menor, melhor a previsão."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#8-o-treino-errar-menos-em-média" }
+
+  - termo: "Normalização de camada"
+    slug: normalizacao-de-camada
+    ordem: "normalizacao de camada"
+    def: "Passo de uma rede neural que transforma cada vetor em escore z (média 0, desvio padrão 1, com divisor n) e depois aplica uma escala e um deslocamento aprendidos."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#4-normalização-o-escore-z-de-novo" }
+
+  - termo: "Transformer"
+    slug: transformer
+    ordem: "transformer"
+    def: "Arquitetura de rede neural feita de camadas de atenção e de pequenas redes por posição, com somas residuais e normalização. É a base dos grandes modelos de linguagem."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/" }
+
+  - termo: "Retropropagação"
+    slug: retropropagacao
+    ordem: "retropropagacao"
+    def: "Jeito de calcular, pela regra da cadeia, a derivada da perda em relação a cada peso de uma rede neural, da saída para a entrada. É o que diz ao treino para que lado ajustar cada peso."
+    veja:
+      - { t: "As contas dentro de um LLM", u: "/as-contas-dentro-de-um-llm/#8-o-treino-errar-menos-em-média" }
+
+
+  - termo: "Paradoxo do aniversário"
+    slug: paradoxo-do-aniversario
+    ordem: "paradoxo do aniversario"
+    tambem: ["problema do aniversário"]
+    def: "Num grupo de só 23 pessoas, a chance de duas fazerem aniversário no mesmo dia já passa de 50%, supondo 365 dias igualmente prováveis. Surpreende porque o que cresce depressa é o número de pares: 23 pessoas formam 253."
+    veja:
+      - { t: "Paradoxo do aniversário", u: "/paradoxo-do-aniversario/" }
+      - { t: "Fórmula interativa", u: "/formulas/problema-aniversario.html" }
+
+  - termo: "Princípio da casa dos pombos"
+    slug: principio-da-casa-dos-pombos
+    ordem: "principio da casa dos pombos"
+    def: "Se há mais objetos que gavetas, pelo menos uma gaveta recebe dois objetos. Com 366 pessoas, por exemplo, dois aniversários no mesmo dia são certos."
+    veja:
+      - { t: "Paradoxo do aniversário", u: "/paradoxo-do-aniversario/#3-a-conta-exata-passo-a-passo" }
+
+  - termo: "Função hash"
+    slug: funcao-hash
+    ordem: "funcao hash"
+    def: "Transforma um texto ou um arquivo num código de tamanho fixo, como os 256 bits do SHA-256. Quando dois textos diferentes dão o mesmo código, há uma colisão."
+    veja:
+      - { t: "Paradoxo do aniversário", u: "/paradoxo-do-aniversario/#9-da-sala-de-aula-ao-computador-colisões-de-hash" }
+
+
+  - termo: "Distribuição geométrica"
+    slug: distribuicao-geometrica
+    ordem: "distribuicao geometrica"
+    def: "Conta quantas tentativas independentes, cada uma com a mesma chance p de sucesso, são precisas até o primeiro sucesso. A média é 1/p: com um dado, 6 lançamentos até o primeiro 6."
+    veja:
+      - { t: "100 dados, 12 contas", u: "/contas-com-100-dados/#7-quanto-tempo-até-o-primeiro-6" }
+      - { t: "Fórmula interativa", u: "/formulas/distribuicao-geometrica.html" }
+
+  - termo: "Problema do colecionador"
+    slug: problema-do-colecionador
+    ordem: "problema do colecionador"
+    tambem: ["problema das figurinhas"]
+    def: "Quantas tentativas, em média, são precisas para ver todos os n resultados possíveis quando cada um tem a mesma chance. Com um dado, são 14,7 lançamentos para ver as seis faces."
+    veja:
+      - { t: "100 dados, 12 contas", u: "/contas-com-100-dados/#8-quanto-tempo-até-ver-as-seis-faces" }
+      - { t: "Fórmula interativa", u: "/formulas/problema-figurinhas.html" }
+
+  - termo: "Convolução"
+    slug: convolucao
+    ordem: "convolucao"
+    def: "A conta que dá a distribuição da soma de duas variáveis independentes, somando as chances de todas as combinações que dão cada total. Repetida 100 vezes, dá a distribuição exata da soma de 100 dados."
+    veja:
+      - { t: "100 dados, 12 contas", u: "/contas-com-100-dados/#9-a-soma-dos-100-dados" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -4107,3 +4227,121 @@ en:
     def: "The matrix Aᵀ obtained by turning the rows of A into columns: cell (i, j) of Aᵀ is cell (j, i) of A, and an m × n matrix becomes n × m."
     veja:
       - { t: "Matrices", u: "/en/elementary-math/matrices.html#estatistica" }
+
+  - termo: "Language model"
+    slug: language-model
+    ordem: "language model"
+    def: "A model that gives a probability distribution for the next piece of text (token), given the previous ones. Generating text means drawing a token from that distribution, appending it and repeating."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#1-what-the-model-does" }
+
+  - termo: "Token"
+    slug: token
+    ordem: "token"
+    def: "A piece of text that a language model reads and predicts, one at a time: a character, part of a word or a word, depending on the model."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#2-tokens" }
+
+  - termo: "Embedding"
+    slug: embedding
+    ordem: "embedding"
+    def: "A vector of learned numbers that represents a token inside the model. Each token has its own row in an embedding matrix, and the model works with those vectors."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#3-from-character-to-vector" }
+
+  - termo: "Attention mechanism"
+    slug: attention-mechanism
+    ordem: "attention mechanism"
+    def: "A computation in which each position of the text takes a weighted average of the positions up to it. The weights come from the softmax of dot products between query (q) and key (k) vectors."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#5-attention-by-hand" }
+
+  - termo: "Softmax"
+    slug: softmax
+    ordem: "softmax"
+    def: "A function that turns any list of numbers into positive probabilities that add up to 1. Each number z becomes e^z, divided by the sum of all the e^z in the list."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#7-from-score-to-probability-softmax-and-temperature" }
+
+  - termo: "Temperature (sampling)"
+    slug: temperature
+    ordem: "temperature"
+    auto: false
+    def: "A number that divides the scores before the softmax in a language model. Below 1, it concentrates probability on the favorite tokens; above 1, it spreads it among the others."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#7-from-score-to-probability-softmax-and-temperature" }
+
+  - termo: "Cross-entropy"
+    slug: cross-entropy
+    ordem: "cross-entropy"
+    def: "The average of −log of the probability the model gave to what actually happened. It is the loss that training a language model tries to lower; the smaller, the better the prediction."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#8-training-being-wrong-less-on-average" }
+
+  - termo: "Layer normalization"
+    slug: layer-normalization
+    ordem: "layer normalization"
+    def: "A neural-network step that turns each vector into a z-score (mean 0, standard deviation 1, divisor n) and then applies a learned scale and shift."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#4-normalization-the-z-score-again" }
+
+  - termo: "Transformer"
+    slug: transformer
+    ordem: "transformer"
+    def: "A neural-network architecture made of attention layers and small per-position networks, with residual sums and normalization. It is the basis of large language models."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/" }
+
+  - termo: "Backpropagation"
+    slug: backpropagation
+    ordem: "backpropagation"
+    def: "A way of computing, by the chain rule, the derivative of the loss with respect to every weight of a neural network, from the output back to the input. It tells training which way to adjust each weight."
+    veja:
+      - { t: "The math inside an LLM", u: "/the-math-inside-an-llm/#8-training-being-wrong-less-on-average" }
+
+  - termo: "Birthday paradox"
+    slug: birthday-paradox
+    ordem: "birthday paradox"
+    tambem: ["birthday problem"]
+    def: "In a group of just 23 people, the chance that two share a birthday already passes 50%, assuming 365 equally likely days. It surprises because what grows fast is the number of pairs: 23 people form 253."
+    veja:
+      - { t: "The birthday paradox", u: "/birthday-paradox/" }
+      - { t: "Interactive formula", u: "/en/formulas/birthday-problem.html" }
+
+  - termo: "Pigeonhole principle"
+    slug: pigeonhole-principle
+    ordem: "pigeonhole principle"
+    def: "If there are more objects than drawers, at least one drawer gets two objects. With 366 people, for example, two birthdays on the same day are certain."
+    veja:
+      - { t: "The birthday paradox", u: "/birthday-paradox/#3-the-exact-calculation-step-by-step" }
+
+  - termo: "Hash function"
+    slug: hash-function
+    ordem: "hash function"
+    def: "Turns a text or a file into a fixed-size code, like the 256 bits of SHA-256. When two different texts give the same code, that is a collision."
+    veja:
+      - { t: "The birthday paradox", u: "/birthday-paradox/#9-from-the-classroom-to-the-computer-hash-collisions" }
+
+  - termo: "Geometric distribution"
+    slug: geometric-distribution
+    ordem: "geometric distribution"
+    def: "Counts how many independent trials, each with the same chance p of success, it takes to get the first success. The mean is 1/p: with a die, 6 rolls until the first 6."
+    veja:
+      - { t: "100 dice, 12 calculations", u: "/math-with-100-dice/#7-how-long-until-the-first-6" }
+      - { t: "Interactive formula", u: "/en/formulas/geometric-distribution.html" }
+
+  - termo: "Coupon collector's problem"
+    slug: coupon-collectors-problem
+    ordem: "coupon collectors problem"
+    tambem: ["coupon collector problem"]
+    def: "How many trials it takes, on average, to see all n possible outcomes when each one is equally likely. With a die, it takes 14.7 rolls to see all six faces."
+    veja:
+      - { t: "100 dice, 12 calculations", u: "/math-with-100-dice/#8-how-long-until-you-see-all-six-faces" }
+      - { t: "Interactive formula", u: "/en/formulas/coupon-collector-problem.html" }
+
+  - termo: "Convolution"
+    slug: convolution
+    ordem: "convolution"
+    def: "The calculation that gives the distribution of the sum of two independent variables, adding the chances of every combination that gives each total. Repeated 100 times, it gives the exact distribution of the sum of 100 dice."
+    veja:
+      - { t: "100 dice, 12 calculations", u: "/math-with-100-dice/#9-the-sum-of-the-100-dice" }

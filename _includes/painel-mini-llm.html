@@ -1,0 +1,685 @@
+{%- comment -%}
+  Painel "Dentro de um mini-LLM": roda no navegador o transformer de caracteres
+  treinado por scripts/dados/mini-llm/treina.py (pesos em /assets/data/mini-llm/)
+  e mostra cada conta: tokens, vetores, fios da atenção, normalização e a
+  probabilidade da próxima letra.
+  Uso: {% include painel-mini-llm.html %}  ou  {% include painel-mini-llm.html lang="en" %}
+  O painel é escuro nos dois temas do site (cores validadas para fundo escuro).
+{%- endcomment -%}
+{%- assign en = false -%}{%- if include.lang == "en" -%}{%- assign en = true -%}{%- endif -%}
+<style>
+.mll {
+  --mll-bg: #121317; --mll-panel: #1a1c22; --mll-line: #2c2f38; --mll-mid: #383838;
+  --mll-ink: #eceef3; --mll-soft: #a9afbd; --mll-faint: #7a8090;
+  --mll-pos: #338ced; --mll-neg: #d28e05; --mll-fio: #e24d8b;
+  color-scheme: dark;
+  background: var(--mll-bg); color: var(--mll-ink); border-radius: 10px;
+  margin: 2.5rem 0; padding: 18px 18px 14px; font: 14px/1.45 "Source Sans 3", system-ui, sans-serif;
+}
+.mll * { box-sizing: border-box; }
+.mll h3.mll-tit { margin: 0; font-size: 20px; font-weight: 700; color: var(--mll-ink); letter-spacing: 0; }
+.mll .mll-sub { margin: 2px 0 12px; color: var(--mll-soft); font-size: 13px; }
+.mll .mll-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.mll-ctrl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin-bottom: 12px; }
+.mll-ctrl label, .mll-ctrl .mll-grupo { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--mll-soft); font-weight: 700; }
+.mll-ctrl input[type=text] { width: min(460px, 82vw); background: var(--mll-panel); color: var(--mll-ink); border: 1px solid var(--mll-line); border-radius: 6px; padding: 7px 9px; font: 14px "JetBrains Mono", ui-monospace, monospace; text-transform: none; letter-spacing: 0; }
+.mll-ctrl input[type=range] { width: 150px; accent-color: var(--mll-fio); }
+.mll-seg { display: inline-flex; border: 1px solid var(--mll-line); border-radius: 6px; overflow: hidden; }
+.mll-seg button, .mll-btn { background: var(--mll-panel); color: var(--mll-ink); border: 0; padding: 6px 11px; font: 600 13px "Source Sans 3", system-ui, sans-serif; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.mll-seg button + button { border-left: 1px solid var(--mll-line); }
+.mll-seg button[aria-pressed="true"] { background: var(--mll-ink); color: var(--mll-bg); }
+.mll-btn { border: 1px solid var(--mll-line); border-radius: 6px; }
+.mll-btn:hover, .mll-seg button:hover { border-color: var(--mll-soft); }
+.mll button:focus-visible, .mll input:focus-visible, .mll svg:focus-visible { outline: 2px solid var(--mll-fio); outline-offset: 2px; }
+.mll-grid { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 14px; }
+.mll-box { background: var(--mll-panel); border: 1px solid var(--mll-line); border-radius: 8px; padding: 12px; min-width: 0; }
+.mll-box h4 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mll-soft); font-weight: 700; }
+.mll-svgbox { overflow-x: auto; }
+.mll svg text { fill: var(--mll-soft); font: 11px "Source Sans 3", system-ui, sans-serif; }
+.mll svg .mll-tok { fill: var(--mll-ink); font: 12px "JetBrains Mono", ui-monospace, monospace; }
+.mll svg .mll-col { fill: var(--mll-ink); font-weight: 700; font-size: 11px; }
+.mll svg .mll-sel-row { fill: none; stroke: var(--mll-ink); stroke-width: 1; }
+.mll svg [data-pos] { cursor: pointer; }
+.mll-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--mll-soft); font-size: 12px; margin-top: 6px; }
+.mll-leg i { display: inline-block; width: 18px; height: 9px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.mll-prob { display: grid; grid-template-columns: 26px 1fr 52px; gap: 3px 8px; align-items: center; font-size: 13px; }
+.mll-prob .mll-ch { font: 13px "JetBrains Mono", ui-monospace, monospace; color: var(--mll-ink); text-align: center; background: var(--mll-bg); border-radius: 3px; }
+.mll-prob .mll-bar { height: 10px; background: var(--mll-pos); border-radius: 0 3px 3px 0; min-width: 1px; }
+.mll-prob .mll-pv { text-align: right; color: var(--mll-ink); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.mll-out { font: 14px "JetBrains Mono", ui-monospace, monospace; background: var(--mll-bg); border: 1px solid var(--mll-line); border-radius: 6px; padding: 8px 10px; margin-top: 10px; word-break: break-word; min-height: 2.6em; }
+.mll-out .mll-novo { color: var(--mll-fio); }
+.mll-det { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+.mll table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mll th { text-align: right; color: var(--mll-soft); font-weight: 600; padding: 2px 4px; border-bottom: 1px solid var(--mll-line); }
+.mll th:first-child, .mll td:first-child { text-align: center; }
+.mll td { text-align: right; padding: 2px 4px; font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--mll-ink); }
+.mll tr.mll-forte td { background: rgba(226, 77, 139, .16); }
+.mll .mll-nota { color: var(--mll-soft); font-size: 12.5px; margin: 8px 0 0; }
+.mll .mll-nota b { color: var(--mll-ink); }
+.mll-tip { position: absolute; pointer-events: none; background: #000; color: var(--mll-ink); border: 1px solid var(--mll-line); border-radius: 5px; padding: 5px 8px; font-size: 12px; z-index: 5; white-space: nowrap; }
+.mll .mll-fonte { color: var(--mll-faint); font: 12px/1.45 "Source Sans 3", system-ui, sans-serif; font-style: normal; letter-spacing: 0; text-align: left; margin: 12px 0 0; }
+.mll .mll-fonte code { background: var(--mll-panel); color: var(--mll-soft); border: 1px solid var(--mll-line); border-radius: 3px; padding: 0 4px; font-size: 11.5px; }
+.mll thead tr, .mll tr { background: transparent; }
+.mll-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* Maximizado: o painel ocupa a janela inteira (botão no topo; Esc fecha). */
+.mll-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.mll-max { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.mll-max svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mll.is-max { position: fixed; inset: 0; z-index: 80; margin: 0; border-radius: 0; overflow: auto; padding: 16px 22px 12px; }
+.mll.is-max .mll-svgbox svg { width: 100%; height: auto; }
+/* Tela grande: tudo cabe na janela, sem rolar a página. O gráfico se ajusta à
+   altura disponível; os quadros de detalhe vão para a coluna da direita. */
+@media (min-width: 1100px) and (min-height: 700px) {
+  .mll.is-max { display: flex; flex-direction: column; overflow: hidden; }
+  .mll.is-max .mll-sub { margin-bottom: 10px; }
+  .mll.is-max .mll-ctrls { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: end; margin-bottom: 12px; }
+  .mll.is-max .mll-ctrls .mll-ctrl { margin: 0; }
+  .mll.is-max .mll-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr); }
+  .mll.is-max .mll-grafico { display: flex; flex-direction: column; min-height: 0; }
+  .mll.is-max .mll-svgbox { flex: 1; min-height: 0; overflow: hidden; }
+  .mll.is-max .mll-svgbox svg { width: 100%; height: 100%; }
+  .mll.is-max .mll-lado { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-content: start; gap: 12px; padding-right: 2px; }
+  .mll.is-max .mll-det { display: none; }
+  .mll.is-max .mll-fonte { margin-top: 8px; }
+}
+html.mll-travado, html.mll-travado body { overflow: hidden; }
+/* Conta à mão: cada número clicável abre aqui a conta completa. */
+.mll [data-conta] { cursor: pointer; }
+.mll tr[data-conta]:hover td, .mll tr[data-conta]:focus-visible td { background: rgba(255, 255, 255, .07); }
+.mll tr[data-conta].is-aberta td { background: rgba(226, 77, 139, .28); }
+.mll tr[data-conta]:focus-visible { outline: 2px solid var(--mll-fio); outline-offset: -2px; }
+.mll-prob { display: flex; flex-direction: column; gap: 3px; }
+.mll-prow { display: grid; grid-template-columns: 26px 1fr 52px; gap: 0 8px; align-items: center; width: 100%; background: none; border: 0; padding: 1px 0; border-radius: 3px; color: inherit; font: inherit; text-align: left; }
+.mll-prow:hover { background: rgba(255, 255, 255, .07); }
+.mll-prow.is-aberta { background: rgba(226, 77, 139, .28); }
+.mll-conta { grid-column: 1 / -1; }
+.mll-conta h4 { color: var(--mll-ink); }
+.mll-conta .mll-passo { margin: 12px 0 4px; color: var(--mll-ink); font-size: 13.5px; font-weight: 700; }
+.mll-conta .mll-passo:first-of-type { margin-top: 2px; }
+.mll-conta p { margin: 4px 0; color: var(--mll-soft); font-size: 13px; }
+.mll-conta .mll-eq { font: 13px/1.6 "JetBrains Mono", ui-monospace, monospace; color: var(--mll-ink); background: var(--mll-bg); border-radius: 5px; padding: 6px 9px; margin: 6px 0; overflow-x: auto; white-space: nowrap; }
+.mll-conta .mll-eq b { color: var(--mll-fio); font-weight: 700; }
+.mll-rolo { max-height: 320px; overflow: auto; border: 1px solid var(--mll-line); border-radius: 5px; margin: 6px 0; }
+.mll-rolo table th { position: sticky; top: 0; background: var(--mll-panel); }
+.mll-conta table td, .mll-conta table th { padding: 3px 8px; white-space: nowrap; }
+.mll-conta tr.mll-alvo td { background: rgba(226, 77, 139, .22); }
+.mll-conta tr.mll-total td { border-top: 1px solid var(--mll-soft); font-weight: 700; }
+@media (max-width: 760px) {
+  .mll { padding: 14px 10px; }
+  .mll.is-max { padding: 12px 10px; }
+  .mll.is-max .mll-svgbox svg { width: auto; }
+  .mll-grid { grid-template-columns: 1fr; }
+  .mll-conta .mll-eq { white-space: normal; }
+}
+</style>
+
+<figure class="mll" id="mll-painel" data-sem-glossario aria-labelledby="mll-titulo">
+  <div class="mll-topo">
+    <h3 class="mll-tit" id="mll-titulo">{% if en %}Inside a mini-LLM{% else %}Dentro de um mini-LLM{% endif %}</h3>
+    <button type="button" class="mll-btn mll-max" data-mll="max" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path data-mll="max-icone" d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+      <span data-mll="max-txt">{% if en %}Maximize{% else %}Maximizar{% endif %}</span>
+    </button>
+  </div>
+  <p class="mll-sub" data-mll="sub">{% if en %}Loading the model…{% else %}Carregando o modelo…{% endif %}</p>
+
+  <div class="mll-ctrls">
+  <div class="mll-ctrl">
+    <label>{% if en %}Text (the model reads the last 32 characters){% else %}Texto (o modelo lê os últimos 32 caracteres){% endif %}
+      <input type="text" data-mll="texto" spellcheck="false" autocomplete="off" value="{% if en %}a média aritmética é a soma dos{% else %}a média aritmética é a soma dos{% endif %}">
+    </label>
+    <label>{% if en %}Temperature{% else %}Temperatura{% endif %} <span class="mll-mono" data-mll="temp-txt" style="text-transform:none;color:var(--mll-ink)"></span>
+      <input type="range" data-mll="temp" min="0.2" max="2" step="0.1" value="1">
+    </label>
+    <div class="mll-grupo">{% if en %}Generate{% else %}Gerar{% endif %}
+      <div style="display:flex;gap:6px">
+        <button type="button" class="mll-btn" data-mll="gera1">{% if en %}1 letter{% else %}1 letra{% endif %}</button>
+        <button type="button" class="mll-btn" data-mll="gera40">{% if en %}40 letters{% else %}40 letras{% endif %}</button>
+      </div>
+    </div>
+  </div>
+  <div class="mll-ctrl">
+    <div class="mll-grupo">{% if en %}Layer{% else %}Camada{% endif %}
+      <div class="mll-seg" data-mll="camadas"></div>
+    </div>
+    <div class="mll-grupo">{% if en %}Attention head{% else %}Cabeça de atenção{% endif %}
+      <div class="mll-seg" data-mll="cabecas"></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="mll-grid">
+    <div class="mll-box mll-grafico" style="position:relative">
+      <h4>{% if en %}Every character is a vector of 32 numbers; the wires are the attention{% else %}Cada caractere vira um vetor de 32 números; os fios são a atenção{% endif %}</h4>
+      <div class="mll-svgbox"><svg data-mll="svg" role="img" tabindex="0"></svg></div>
+      <div class="mll-tip" data-mll="tip" hidden></div>
+      <div class="mll-leg">
+        <span><i style="background:var(--mll-neg)"></i>{% if en %}negative{% else %}negativo{% endif %}</span>
+        <span><i style="background:var(--mll-mid)"></i>{% if en %}near zero{% else %}perto de zero{% endif %}</span>
+        <span><i style="background:var(--mll-pos)"></i>{% if en %}positive{% else %}positivo{% endif %}</span>
+        <span><i style="background:var(--mll-fio);height:3px"></i>{% if en %}attention: the thicker the wire, the larger the weight{% else %}atenção: quanto mais grosso o fio, maior o peso{% endif %}</span>
+      </div>
+      <p class="mll-nota">{% if en %}Click a character (or focus the chart and use the arrow keys) to see what that position looks at and what it predicts next. Click a cell, a row of a table or a probability to see its full computation in the “By hand” box.{% else %}Clique num caractere (ou selecione o gráfico e use as setas) para ver o que aquela posição olha e o que ela prevê em seguida. Clique numa casa, numa linha de tabela ou numa probabilidade para ver a conta completa no quadro “Conta à mão”.{% endif %}</p>
+    </div>
+    <div class="mll-lado" data-mll="lado">
+    <div class="mll-box">
+      <h4 data-mll="prob-tit"></h4>
+      <div class="mll-prob" data-mll="probs"></div>
+      <p class="mll-nota" data-mll="prob-nota"></p>
+      <div class="mll-out" data-mll="saida" aria-live="polite"></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="mll-det" data-mll="det">
+    <div class="mll-box">
+      <h4 data-mll="att-tit"></h4>
+      <div data-mll="att"></div>
+      <p class="mll-nota" data-mll="att-nota"></p>
+    </div>
+    <div class="mll-box">
+      <h4 data-mll="ln-tit"></h4>
+      <div data-mll="ln"></div>
+      <p class="mll-nota" data-mll="ln-nota"></p>
+    </div>
+    <div class="mll-box">
+      <h4 data-mll="sm-tit"></h4>
+      <div data-mll="sm"></div>
+      <p class="mll-nota" data-mll="sm-nota"></p>
+    </div>
+    <section class="mll-box mll-conta" aria-labelledby="mll-conta-tit">
+      <h4 id="mll-conta-tit" data-mll="conta-tit"></h4>
+      <div data-mll="conta" aria-live="polite"></div>
+    </section>
+  </div>
+  <p class="mll-sr" data-mll="anuncio" aria-live="polite"></p>
+  <figcaption class="mll-fonte">
+    {%- if en %}
+    Model trained by me on the Portuguese text of this site (commit c18d9a4), with the NumPy code in <code>scripts/dados/mini-llm/</code>; weights in <code>/assets/data/mini-llm/</code>. Every number shown is computed in your browser with those weights.
+    {%- else %}
+    Modelo treinado por mim no texto em português deste site (commit c18d9a4), com o código em NumPy de <code>scripts/dados/mini-llm/</code>; pesos em <code>/assets/data/mini-llm/</code>. Todo número exibido é calculado no seu navegador com esses pesos.
+    {%- endif %}
+  </figcaption>
+</figure>
+
+<script src="{{ '/assets/js/mini-llm.js' | relative_url }}"></script>
+<script>
+(function () {
+  var raiz = document.getElementById('mll-painel');
+  if (!raiz || !window.MiniLLM) return;
+  var EN = {{ en | jsonify }};
+  var LOC = EN ? 'en-US' : 'pt-BR';
+  var NS = 'http://www.w3.org/2000/svg';
+  var q = function (n) { return raiz.querySelector('[data-mll="' + n + '"]'); };
+  var nf = function (x, c) { return x.toLocaleString(LOC, { minimumFractionDigits: c, maximumFractionDigits: c }).replace('-', '−'); };
+  var pct = function (x) { return x < 0.0005 ? '<' + nf(0.1, 1) + '%' : nf(100 * x, 1) + '%'; };
+  var vis = function (c) { return c === ' ' ? '␣' : c; };
+  var T = function (pt, en) { return EN ? en : pt; };
+  function s(pai, tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt != null) e.textContent = txt;
+    pai.appendChild(e); return e;
+  }
+
+  var M, estado = { camada: 0, cabeca: 0, pos: -1, temp: 1, gerados: 0 }, P = null, tok = null, sorteio = 0;
+  // A conta aberta no quadro “Conta à mão”: { tipo: 'att', j } | { tipo: 'prob', k } | { tipo: 'ln' } | { tipo: 'cel', c, z }.
+  var conta = { tipo: 'att', j: -1 };
+
+  // Maximizar: o painel cobre a janela; Esc ou o mesmo botão voltam ao normal.
+  (function () {
+    var b = q('max'), icone = q('max-icone'), txt = q('max-txt');
+    var ABRIR = 'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4', FECHAR = 'M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4';
+    var lado = q('lado'), det = q('det');
+    var grande = window.matchMedia('(min-width: 1100px) and (min-height: 700px)');
+    // Na tela grande maximizada, os três quadros de detalhe vão para a coluna
+    // da direita (abaixo das probabilidades); fora disso, voltam para baixo.
+    function arruma() {
+      var paraLado = raiz.classList.contains('is-max') && grande.matches;
+      var origem = paraLado ? det : lado, destino = paraLado ? lado : det;
+      origem.querySelectorAll(':scope > [data-mll-det]').forEach(function (b) { destino.appendChild(b); });
+    }
+    det.querySelectorAll(':scope > .mll-box').forEach(function (b) { b.setAttribute('data-mll-det', ''); });
+    grande.addEventListener('change', arruma);
+    function poe(on) {
+      raiz.classList.toggle('is-max', on);
+      arruma();
+      document.documentElement.classList.toggle('mll-travado', on);
+      b.setAttribute('aria-pressed', on);
+      icone.setAttribute('d', on ? FECHAR : ABRIR);
+      txt.textContent = on ? T('Restaurar', 'Restore') : T('Maximizar', 'Maximize');
+      if (!on) raiz.scrollIntoView({ block: 'start' });
+      b.focus();
+    }
+    b.addEventListener('click', function () { poe(!raiz.classList.contains('is-max')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && raiz.classList.contains('is-max')) poe(false);
+    });
+  })();
+
+  MiniLLM.carregar('{{ "/assets/data/mini-llm/" | relative_url }}').then(function (m) {
+    M = m;
+    var cfg = m.cfg, tr = m.meta.treino;
+    q('sub').textContent = T(
+      nf(m.meta.parametros, 0) + ' parâmetros · ' + cfg.camadas + ' camadas · ' + cfg.cabecas + ' cabeças de atenção · vetores de ' + cfg.d + ' números · treinado em ' + nf(tr.caracteres_treino, 0) + ' caracteres deste site · roda no seu navegador',
+      nf(m.meta.parametros, 0) + ' parameters · ' + cfg.camadas + ' layers · ' + cfg.cabecas + ' attention heads · vectors of ' + cfg.d + ' numbers · trained on ' + nf(tr.caracteres_treino, 0) + ' characters of this site (in Portuguese) · runs in your browser');
+    for (var l = 0; l < cfg.camadas; l++) botao(q('camadas'), String(l + 1), 'camada', l);
+    for (var h = 0; h < cfg.cabecas; h++) botao(q('cabecas'), String(h + 1), 'cabeca', h);
+    q('texto').addEventListener('input', function () { estado.pos = -1; estado.gerados = 0; conta.j = -1; conta.k = -1; calcula(); });
+    q('temp').addEventListener('input', function () { estado.temp = +q('temp').value; desenhaSaida(); desenhaConta(); });
+    q('gera1').addEventListener('click', function () { gera(1); });
+    q('gera40').addEventListener('click', function () { gera(40); });
+    teclado();
+    calcula();
+  }).catch(function () {
+    q('sub').textContent = T('Não foi possível carregar o modelo.', 'The model could not be loaded.');
+  });
+
+  function botao(box, rot, campo, val) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = rot; b.dataset.v = val;
+    b.setAttribute('aria-pressed', estado[campo] === val);
+    b.addEventListener('click', function () {
+      estado[campo] = val;
+      box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.v === val); });
+      desenha();
+    });
+    box.appendChild(b);
+  }
+
+  function calcula() {
+    tok = MiniLLM.tokenizar(M, q('texto').value);
+    if (!tok.ids.length) { tok = MiniLLM.tokenizar(M, ' '); }
+    P = MiniLLM.ida(M, tok.ids);
+    if (estado.pos < 0 || estado.pos >= tok.ids.length) estado.pos = tok.ids.length - 1;
+    desenha();
+  }
+
+  function gera(n) {
+    var inp = q('texto'), txt = inp.value, novos = '';
+    for (var i = 0; i < n; i++) {
+      var t = MiniLLM.tokenizar(M, txt + novos), pp = MiniLLM.ida(M, t.ids);
+      var pr = MiniLLM.probs(pp.logits[t.ids.length - 1], estado.temp);
+      var u = MiniLLM.rng(1000 + sorteio++)();
+      novos += M.alfabeto[MiniLLM.sortear(pr, u)];
+    }
+    inp.value = txt + novos;
+    estado.gerados = novos.length; estado.pos = -1; conta.j = -1; conta.k = -1;
+    calcula();
+    q('anuncio').textContent = T('O modelo escreveu: ', 'The model wrote: ') + novos;
+  }
+
+  /* ---------------------------------------------------------------- desenho */
+
+  var COLS, ROW = 17, TOPO = 34, CEL = 4;
+  function cor(v, esc) {
+    var a = Math.min(1, Math.abs(v) / esc);
+    return { c: v >= 0 ? 'var(--mll-pos)' : 'var(--mll-neg)', o: 0.12 + 0.88 * a };
+  }
+  function escala(mat) {
+    var abs = [];
+    mat.forEach(function (r) { r.forEach(function (v) { abs.push(Math.abs(v)); }); });
+    abs.sort(function (a, b) { return a - b; });
+    return abs[Math.floor(0.95 * (abs.length - 1))] || 1;
+  }
+
+  function desenha() {
+    var svg = q('svg'), n = tok.ids.length, L = M.cfg.camadas, d = M.cfg.d;
+    svg.textContent = '';
+    var faixa = d * CEL;
+    // Colunas: caractere | x₀ = E + P | depois da camada 1 | … | probabilidade
+    var cols = [{ nome: T('x₀ = E + P', 'x₀ = E + P'), m: P.x0 }];
+    for (var l = 0; l < L; l++) cols.push({ nome: T('depois da camada ', 'after layer ') + (l + 1), m: P.camadas[l].xFim });
+    var x0 = 40, gap = 54;
+    COLS = cols.map(function (c, i) { return { x: x0 + i * (faixa + gap), m: c.m, nome: c.nome }; });
+    var W = COLS[COLS.length - 1].x + faixa + 10, H = TOPO + n * ROW + 8;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+    svg.setAttribute('aria-label', T('Os ', 'The ') + n + T(' caracteres do texto, o vetor de cada um antes e depois de cada camada e os fios da atenção da camada ', ' characters of the text, the vector of each before and after each layer, and the attention wires of layer ') + (estado.camada + 1) + T(', cabeça ', ', head ') + (estado.cabeca + 1) + '.');
+    s(svg, 'text', { x: 4, y: 14, 'class': 'mll-col' }, T('texto', 'text'));
+    COLS.forEach(function (c) { s(svg, 'text', { x: c.x, y: 14, 'class': 'mll-col' }, c.nome); });
+    var yR = function (i) { return TOPO + i * ROW; };
+    // Fios da atenção entre a coluna de entrada da camada e a de saída.
+    var A = P.camadas[estado.camada].att[estado.cabeca];
+    var xa = COLS[estado.camada].x + faixa + 2, xb = COLS[estado.camada + 1].x - 2;
+    var gF = s(svg, 'g', {});
+    for (var i = 0; i < n; i++) for (var j = 0; j <= i; j++) {
+      var a = A[i][j]; if (a < 0.02 && i !== estado.pos) continue;
+      var sel = i === estado.pos;
+      var y1 = yR(j) + ROW / 2, y2 = yR(i) + ROW / 2, xm = (xa + xb) / 2;
+      s(gF, 'path', { d: 'M' + xa + ',' + y1 + ' C' + xm + ',' + y1 + ' ' + xm + ',' + y2 + ' ' + xb + ',' + y2,
+        fill: 'none', stroke: 'var(--mll-fio)', 'stroke-width': (sel ? 0.6 + 5 * a : 0.4 + 2 * a).toFixed(2),
+        'stroke-opacity': (sel ? 0.25 + 0.75 * a : 0.05 + 0.35 * a).toFixed(3) });
+    }
+    // Faixas de números (uma por posição e coluna).
+    COLS.forEach(function (c, ci) {
+      var esc = escala(c.m), g = s(svg, 'g', {});
+      for (var i = 0; i < n; i++) {
+        for (var z = 0; z < d; z++) {
+          var k = cor(c.m[i][z], esc);
+          s(g, 'rect', { x: c.x + z * CEL, y: yR(i) + 2, width: CEL - 0.6, height: ROW - 4, fill: k.c, 'fill-opacity': k.o.toFixed(3), 'data-c': ci, 'data-i': i, 'data-z': z });
+        }
+      }
+    });
+    // Caracteres (clicáveis) e a linha escolhida.
+    for (var i2 = 0; i2 < n; i2++) {
+      var gr = s(svg, 'g', { 'data-pos': i2 });
+      s(gr, 'rect', { x: 2, y: yR(i2) + 1, width: 30, height: ROW - 2, rx: 3, fill: i2 === estado.pos ? 'var(--mll-fio)' : 'var(--mll-bg)' });
+      s(gr, 'text', { x: 17, y: yR(i2) + ROW - 5, 'text-anchor': 'middle', 'class': 'mll-tok' }, vis(tok.chars[i2]));
+    }
+    s(svg, 'rect', { x: 1, y: yR(estado.pos), width: W - 2, height: ROW, 'class': 'mll-sel-row', rx: 3 });
+    desenhaAtencao(); desenhaLN(); desenhaSaida(); desenhaConta();
+  }
+
+  /* ---------------------------------------------------------------- quadros */
+
+  function desenhaAtencao() {
+    var l = estado.camada, h = estado.cabeca, i = estado.pos, C = P.camadas[l];
+    var S = C.scores[h][i], A = C.att[h][i], m = Math.max.apply(null, S.slice(0, i + 1));
+    var ordem = []; for (var j = 0; j <= i; j++) ordem.push(j);
+    ordem.sort(function (a, b) { return A[b] - A[a]; });
+    var mostra = ordem.slice(0, 6), soma = 0;
+    for (var j2 = 0; j2 <= i; j2++) soma += Math.exp(S[j2] - m);
+    q('att-tit').textContent = T('Atenção · camada ', 'Attention · layer ') + (l + 1) + T(', cabeça ', ', head ') + (h + 1) + T(', posição ', ', position ') + (i + 1) + ' (' + vis(tok.chars[i]) + ')';
+    var html = '<table><thead><tr><th>' + T('olha', 'looks at') + '</th><th>q·k/√8</th><th>e<sup>s − máx</sup></th><th>' + T('peso', 'weight') + '</th></tr></thead><tbody>';
+    mostra.forEach(function (j) {
+      html += '<tr data-conta="att:' + j + '" tabindex="0"' + (j === mostra[0] ? ' class="mll-forte"' : '') + '><td>' + (j + 1) + ' (' + vis(tok.chars[j]) + ')</td><td>' + nf(S[j], 3) + '</td><td>' + nf(Math.exp(S[j] - m), 3) + '</td><td>' + nf(A[j], 3) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    q('att').innerHTML = html.replace('máx', T('máx', 'max'));
+    q('att-nota').innerHTML = T(
+      'Cada linha: o produto escalar do vetor <b>q</b> (pergunta) da posição ' + (i + 1) + ' com o vetor <b>k</b> (chave) de uma posição anterior, dividido por √8. O peso é e<sup>s − máx</sup> dividido pela soma de todos, ' + nf(soma, 3) + (i + 1 > mostra.length ? ' (a tabela mostra os ' + mostra.length + ' maiores de ' + (i + 1) + ')' : '') + '. A posição só olha para trás: o futuro fica de fora.',
+      'Each row: the dot product of the <b>q</b> (query) vector of position ' + (i + 1) + ' with the <b>k</b> (key) vector of an earlier position, divided by √8. The weight is e<sup>s − max</sup> divided by the sum of all of them, ' + nf(soma, 3) + (i + 1 > mostra.length ? ' (the table shows the ' + mostra.length + ' largest of ' + (i + 1) + ')' : '') + '. A position only looks back: the future is left out.');
+  }
+
+  function desenhaLN() {
+    var l = estado.camada, i = estado.pos, r = P.camadas[l].ln1[i];
+    var x = l === 0 ? P.x0[i] : P.camadas[l - 1].xFim[i];
+    q('ln-tit').textContent = T('Normalização · entrada da camada ', 'Normalization · input of layer ') + (l + 1) + T(', posição ', ', position ') + (i + 1);
+    var mn = Math.min.apply(null, x), mx = Math.max.apply(null, x);
+    q('ln').innerHTML = '<table><tbody>' +
+      '<tr data-conta="ln" tabindex="0"><td style="text-align:left">' + T('média dos 32 números', 'mean of the 32 numbers') + '</td><td>' + nf(r.media, 4) + '</td></tr>' +
+      '<tr data-conta="ln" tabindex="0"><td style="text-align:left">' + T('desvio padrão (divisor 32)', 'standard deviation (divisor 32)') + '</td><td>' + nf(Math.sqrt(r.variancia), 4) + '</td></tr>' +
+      '<tr data-conta="ln" tabindex="0"><td style="text-align:left">' + T('menor e maior', 'smallest and largest') + '</td><td>' + nf(mn, 3) + ' · ' + nf(mx, 3) + '</td></tr>' +
+      '</tbody></table>';
+    q('ln-nota').innerHTML = T(
+      'Antes da atenção, cada vetor vira <b>escore z</b>: (x − média) ÷ √(variância + 0,00001). O divisor é 32, o da população, e não 31. Depois, cada coordenada ganha uma escala e um deslocamento aprendidos no treino.',
+      'Before attention, each vector becomes a <b>z-score</b>: (x − mean) ÷ √(variance + 0.00001). The divisor is 32, the population one, not 31. Then each coordinate gets a scale and a shift learned in training.');
+  }
+
+  function desenhaSaida() {
+    var i = estado.pos, temp = estado.temp, lg = P.logits[i];
+    q('temp-txt').textContent = nf(temp, 1);
+    var pr = MiniLLM.probs(lg, temp);
+    var ord = pr.map(function (v, k) { return k; }).sort(function (a, b) { return pr[b] - pr[a]; }).slice(0, 8);
+    q('prob-tit').textContent = T('Próximo caractere depois da posição ', 'Next character after position ') + (i + 1);
+    var html = '';
+    ord.forEach(function (k) {
+      html += '<button type="button" class="mll-prow" data-conta="prob:' + k + '"><span class="mll-ch">' + vis(M.alfabeto[k]) + '</span><span><span class="mll-bar" style="display:block;width:' + (100 * pr[k] / pr[ord[0]]).toFixed(1) + '%"></span></span><span class="mll-pv">' + pct(pr[k]) + '</span></button>';
+    });
+    q('probs').innerHTML = html;
+    var acerto = i + 1 < tok.ids.length ? tok.chars[i + 1] : null;
+    q('prob-nota').innerHTML = acerto !== null
+      ? T('No texto, o caractere seguinte é <b>' + vis(acerto) + '</b>, e o modelo deu a ele ' + pct(pr[tok.ids[i + 1]]) + '.', 'In the text, the next character is <b>' + vis(acerto) + '</b>, and the model gave it ' + pct(pr[tok.ids[i + 1]]) + '.')
+      : T('É a última posição: o botão “Gerar” sorteia a próxima letra com estas probabilidades.', 'This is the last position: the “Generate” button draws the next letter with these probabilities.');
+    var txt = q('texto').value, k2 = estado.gerados;
+    var saida = q('saida'); saida.textContent = '';
+    saida.appendChild(document.createTextNode(k2 ? txt.slice(0, txt.length - k2) : txt));
+    if (k2) { var sp = document.createElement('span'); sp.className = 'mll-novo'; sp.textContent = txt.slice(txt.length - k2); saida.appendChild(sp); }
+    // Quadro do softmax com temperatura: as 4 primeiras.
+    var m = Math.max.apply(null, Array.from(lg)), soma = 0;
+    for (var z = 0; z < lg.length; z++) soma += Math.exp((lg[z] - m) / temp);
+    q('sm-tit').textContent = T('Softmax com temperatura ', 'Softmax with temperature ') + nf(temp, 1);
+    var t = '<table><thead><tr><th>' + T('letra', 'letter') + '</th><th>logit</th><th>(logit − máx)/T</th><th>e<sup>…</sup></th><th>' + T('prob.', 'prob.') + '</th></tr></thead><tbody>';
+    ord.slice(0, 4).forEach(function (k) {
+      var zz = (lg[k] - m) / temp;
+      t += '<tr data-conta="prob:' + k + '" tabindex="0"><td>' + vis(M.alfabeto[k]) + '</td><td>' + nf(lg[k], 3) + '</td><td>' + nf(zz, 3) + '</td><td>' + nf(Math.exp(zz), 4) + '</td><td>' + nf(Math.exp(zz) / soma, 4) + '</td></tr>';
+    });
+    q('sm').innerHTML = (t + '</tbody></table>').replace('máx', T('máx', 'max'));
+    q('sm-nota').innerHTML = T(
+      'Os ' + M.alfabeto.length + ' logits saem de uma última multiplicação de matriz. Divididos pela temperatura T e passados pelo softmax, viram probabilidades que somam 1 (a soma de todos os e<sup>…</sup> é ' + nf(soma, 4) + '). T &lt; 1 concentra a aposta na favorita; T &gt; 1 espalha.',
+      'The ' + M.alfabeto.length + ' logits come out of one last matrix multiplication. Divided by the temperature T and passed through softmax, they become probabilities that add up to 1 (the sum of all the e<sup>…</sup> is ' + nf(soma, 4) + '). T &lt; 1 concentrates the bet on the favorite; T &gt; 1 spreads it.');
+  }
+
+  /* ---------------------------------------------------------------- conta à mão
+   * Cada conta é montada com os mesmos números que o painel mostra (P, os
+   * pesos de M). Os valores aparecem arredondados; as somas usam todas as
+   * casas. As células de resultado levam data-v com o valor completo. */
+
+  var SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  // Número com 4 casas; perto de zero, em notação científica (3,28 × 10⁻⁶).
+  function nc(x) {
+    if (x === 0) return '0';
+    if (Math.abs(x) >= 0.0005) return nf(x, 4);
+    var e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, e);
+    if (Math.abs(+m.toFixed(2)) >= 10) { m /= 10; e += 1; }
+    return nf(m, 2) + ' × 10' + String(e).split('').map(function (c) { return SUP[c]; }).join('');
+  }
+  var td = function (x, v) { return '<td' + (v ? ' data-v="' + x + '"' : '') + '>' + nc(x) + '</td>'; };
+  var ch = function (i) { return (i + 1) + ' (' + vis(tok.chars[i]) + ')'; };
+  function tabela(cab, linhas, rolo) {
+    var h = '<table><thead><tr>' + cab.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' + linhas.join('') + '</tbody></table>';
+    return rolo ? '<div class="mll-rolo" tabindex="0">' + h + '</div>' : h;
+  }
+  var passo = function (t) { return '<p class="mll-passo">' + t + '</p>'; };
+  var eq = function (t) { return '<div class="mll-eq">' + t + '</div>'; };
+  var AVISO = function () {
+    return '<p>' + T('Os números aparecem com 4 casas (os muito pequenos, em notação científica); as contas usam todas as casas, então refazer uma soma com os valores exibidos pode mudar a última casa.',
+      'Numbers are shown with 4 decimals (very small ones in scientific notation); the computations use every decimal, so redoing a sum with the displayed values may change the last decimal.') + '</p>';
+  };
+  // Produto de linha por coluna: Σ_m x[m] · W[m][z] + b[z], termo a termo.
+  function linhaColuna(x, W, b, z, nomeX, nomeW, nomeB, rotulo) {
+    var n = W.forma[0], mcol = W.forma[1], soma = 0, linhas = [];
+    for (var m = 0; m < n; m++) {
+      var w = W.v[m * mcol + z], p = x[m] * w; soma += p;
+      linhas.push('<tr><td>' + (m + 1) + '</td>' + td(x[m]) + td(w) + td(p) + '</tr>');
+    }
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td><td></td><td></td>' + td(soma, 1) + '</tr>');
+    return { html: tabela(['m', nomeX + '<sub>m</sub>', nomeW + '[m][' + (z + 1) + ']', T('produto', 'product')], linhas, n > 12) +
+      eq(rotulo + ' = ' + nc(soma) + ' + ' + nomeB + '[' + (z + 1) + '] = ' + nc(soma) + ' + (' + nc(b.v[z]) + ') = <b>' + nc(soma + b.v[z]) + '</b>'), valor: soma + b.v[z] };
+  }
+
+  function contaAtencao() {
+    var l = estado.camada, h = estado.cabeca, i = estado.pos, C = P.camadas[l], dh = M.cfg.d / M.cfg.cabecas, z0 = h * dh;
+    var A = C.att[h][i], S = C.scores[h][i];
+    if (conta.j < 0 || conta.j > i) { conta.j = 0; for (var a = 0; a <= i; a++) if (A[a] > A[conta.j]) conta.j = a; }
+    var j = conta.j, html = '', soma = 0, linhas = [];
+    q('conta-tit').textContent = T('Conta à mão · peso de atenção da posição ', 'By hand · attention weight from position ') + ch(i) + T(' na posição ', ' to position ') + ch(j) + T(' (camada ', ' (layer ') + (l + 1) + T(', cabeça ', ', head ') + (h + 1) + ')';
+    html += passo(T('1. O produto escalar q · k', '1. The dot product q · k'));
+    html += '<p>' + T('Os 8 números da cabeça ' + (h + 1) + ' no vetor q (pergunta) da posição ' + ch(i) + ' e no vetor k (chave) da posição ' + ch(j) + ', multiplicados coordenada com coordenada.',
+      'The 8 numbers of head ' + (h + 1) + ' in the q (query) vector of position ' + ch(i) + ' and in the k (key) vector of position ' + ch(j) + ', multiplied coordinate by coordinate.') + '</p>';
+    var qk = 0;
+    for (var z = 0; z < dh; z++) {
+      var p = C.q[i][z0 + z] * C.k[j][z0 + z]; qk += p;
+      linhas.push('<tr><td>' + (z + 1) + '</td>' + td(C.q[i][z0 + z]) + td(C.k[j][z0 + z]) + td(p) + '</tr>');
+    }
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td><td></td><td></td>' + td(qk, 1) + '</tr>');
+    html += tabela([T('coord.', 'coord.'), 'q<sub>' + (i + 1) + '</sub>', 'k<sub>' + (j + 1) + '</sub>', 'q × k'], linhas);
+    html += passo(T('2. Dividir por √8', '2. Divide by √8'));
+    html += eq('s = ' + nc(qk) + ' ÷ √8 = ' + nc(qk) + ' ÷ ' + nc(Math.sqrt(dh)) + ' = <b data-v="' + S[j] + '">' + nc(S[j]) + '</b>');
+    html += passo(T('3. O softmax sobre as posições 1 a ' + (i + 1), '3. The softmax over positions 1 to ' + (i + 1)));
+    var mx = -Infinity; for (var a2 = 0; a2 <= i; a2++) mx = Math.max(mx, S[a2]);
+    html += '<p>' + T('A mesma conta dá uma nota s para cada posição até ' + (i + 1) + ' (as seguintes ficam de fora: o modelo não vê o futuro). Subtrai-se a maior nota, ' + nc(mx) + ', tira-se a exponencial e divide-se pela soma.',
+      'The same computation gives a score s for each position up to ' + (i + 1) + ' (later ones are left out: the model does not see the future). Subtract the largest score, ' + nc(mx) + ', take the exponential and divide by the sum.') + '</p>';
+    linhas = [];
+    for (var m = 0; m <= i; m++) soma += Math.exp(S[m] - mx);
+    for (var m2 = 0; m2 <= i; m2++) {
+      var e = Math.exp(S[m2] - mx);
+      linhas.push('<tr' + (m2 === j ? ' class="mll-alvo"' : '') + '><td>' + ch(m2) + '</td>' + td(S[m2]) + td(S[m2] - mx) + td(e, m2 === j) + td(A[m2], m2 === j) + '</tr>');
+    }
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td><td></td><td></td>' + td(soma, 1) + td(A.slice(0, i + 1).reduce(function (x, y) { return x + y; }, 0)) + '</tr>');
+    html += tabela([T('posição', 'position'), 's', T('s − máx', 's − max'), 'e<sup>s − ' + T('máx', 'max') + '</sup>', T('peso', 'weight')], linhas, i > 11);
+    html += eq(T('peso', 'weight') + ' = ' + nc(Math.exp(S[j] - mx)) + ' ÷ ' + nc(soma) + ' = <b data-v="' + A[j] + '">' + nc(A[j]) + '</b>');
+    html += '<p>' + T('A posição ' + ch(i) + ' põe ' + pct(A[j]) + ' do peso da cabeça ' + (h + 1) + ' na posição ' + ch(j) + '.', 'Position ' + ch(i) + ' puts ' + pct(A[j]) + ' of head ' + (h + 1) + '’s weight on position ' + ch(j) + '.') + '</p>';
+    html += passo(T('4. O que a cabeça entrega: média ponderada dos vetores v', '4. What the head outputs: a weighted average of the v vectors'));
+    html += '<p>' + T('Com esses pesos, a saída da cabeça na posição ' + (i + 1) + ' é Σ peso × v. Para a 1ª das 8 coordenadas da cabeça (as outras 7 saem do mesmo jeito):',
+      'With these weights, the head’s output at position ' + (i + 1) + ' is Σ weight × v. For the 1st of the head’s 8 coordinates (the other 7 come out the same way):') + '</p>';
+    linhas = []; var o = 0;
+    for (var m3 = 0; m3 <= i; m3++) {
+      var pv = A[m3] * C.v[m3][z0]; o += pv;
+      linhas.push('<tr' + (m3 === j ? ' class="mll-alvo"' : '') + '><td>' + ch(m3) + '</td>' + td(A[m3]) + td(C.v[m3][z0]) + td(pv) + '</tr>');
+    }
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td><td></td><td></td>' + td(o, 1) + '</tr>');
+    html += tabela([T('posição', 'position'), T('peso', 'weight'), 'v', T('peso × v', 'weight × v')], linhas, i > 11);
+    return html;
+  }
+
+  function contaProb() {
+    var i = estado.pos, temp = estado.temp, lg = P.logits[i], V = lg.length, hf = P.lnf[i].y, html = '';
+    var pr = MiniLLM.probs(lg, temp);
+    if (conta.k == null || conta.k < 0) { conta.k = 0; for (var a = 0; a < V; a++) if (pr[a] > pr[conta.k]) conta.k = a; }
+    var k = conta.k;
+    q('conta-tit').textContent = T('Conta à mão · probabilidade de “', 'By hand · probability of “') + vis(M.alfabeto[k]) + T('” depois da posição ', '” after position ') + ch(i) + T(', temperatura ', ', temperature ') + nf(temp, 1);
+    html += passo(T('1. A nota (logit) de “' + vis(M.alfabeto[k]) + '”: linha × coluna', '1. The score (logit) of “' + vis(M.alfabeto[k]) + '”: row × column'));
+    html += '<p>' + T('O vetor da posição ' + (i + 1) + ' depois da última normalização (32 números) vezes a coluna de “' + vis(M.alfabeto[k]) + '” na matriz de saída W<sub>s</sub>, mais o número b<sub>s</sub> dessa coluna.',
+      'The vector of position ' + (i + 1) + ' after the last normalization (32 numbers) times the column of “' + vis(M.alfabeto[k]) + '” in the output matrix W<sub>s</sub>, plus that column’s number b<sub>s</sub>.') + '</p>';
+    html += linhaColuna(hf, M.W.Ws, M.W.bs, k, 'h', 'W<sub>s</sub>', 'b<sub>s</sub>', 'logit').html;
+    var mx = -Infinity; for (var a2 = 0; a2 < V; a2++) mx = Math.max(mx, lg[a2]);
+    html += passo(T('2. O softmax com temperatura sobre os ' + V + ' símbolos', '2. The softmax with temperature over the ' + V + ' symbols'));
+    html += '<p>' + T('Cada logit menos o maior (' + nc(mx) + '), dividido pela temperatura ' + nf(temp, 1) + ', vira expoente de e. Os ' + V + ' símbolos, do mais provável ao menos provável:',
+      'Each logit minus the largest (' + nc(mx) + '), divided by the temperature ' + nf(temp, 1) + ', becomes an exponent of e. The ' + V + ' symbols, from most to least likely:') + '</p>';
+    var ord = []; for (var a3 = 0; a3 < V; a3++) ord.push(a3);
+    ord.sort(function (x, y) { return lg[y] - lg[x]; });
+    var soma = 0; for (var a4 = 0; a4 < V; a4++) soma += Math.exp((lg[a4] - mx) / temp);
+    var linhas = ord.map(function (c) {
+      var zz = (lg[c] - mx) / temp, e = Math.exp(zz);
+      return '<tr' + (c === k ? ' class="mll-alvo"' : '') + '><td>' + vis(M.alfabeto[c]) + '</td>' + td(lg[c], c === k) + td(zz) + td(e, c === k) + td(pr[c]) + '</tr>';
+    });
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td><td></td><td></td>' + td(soma, 1) + td(pr.reduce(function (x, y) { return x + y; }, 0)) + '</tr>');
+    html += tabela([T('símbolo', 'symbol'), 'logit', '(logit − ' + T('máx', 'max') + ') ÷ T', 'e<sup>…</sup>', 'p'], linhas, true);
+    html += eq('p(“' + vis(M.alfabeto[k]) + '”) = ' + nc(Math.exp((lg[k] - mx) / temp)) + ' ÷ ' + nc(soma) + ' = <b data-v="' + pr[k] + '">' + nc(pr[k]) + '</b> = ' + pct(pr[k]));
+    html += '<p>' + T('Com temperatura ' + nf(temp, 1) + ', o modelo dá ' + pct(pr[k]) + ' de chance de o caractere seguinte ser “' + vis(M.alfabeto[k]) + '”. É a frequência que ele estimou nos textos do treino, não uma garantia: uma continuação provável pode estar errada.',
+      'At temperature ' + nf(temp, 1) + ', the model gives a ' + pct(pr[k]) + ' chance that the next character is “' + vis(M.alfabeto[k]) + '”. It is the frequency it estimated from the training texts, not a guarantee: a likely continuation can be wrong.') + '</p>';
+    return html;
+  }
+
+  function contaLN() {
+    var l = estado.camada, i = estado.pos, r = P.camadas[l].ln1[i], d = M.cfg.d, html = '';
+    var x = l === 0 ? P.x0[i] : P.camadas[l - 1].xFim[i], g = M.W[l + '.ln1.g'].v, b = M.W[l + '.ln1.b'].v;
+    q('conta-tit').textContent = T('Conta à mão · normalização da posição ', 'By hand · normalization of position ') + ch(i) + T(' na entrada da camada ', ' at the input of layer ') + (l + 1);
+    var sx = 0; for (var m = 0; m < d; m++) sx += x[m];
+    var mu = sx / d, sq = 0; for (var m2 = 0; m2 < d; m2++) sq += (x[m2] - mu) * (x[m2] - mu);
+    var va = sq / d, dp = Math.sqrt(va + 1e-5);
+    html += passo(T('1. A média dos 32 números', '1. The mean of the 32 numbers'));
+    html += eq('μ = ' + nc(sx) + ' ÷ 32 = <b data-v="' + mu + '">' + nc(mu) + '</b>');
+    html += passo(T('2. A variância (divisor 32, o da população) e o desvio padrão', '2. The variance (divisor 32, the population one) and the standard deviation'));
+    html += eq('σ² = ' + nc(sq) + ' ÷ 32 = <b data-v="' + va + '">' + nc(va) + '</b>');
+    html += eq('√(σ² + 0' + T(',', '.') + '00001) = √' + nc(va + 1e-5) + ' = <b data-v="' + dp + '">' + nc(dp) + '</b>');
+    html += passo(T('3. Escore z, escala e deslocamento de cada coordenada', '3. z-score, scale and shift of each coordinate'));
+    html += '<p>' + T('ẑ = (x − μ) ÷ ' + nc(dp) + ', e depois y = g × ẑ + b, com g e b aprendidos no treino. As somas das colunas x e (x − μ)² são as dos passos 1 e 2.',
+      'ẑ = (x − μ) ÷ ' + nc(dp) + ', then y = g × ẑ + b, with g and b learned in training. The sums of the x and (x − μ)² columns are the ones in steps 1 and 2.') + '</p>';
+    var linhas = [];
+    for (var m3 = 0; m3 < d; m3++) {
+      var zh = (x[m3] - mu) / dp;
+      linhas.push('<tr><td>' + (m3 + 1) + '</td>' + td(x[m3]) + td(x[m3] - mu) + td((x[m3] - mu) * (x[m3] - mu)) + td(zh) + td(g[m3]) + td(b[m3]) + td(r.y[m3], 1) + '</tr>');
+    }
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td>' + td(sx, 1) + '<td></td>' + td(sq, 1) + '<td></td><td></td><td></td><td></td></tr>');
+    html += tabela(['m', 'x', 'x − μ', '(x − μ)²', 'ẑ', 'g', 'b', 'y'], linhas, true);
+    html += '<p>' + T('A coluna ẑ tem média 0 e desvio padrão quase 1 (um pouco menos, por causa do 0,00001 na raiz): qualquer que seja a escala dos números que chegaram, a camada recebe um vetor na mesma escala, ajustado depois por g e b.',
+      'The ẑ column has mean 0 and standard deviation almost 1 (a little less, because of the 0.00001 under the root): whatever the scale of the numbers that came in, the layer gets a vector on the same scale, then adjusted by g and b.') + '</p>';
+    return html;
+  }
+
+  function contaCel() {
+    var c = conta.c, z = conta.z, i = estado.pos, d = M.cfg.d, html = '';
+    var nomeCol = c === 0 ? 'x₀ = E + P' : T('depois da camada ', 'after layer ') + c;
+    q('conta-tit').textContent = T('Conta à mão · número ', 'By hand · number ') + (z + 1) + T(' do vetor da posição ', ' of the vector of position ') + ch(i) + ' (' + nomeCol + ')';
+    if (c === 0) {
+      var e = P.emb[i][z], p = P.pos[i][z];
+      html += passo(T('O vetor de entrada: embedding do caractere + embedding da posição', 'The input vector: character embedding + position embedding'));
+      html += '<p>' + T('E tem uma linha por símbolo e P uma linha por posição. O número ' + (z + 1) + ' do vetor é o número ' + (z + 1) + ' da linha de “' + vis(tok.chars[i]) + '” em E mais o número ' + (z + 1) + ' da linha ' + (i + 1) + ' em P.',
+        'E has one row per symbol and P one row per position. Number ' + (z + 1) + ' of the vector is number ' + (z + 1) + ' of the row of “' + vis(tok.chars[i]) + '” in E plus number ' + (z + 1) + ' of row ' + (i + 1) + ' in P.') + '</p>';
+      html += eq('x₀ = E[“' + vis(tok.chars[i]) + '”][' + (z + 1) + '] + P[' + (i + 1) + '][' + (z + 1) + '] = ' + nc(e) + ' + (' + nc(p) + ') = <b data-v="' + P.x0[i][z] + '">' + nc(P.x0[i][z]) + '</b>');
+      return html;
+    }
+    var l = c - 1, C = P.camadas[l], xin = l === 0 ? P.x0[i][z] : P.camadas[l - 1].xFim[i][z];
+    html += passo(T('1. A camada soma duas contribuições ao que já havia', '1. The layer adds two contributions to what was already there'));
+    html += eq(T('entrada', 'input') + ' + ' + T('atenção', 'attention') + ' + ' + T('rede', 'network') + ' = ' + nc(xin) + ' + (' + nc(C.y[i][z]) + ') + (' + nc(C.mlp[i][z]) + ') = <b data-v="' + C.xFim[i][z] + '">' + nc(C.xFim[i][z]) + '</b>');
+    html += passo(T('2. A contribuição da atenção: linha × coluna de W<sub>o</sub>', '2. The attention contribution: row × column of W<sub>o</sub>'));
+    html += '<p>' + T('As saídas das 4 cabeças, juntas num vetor o de 32 números, vezes a coluna ' + (z + 1) + ' de W<sub>o</sub>, mais b<sub>o</sub>.',
+      'The outputs of the 4 heads, joined into a vector o of 32 numbers, times column ' + (z + 1) + ' of W<sub>o</sub>, plus b<sub>o</sub>.') + '</p>';
+    html += linhaColuna(C.o[i], M.W[l + '.Wo'], M.W[l + '.bo'], z, 'o', 'W<sub>o</sub>', 'b<sub>o</sub>', T('atenção', 'attention')).html;
+    html += passo(T('3. A contribuição da rede: GELU e linha × coluna de W<sub>2</sub>', '3. The network contribution: GELU and row × column of W<sub>2</sub>'));
+    html += '<p>' + T('Os 128 números u (vetor normalizado vezes W<sub>1</sub>) passam pela GELU, g = GELU(u), e g vezes a coluna ' + (z + 1) + ' de W<sub>2</sub> dá a contribuição, mais b<sub>2</sub>.',
+      'The 128 numbers u (normalized vector times W<sub>1</sub>) go through GELU, g = GELU(u), and g times column ' + (z + 1) + ' of W<sub>2</sub> gives the contribution, plus b<sub>2</sub>.') + '</p>';
+    var W2 = M.W[l + '.W2'], n = W2.forma[0], soma = 0, linhas = [];
+    for (var m = 0; m < n; m++) {
+      var w = W2.v[m * d + z], pr = C.g[i][m] * w; soma += pr;
+      linhas.push('<tr><td>' + (m + 1) + '</td>' + td(C.u[i][m]) + td(C.g[i][m]) + td(w) + td(pr) + '</tr>');
+    }
+    linhas.push('<tr class="mll-total"><td>' + T('soma', 'sum') + '</td><td></td><td></td><td></td>' + td(soma, 1) + '</tr>');
+    html += tabela(['m', 'u', 'g = GELU(u)', 'W<sub>2</sub>[m][' + (z + 1) + ']', 'g × W<sub>2</sub>'], linhas, true);
+    html += eq(T('rede', 'network') + ' = ' + nc(soma) + ' + b<sub>2</sub>[' + (z + 1) + '] = ' + nc(soma) + ' + (' + nc(M.W[l + '.b2'].v[z]) + ') = <b data-v="' + C.mlp[i][z] + '">' + nc(C.mlp[i][z]) + '</b>');
+    return html;
+  }
+
+  function desenhaConta() {
+    if (!P) return;
+    if (conta.tipo === 'cel' && conta.c > M.cfg.camadas) conta = { tipo: 'att', j: -1 };
+    var html = conta.tipo === 'prob' ? contaProb() : conta.tipo === 'ln' ? contaLN() : conta.tipo === 'cel' ? contaCel() : contaAtencao();
+    q('conta').innerHTML = html + AVISO();
+    // Marca, nas tabelas e na lista, o que está aberto.
+    raiz.querySelectorAll('[data-conta]').forEach(function (el) {
+      var a = el.getAttribute('data-conta').split(':');
+      var on = a[0] === conta.tipo && (a[0] === 'ln' || +a[1] === (a[0] === 'att' ? conta.j : conta.k));
+      el.classList.toggle('is-aberta', on);
+      if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', on);
+    });
+  }
+
+  function abreConta(el) {
+    var a = el.getAttribute('data-conta').split(':');
+    conta = a[0] === 'att' ? { tipo: 'att', j: +a[1] } : a[0] === 'prob' ? { tipo: 'prob', k: +a[1] } : { tipo: 'ln' };
+    desenhaConta();
+    q('anuncio').textContent = q('conta-tit').textContent;
+  }
+  raiz.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-conta]');
+    if (el && raiz.contains(el)) abreConta(el);
+  });
+  raiz.addEventListener('keydown', function (e) {
+    var el = e.target.closest && e.target.closest('tr[data-conta]');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abreConta(el); }
+  });
+
+  /* ---------------------------------------------------------------- ponteiro e teclado */
+
+  function teclado() {
+    var svg = q('svg'), tip = q('tip');
+    svg.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-pos]'), r = e.target.closest('[data-i]');
+      var i = g ? +g.getAttribute('data-pos') : r ? +r.getAttribute('data-i') : -1;
+      if (r && r.hasAttribute('data-z')) conta = { tipo: 'cel', c: +r.getAttribute('data-c'), z: +r.getAttribute('data-z') };
+      if (i >= 0) { if (i !== estado.pos) { conta.j = -1; conta.k = -1; } estado.pos = i; desenha(); }
+    });
+    svg.addEventListener('pointermove', function (e) {
+      var r = e.target.closest && e.target.closest('[data-z]');
+      if (!r) { tip.hidden = true; return; }
+      var c = +r.getAttribute('data-c'), i = +r.getAttribute('data-i'), z = +r.getAttribute('data-z');
+      tip.textContent = COLS[c].nome + ' · ' + T('posição ', 'position ') + (i + 1) + ' (' + vis(tok.chars[i]) + ') · ' + T('número ', 'number ') + (z + 1) + ': ' + nf(COLS[c].m[i][z], 3);
+      tip.hidden = false;
+      var box = tip.parentNode.getBoundingClientRect();
+      tip.style.left = Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 4) + 'px';
+      tip.style.top = (e.clientY - box.top - 34) + 'px';
+    });
+    svg.addEventListener('pointerleave', function () { tip.hidden = true; });
+    svg.addEventListener('keydown', function (e) {
+      var n = tok.ids.length, i = estado.pos;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') i--;
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') i++;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = n - 1;
+      else return;
+      e.preventDefault();
+      i = Math.max(0, Math.min(n - 1, i));
+      if (i !== estado.pos) { conta.j = -1; conta.k = -1; }
+      estado.pos = i;
+      desenha();
+      var pr = MiniLLM.probs(P.logits[estado.pos], estado.temp), best = 0;
+      pr.forEach(function (v, k) { if (v > pr[best]) best = k; });
+      q('anuncio').textContent = T('Posição ', 'Position ') + (estado.pos + 1) + ' (' + vis(tok.chars[estado.pos]) + '): ' + T('a próxima letra mais provável é ', 'the most likely next letter is ') + vis(M.alfabeto[best]) + ', ' + pct(pr[best]) + '.';
+    });
+  }
+})();
+</script>

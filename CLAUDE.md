@@ -753,6 +753,22 @@ mesmo commit, sem esperar pedido:
 | baixo peso ao nascer | low birth weight |
 | sobredispersão | overdispersion |
 | limites de controle | control limits |
+| modelo de linguagem | language model |
+| token | token |
+| embedding | embedding |
+| mecanismo de atenção | attention mechanism |
+| softmax | softmax |
+| temperatura (amostragem) | temperature (sampling) |
+| entropia cruzada | cross-entropy |
+| normalização de camada | layer normalization |
+| transformer | transformer |
+| retropropagação | backpropagation |
+| paradoxo do aniversário | birthday paradox |
+| princípio da casa dos pombos | pigeonhole principle |
+| função hash | hash function |
+| distribuição geométrica | geometric distribution |
+| problema do colecionador (das figurinhas) | coupon collector's problem |
+| convolução | convolution |
 
 ---
 

@@ -212,6 +212,11 @@
   description: "Inflação acumulada explicada termo a termo, com calculadora, gráfico mês a mês, a taxa média e a perda do poder de compra — e por que não se somam as taxas."
   tags: "fórmula interativa calculadora passo a passo inflação acumulada IPCA poder de compra taxa média"
   lang: pt
+- title: "Mini-LLM, Conta por Conta"
+  url: "/formulas/mini-llm.html"
+  description: "Um modelo de linguagem de 30 mil parâmetros rodando no navegador: clique em qualquer número e veja a conta à mão, da atenção à próxima letra."
+  tags: "interativa LLM modelo de linguagem transformer atenção softmax temperatura embedding normalização rede neural passo a passo inteligência artificial"
+  lang: pt
 - title: "Entropia de Shannon"
   url: "/formulas/entropia-shannon.html"
   description: "A entropia de Shannon explicada termo a termo, com calculadora em bits, gráfico das probabilidades e a leitura como surpresa média e número de perguntas."
@@ -897,6 +902,11 @@
   url: "/en/formulas/cumulative-inflation.html"
   description: "Cumulative inflation explained term by term, with a calculator, a period-by-period chart, the average rate and the loss of purchasing power — and why rates aren't added."
   tags: "interactive formula calculator step by step cumulative inflation purchasing power average rate"
+  lang: en
+- title: "Mini-LLM, One Computation at a Time"
+  url: "/en/formulas/mini-llm.html"
+  description: "A 30,000-parameter language model running in your browser: click any number and see its computation by hand, from attention to the next letter."
+  tags: "interactive LLM language model transformer attention softmax temperature embedding layer normalization neural network step by step"
   lang: en
 - title: "Shannon Entropy"
   url: "/en/formulas/shannon-entropy.html"

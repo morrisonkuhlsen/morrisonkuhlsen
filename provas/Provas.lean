@@ -53,3 +53,5 @@ import Provas.Inequacoes
 import Provas.RegrasDoisLados
 import Provas.Modulo
 import Provas.Sistemas
+import Provas.Aniversario
+import Provas.Dados

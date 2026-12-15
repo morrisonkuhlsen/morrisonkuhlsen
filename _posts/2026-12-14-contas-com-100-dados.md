@@ -1,0 +1,1275 @@
+---
+layout: post
+image: /assets/images/capa-100-dados.avif
+title: "100 dados, 12 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
+categories: [PROBABILIDADE, ESTATÍSTICA, JULIA]
+tags: [Probabilidade, Simulação, Julia, R, Python]
+lang: pt
+ref: contas-com-100-dados
+author: dante-bertuzzi
+description: "Doze contas feitas à mão com dados de seis faces: média, variância, complemento, binomial, geométrica, soma de 100 dados, qui-quadrado e meia-vida."
+mathjax: true
+slug: contas-com-100-dados
+---
+
+Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 12 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
+
+Cada conta segue o mesmo roteiro: os dados do problema, a fórmula, os números no lugar das letras, a conta uma operação por vez, o resultado e o que ele quer dizer. O código, em Julia, R e Python, confere as contas.
+
+**Hipóteses usadas em todo o post:** cada dado é honesto (as seis faces têm a mesma chance, $\frac{1}{6}$) e os lançamentos são independentes (o resultado de um dado não muda nada nos outros). A seção 11 mostra como testar a primeira hipótese com os seus próprios dados.
+
+---
+
+## 1) Um dado: média e variância
+
+**Dados:** as faces $x = 1, 2, 3, 4, 5, 6$, cada uma com probabilidade $P(x) = \frac{1}{6}$.
+
+**Fórmulas.** A média (ou esperança) é a soma de cada valor vezes a sua probabilidade:
+
+$$
+E[X] = \sum x \cdot P(x).
+$$
+
+A variância mede o quanto os resultados se espalham em torno da média. Pelo atalho,
+
+$$
+\mathrm{Var}(X) = E[X^2] - (E[X])^2,
+$$
+
+em que $E[X^2] = \sum x^2 \cdot P(x)$. O desvio padrão é a raiz quadrada da variância, e fica na mesma unidade dos resultados (pontos do dado).
+
+**Conta, face a face:**
+
+| Face $x$ | $P(x)$ | $x \cdot P(x)$ | $x^2$ | $x^2 \cdot P(x)$ |
+|---:|---:|---:|---:|---:|
+| 1 | $\dfrac{1}{6}$ | $\dfrac{1}{6}$ | 1 | $\dfrac{1}{6}$ |
+| 2 | $\dfrac{1}{6}$ | $\dfrac{2}{6}$ | 4 | $\dfrac{4}{6}$ |
+| 3 | $\dfrac{1}{6}$ | $\dfrac{3}{6}$ | 9 | $\dfrac{9}{6}$ |
+| 4 | $\dfrac{1}{6}$ | $\dfrac{4}{6}$ | 16 | $\dfrac{16}{6}$ |
+| 5 | $\dfrac{1}{6}$ | $\dfrac{5}{6}$ | 25 | $\dfrac{25}{6}$ |
+| 6 | $\dfrac{1}{6}$ | $\dfrac{6}{6}$ | 36 | $\dfrac{36}{6}$ |
+| **Soma** | **1** | **$\dfrac{21}{6}$** | | **$\dfrac{91}{6}$** |
+
+- $E[X] = \dfrac{21}{6} = 3{,}5$
+- $E[X^2] = \dfrac{91}{6} = 15{,}1667$
+- $(E[X])^2 = \left(\dfrac{21}{6}\right)^2 = \dfrac{441}{36}$
+
+$$
+\begin{aligned}
+\mathrm{Var}(X) &= \frac{91}{6} - \frac{441}{36} \\
+&= \frac{546}{36} - \frac{441}{36} \\
+&= \frac{105}{36} = \frac{35}{12} = 2{,}9167
+\end{aligned}
+$$
+
+- desvio padrão: $\sqrt{\dfrac{35}{12}} = 1{,}7078$
+
+**Interpretação.** A média 3,5 é uma face que nunca sai: ela é o ponto de equilíbrio de muitos lançamentos, não um resultado possível. Jogando o dado muitas vezes, a média dos resultados se aproxima de 3,5, e cada lançamento fica, tipicamente, a cerca de 1,7 ponto dela.
+
+## 2) Dois dados: a soma
+
+**Dados:** dois dados; cada um dos 6 resultados do primeiro combina com cada um dos 6 do segundo, o que dá $6 \times 6 = 36$ combinações, todas com a mesma chance $\frac{1}{36}$.
+
+**Contagem.** A tabela mostra a soma de cada combinação:
+
+| 1º \ 2º | 1 | 2 | 3 | 4 | 5 | 6 |
+|---:|---:|---:|---:|---:|---:|---:|
+| **1** | 2 | 3 | 4 | 5 | 6 | 7 |
+| **2** | 3 | 4 | 5 | 6 | 7 | 8 |
+| **3** | 4 | 5 | 6 | 7 | 8 | 9 |
+| **4** | 5 | 6 | 7 | 8 | 9 | 10 |
+| **5** | 6 | 7 | 8 | 9 | 10 | 11 |
+| **6** | 7 | 8 | 9 | 10 | 11 | 12 |
+
+Contando quantas vezes cada soma aparece:
+
+| Soma | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Casos | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+| Probabilidade | 0,0278 | 0,0556 | 0,0833 | 0,1111 | 0,1389 | 0,1667 | 0,1389 | 0,1111 | 0,0833 | 0,0556 | 0,0278 |
+
+A soma 7 é a mais provável: $\frac{6}{36} = \frac{1}{6} = 0{,}1667$. O 2 e o 12 só saem de um jeito cada: $\frac{1}{36} = 0{,}0278$.
+
+**Média e variância da soma.** A média de uma soma é a soma das médias (linearidade da esperança): $3{,}5 + 3{,}5 = 7$. Como os dois dados são independentes, a variância da soma também é a soma das variâncias: $\frac{35}{12} + \frac{35}{12} = \frac{70}{12} = \frac{35}{6} = 5{,}8333$, e o desvio padrão é $\sqrt{\frac{35}{6}} = 2{,}4152$. As duas contas foram conferidas somando as 36 combinações uma a uma (ver "Provas formais").
+
+**Interpretação.** Somar dois dados não dá resultados igualmente prováveis, como num dado só: os valores do meio têm mais combinações. Esse é o primeiro passo do que, com muitos dados, vira a curva normal (seção 9).
+
+## 3) Pelo menos um 6 em quatro lançamentos
+
+**Dados:** 4 lançamentos de um dado; em cada um, a chance de **não** sair 6 é $\frac{5}{6}$.
+
+**Ideia.** "Pelo menos um 6" inclui sair um 6, dois, três ou quatro: são muitos casos. É mais simples calcular o contrário, **nenhum 6**, e usar a regra do complemento:
+
+$$
+P(\text{pelo menos um 6}) = 1 - P(\text{nenhum 6}).
+$$
+
+**Fórmula.** Como os lançamentos são independentes, a chance de nenhum 6 nos quatro é o produto das chances de cada um:
+
+$$
+P(\text{nenhum 6}) = \frac{5}{6}\cdot\frac{5}{6}\cdot\frac{5}{6}\cdot\frac{5}{6} = \left(\frac{5}{6}\right)^4.
+$$
+
+**Conta:**
+
+- $5^4 = 5 \cdot 5 \cdot 5 \cdot 5 = 625$
+- $6^4 = 6 \cdot 6 \cdot 6 \cdot 6 = 1.296$
+- nenhum 6: $\dfrac{625}{1.296} = 0{,}482253$
+- $P(\text{pelo menos um 6}) = 1 - \dfrac{625}{1.296} = \dfrac{671}{1.296} = 0{,}517747$
+
+**Resultado:** 51,77%.
+
+**Interpretação.** Em quatro lançamentos, sair pelo menos um 6 é um pouco mais provável que não sair. Repetindo a experiência de "jogar 4 vezes" muitas vezes, cerca de 52 em cada 100 repetições têm algum 6.
+
+## 4) Duplo 6 em 24 jogadas: dois jogos que parecem iguais
+
+**Dados:** 24 jogadas de **dois** dados; em cada jogada, a chance de sair o par (6, 6) é $\frac{1}{36}$ (uma combinação entre 36), e a de **não** sair é $\frac{35}{36}$.
+
+**Fórmula** (mesmo raciocínio da seção 3):
+
+$$
+P(\text{pelo menos um duplo 6}) = 1 - \left(\frac{35}{36}\right)^{24}.
+$$
+
+**Conta.** Aqui os números ficam grandes demais para escrever por extenso ($36^{24}$ tem 38 algarismos), então a potência foi feita com calculadora:
+
+- $\dfrac{35}{36} = 0{,}972222$
+- $\left(\dfrac{35}{36}\right)^{24} = 0{,}508596$
+- $1 - 0{,}508596 = 0{,}491404$
+
+**Resultado:** 49,14%.
+
+**Por que os dois jogos parecem iguais.** Uma regra de proporção ingênua diria: no jogo da seção 3 são 4 tentativas com chance $\frac{1}{6}$, e $4 \times \frac{1}{6} = \frac{2}{3}$; neste são 24 tentativas com chance $\frac{1}{36}$, e $24 \times \frac{1}{36} = \frac{2}{3}$. Mesmo número, então mesma chance? Não: as chances verdadeiras são 51,77% e 49,14%, uma acima e outra abaixo de 50%.
+
+A regra de multiplicar o número de tentativas pela chance está errada porque soma as chances de eventos que podem acontecer juntos (sair 6 no 1º **e** no 2º lançamento). Com 7 lançamentos, por exemplo, ela daria $\frac{7}{6}$, uma "probabilidade" maior que 1. A regra do complemento não tem esse problema.
+
+## 5) Seis dados, seis faces diferentes
+
+**Dados:** 6 dados jogados de uma vez. Pergunta: qual a chance de saírem as seis faces, cada uma uma vez?
+
+**Fórmula.** Imagine os dados caindo um por um. O 1º pode dar qualquer face ($\frac{6}{6}$); o 2º precisa dar uma das 5 faces que ainda não saíram ($\frac{5}{6}$); o 3º, uma das 4 restantes ($\frac{4}{6}$); e assim até o 6º, que precisa dar a única face que falta ($\frac{1}{6}$). Pela independência:
+
+$$
+P(\text{seis faces diferentes}) = \frac{6}{6}\cdot\frac{5}{6}\cdot\frac{4}{6}\cdot\frac{3}{6}\cdot\frac{2}{6}\cdot\frac{1}{6} = \frac{6!}{6^6}.
+$$
+
+**Conta:**
+
+- numerador: $6! = 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720$
+- denominador: $6^6 = 46.656$
+- $\dfrac{720}{46.656} = \dfrac{5}{324} = 0{,}015432$
+
+O produto acumulado, dado a dado: 1; 0,833333; 0,555556; 0,277778; 0,092593; 0,015432.
+
+**Resultado:** 1,54%, ou cerca de 1 jogada em cada 65.
+
+**E com 7 dados?** A chance de todas as faces serem diferentes é zero: há 7 dados e só 6 faces, então pelo menos duas faces precisam se repetir (princípio da casa dos pombos). É a mesma conta do [paradoxo do aniversário](/paradoxo-do-aniversario/), com 6 "dias" em vez de 365.
+
+As contas das seções 2 a 5 dão para conferir sem nenhuma fórmula, listando todos os casos no computador: as 36 combinações de dois dados e as 46.656 jogadas de seis dados.
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Printf
+
+# Seção 2: as 36 combinações de dois dados, contadas uma a uma
+contagem = zeros(Int, 12)
+for a in 1:6, b in 1:6
+    contagem[a + b] += 1
+end
+for s in 2:12
+    @printf("soma %2d: %d de 36 = %.4f\n", s, contagem[s], contagem[s] / 36)
+end
+
+# Seções 3 e 4: regra do complemento, com frações exatas
+um_seis_em_4 = 1 - (5 // 6)^4
+duplo_seis_em_24 = 1 - (big(35) // 36)^24
+@printf("\nPelo menos um 6 em 4 lançamentos:    %.4f\n", um_seis_em_4)
+@printf("Pelo menos um duplo 6 em 24 jogadas: %.4f\n", duplo_seis_em_24)
+
+# Seção 5: as 6^6 = 46.656 jogadas de seis dados, contando as que têm seis faces diferentes
+diferentes = count(allunique(j) for j in Iterators.product(ntuple(_ -&gt; 1:6, 6)...))
+@printf("\nSeis dados com faces diferentes: %d de %d = %.4f\n", diferentes, 6^6, diferentes / 6^6)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">soma  2: 1 de 36 = 0.0278
+soma  3: 2 de 36 = 0.0556
+soma  4: 3 de 36 = 0.0833
+soma  5: 4 de 36 = 0.1111
+soma  6: 5 de 36 = 0.1389
+soma  7: 6 de 36 = 0.1667
+soma  8: 5 de 36 = 0.1389
+soma  9: 4 de 36 = 0.1111
+soma 10: 3 de 36 = 0.0833
+soma 11: 2 de 36 = 0.0556
+soma 12: 1 de 36 = 0.0278
+
+Pelo menos um 6 em 4 lançamentos:    0.5177
+Pelo menos um duplo 6 em 24 jogadas: 0.4914
+
+Seis dados com faces diferentes: 720 de 46656 = 0.0154</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Seção 2: as 36 combinações de dois dados, contadas uma a uma
+combinacoes &lt;- expand.grid(a = 1:6, b = 1:6)
+contagem &lt;- table(combinacoes$a + combinacoes$b)
+for (s in names(contagem)) {
+  cat(sprintf("soma %2s: %d de 36 = %.4f\n", s, contagem[[s]], contagem[[s]] / 36))
+}
+
+# Seções 3 e 4: regra do complemento
+um_seis_em_4 &lt;- 1 - (5 / 6)^4
+duplo_seis_em_24 &lt;- 1 - (35 / 36)^24
+cat(sprintf("\nPelo menos um 6 em 4 lançamentos:    %.4f\n", um_seis_em_4))
+cat(sprintf("Pelo menos um duplo 6 em 24 jogadas: %.4f\n", duplo_seis_em_24))
+
+# Seção 5: as 6^6 = 46.656 jogadas de seis dados, contando as que têm seis faces diferentes
+jogadas &lt;- as.matrix(expand.grid(rep(list(1:6), 6)))
+diferentes &lt;- sum(apply(jogadas, 1, function(j) !anyDuplicated(j)))
+cat(sprintf("\nSeis dados com faces diferentes: %d de %d = %.4f\n",
+            diferentes, nrow(jogadas), diferentes / nrow(jogadas)))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">soma  2: 1 de 36 = 0.0278
+soma  3: 2 de 36 = 0.0556
+soma  4: 3 de 36 = 0.0833
+soma  5: 4 de 36 = 0.1111
+soma  6: 5 de 36 = 0.1389
+soma  7: 6 de 36 = 0.1667
+soma  8: 5 de 36 = 0.1389
+soma  9: 4 de 36 = 0.1111
+soma 10: 3 de 36 = 0.0833
+soma 11: 2 de 36 = 0.0556
+soma 12: 1 de 36 = 0.0278
+
+Pelo menos um 6 em 4 lançamentos:    0.5177
+Pelo menos um duplo 6 em 24 jogadas: 0.4914
+
+Seis dados com faces diferentes: 720 de 46656 = 0.0154</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from collections import Counter
+from fractions import Fraction
+from itertools import product
+
+# Seção 2: as 36 combinações de dois dados, contadas uma a uma
+contagem = Counter(a + b for a, b in product(range(1, 7), repeat=2))
+for s in range(2, 13):
+    print(f"soma {s:2d}: {contagem[s]} de 36 = {contagem[s] / 36:.4f}")
+
+# Seções 3 e 4: regra do complemento, com frações exatas
+um_seis_em_4 = 1 - Fraction(5, 6) ** 4
+duplo_seis_em_24 = 1 - Fraction(35, 36) ** 24
+print(f"\nPelo menos um 6 em 4 lançamentos:    {float(um_seis_em_4):.4f}")
+print(f"Pelo menos um duplo 6 em 24 jogadas: {float(duplo_seis_em_24):.4f}")
+
+# Seção 5: as 6^6 = 46.656 jogadas de seis dados, contando as que têm seis faces diferentes
+diferentes = sum(len(set(j)) == 6 for j in product(range(1, 7), repeat=6))
+print(f"\nSeis dados com faces diferentes: {diferentes} de {6**6} = {diferentes / 6**6:.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">soma  2: 1 de 36 = 0.0278
+soma  3: 2 de 36 = 0.0556
+soma  4: 3 de 36 = 0.0833
+soma  5: 4 de 36 = 0.1111
+soma  6: 5 de 36 = 0.1389
+soma  7: 6 de 36 = 0.1667
+soma  8: 5 de 36 = 0.1389
+soma  9: 4 de 36 = 0.1111
+soma 10: 3 de 36 = 0.0833
+soma 11: 2 de 36 = 0.0556
+soma 12: 1 de 36 = 0.0278
+
+Pelo menos um 6 em 4 lançamentos:    0.5177
+Pelo menos um duplo 6 em 24 jogadas: 0.4914
+
+Seis dados com faces diferentes: 720 de 46656 = 0.0154</pre>
+</div>
+  </div>
+</div>
+
+## 6) Quantos 6 saem em 100 dados
+
+**Dados:** $n = 100$ dados; em cada um, a chance de sair 6 é $p = \frac{1}{6}$. Seja $X$ o número de 6 entre os 100.
+
+**Modelo.** Cada dado é uma tentativa com dois resultados (sair 6 ou não), com a mesma chance e independente das outras. Nessas condições, $X$ segue uma distribuição binomial com $n = 100$ e $p = \frac{1}{6}$:
+
+$$
+P(X = k) = \binom{n}{k} p^k (1-p)^{n-k},
+$$
+
+em que $\binom{n}{k}$ é o número de formas de escolher quais $k$ dos $n$ dados deram 6.
+
+**Média e desvio padrão** (fórmulas da binomial):
+
+- média: $n p = 100 \times \dfrac{1}{6} = 16{,}6667$
+- variância: $n p (1-p) = 100 \times \dfrac{1}{6} \times \dfrac{5}{6} = \dfrac{500}{36} = 13{,}8889$
+- desvio padrão: $\sqrt{13{,}8889} = 3{,}7268$
+
+**Exemplo: a chance de saírem exatamente 18 seis.**
+
+**Substituição:**
+
+$$
+P(X = 18) = \binom{100}{18}\left(\frac{1}{6}\right)^{18}\left(\frac{5}{6}\right)^{82}.
+$$
+
+**Conta**, fator por fator (com calculadora):
+
+- $\binom{100}{18} = 30.664.510.802.988.208.300 \approx 3{,}0665 \times 10^{19}$
+- $\left(\dfrac{1}{6}\right)^{18} = \dfrac{1}{101.559.956.668.416} \approx 9{,}8464 \times 10^{-15}$
+- $\left(\dfrac{5}{6}\right)^{82} \approx 3{,}2147 \times 10^{-7}$
+- primeiro produto: $3{,}0665 \times 10^{19} \times 9{,}8464 \times 10^{-15} = 301.935{,}05$
+- segundo produto: $301.935{,}05 \times 3{,}2147 \times 10^{-7}$
+- resultado: $0{,}097062$
+
+Cada produto foi feito com os fatores completos, não com os arredondados que aparecem na lista.
+
+**Resultado:** $P(X = 18) = 9{,}71\%$.
+
+**Outros valores** (do código abaixo):
+
+- $P(X = 16) = 10{,}65\%$ e $P(X = 17) = 10{,}52\%$ são os dois valores mais prováveis; nenhum valor isolado passa de 11%;
+- $P(X = 0) = \left(\dfrac{5}{6}\right)^{100} = 1{,}2075 \times 10^{-8}$: nenhum 6 em 100 dados acontece cerca de 1 vez em 83 milhões;
+- $P(X \ge 25) = 2{,}17\%$: 25 ou mais seis é raro, mas não impossível.
+
+**Interpretação.** A média 16,67 não é um resultado possível (o número de 6 é inteiro); o resultado típico fica entre 13 e 20 seis, a cerca de um desvio padrão (3,73) da média.
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Número de 6 em 100 dados: binomial com n = 100 e p = 1/6
+numero_de_seis = Binomial(100, 1 / 6)
+
+@printf("Média:          %.4f\n", mean(numero_de_seis))
+@printf("Desvio padrão:  %.4f\n", std(numero_de_seis))
+@printf("P(X = 0):       %.4e\n", pdf(numero_de_seis, 0))
+@printf("P(X = 16):      %.4f\n", pdf(numero_de_seis, 16))
+@printf("P(X = 17):      %.4f\n", pdf(numero_de_seis, 17))
+@printf("P(X = 18):      %.4f\n", pdf(numero_de_seis, 18))
+@printf("P(X &gt;= 25):     %.4f\n", 1 - cdf(numero_de_seis, 24))   # complemento de P(X &lt;= 24)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Média:          16.6667
+Desvio padrão:  3.7268
+P(X = 0):       1.2075e-08
+P(X = 16):      0.1065
+P(X = 17):      0.1052
+P(X = 18):      0.0971
+P(X &gt;= 25):     0.0217</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Número de 6 em 100 dados: binomial com n = 100 e p = 1/6
+n &lt;- 100
+p &lt;- 1 / 6
+
+cat(sprintf("Média:          %.4f\n", n * p))
+cat(sprintf("Desvio padrão:  %.4f\n", sqrt(n * p * (1 - p))))
+cat(sprintf("P(X = 0):       %.4e\n", dbinom(0, n, p)))
+cat(sprintf("P(X = 16):      %.4f\n", dbinom(16, n, p)))
+cat(sprintf("P(X = 17):      %.4f\n", dbinom(17, n, p)))
+cat(sprintf("P(X = 18):      %.4f\n", dbinom(18, n, p)))
+cat(sprintf("P(X &gt;= 25):     %.4f\n", pbinom(24, n, p, lower.tail = FALSE)))   # P(X &gt; 24)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Média:          16.6667
+Desvio padrão:  3.7268
+P(X = 0):       1.2075e-08
+P(X = 16):      0.1065
+P(X = 17):      0.1052
+P(X = 18):      0.0971
+P(X &gt;= 25):     0.0217</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from scipy.stats import binom
+
+# Número de 6 em 100 dados: binomial com n = 100 e p = 1/6
+numero_de_seis = binom(100, 1 / 6)
+
+print(f"Média:          {numero_de_seis.mean():.4f}")
+print(f"Desvio padrão:  {numero_de_seis.std():.4f}")
+print(f"P(X = 0):       {numero_de_seis.pmf(0):.4e}")
+print(f"P(X = 16):      {numero_de_seis.pmf(16):.4f}")
+print(f"P(X = 17):      {numero_de_seis.pmf(17):.4f}")
+print(f"P(X = 18):      {numero_de_seis.pmf(18):.4f}")
+print(f"P(X &gt;= 25):     {numero_de_seis.sf(24):.4f}")   # sf(24) = P(X &gt; 24)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Média:          16.6667
+Desvio padrão:  3.7268
+P(X = 0):       1.2075e-08
+P(X = 16):      0.1065
+P(X = 17):      0.1052
+P(X = 18):      0.0971
+P(X &gt;= 25):     0.0217</pre>
+</div>
+  </div>
+</div>
+
+## 7) Quanto tempo até o primeiro 6
+
+**Dados:** um dado jogado até sair 6. Seja $T$ o número de lançamentos até o primeiro 6, contando o lançamento em que ele sai ($T = 1, 2, 3, \dots$).
+
+**Fórmula.** O primeiro 6 sai no lançamento $k$ quando os $k - 1$ primeiros não dão 6 e o $k$-ésimo dá:
+
+$$
+P(T = k) = \left(\frac{5}{6}\right)^{k-1}\cdot\frac{1}{6}.
+$$
+
+Essa é a distribuição geométrica, na versão que conta as tentativas até o 1º sucesso (há outra versão, que conta só os fracassos antes dele).
+
+**Conta, para os primeiros lançamentos:**
+
+| $k$ | $\left(\dfrac{5}{6}\right)^{k-1}$ | $P(T = k)$ |
+|---:|---:|---:|
+| 1 | 1 | 0,1667 |
+| 2 | 0,8333 | 0,1389 |
+| 3 | 0,6944 | 0,1157 |
+| 4 | 0,5787 | 0,0965 |
+| 5 | 0,4823 | 0,0804 |
+| 6 | 0,4019 | 0,0670 |
+
+**Demorar mais de $k$ lançamentos** é o mesmo que os $k$ primeiros não darem 6: $P(T > k) = \left(\frac{5}{6}\right)^k$. Para $k = 6$: $\left(\frac{5}{6}\right)^6 = 0{,}3349$. Ou seja, em 33,49% das vezes o 6 demora mais que 6 lançamentos.
+
+**A média.** A média é $E[T] = \sum_{k \ge 1} k \cdot \left(\frac{5}{6}\right)^{k-1} \cdot \left(\frac{1}{6}\right)$. Essa soma infinita tem valor conhecido: para um número $q$ entre 0 e 1, $\sum_{k \ge 1} k\, q^{k-1} = \frac{1}{(1-q)^2}$. Com $q = \frac{5}{6}$:
+
+- $1 - q = \dfrac{1}{6}$
+- $(1 - q)^2 = \dfrac{1}{36}$
+- $\sum_{k \ge 1} k \left(\dfrac{5}{6}\right)^{k-1} = 36$
+- $E[T] = 36 \times \dfrac{1}{6} = 6$
+
+Em geral, se cada tentativa dá certo com chance $p$, a média é $\frac{1}{p}$ (provado em Lean; ver "Provas formais").
+
+**Interpretação.** Em média, o primeiro 6 demora 6 lançamentos. Mas "média 6" não quer dizer "em 6 lançamentos sai": um terço das vezes demora mais que isso. E em pouco mais da metade das vezes ele sai até o 4º lançamento: $P(T \le 4) = 1 - \left(\frac{5}{6}\right)^4 = 51{,}77\%$, a mesma conta da seção 3.
+
+## 8) Quanto tempo até ver as seis faces
+
+**Dados:** um dado jogado até que todas as seis faces tenham aparecido pelo menos uma vez.
+
+**Ideia.** Divida a espera em etapas. Na etapa $j$, já saíram $j$ faces diferentes, e cada lançamento traz uma face nova com chance $\frac{6 - j}{6}$. Cada etapa é uma espera geométrica (seção 7), com média $\frac{1}{p} = \frac{6}{6 - j}$. A espera total é a soma das etapas, e a média de uma soma é a soma das médias.
+
+**Conta:**
+
+| Etapa | Faces já vistas | Chance de face nova | Média da espera |
+|---:|---:|---:|---:|
+| 1 | 0 | $\dfrac{6}{6}$ | $\dfrac{6}{6}$ = 1 |
+| 2 | 1 | $\dfrac{5}{6}$ | $\dfrac{6}{5}$ = 1,2 |
+| 3 | 2 | $\dfrac{4}{6}$ | $\dfrac{6}{4}$ = 1,5 |
+| 4 | 3 | $\dfrac{3}{6}$ | $\dfrac{6}{3}$ = 2 |
+| 5 | 4 | $\dfrac{2}{6}$ | $\dfrac{6}{2}$ = 3 |
+| 6 | 5 | $\dfrac{1}{6}$ | $\dfrac{6}{1}$ = 6 |
+| **Total** | | | **14,7** |
+
+**Resultado:** em média, são precisos 14,7 lançamentos para ver as seis faces.
+
+**Interpretação.** A última face sozinha leva, em média, 6 lançamentos, mais que as três primeiras juntas ($1 + 1{,}2 + 1{,}5 = 3{,}7$). É o mesmo problema de completar um álbum: as últimas figurinhas são as que mais demoram (veja o post [Quanto custa completar o álbum de figurinhas da Copa do Mundo?](/figurinhas-copa/)).
+
+## 9) A soma dos 100 dados
+
+**Dados:** 100 dados jogados de uma vez; $S$ é a soma das faces.
+
+**Média e variância.** A média da soma é a soma das médias, e, como os dados são independentes, a variância da soma é a soma das variâncias (seção 1):
+
+- média: $100 \times 3{,}5 = 350$
+- variância: $100 \times \dfrac{35}{12} = \dfrac{3.500}{12} = 291{,}6667$
+- desvio padrão: $\sqrt{291{,}6667} = 17{,}0783$
+
+**Pergunta 1: qual a chance de a soma dar 380 ou mais?**
+
+A conta exata existe, mas é longa: a soma vai de 100 a 600, e cada valor tem um número enorme de combinações. O Teorema do Limite Central (TLC) diz que a soma de muitas variáveis independentes e iguais fica próxima de uma distribuição normal. Com 100 dados, a aproximação deve ser boa (a seguir ela é comparada com a conta exata).
+
+**Correção de continuidade.** A soma só assume valores inteiros, e a normal é contínua. Para aproximar "$S \ge 380$", usa-se o ponto 379,5, no meio do caminho entre 379 e 380.
+
+**Escore Z:**
+
+$$
+z = \frac{379{,}5 - 350}{17{,}0783} = \frac{29{,}5}{17{,}0783} = 1{,}7273.
+$$
+
+**Leitura da tabela Z.** Arredondando para $z = 1{,}73$, a tabela da normal padrão dá $P(Z \le 1{,}73) = 0{,}9582$. Então:
+
+$$
+P(S \ge 380) \approx 1 - 0{,}9582 = 0{,}0418.
+$$
+
+Com o $z$ completo (1,7273, sem arredondar), o software dá 0,0421. A conta exata, feita no computador somando a probabilidade de cada valor de 380 a 600, dá **0,0420**.
+
+**Pergunta 2: qual a chance de a soma ficar entre 330 e 370 (inclusive)?**
+
+Com a correção de continuidade, o intervalo vai de 329,5 a 370,5:
+
+
+$$
+\begin{aligned}
+z_1 &= \frac{329{,}5 - 350}{17{,}0783} = \frac{-20{,}5}{17{,}0783} \\
+&= -1{,}2004 \\[6pt]
+z_2 &= \frac{370{,}5 - 350}{17{,}0783} = \frac{20{,}5}{17{,}0783} \\
+&= 1{,}2004
+\end{aligned}
+$$
+
+- tabela Z, com $z = 1{,}20$: $P(Z \le 1{,}20) = 0{,}8849$
+- pela simetria da normal: $P(-1{,}20 \le Z \le 1{,}20) = 2 \times 0{,}8849 - 1 = 0{,}7698$
+
+Com o $z$ completo, o software dá 0,7700; a conta exata dá **0,7697**.
+
+**Interpretação.** Jogando os 100 dados, a soma fica entre 330 e 370 em cerca de 77% das vezes, e passa de 379 em cerca de 4%. A aproximação normal errou na terceira casa decimal. "Com 100 dados a aproximação é boa" foi conferido aqui contra a conta exata; a famosa regra "$n \ge 30$" é só uma regra de bolso, não um teorema.
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Distribuição exata da soma: começa com "soma 0 com certeza" e, a cada dado,
+# espalha a probabilidade de cada soma pelas 6 faces (convolução)
+dist = [1.0]                      # dist[i] = P(soma = i - 1)
+for _ in 1:100
+    nova = zeros(length(dist) + 6)
+    for (i, prob) in enumerate(dist), face in 1:6
+        nova[i + face] += prob / 6
+    end
+    global dist = nova
+end
+P(s) = dist[s + 1]                # P(soma = s)
+
+exata_380 = sum(P(s) for s in 380:600)
+exata_330_370 = sum(P(s) for s in 330:370)
+
+# Aproximação normal com correção de continuidade: média 350, variância 100 · 35/12
+normal = Normal(350, sqrt(100 * 35 / 12))
+aprox_380 = 1 - cdf(normal, 379.5)
+aprox_330_370 = cdf(normal, 370.5) - cdf(normal, 329.5)
+
+@printf("P(soma &gt;= 380):        exata %.4f   normal %.4f\n", exata_380, aprox_380)
+@printf("P(330 &lt;= soma &lt;= 370): exata %.4f   normal %.4f\n", exata_330_370, aprox_330_370)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">P(soma &gt;= 380):        exata 0.0420   normal 0.0421
+P(330 &lt;= soma &lt;= 370): exata 0.7697   normal 0.7700</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Distribuição exata da soma: começa com "soma 0 com certeza" e, a cada dado,
+# espalha a probabilidade de cada soma pelas 6 faces (convolução)
+dist &lt;- 1                          # dist[i] = P(soma = i - 1)
+for (dado in 1:100) {
+  nova &lt;- numeric(length(dist) + 6)
+  for (face in 1:6) {
+    posicoes &lt;- seq_along(dist) + face
+    nova[posicoes] &lt;- nova[posicoes] + dist / 6
+  }
+  dist &lt;- nova
+}
+P &lt;- function(s) dist[s + 1]       # P(soma = s)
+
+exata_380 &lt;- sum(P(380:600))
+exata_330_370 &lt;- sum(P(330:370))
+
+# Aproximação normal com correção de continuidade: média 350, variância 100 · 35/12
+dp &lt;- sqrt(100 * 35 / 12)
+aprox_380 &lt;- pnorm(379.5, 350, dp, lower.tail = FALSE)
+aprox_330_370 &lt;- pnorm(370.5, 350, dp) - pnorm(329.5, 350, dp)
+
+cat(sprintf("P(soma &gt;= 380):        exata %.4f   normal %.4f\n", exata_380, aprox_380))
+cat(sprintf("P(330 &lt;= soma &lt;= 370): exata %.4f   normal %.4f\n", exata_330_370, aprox_330_370))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">P(soma &gt;= 380):        exata 0.0420   normal 0.0421
+P(330 &lt;= soma &lt;= 370): exata 0.7697   normal 0.7700</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+from scipy.stats import norm
+
+# Distribuição exata da soma: começa com "soma 0 com certeza" e, a cada dado,
+# convolui com a distribuição de um dado (faces 0 a 6, com a face 0 impossível)
+um_dado = np.array([0] + [1 / 6] * 6)   # um_dado[k] = P(face = k)
+dist = np.array([1.0])                  # dist[s] = P(soma = s)
+for _ in range(100):
+    dist = np.convolve(dist, um_dado)
+
+exata_380 = dist[380:].sum()
+exata_330_370 = dist[330:371].sum()
+
+# Aproximação normal com correção de continuidade: média 350, variância 100 · 35/12
+dp = np.sqrt(100 * 35 / 12)
+aprox_380 = norm.sf(379.5, 350, dp)
+aprox_330_370 = norm.cdf(370.5, 350, dp) - norm.cdf(329.5, 350, dp)
+
+print(f"P(soma &gt;= 380):        exata {exata_380:.4f}   normal {aprox_380:.4f}")
+print(f"P(330 &lt;= soma &lt;= 370): exata {exata_330_370:.4f}   normal {aprox_330_370:.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">P(soma &gt;= 380):        exata 0.0420   normal 0.0421
+P(330 &lt;= soma &lt;= 370): exata 0.7697   normal 0.7700</pre>
+</div>
+  </div>
+</div>
+
+## 10) Um lançamento dos 100 dados: média, desvio padrão e intervalo
+
+Agora com dados de verdade, ou quase: os 100 resultados abaixo vieram de um lançamento **simulado no computador** (Julia, semente 2026), para que todo leitor chegue aos mesmos números. Com os seus dados, troque a lista no código.
+
+**Dados** (frequência de cada face, contada da lista do código):
+
+| Face $x$ | Frequência $f$ | $f \cdot x$ | $f \cdot x^2$ |
+|---:|---:|---:|---:|
+| 1 | 17 | 17 | 17 |
+| 2 | 11 | 22 | 44 |
+| 3 | 16 | 48 | 144 |
+| 4 | 19 | 76 | 304 |
+| 5 | 19 | 95 | 475 |
+| 6 | 18 | 108 | 648 |
+| **Soma** | **100** | **366** | **1.632** |
+
+**Média amostral:** $\bar{x} = \frac{366}{100} = 3{,}66$.
+
+**Desvio padrão amostral.** Como estes 100 resultados são uma **amostra** (e não todos os lançamentos possíveis), o divisor é $n - 1 = 99$. Pelo atalho da soma dos quadrados:
+
+$$
+s^2 = \frac{\sum f x^2 - \frac{(\sum f x)^2}{n}}{n - 1}.
+$$
+
+- $(\sum f x)^2 = 366^2 = 133.956$
+- $\dfrac{133.956}{100} = 1.339{,}56$
+- $1.632 - 1.339{,}56 = 292{,}44$
+- $s^2 = \dfrac{292{,}44}{99} = 2{,}9539$
+- $s = \sqrt{2{,}9539} = 1{,}7187$
+
+Comparando com a seção 1: a média da amostra (3,66) ficou perto de 3,5, e o desvio padrão da amostra (1,7187) ficou perto de 1,7078.
+
+**Intervalo de 95% para a média.** Como a soma (e portanto a média) de 100 dados independentes é bem aproximada pela normal (seção 9) e, sob a hipótese de dado honesto, o desvio padrão de cada lançamento é conhecido ($\sigma = 1{,}7078$, seção 1), o erro padrão da média de 100 lançamentos é
+
+$$
+\frac{\sigma}{\sqrt{n}} = \frac{1{,}7078}{\sqrt{100}} = \frac{1{,}7078}{10} = 0{,}17078.
+$$
+
+Com 95% de confiança, usa-se $z = 1{,}96$ (tabela Z: $P(Z \le 1{,}96) = 0{,}975$):
+
+- margem: $1{,}96 \times 0{,}17078 = 0{,}3347$
+- intervalo: $3{,}66 - 0{,}3347 = 3{,}3253$ e $3{,}66 + 0{,}3347 = 3{,}9947$, isto é, $[3{,}3253; 3{,}9947]$
+
+**Interpretação.** O intervalo contém 3,5, a média de um dado honesto. O "95%" é sobre o **método**: se você repetisse o lançamento dos 100 dados muitas vezes e montasse um intervalo assim a cada vez, cerca de 95% desses intervalos conteriam a média verdadeira. Não quer dizer que há 95% de chance de a média estar **neste** intervalo específico.
+
+## 11) Os dados são honestos? O teste qui-quadrado
+
+**Pergunta.** As frequências da seção 10 (17, 11, 16, 19, 19, 18) são compatíveis com um dado honesto, ou a face 2, que saiu só 11 vezes, indica um problema?
+
+**Hipóteses.** A hipótese nula ($H_0$) é "as seis faces têm chance $\frac{1}{6}$"; a alternativa é "pelo menos uma face tem outra chance".
+
+**Esperado.** Sob $H_0$, cada face deveria sair $E = \frac{100}{6} = 16{,}6667$ vezes. Uma condição costumeira do teste é que cada esperado seja pelo menos 5 (outra regra de bolso); aqui ele é 16,67.
+
+**Estatística de teste:**
+
+$$
+\chi^2 = \sum \frac{(O - E)^2}{E},
+$$
+
+em que $O$ é a frequência observada de cada face.
+
+**Conta, face a face:**
+
+| Face | $O$ | $O - E$ | $(O - E)^2$ | $\dfrac{(O - E)^2}{E}$ |
+|---:|---:|---:|---:|---:|
+| 1 | 17 | 0,3333 | 0,1111 | 0,0067 |
+| 2 | 11 | −5,6667 | 32,1111 | 1,9267 |
+| 3 | 16 | −0,6667 | 0,4444 | 0,0267 |
+| 4 | 19 | 2,3333 | 5,4444 | 0,3267 |
+| 5 | 19 | 2,3333 | 5,4444 | 0,3267 |
+| 6 | 18 | 1,3333 | 1,7778 | 0,1067 |
+| **Soma** | **100** | **0** | | **2,7200** |
+
+A soma foi feita com os valores completos; em frações exatas, $\chi^2 = \frac{408}{150} = 2{,}72$. Um atalho que dá o mesmo resultado quando o esperado é igual em todas as faces: $\chi^2 = \frac{6}{n} \sum O^2 - n = 0{,}06 \times 1.712 - 100 = 102{,}72 - 100 = 2{,}72$.
+
+**Graus de liberdade e valor crítico.** São 6 faces e uma restrição (as frequências somam 100), então $6 - 1 = 5$ graus de liberdade. Na tabela do qui-quadrado com 5 graus de liberdade e nível de significância de 5%, o valor crítico é 11,07. O p-valor (do software) é 0,7431.
+
+**Resultado:** $\chi^2 = 2{,}72$, bem abaixo de 11,07; não se rejeita $H_0$.
+
+**Interpretação e limites.**
+
+- As frequências observadas são compatíveis com um dado honesto: diferenças desse tamanho aparecem com frequência em 100 lançamentos de dados honestos (o p-valor 0,7431 diz que, com dados honestos, um $\chi^2$ igual ou maior que 2,72 aconteceria em cerca de 74% dos lançamentos).
+- "Não rejeitar $H_0$" **não prova** que os dados são honestos. Com 100 lançamentos, o teste só enxerga vieses grandes. Um exemplo com números inventados: se a face 6 tivesse chance $\dfrac{1}{4}$ (e as outras $0{,}15$ cada), o teste com 100 lançamentos detectaria o viés só em cerca de 35% das vezes (estimativa por simulação, com 200.000 repetições).
+- Aqui cada um dos 100 dados foi jogado uma vez, e o teste trata os 100 resultados como vindos de um único "dado médio". Para testar um dado específico, jogue esse dado muitas vezes.
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Statistics, Distributions, Printf
+
+# Um lançamento dos 100 dados (simulado no computador); troque pelos seus resultados
+dados = [4, 2, 4, 4, 1, 2, 5, 6, 3, 6, 2, 6, 5, 1, 6, 1, 2, 2, 4, 5,
+           4, 5, 6, 6, 6, 5, 3, 1, 4, 3, 3, 4, 5, 6, 4, 3, 4, 5, 5, 5,
+           1, 6, 5, 3, 2, 5, 6, 4, 1, 4, 3, 5, 2, 6, 1, 6, 4, 2, 5, 1,
+           6, 1, 3, 5, 2, 3, 5, 4, 4, 6, 5, 5, 1, 3, 3, 1, 1, 6, 5, 4,
+           2, 4, 6, 1, 3, 6, 6, 1, 4, 3, 2, 4, 1, 3, 3, 4, 1, 3, 1, 5]
+
+frequencia = [count(==(face), dados) for face in 1:6]
+println("Frequências das faces 1 a 6: ", frequencia)
+@printf("Soma: %d   Média: %.4f   Desvio padrão (divisor n - 1): %.4f\n",
+        sum(dados), mean(dados), std(dados))
+
+# Seção 10: intervalo de 95% para a média, com o desvio padrão do dado honesto (σ² = 35/12)
+erro_padrao = sqrt(35 / 12) / sqrt(length(dados))
+z = quantile(Normal(), 0.975)
+@printf("Intervalo de 95%%: [%.4f; %.4f]\n", mean(dados) - z * erro_padrao, mean(dados) + z * erro_padrao)
+
+# Seção 11: teste qui-quadrado de aderência ao dado honesto
+esperado = length(dados) / 6
+qui2 = sum((frequencia .- esperado) .^ 2 ./ esperado)
+@printf("Qui-quadrado: %.4f   p-valor (5 graus de liberdade): %.4f\n", qui2, 1 - cdf(Chisq(5), qui2))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Frequências das faces 1 a 6: [17, 11, 16, 19, 19, 18]
+Soma: 366   Média: 3.6600   Desvio padrão (divisor n - 1): 1.7187
+Intervalo de 95%: [3.3253; 3.9947]
+Qui-quadrado: 2.7200   p-valor (5 graus de liberdade): 0.7431</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Um lançamento dos 100 dados (simulado no computador); troque pelos seus resultados
+dados &lt;- c(4, 2, 4, 4, 1, 2, 5, 6, 3, 6, 2, 6, 5, 1, 6, 1, 2, 2, 4, 5,
+       4, 5, 6, 6, 6, 5, 3, 1, 4, 3, 3, 4, 5, 6, 4, 3, 4, 5, 5, 5,
+       1, 6, 5, 3, 2, 5, 6, 4, 1, 4, 3, 5, 2, 6, 1, 6, 4, 2, 5, 1,
+       6, 1, 3, 5, 2, 3, 5, 4, 4, 6, 5, 5, 1, 3, 3, 1, 1, 6, 5, 4,
+       2, 4, 6, 1, 3, 6, 6, 1, 4, 3, 2, 4, 1, 3, 3, 4, 1, 3, 1, 5)
+
+frequencia &lt;- tabulate(dados, nbins = 6)
+cat("Frequências das faces 1 a 6:", frequencia, "\n")
+cat(sprintf("Soma: %d   Média: %.4f   Desvio padrão (divisor n - 1): %.4f\n",
+            sum(dados), mean(dados), sd(dados)))
+
+# Seção 10: intervalo de 95% para a média, com o desvio padrão do dado honesto (σ² = 35/12)
+erro_padrao &lt;- sqrt(35 / 12) / sqrt(length(dados))
+z &lt;- qnorm(0.975)
+cat(sprintf("Intervalo de 95%%: [%.4f; %.4f]\n",
+            mean(dados) - z * erro_padrao, mean(dados) + z * erro_padrao))
+
+# Seção 11: teste qui-quadrado de aderência ao dado honesto
+teste &lt;- chisq.test(frequencia, p = rep(1 / 6, 6))
+cat(sprintf("Qui-quadrado: %.4f   p-valor (5 graus de liberdade): %.4f\n",
+            teste$statistic, teste$p.value))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Frequências das faces 1 a 6: 17 11 16 19 19 18 
+Soma: 366   Média: 3.6600   Desvio padrão (divisor n - 1): 1.7187
+Intervalo de 95%: [3.3253; 3.9947]
+Qui-quadrado: 2.7200   p-valor (5 graus de liberdade): 0.7431</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+from scipy.stats import chisquare, norm
+
+# Um lançamento dos 100 dados (simulado no computador); troque pelos seus resultados
+dados = np.array([4, 2, 4, 4, 1, 2, 5, 6, 3, 6, 2, 6, 5, 1, 6, 1, 2, 2, 4, 5,
+                  4, 5, 6, 6, 6, 5, 3, 1, 4, 3, 3, 4, 5, 6, 4, 3, 4, 5, 5, 5,
+                  1, 6, 5, 3, 2, 5, 6, 4, 1, 4, 3, 5, 2, 6, 1, 6, 4, 2, 5, 1,
+                  6, 1, 3, 5, 2, 3, 5, 4, 4, 6, 5, 5, 1, 3, 3, 1, 1, 6, 5, 4,
+                  2, 4, 6, 1, 3, 6, 6, 1, 4, 3, 2, 4, 1, 3, 3, 4, 1, 3, 1, 5])
+
+frequencia = np.bincount(dados, minlength=7)[1:]
+print("Frequências das faces 1 a 6:", frequencia.tolist())
+print(f"Soma: {dados.sum()}   Média: {dados.mean():.4f}   "
+      f"Desvio padrão (divisor n - 1): {dados.std(ddof=1):.4f}")
+
+# Seção 10: intervalo de 95% para a média, com o desvio padrão do dado honesto (σ² = 35/12)
+erro_padrao = np.sqrt(35 / 12) / np.sqrt(len(dados))
+z = norm.ppf(0.975)
+print(f"Intervalo de 95%: [{dados.mean() - z * erro_padrao:.4f}; {dados.mean() + z * erro_padrao:.4f}]")
+
+# Seção 11: teste qui-quadrado de aderência ao dado honesto (esperado igual em cada face)
+teste = chisquare(frequencia)
+print(f"Qui-quadrado: {teste.statistic:.4f}   p-valor (5 graus de liberdade): {teste.pvalue:.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Frequências das faces 1 a 6: [17, 11, 16, 19, 19, 18]
+Soma: 366   Média: 3.6600   Desvio padrão (divisor n - 1): 1.7187
+Intervalo de 95%: [3.3253; 3.9947]
+Qui-quadrado: 2.7200   p-valor (5 graus de liberdade): 0.7431</pre>
+</div>
+  </div>
+</div>
+
+## 12) Meia-vida com dados
+
+**O experimento.** Jogue os 100 dados, tire os que deram 6 e jogue de novo os que sobraram. Repita até não sobrar nenhum.
+
+**Dados:** a cada rodada, cada dado que ainda está no jogo sai com chance $\frac{1}{6}$ e fica com chance $\frac{5}{6}$.
+
+**Fórmula.** Depois de $k$ rodadas, cada dado ainda está no jogo com chance $\left(\frac{5}{6}\right)^k$ (ele precisou não dar 6 em $k$ rodadas seguidas). O número esperado de dados restantes é
+
+$$
+N_k = 100 \cdot \left(\frac{5}{6}\right)^k.
+$$
+
+**Conta, rodada a rodada** (cada linha é a anterior vezes $\frac{5}{6}$):
+
+| Rodada $k$ | Esperado $N_k$ |
+|---:|---:|
+| 0 | 100,00 |
+| 1 | 83,33 |
+| 2 | 69,44 |
+| 3 | 57,87 |
+| 4 | 48,23 |
+| 5 | 40,19 |
+| 6 | 33,49 |
+| 7 | 27,91 |
+| 8 | 23,26 |
+
+**A meia-vida** é o número de rodadas para o esperado cair à metade: $\left(\frac{5}{6}\right)^k = \frac{1}{2}$. Aplicando o logaritmo natural dos dois lados:
+
+- $k \cdot \ln\left(\dfrac{5}{6}\right) = \ln\left(\dfrac{1}{2}\right)$
+- $k \cdot (-\ln\left(\dfrac{6}{5}\right)) = -\ln 2$
+- $k = \dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$
+- $\ln 2 = 0{,}693147$ e $\ln\left(\dfrac{6}{5}\right) = \ln 1{,}2 = 0{,}182322$
+- $k = \dfrac{0{,}693147}{0{,}182322} = 3{,}8018$
+
+**Resultado:** a meia-vida é de 3,80 rodadas. Na tabela: depois de 3 rodadas o esperado ainda é 57,87 (mais da metade); depois de 4, já é 48,23.
+
+**Interpretação.** O número de dados cai sempre na mesma **proporção** (1/6 dos que restam), não na mesma quantidade. Por isso a queda é rápida no começo e lenta no fim: é uma função exponencial decrescente, a mesma ideia de meia-vida da lição [Crescimento Exponencial](/matematica-basica/exponencial.html). O código simula o experimento uma vez em cada linguagem:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Random, Printf
+
+Random.seed!(123)
+restantes = 100
+rodada = 0
+println("rodada  restantes  esperado")
+@printf("%6d  %9d  %8.2f\n", rodada, restantes, 100.0)
+while restantes &gt; 0
+    global rodada += 1
+    lancamento = rand(1:6, restantes)            # joga os dados que restam
+    global restantes -= count(==(6), lancamento)  # tira os que deram 6
+    rodada &lt;= 10 &amp;&amp; @printf("%6d  %9d  %8.2f\n", rodada, restantes, 100 * (5 / 6)^rodada)
+end
+println("O último dado saiu na rodada $rodada")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">rodada  restantes  esperado
+     0        100    100.00
+     1         83     83.33
+     2         71     69.44
+     3         57     57.87
+     4         45     48.23
+     5         38     40.19
+     6         32     33.49
+     7         27     27.91
+     8         25     23.26
+     9         21     19.38
+    10         16     16.15
+O último dado saiu na rodada 27</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>set.seed(123)
+restantes &lt;- 100
+rodada &lt;- 0
+cat("rodada  restantes  esperado\n")
+cat(sprintf("%6d  %9d  %8.2f\n", rodada, restantes, 100))
+while (restantes &gt; 0) {
+  rodada &lt;- rodada + 1
+  lancamento &lt;- sample.int(6, restantes, replace = TRUE)   # joga os dados que restam
+  restantes &lt;- restantes - sum(lancamento == 6)             # tira os que deram 6
+  if (rodada &lt;= 10) {
+    cat(sprintf("%6d  %9d  %8.2f\n", rodada, restantes, 100 * (5 / 6)^rodada))
+  }
+}
+cat(sprintf("O último dado saiu na rodada %d\n", rodada))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">rodada  restantes  esperado
+     0        100    100.00
+     1         79     83.33
+     2         59     69.44
+     3         52     57.87
+     4         49     48.23
+     5         41     40.19
+     6         36     33.49
+     7         32     27.91
+     8         24     23.26
+     9         17     19.38
+    10         15     16.15
+O último dado saiu na rodada 26</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+
+rng = np.random.default_rng(123)
+restantes = 100
+rodada = 0
+print("rodada  restantes  esperado")
+print(f"{rodada:6d}  {restantes:9d}  {100:8.2f}")
+while restantes &gt; 0:
+    rodada += 1
+    lancamento = rng.integers(1, 7, size=restantes)   # joga os dados que restam
+    restantes -= int((lancamento == 6).sum())          # tira os que deram 6
+    if rodada &lt;= 10:
+        print(f"{rodada:6d}  {restantes:9d}  {100 * (5 / 6) ** rodada:8.2f}")
+print(f"O último dado saiu na rodada {rodada}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">rodada  restantes  esperado
+     0        100    100.00
+     1         86     83.33
+     2         73     69.44
+     3         65     57.87
+     4         52     48.23
+     5         47     40.19
+     6         37     33.49
+     7         33     27.91
+     8         28     23.26
+     9         24     19.38
+    10         19     16.15
+O último dado saiu na rodada 38</pre>
+</div>
+  </div>
+</div>
+
+Cada linguagem tem o seu gerador de números aleatórios, por isso os três experimentos são diferentes, e todos ficam perto do esperado nas primeiras rodadas. O último dado saiu na rodada 27 (Julia), 26 (R) e 38 (Python). Quanto tempo o **último** dado demora varia muito: em média são 28,95 rodadas, e a chance de o jogo durar 38 rodadas ou mais é de 11,10%. Esses números vêm da chance de todos os dados já terem saído depois de $k$ rodadas, que é $\left(1 - \left(\frac{5}{6}\right)^k\right)^{100}$: cada dado saiu com chance $1 - \left(\frac{5}{6}\right)^k$, e os 100 dados são independentes.
+
+<figure>
+  <img src="/assets/images/grafico-dados-decaimento.avif" alt="Gráfico do número de dados restantes ao longo de 30 rodadas. Vinte linhas cinzas finas, uma por simulação, descem de 100 até perto de zero, espalhadas em torno de uma linha azul grossa, a curva esperada 100 vezes (5/6) elevado a k. Uma linha laranja pontilhada horizontal marca 50 dados, e uma linha laranja tracejada vertical marca a meia-vida, em 3,80 rodadas; as duas se cruzam sobre a curva azul." width="1500" height="930" loading="lazy">
+  <figcaption>Figura 1: vinte simulações do experimento (cinza) e o número esperado de dados restantes (azul). As simulações se espalham em torno da curva esperada, que cai à metade em 3,80 rodadas.</figcaption>
+</figure>
+
+O código da figura, nas três linguagens:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Plots, Random
+
+# Uma simulação completa: quantos dados restam depois de cada rodada (até 30 rodadas)
+function simular(rodadas)
+    restantes = [100]
+    for _ in 1:rodadas
+        n = restantes[end]
+        push!(restantes, n - count(==(6), rand(1:6, n)))
+    end
+    return restantes
+end
+
+Random.seed!(123)
+rodadas = 0:30
+plot(xlabel = "Rodada", ylabel = "Dados restantes",
+     title = "100 dados: a cada rodada, saem os que deram 6", legend = :topright,
+     size = (1000, 620), dpi = 150, xlims = (0, 30), ylims = (0, 100),
+     left_margin = 5Plots.mm, bottom_margin = 4Plots.mm)
+for i in 1:20
+    plot!(rodadas, simular(30), color = "#8b91a0", alpha = 0.6, lw = 1,
+          label = i == 1 ? "20 simulações" : "")
+end
+plot!(rodadas, 100 .* (5 / 6) .^ rodadas, color = "#2540d8", lw = 3,
+      label = "Esperado: 100 · (5/6)ᵏ")
+hline!([50], color = "#d9631e", ls = :dot, label = "Metade (50 dados)")
+vline!([log(2) / log(6 / 5)], color = "#d9631e", ls = :dash, label = "Meia-vida: 3,80 rodadas")
+savefig("decaimento.png")</code></pre>
+  </div>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>library(ggplot2)
+
+# Uma simulação completa: quantos dados restam depois de cada rodada (até 30 rodadas)
+simular &lt;- function(rodadas) {
+  restantes &lt;- 100
+  for (r in 1:rodadas) {
+    n &lt;- restantes[length(restantes)]
+    restantes &lt;- c(restantes, n - sum(sample.int(6, n, replace = TRUE) == 6))
+  }
+  restantes
+}
+
+set.seed(123)
+rodadas &lt;- 0:30
+simulacoes &lt;- do.call(rbind, lapply(1:20, function(i)
+  data.frame(rodada = rodadas, restantes = simular(30), simulacao = i)))
+esperado &lt;- data.frame(rodada = rodadas, restantes = 100 * (5 / 6)^rodadas)
+
+grafico &lt;- ggplot() +
+  geom_line(data = simulacoes, aes(rodada, restantes, group = simulacao,
+                                   colour = "20 simulações"), alpha = 0.6) +
+  geom_line(data = esperado, aes(rodada, restantes,
+                                 colour = "Esperado: 100 · (5/6)ᵏ"), linewidth = 1.3) +
+  geom_hline(yintercept = 50, colour = "#d9631e", linetype = "dotted") +
+  geom_vline(xintercept = log(2) / log(6 / 5), colour = "#d9631e", linetype = "dashed") +
+  scale_colour_manual(values = c("#8b91a0", "#2540d8")) +
+  labs(x = "Rodada", y = "Dados restantes", colour = NULL,
+       title = "100 dados: a cada rodada, saem os que deram 6",
+       caption = "Linha pontilhada: metade (50 dados). Linha tracejada: meia-vida, 3,80 rodadas.") +
+  theme_minimal() + theme(legend.position = "bottom")
+ggsave("decaimento.png", grafico, width = 8, height = 5, dpi = 150)</code></pre>
+  </div>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(123)
+
+# Uma simulação completa: quantos dados restam depois de cada rodada (até 30 rodadas)
+def simular(rodadas):
+    restantes = [100]
+    for _ in range(rodadas):
+        n = restantes[-1]
+        restantes.append(n - int((rng.integers(1, 7, size=n) == 6).sum()))
+    return restantes
+
+rodadas = np.arange(31)
+fig, ax = plt.subplots(figsize=(8, 5))
+for i in range(20):
+    ax.plot(rodadas, simular(30), color="#8b91a0", alpha=0.6, lw=1,
+            label="20 simulações" if i == 0 else None)
+ax.plot(rodadas, 100 * (5 / 6) ** rodadas, color="#2540d8", lw=3, label="Esperado: 100 · (5/6)ᵏ")
+ax.axhline(50, color="#d9631e", ls=":", label="Metade (50 dados)")
+ax.axvline(np.log(2) / np.log(6 / 5), color="#d9631e", ls="--", label="Meia-vida: 3,80 rodadas")
+ax.set(xlabel="Rodada", ylabel="Dados restantes", xlim=(0, 30), ylim=(0, 100),
+       title="100 dados: a cada rodada, saem os que deram 6")
+ax.legend(loc="upper right")
+fig.savefig("decaimento.png", dpi=150, bbox_inches="tight")</code></pre>
+  </div>
+</div>
+  </div>
+</div>
+
+---
+
+## O que estas contas não dizem
+
+- **Dados reais podem não ser honestos.** Todas as contas supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
+- **Média não é previsão.** "Em média 6 lançamentos até o primeiro 6" não garante o 6 no sexto lançamento, e "16,67 seis em 100 dados" não é um resultado possível.
+- **O dado não tem memória.** Depois de cinco lançamentos sem 6, a chance de sair 6 no próximo continua $\dfrac{1}{6}$: os lançamentos são independentes, e um 6 "atrasado" não fica mais provável (a falácia do jogador).
+- **As aproximações têm limites.** A normal funcionou bem para a soma de 100 dados, mas foi conferida contra a conta exata; com poucos dados, ou para valores muito longe da média, ela pode errar mais.
+
+## Resumo
+
+| Seção | Pergunta | Resultado |
+|---:|---|---:|
+| 1 | Média e desvio padrão de um dado | 3,5 e 1,7078 |
+| 2 | Chance de soma 7 com dois dados | $\dfrac{1}{6}$ = 16,67% |
+| 3 | Pelo menos um 6 em 4 lançamentos | 51,77% |
+| 4 | Pelo menos um duplo 6 em 24 jogadas | 49,14% |
+| 5 | Seis dados com seis faces diferentes | 1,54% |
+| 6 | Exatamente 18 seis em 100 dados | 9,71% |
+| 7 | Média de lançamentos até o primeiro 6 | 6 |
+| 8 | Média de lançamentos para ver as seis faces | 14,7 |
+| 9 | Soma de 100 dados de 380 ou mais | 4,20% |
+| 10 | Intervalo de 95% para a média (lançamento simulado) | [3,3253; 3,9947] |
+| 11 | Qui-quadrado do lançamento simulado | 2,72 (p-valor 0,7431) |
+| 12 | Meia-vida tirando os 6 | 3,80 rodadas |
+
+## Provas formais
+
+As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no repositório do site:
+
+- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado e a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$;
+- em `provas/Provas/VariaveisAleatorias.lean`: a média 3,5 e a variância $\dfrac{35}{12}$ de um dado;
+- em `provas/Provas/Distribuicoes.lean`: a média $np$ e a variância $np(1-p)$ da binomial;
+- em `provas/Provas/Aniversario.lean`: o princípio da casa dos pombos.
+
+## Referências
+
+As contas deste post foram feitas e conferidas aqui, sem depender de uma fonte externa. Para aprofundar cada tema no próprio site:
+
+- [Distribuição Binomial](/formulas/distribuicao-binomial.html) e [Distribuição Geométrica](/formulas/distribuicao-geometrica.html) (calculadoras com passo a passo);
+- [Problema das Figurinhas](/formulas/problema-figurinhas.html) (seção 8);
+- [Teorema do Limite Central](/pt/probabilidade/teorema-limite-central) (seção 9);
+- [Teste Qui-Quadrado](/formulas/qui-quadrado.html) (seção 11);
+- [Crescimento Exponencial](/matematica-basica/exponencial.html) (seção 12).

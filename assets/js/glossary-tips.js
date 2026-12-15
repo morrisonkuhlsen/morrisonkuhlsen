@@ -16,7 +16,7 @@
   if (!data || !root) return;
 
   const MAX = 12; // mais que isso e o texto vira um mar de sublinhados
-  const SKIP = "a, code, pre, h1, h2, h3, h4, h5, h6, th, figcaption, button, summary, script, style, mjx-container, .MathJax, .tex2jax_ignore";
+  const SKIP = "a, code, pre, h1, h2, h3, h4, h5, h6, th, figcaption, button, summary, script, style, mjx-container, .MathJax, .tex2jax_ignore, [data-sem-glossario]";
 
   const terms = JSON.parse(data.textContent);
   const bySlug = new Map(terms.map(t => [t.s, t]));

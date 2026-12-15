@@ -267,6 +267,8 @@ def check(name, s):
 
 
 for slug, d in PAGES.items():
+    if d.get("manual"):  # página escrita à mão nas duas línguas (ex.: mini-llm)
+        continue
     check(d["en"], build(slug, d))
 check("index", build_index())
 print("ok:", len(PAGES), "páginas + índice")

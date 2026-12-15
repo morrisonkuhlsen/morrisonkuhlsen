@@ -1,0 +1,87 @@
+---
+layout: null
+permalink: /en/formulas/mini-llm.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini-LLM, One Computation at a Time — Interactive</title>
+  <meta name="description" content="A 30,000-parameter language model running in your browser: click any number and see its computation by hand, from attention to the next letter.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/formulas/mini-llm.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/formulas/mini-llm.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/formulas/mini-llm.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/formulas/mini-llm.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/formulas/mini-llm.html">
+  <meta property="og:title" content="Mini-LLM, One Computation at a Time — Interactive">
+  <meta property="og:description" content="A 30,000-parameter language model running in your browser: click any number and see its computation by hand, from attention to the next letter.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/social/capa-mini-llm-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Mini-LLM, One Computation at a Time — Interactive">
+  <meta name="twitter:description" content="A 30,000-parameter language model running in your browser: click any number and see its computation by hand, from attention to the next letter.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/social/capa-mini-llm-en.jpg">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/formulas/style.css">
+  <style>
+    /* O painel (sempre escuro) ocupa a largura do cartão. */
+    .card > .mll { align-self: stretch; width: 100%; margin: 0; }
+    .llm-lede { width: 100%; max-width: 720px; margin: 0; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="All formulas" title="All formulas"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/formulas/mini-llm.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Mini-LLM, One Computation at a Time</h1>
+    <p class="llm-lede">A tiny language model, trained on the text of this site, runs right here in your browser. It reads a text and gives the probability of each character that may come next. Click any number in the dashboard (a cell of the chart, a row of a table or a probability) and the <b>By hand</b> box, at the end of the dashboard, shows the full computation, with the model’s real numbers.</p>
+
+{% include painel-mini-llm.html lang="en" %}
+
+    <section class="formula-static-info">
+      <h2>What each click shows</h2>
+      <dl>
+          <dt data-tone="1">A cell of the chart</dt>
+          <dd>Where that number comes from. In the first column, it is the sum of a row of the character matrix (E) and a row of the position matrix (P). In the others, it is what was already there plus the contributions of the layer’s attention and network, each a row times a matrix column, term by term.</dd>
+          <dt data-tone="2">A row of the Attention box</dt>
+          <dd>The dot product q · k coordinate by coordinate, the division by √8, the softmax over all earlier positions and the weighted average of the v vectors that the head outputs.</dd>
+          <dt data-tone="3">The Normalization box</dt>
+          <dd>The mean of the 32 numbers, the variance with divisor 32 (the population one), the standard deviation and the z-score of each coordinate, with the learned scale and shift.</dd>
+          <dt data-tone="4">A probability</dt>
+          <dd>The character’s score (logit), which is a row times a column of the output matrix, and the softmax with temperature over the 60 symbols, with the sum of all the exponentials.</dd>
+      </dl>
+    </section>
+    <section class="formula-static-info">
+      <h2>What these numbers do not say</h2>
+      <p class="llm-lede">A high probability means that character used to come next in the training texts, not that the continuation is true. The model is small (30,396 parameters) and saw 1.2 million characters from a single site, so it writes only approximate Portuguese. The attention weights show what each position used in the computation, not what the model “understands”.</p>
+    </section>
+    <p class="formula-lesson">The step-by-step explanation, with an attention computation done by hand and the code in Julia, R and Python, is in the post <a href="/the-math-inside-an-llm/">The math inside an LLM</a>. To get here on firm ground: <a href="/en/elementary-math/matrices.html">Matrices</a> and <a href="/en/elementary-math/exponential-growth.html">Exponential Growth</a>, in Elementary Math.</p>
+    <nav class="pager" aria-label="Other formulas">
+      <a class="pager-prev" href="shannon-entropy.html" rel="prev"><span>Previous</span>Shannon Entropy</a>
+      <a class="pager-next" href="markov-inequality.html" rel="next"><span>Next</span>Markov&#x27;s Inequality</a>
+    </nav>
+  </main>
+</body>
+</html>

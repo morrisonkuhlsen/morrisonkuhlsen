@@ -1,0 +1,87 @@
+---
+layout: null
+permalink: /formulas/mini-llm.html
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini-LLM, Conta por Conta — Interativa</title>
+  <meta name="description" content="Um modelo de linguagem de 30 mil parâmetros rodando no navegador: clique em qualquer número e veja a conta à mão, da atenção à próxima letra.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/formulas/mini-llm.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/formulas/mini-llm.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/formulas/mini-llm.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/formulas/mini-llm.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/formulas/mini-llm.html">
+  <meta property="og:title" content="Mini-LLM, Conta por Conta — Interativa">
+  <meta property="og:description" content="Um modelo de linguagem de 30 mil parâmetros rodando no navegador: clique em qualquer número e veja a conta à mão, da atenção à próxima letra.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/social/capa-mini-llm.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Mini-LLM, Conta por Conta — Interativa">
+  <meta name="twitter:description" content="Um modelo de linguagem de 30 mil parâmetros rodando no navegador: clique em qualquer número e veja a conta à mão, da atenção à próxima letra.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/social/capa-mini-llm.jpg">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/formulas/style.css">
+  <style>
+    /* O painel (sempre escuro) ocupa a largura do cartão. */
+    .card > .mll { align-self: stretch; width: 100%; margin: 0; }
+    .llm-lede { width: 100%; max-width: 720px; margin: 0; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Todas as fórmulas" title="Todas as fórmulas"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/formulas/mini-llm.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Mini-LLM, Conta por Conta</h1>
+    <p class="llm-lede">Um modelo de linguagem minúsculo, treinado no texto deste site, roda aqui no seu navegador. Ele lê um texto e dá a probabilidade de cada caractere que pode vir em seguida. Clique em qualquer número do painel (uma casa do gráfico, uma linha de tabela ou uma probabilidade) e o quadro <b>Conta à mão</b>, no fim do painel, mostra a conta completa, com os números reais do modelo.</p>
+
+{% include painel-mini-llm.html %}
+
+    <section class="formula-static-info">
+      <h2>O que cada clique mostra</h2>
+      <dl>
+          <dt data-tone="1">Uma casa do gráfico</dt>
+          <dd>De onde vem aquele número. Na primeira coluna, é a soma de uma linha da matriz dos caracteres (E) com uma linha da matriz das posições (P). Nas outras, é o que já havia mais a contribuição da atenção e a da rede da camada, cada uma uma linha vezes uma coluna de matriz, termo a termo.</dd>
+          <dt data-tone="2">Uma linha do quadro Atenção</dt>
+          <dd>O produto escalar q · k coordenada com coordenada, a divisão por √8, o softmax sobre todas as posições anteriores e a média ponderada dos vetores v que a cabeça entrega.</dd>
+          <dt data-tone="3">O quadro Normalização</dt>
+          <dd>A média dos 32 números, a variância com divisor 32 (o da população), o desvio padrão e o escore z de cada coordenada, com a escala e o deslocamento aprendidos.</dd>
+          <dt data-tone="4">Uma probabilidade</dt>
+          <dd>A nota (logit) do caractere, que é uma linha vezes uma coluna da matriz de saída, e o softmax com temperatura sobre os 60 símbolos, com a soma de todas as exponenciais.</dd>
+      </dl>
+    </section>
+    <section class="formula-static-info">
+      <h2>O que esses números não dizem</h2>
+      <p class="llm-lede">Uma probabilidade alta quer dizer que aquele caractere costumava vir depois nos textos do treino, não que a continuação seja verdadeira. O modelo é pequeno (30.396 parâmetros) e viu 1,2 milhão de caracteres de um único site, então escreve um português só aproximado. Os pesos de atenção mostram o que cada posição usou na conta, não o que o modelo “entende”.</p>
+    </section>
+    <p class="formula-lesson">A explicação passo a passo, com uma conta de atenção feita à mão e o código em Julia, R e Python, está no post <a href="/as-contas-dentro-de-um-llm/">As contas dentro de um LLM</a>. Para chegar aqui com a base firme: <a href="/matematica-basica/matrizes.html">Matrizes</a> e <a href="/matematica-basica/exponencial.html">Crescimento Exponencial</a>, na Matemática Elementar.</p>
+    <nav class="pager" aria-label="Outras fórmulas">
+      <a class="pager-prev" href="entropia-shannon.html" rel="prev"><span>Anterior</span>Entropia de Shannon</a>
+      <a class="pager-next" href="desigualdade-markov.html" rel="next"><span>Próxima</span>Desigualdade de Markov</a>
+    </nav>
+  </main>
+</body>
+</html>
