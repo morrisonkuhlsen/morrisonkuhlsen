@@ -769,6 +769,7 @@ mesmo commit, sem esperar pedido:
 | distribuição geométrica | geometric distribution |
 | problema do colecionador (das figurinhas) | coupon collector's problem |
 | convolução | convolution |
+| relação de recorrência | recurrence relation |
 
 ---
 

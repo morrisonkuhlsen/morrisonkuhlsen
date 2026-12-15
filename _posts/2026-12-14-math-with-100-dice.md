@@ -1,18 +1,18 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dice, 12 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
+title: "100 dice, 13 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
 categories: [PROBABILITY, STATISTICS, JULIA]
 tags: [Probability, Simulation, Julia, R, Python]
 lang: en
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Twelve calculations done by hand with six-sided dice: mean, variance, complement, binomial, geometric, the sum of 100 dice, chi-square and half-life."
+description: "Thirteen calculations by hand with six-sided dice: mean, variance, binomial, geometric, sum of 100 dice, chi-square, half-life and two 6s in a row."
 mathjax: true
 slug: math-with-100-dice
 ---
 
-I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 12 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
+I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 13 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
 
 Every calculation follows the same script: the data of the problem, the formula, the numbers in place of the letters, the arithmetic one operation at a time, the result and what it means. The code, in Julia, R and Python, checks the arithmetic.
 
@@ -1229,6 +1229,262 @@ fig.savefig("decay.png", dpi=150, bbox_inches="tight")</code></pre>
   </div>
 </div>
 
+## 13) Two 6s in a row in n rolls
+
+**Question.** Rolling a die $n$ times, what is the chance of getting two 6s in a row, at some point, at least once?
+
+**Data:** one die rolled $n$ times, in sequence; on each roll, the chance of a 6 is $\frac{1}{6}$ and the chance of no 6 is $\frac{5}{6}$.
+
+**The shortcut that does not work.** In $n$ rolls there are $n - 1$ pairs of neighbors (1st and 2nd, 2nd and 3rd, and so on), and each pair is a double 6 with chance $\frac{1}{6} \cdot \frac{1}{6} = \frac{1}{36}$. It is tempting to repeat section 4 and write $1 - \left(\frac{35}{36}\right)^{n-1}$. But there each throw used two fresh dice; here neighboring pairs **share a roll** (the 2nd is in both the first pair and the second), so they are not independent, and the multiplication is not valid.
+
+**Idea.** The complement again: let $a_n$ be the chance of **not** having two 6s in a row in $n$ rolls. Look at the start of the sequence. To avoid two 6s in a row, there are only two paths:
+
+- the 1st roll is not a 6 (chance $\frac{5}{6}$), and the remaining $n - 1$ have no two 6s in a row (chance $a_{n-1}$);
+- the 1st is a 6 and the 2nd is not (chance $\frac{1}{6} \cdot \frac{5}{6} = \frac{5}{36}$), and the remaining $n - 2$ have no two 6s in a row (chance $a_{n-2}$).
+
+**Formula.** The two paths cannot happen together, so the chances add up. For $n \ge 2$:
+
+$$
+a_n = \frac{5}{6}\, a_{n-1} + \frac{5}{36}\, a_{n-2},
+$$
+
+with $a_0 = a_1 = 1$ (with fewer than two rolls, there are certainly no two 6s in a row). The chance we want is $P_n = 1 - a_n$. A formula like this, in which each value comes from the previous ones, is a **recurrence relation**.
+
+**Calculation, for 4 rolls:**
+
+$$
+\begin{aligned}
+a_2 &= \frac{5}{6} \cdot 1 + \frac{5}{36} \cdot 1 \\
+&= \frac{30}{36} + \frac{5}{36} = \frac{35}{36} \\[6pt]
+a_3 &= \frac{5}{6} \cdot \frac{35}{36} + \frac{5}{36} \cdot 1 \\
+&= \frac{175}{216} + \frac{30}{216} = \frac{205}{216} \\[6pt]
+a_4 &= \frac{5}{6} \cdot \frac{205}{216} + \frac{5}{36} \cdot \frac{35}{36} \\
+&= \frac{1{,}025}{1{,}296} + \frac{175}{1{,}296} = \frac{1{,}200}{1{,}296} \\[6pt]
+P_4 &= 1 - \frac{1{,}200}{1{,}296} = \frac{96}{1{,}296} = 0.0741
+\end{aligned}
+$$
+
+**Result for 4 rolls:** 7.41%. Carrying on the same calculation by computer, and comparing it with the wrong shortcut:
+
+| Rolls $n$ | Chance of two 6s in a row | Wrong shortcut $1 - \left(\dfrac{35}{36}\right)^{n-1}$ |
+|---:|---:|---:|
+| 2 | 2.78% | 2.78% |
+| 3 | 5.09% | 5.48% |
+| 4 | 7.41% | 8.10% |
+| 6 | 11.85% | 13.14% |
+| 10 | 20.12% | 22.39% |
+| 20 | 37.55% | 41.45% |
+| 29 | 49.96% | 54.56% |
+| 30 | 51.18% | 55.82% |
+| 50 | 70.16% | 74.85% |
+| 100 | 91.29% | 93.85% |
+
+From 3 rolls on, the shortcut overstates the chance. The reason is that double 6s come in clusters: the sequence 6, 6, 6 already has two pairs, but it counts as a single sequence.
+
+**Direct formula, for any $n$.** This recurrence has a solution that does not need the previous values:
+
+$$
+\begin{aligned}
+P_n = 1 &- \frac{15 + 7\sqrt{5}}{30}\left(\frac{5 + 3\sqrt{5}}{12}\right)^n \\
+&- \frac{15 - 7\sqrt{5}}{30}\left(\frac{5 - 3\sqrt{5}}{12}\right)^n
+\end{aligned}
+$$
+
+The numbers in parentheses, $0.975684$ and $-0.142350$, are the roots of $r^2 = \frac{5}{6} r + \frac{5}{36}$, the equation that appears when looking for solutions of the form $a_n = r^n$. The coefficients, $1.021749$ and $-0.021749$, are the ones that make $a_0 = a_1 = 1$. For $n = 100$, the second term is practically zero, which leaves:
+
+$$
+\begin{aligned}
+P_{100} &\approx 1 - 1.021749 \times 0.975684^{100} \\
+&= 1 - 0.0871 = 0.9129
+\end{aligned}
+$$
+
+This is the same value as in the table (calculated with all the decimal places).
+
+**How long until the first two 6s in a row.** Let $m$ be the mean number of rolls until two 6s in a row, starting from scratch, and $u$ the mean number of rolls **still to go** when the last one was a 6. Each roll costs 1 and leads to one of the two situations, or to the end:
+
+- from scratch: $m = 1 + \dfrac{5}{6} m + \dfrac{1}{6} u$ (no 6, still from scratch; a 6, $u$ to go);
+- after a 6: $u = 1 + \dfrac{5}{6} m$ (no 6, back to scratch; a 6, done).
+
+Putting the second into the first:
+
+$$
+\begin{aligned}
+m &= 1 + \frac{5}{6} m + \frac{1}{6}\left(1 + \frac{5}{6} m\right) \\
+m &= \frac{7}{6} + \frac{30}{36} m + \frac{5}{36} m \\
+m - \frac{35}{36} m &= \frac{7}{6} \\
+\frac{1}{36} m &= \frac{7}{6} \\
+m &= 36 \cdot \frac{7}{6} = 42
+\end{aligned}
+$$
+
+**Interpretation.** In 100 rolls, two 6s in a row are almost the rule: they show up about 91% of the time. Reading the simulated list from section 10 in order, as if it were one die rolled 100 times, they are there too. The chance passes 50% from 30 rolls on, but the mean wait is 42, because a few very long waits pull the mean up. And if a 6 has just come up, the chance that the next roll is a 6 is still $\frac{1}{6}$: two 6s in a row, on their own, are not a sign of a loaded die or of a "lucky streak".
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Printf
+
+# P(n) = chance of two 6s in a row, at least once, in n rolls.
+# The loop keeps the chance that it has NOT happened: a(n) = 5/6 · a(n-1) + 5/36 · a(n-2)
+function chance_two_in_a_row(n)
+    previous, current = 1.0, 1.0            # a(0) and a(1): with fewer than 2 rolls, it cannot happen
+    for _ in 2:n
+        previous, current = current, 5 / 6 * current + 5 / 36 * previous
+    end
+    return 1 - current
+end
+
+# Brute-force check: all 6^6 sequences of 6 rolls
+has_pair(s) = any(s[i] == 6 &amp;&amp; s[i+1] == 6 for i in 1:length(s)-1)
+cases = count(has_pair, Iterators.product(ntuple(_ -&gt; 1:6, 6)...))
+@printf("6 rolls: %d of %d = %.4f (recurrence: %.4f)\n\n",
+        cases, 6^6, cases / 6^6, chance_two_in_a_row(6))
+
+for n in [2, 3, 4, 6, 10, 20, 29, 30, 50, 100]
+    @printf("n = %3d: %.4f\n", n, chance_two_in_a_row(n))
+end
+
+# Mean wait: sum of the chances that it has not happened yet after 0, 1, 2, ... rolls
+mean_wait = sum(1 - chance_two_in_a_row(n) for n in 0:2000)
+@printf("\nMean wait: %.2f rolls\n", mean_wait)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 rolls: 5531 of 46656 = 0.1185 (recurrence: 0.1185)
+
+n =   2: 0.0278
+n =   3: 0.0509
+n =   4: 0.0741
+n =   6: 0.1185
+n =  10: 0.2012
+n =  20: 0.3755
+n =  29: 0.4996
+n =  30: 0.5118
+n =  50: 0.7016
+n = 100: 0.9129
+
+Mean wait: 42.00 rolls</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># P(n) = chance of two 6s in a row, at least once, in n rolls.
+# The loop keeps the chance that it has NOT happened: a(n) = 5/6 · a(n-1) + 5/36 · a(n-2)
+chance_two_in_a_row &lt;- function(n) {
+  previous &lt;- 1                           # a(0) and a(1): with fewer than 2 rolls, it cannot happen
+  current &lt;- 1
+  for (i in seq_len(max(n - 1, 0))) {
+    following &lt;- 5 / 6 * current + 5 / 36 * previous
+    previous &lt;- current
+    current &lt;- following
+  }
+  1 - current
+}
+
+# Brute-force check: all 6^6 sequences of 6 rolls
+sequences &lt;- as.matrix(expand.grid(rep(list(1:6), 6)))
+has_pair &lt;- rowSums(sequences[, 1:5] == 6 &amp; sequences[, 2:6] == 6) &gt; 0
+cat(sprintf("6 rolls: %d of %d = %.4f (recurrence: %.4f)\n\n",
+            sum(has_pair), nrow(sequences), mean(has_pair), chance_two_in_a_row(6)))
+
+for (n in c(2, 3, 4, 6, 10, 20, 29, 30, 50, 100)) {
+  cat(sprintf("n = %3d: %.4f\n", n, chance_two_in_a_row(n)))
+}
+
+# Mean wait: sum of the chances that it has not happened yet after 0, 1, 2, ... rolls
+mean_wait &lt;- sum(1 - sapply(0:2000, chance_two_in_a_row))
+cat(sprintf("\nMean wait: %.2f rolls\n", mean_wait))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 rolls: 5531 of 46656 = 0.1185 (recurrence: 0.1185)
+
+n =   2: 0.0278
+n =   3: 0.0509
+n =   4: 0.0741
+n =   6: 0.1185
+n =  10: 0.2012
+n =  20: 0.3755
+n =  29: 0.4996
+n =  30: 0.5118
+n =  50: 0.7016
+n = 100: 0.9129
+
+Mean wait: 42.00 rolls</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from itertools import pairwise, product
+
+# P(n) = chance of two 6s in a row, at least once, in n rolls.
+# The loop keeps the chance that it has NOT happened: a(n) = 5/6 · a(n-1) + 5/36 · a(n-2)
+def chance_two_in_a_row(n):
+    previous, current = 1.0, 1.0            # a(0) and a(1): with fewer than 2 rolls, it cannot happen
+    for _ in range(2, n + 1):
+        previous, current = current, 5 / 6 * current + 5 / 36 * previous
+    return 1 - current
+
+# Brute-force check: all 6^6 sequences of 6 rolls
+cases = sum((6, 6) in pairwise(s) for s in product(range(1, 7), repeat=6))
+print(f"6 rolls: {cases} of {6**6} = {cases / 6**6:.4f} "
+      f"(recurrence: {chance_two_in_a_row(6):.4f})\n")
+
+for n in [2, 3, 4, 6, 10, 20, 29, 30, 50, 100]:
+    print(f"n = {n:3d}: {chance_two_in_a_row(n):.4f}")
+
+# Mean wait: sum of the chances that it has not happened yet after 0, 1, 2, ... rolls
+mean_wait = sum(1 - chance_two_in_a_row(n) for n in range(2001))
+print(f"\nMean wait: {mean_wait:.2f} rolls")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 rolls: 5531 of 46656 = 0.1185 (recurrence: 0.1185)
+
+n =   2: 0.0278
+n =   3: 0.0509
+n =   4: 0.0741
+n =   6: 0.1185
+n =  10: 0.2012
+n =  20: 0.3755
+n =  29: 0.4996
+n =  30: 0.5118
+n =  50: 0.7016
+n = 100: 0.9129
+
+Mean wait: 42.00 rolls</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## What these calculations do not say
@@ -1254,12 +1510,13 @@ fig.savefig("decay.png", dpi=150, bbox_inches="tight")</code></pre>
 | 10 | 95% interval for the mean (simulated roll) | [3.3253, 3.9947] |
 | 11 | Chi-square of the simulated roll | 2.72 (p-value 0.7431) |
 | 12 | Half-life removing the 6s | 3.80 rounds |
+| 13 | Two 6s in a row in 100 rolls | 91.29% |
 
 ## Formal proofs
 
 The statements in this post that always hold are proved in Lean 4 with Mathlib, in the site's repository:
 
-- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, and the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$;
+- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42;
 - in `provas/Provas/VariaveisAleatorias.lean`: the mean 3.5 and the variance $\dfrac{35}{12}$ of one die;
 - in `provas/Provas/Distribuicoes.lean`: the mean $np$ and the variance $np(1-p)$ of the binomial;
 - in `provas/Provas/Aniversario.lean`: the pigeonhole principle.

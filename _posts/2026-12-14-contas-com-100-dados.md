@@ -1,18 +1,18 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dados, 12 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
+title: "100 dados, 13 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
 categories: [PROBABILIDADE, ESTATÍSTICA, JULIA]
 tags: [Probabilidade, Simulação, Julia, R, Python]
 lang: pt
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Doze contas feitas à mão com dados de seis faces: média, variância, complemento, binomial, geométrica, soma de 100 dados, qui-quadrado e meia-vida."
+description: "Treze contas à mão com dados de seis faces: média, variância, binomial, geométrica, soma de 100 dados, qui-quadrado, meia-vida e dois 6 seguidos."
 mathjax: true
 slug: contas-com-100-dados
 ---
 
-Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 12 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
+Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 13 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
 
 Cada conta segue o mesmo roteiro: os dados do problema, a fórmula, os números no lugar das letras, a conta uma operação por vez, o resultado e o que ele quer dizer. O código, em Julia, R e Python, confere as contas.
 
@@ -1229,6 +1229,262 @@ fig.savefig("decaimento.png", dpi=150, bbox_inches="tight")</code></pre>
   </div>
 </div>
 
+## 13) Dois 6 seguidos em n lançamentos
+
+**Pergunta.** Jogando um dado $n$ vezes, qual a chance de sair 6 duas vezes seguidas, em algum momento, pelo menos uma vez?
+
+**Dados:** um dado jogado $n$ vezes, em sequência; em cada lançamento, a chance de sair 6 é $\frac{1}{6}$ e a de não sair é $\frac{5}{6}$.
+
+**O atalho que não funciona.** Em $n$ lançamentos há $n - 1$ pares de vizinhos (1º e 2º, 2º e 3º, e assim por diante), e cada par é um duplo 6 com chance $\frac{1}{6} \cdot \frac{1}{6} = \frac{1}{36}$. Dá vontade de repetir a seção 4 e escrever $1 - \left(\frac{35}{36}\right)^{n-1}$. Só que lá cada jogada usava dois dados novos; aqui os pares vizinhos **dividem um lançamento** (o 2º está no primeiro par e no segundo), então não são independentes, e a multiplicação não vale.
+
+**Ideia.** De novo o complemento: seja $a_n$ a chance de **não** haver dois 6 seguidos em $n$ lançamentos. Olhe para o começo da sequência. Para não haver dois 6 seguidos, só há dois caminhos:
+
+- o 1º lançamento não é 6 (chance $\frac{5}{6}$), e os $n - 1$ restantes não têm dois 6 seguidos (chance $a_{n-1}$);
+- o 1º é 6 e o 2º não é (chance $\frac{1}{6} \cdot \frac{5}{6} = \frac{5}{36}$), e os $n - 2$ restantes não têm dois 6 seguidos (chance $a_{n-2}$).
+
+**Fórmula.** Os dois caminhos não podem acontecer juntos, então as chances se somam. Para $n \ge 2$:
+
+$$
+a_n = \frac{5}{6}\, a_{n-1} + \frac{5}{36}\, a_{n-2},
+$$
+
+com $a_0 = a_1 = 1$ (com menos de dois lançamentos, é certo que não há dois 6 seguidos). A chance procurada é $P_n = 1 - a_n$. Uma fórmula assim, em que cada valor sai dos anteriores, é uma **relação de recorrência**.
+
+**Conta, para 4 lançamentos:**
+
+$$
+\begin{aligned}
+a_2 &= \frac{5}{6} \cdot 1 + \frac{5}{36} \cdot 1 \\
+&= \frac{30}{36} + \frac{5}{36} = \frac{35}{36} \\[6pt]
+a_3 &= \frac{5}{6} \cdot \frac{35}{36} + \frac{5}{36} \cdot 1 \\
+&= \frac{175}{216} + \frac{30}{216} = \frac{205}{216} \\[6pt]
+a_4 &= \frac{5}{6} \cdot \frac{205}{216} + \frac{5}{36} \cdot \frac{35}{36} \\
+&= \frac{1.025}{1.296} + \frac{175}{1.296} = \frac{1.200}{1.296} \\[6pt]
+P_4 &= 1 - \frac{1.200}{1.296} = \frac{96}{1.296} = 0{,}0741
+\end{aligned}
+$$
+
+**Resultado para 4 lançamentos:** 7,41%. Continuando a mesma conta no computador, e comparando com o atalho errado:
+
+| Lançamentos $n$ | Chance de dois 6 seguidos | Atalho errado $1 - \left(\dfrac{35}{36}\right)^{n-1}$ |
+|---:|---:|---:|
+| 2 | 2,78% | 2,78% |
+| 3 | 5,09% | 5,48% |
+| 4 | 7,41% | 8,10% |
+| 6 | 11,85% | 13,14% |
+| 10 | 20,12% | 22,39% |
+| 20 | 37,55% | 41,45% |
+| 29 | 49,96% | 54,56% |
+| 30 | 51,18% | 55,82% |
+| 50 | 70,16% | 74,85% |
+| 100 | 91,29% | 93,85% |
+
+A partir de 3 lançamentos, o atalho exagera. O motivo é que os duplos 6 andam em grupo: a sequência 6, 6, 6 já tem dois pares, mas conta como uma sequência só.
+
+**Fórmula direta, para qualquer $n$.** Essa recorrência tem uma solução que dispensa calcular os valores anteriores:
+
+$$
+\begin{aligned}
+P_n = 1 &- \frac{15 + 7\sqrt{5}}{30}\left(\frac{5 + 3\sqrt{5}}{12}\right)^n \\
+&- \frac{15 - 7\sqrt{5}}{30}\left(\frac{5 - 3\sqrt{5}}{12}\right)^n
+\end{aligned}
+$$
+
+Os números entre parênteses, $0{,}975684$ e $-0{,}142350$, são as raízes de $r^2 = \frac{5}{6} r + \frac{5}{36}$, a equação que aparece ao procurar soluções da forma $a_n = r^n$. Os coeficientes, $1{,}021749$ e $-0{,}021749$, são os que fazem $a_0 = a_1 = 1$. Para $n = 100$, a segunda parcela é praticamente zero, e sobra:
+
+$$
+\begin{aligned}
+P_{100} &\approx 1 - 1{,}021749 \times 0{,}975684^{100} \\
+&= 1 - 0{,}0871 = 0{,}9129
+\end{aligned}
+$$
+
+É o mesmo valor da tabela (conta feita com todas as casas).
+
+**Quanto tempo até o primeiro duplo 6 seguido.** Seja $m$ a média de lançamentos até saírem dois 6 seguidos, começando do zero, e $u$ a média de lançamentos que **ainda faltam** quando o último foi 6. Cada lançamento gasta 1 e leva a uma das duas situações, ou ao fim:
+
+- do zero: $m = 1 + \dfrac{5}{6} m + \dfrac{1}{6} u$ (não saiu 6, continua do zero; saiu 6, faltam $u$);
+- depois de um 6: $u = 1 + \dfrac{5}{6} m$ (não saiu 6, volta ao zero; saiu 6, acabou).
+
+Pondo a segunda na primeira:
+
+$$
+\begin{aligned}
+m &= 1 + \frac{5}{6} m + \frac{1}{6}\left(1 + \frac{5}{6} m\right) \\
+m &= \frac{7}{6} + \frac{30}{36} m + \frac{5}{36} m \\
+m - \frac{35}{36} m &= \frac{7}{6} \\
+\frac{1}{36} m &= \frac{7}{6} \\
+m &= 36 \cdot \frac{7}{6} = 42
+\end{aligned}
+$$
+
+**Interpretação.** Em 100 lançamentos, dois 6 seguidos são quase a regra: aparecem em cerca de 91% das vezes. Lendo a lista simulada da seção 10 na ordem, como se fosse um dado jogado 100 vezes, eles também estão lá. A chance passa de 50% a partir de 30 lançamentos, mas a espera média é de 42, porque algumas esperas muito longas puxam a média para cima. E, se acabou de sair um 6, a chance de o próximo ser 6 continua $\frac{1}{6}$: dois 6 seguidos, sozinhos, não são sinal de dado viciado nem de "maré de sorte".
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Printf
+
+# P(n) = chance de sair 6 duas vezes seguidas, pelo menos uma vez, em n lançamentos.
+# O laço guarda a chance de NÃO ter saído: a(n) = 5/6 · a(n-1) + 5/36 · a(n-2)
+function chance_dois_seguidos(n)
+    anterior, atual = 1.0, 1.0            # a(0) e a(1): com menos de 2 lançamentos, é certo não sair
+    for _ in 2:n
+        anterior, atual = atual, 5 / 6 * atual + 5 / 36 * anterior
+    end
+    return 1 - atual
+end
+
+# Conferência por força bruta: todas as 6^6 sequências de 6 lançamentos
+tem_par(s) = any(s[i] == 6 &amp;&amp; s[i+1] == 6 for i in 1:length(s)-1)
+casos = count(tem_par, Iterators.product(ntuple(_ -&gt; 1:6, 6)...))
+@printf("6 lançamentos: %d de %d = %.4f (recorrência: %.4f)\n\n",
+        casos, 6^6, casos / 6^6, chance_dois_seguidos(6))
+
+for n in [2, 3, 4, 6, 10, 20, 29, 30, 50, 100]
+    @printf("n = %3d: %.4f\n", n, chance_dois_seguidos(n))
+end
+
+# Espera média: soma das chances de ainda não ter saído depois de 0, 1, 2, ... lançamentos
+espera_media = sum(1 - chance_dois_seguidos(n) for n in 0:2000)
+@printf("\nEspera média: %.2f lançamentos\n", espera_media)</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 lançamentos: 5531 de 46656 = 0.1185 (recorrência: 0.1185)
+
+n =   2: 0.0278
+n =   3: 0.0509
+n =   4: 0.0741
+n =   6: 0.1185
+n =  10: 0.2012
+n =  20: 0.3755
+n =  29: 0.4996
+n =  30: 0.5118
+n =  50: 0.7016
+n = 100: 0.9129
+
+Espera média: 42.00 lançamentos</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># P(n) = chance de sair 6 duas vezes seguidas, pelo menos uma vez, em n lançamentos.
+# O laço guarda a chance de NÃO ter saído: a(n) = 5/6 · a(n-1) + 5/36 · a(n-2)
+chance_dois_seguidos &lt;- function(n) {
+  anterior &lt;- 1                           # a(0) e a(1): com menos de 2 lançamentos, é certo não sair
+  atual &lt;- 1
+  for (i in seq_len(max(n - 1, 0))) {
+    proximo &lt;- 5 / 6 * atual + 5 / 36 * anterior
+    anterior &lt;- atual
+    atual &lt;- proximo
+  }
+  1 - atual
+}
+
+# Conferência por força bruta: todas as 6^6 sequências de 6 lançamentos
+sequencias &lt;- as.matrix(expand.grid(rep(list(1:6), 6)))
+tem_par &lt;- rowSums(sequencias[, 1:5] == 6 &amp; sequencias[, 2:6] == 6) &gt; 0
+cat(sprintf("6 lançamentos: %d de %d = %.4f (recorrência: %.4f)\n\n",
+            sum(tem_par), nrow(sequencias), mean(tem_par), chance_dois_seguidos(6)))
+
+for (n in c(2, 3, 4, 6, 10, 20, 29, 30, 50, 100)) {
+  cat(sprintf("n = %3d: %.4f\n", n, chance_dois_seguidos(n)))
+}
+
+# Espera média: soma das chances de ainda não ter saído depois de 0, 1, 2, ... lançamentos
+espera_media &lt;- sum(1 - sapply(0:2000, chance_dois_seguidos))
+cat(sprintf("\nEspera média: %.2f lançamentos\n", espera_media))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 lançamentos: 5531 de 46656 = 0.1185 (recorrência: 0.1185)
+
+n =   2: 0.0278
+n =   3: 0.0509
+n =   4: 0.0741
+n =   6: 0.1185
+n =  10: 0.2012
+n =  20: 0.3755
+n =  29: 0.4996
+n =  30: 0.5118
+n =  50: 0.7016
+n = 100: 0.9129
+
+Espera média: 42.00 lançamentos</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from itertools import pairwise, product
+
+# P(n) = chance de sair 6 duas vezes seguidas, pelo menos uma vez, em n lançamentos.
+# O laço guarda a chance de NÃO ter saído: a(n) = 5/6 · a(n-1) + 5/36 · a(n-2)
+def chance_dois_seguidos(n):
+    anterior, atual = 1.0, 1.0            # a(0) e a(1): com menos de 2 lançamentos, é certo não sair
+    for _ in range(2, n + 1):
+        anterior, atual = atual, 5 / 6 * atual + 5 / 36 * anterior
+    return 1 - atual
+
+# Conferência por força bruta: todas as 6^6 sequências de 6 lançamentos
+casos = sum((6, 6) in pairwise(s) for s in product(range(1, 7), repeat=6))
+print(f"6 lançamentos: {casos} de {6**6} = {casos / 6**6:.4f} "
+      f"(recorrência: {chance_dois_seguidos(6):.4f})\n")
+
+for n in [2, 3, 4, 6, 10, 20, 29, 30, 50, 100]:
+    print(f"n = {n:3d}: {chance_dois_seguidos(n):.4f}")
+
+# Espera média: soma das chances de ainda não ter saído depois de 0, 1, 2, ... lançamentos
+espera_media = sum(1 - chance_dois_seguidos(n) for n in range(2001))
+print(f"\nEspera média: {espera_media:.2f} lançamentos")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">6 lançamentos: 5531 de 46656 = 0.1185 (recorrência: 0.1185)
+
+n =   2: 0.0278
+n =   3: 0.0509
+n =   4: 0.0741
+n =   6: 0.1185
+n =  10: 0.2012
+n =  20: 0.3755
+n =  29: 0.4996
+n =  30: 0.5118
+n =  50: 0.7016
+n = 100: 0.9129
+
+Espera média: 42.00 lançamentos</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## O que estas contas não dizem
@@ -1254,12 +1510,13 @@ fig.savefig("decaimento.png", dpi=150, bbox_inches="tight")</code></pre>
 | 10 | Intervalo de 95% para a média (lançamento simulado) | [3,3253; 3,9947] |
 | 11 | Qui-quadrado do lançamento simulado | 2,72 (p-valor 0,7431) |
 | 12 | Meia-vida tirando os 6 | 3,80 rodadas |
+| 13 | Dois 6 seguidos em 100 lançamentos | 91,29% |
 
 ## Provas formais
 
 As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no repositório do site:
 
-- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado e a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$;
+- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42;
 - em `provas/Provas/VariaveisAleatorias.lean`: a média 3,5 e a variância $\dfrac{35}{12}$ de um dado;
 - em `provas/Provas/Distribuicoes.lean`: a média $np$ e a variância $np(1-p)$ da binomial;
 - em `provas/Provas/Aniversario.lean`: o princípio da casa dos pombos.

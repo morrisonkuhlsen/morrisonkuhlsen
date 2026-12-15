@@ -196,4 +196,117 @@ theorem meia_vida (k : ℝ) :
       Real.exp_neg, Real.exp_log (by norm_num)]
     norm_num
 
+/-! ## Dois 6 seguidos -/
+
+/-- Todas as sequências de n lançamentos. As faces vão de 0 a 5 em `Fin 6`, e a face 6
+é o `5`. -/
+def sequencias : ℕ → List (List (Fin 6))
+  | 0 => [[]]
+  | n + 1 => (List.finRange 6).flatMap fun a => (sequencias n).map (a :: ·)
+
+/-- A sequência não tem dois 6 seguidos. -/
+def semDuploSeis : List (Fin 6) → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: t => !(a == 5 && b == 5) && semDuploSeis (b :: t)
+
+/-- Quantas sequências de n lançamentos não têm dois 6 seguidos. -/
+def casosSem (n : ℕ) : ℕ := (sequencias n).countP semDuploSeis
+
+theorem semDuploSeis_cons {a : Fin 6} (ha : a ≠ 5) (l : List (Fin 6)) :
+    semDuploSeis (a :: l) = semDuploSeis l := by
+  cases l <;> simp [semDuploSeis, ha]
+
+/-- São 6ⁿ sequências de n lançamentos (seção 13). -/
+theorem total_sequencias (n : ℕ) : (sequencias n).length = 6 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [sequencias, List.length_flatMap, ih, pow_succ, mul_comm]; ring
+
+theorem countP_seis (n : ℕ) :
+    (sequencias (n + 1)).countP (fun l => semDuploSeis (5 :: l)) = 5 * casosSem n := by
+  have h5 : ∀ l, semDuploSeis (5 :: 5 :: l) = false := fun l => by simp [semDuploSeis]
+  have h : ∀ a : Fin 6, a ≠ 5 → ∀ l, semDuploSeis (5 :: a :: l) = semDuploSeis l := by
+    intro a ha l
+    rw [← semDuploSeis_cons ha l]
+    simp [semDuploSeis, ha]
+  have e : List.finRange 6 = [0, 1, 2, 3, 4, 5] := by decide
+  simp only [sequencias, e, List.flatMap_cons, List.flatMap_nil, List.countP_append,
+    List.countP_map, Function.comp_def, h5, h 0 (by decide), h 1 (by decide),
+    h 2 (by decide), h 3 (by decide), h 4 (by decide), casosSem]
+  simp
+  ring
+
+/-- A recorrência das contagens: separando pelo primeiro lançamento (não 6, ou 6 seguido
+de não 6), N(n + 2) = 5·N(n + 1) + 5·N(n) (seção 13). -/
+theorem recorrencia_casos (n : ℕ) :
+    casosSem (n + 2) = 5 * casosSem (n + 1) + 5 * casosSem n := by
+  have e : List.finRange 6 = [0, 1, 2, 3, 4, 5] := by decide
+  have h := countP_seis n
+  rw [casosSem, sequencias]
+  simp only [e, List.flatMap_cons, List.flatMap_nil, List.countP_append,
+    List.countP_map, Function.comp_def, semDuploSeis_cons (a := 0) (by decide),
+    semDuploSeis_cons (a := 1) (by decide), semDuploSeis_cons (a := 2) (by decide),
+    semDuploSeis_cons (a := 3) (by decide), semDuploSeis_cons (a := 4) (by decide), h]
+  simp [casosSem]
+  ring
+
+/-- A chance de não haver dois 6 seguidos em n lançamentos. -/
+noncomputable def chanceSem (n : ℕ) : ℝ := casosSem n / 6 ^ n
+
+/-- a₀ = a₁ = 1 e aₙ₊₂ = (5/6)·aₙ₊₁ + (5/36)·aₙ (seção 13). -/
+theorem recorrencia_chance : chanceSem 0 = 1 ∧ chanceSem 1 = 1 ∧
+    ∀ n, chanceSem (n + 2) = 5 / 6 * chanceSem (n + 1) + 5 / 36 * chanceSem n := by
+  refine ⟨?_, ?_, fun n => ?_⟩
+  · have : casosSem 0 = 1 := by decide
+    simp [chanceSem, this]
+  · have : casosSem 1 = 6 := by decide
+    simp [chanceSem, this]
+  · simp only [chanceSem, recorrencia_casos]
+    push_cast
+    field_simp
+    ring
+
+/-- Fórmula fechada, com r₁ = (5 + 3√5)/12 e r₂ = (5 − 3√5)/12:
+aₙ = (15 + 7√5)/30 · r₁ⁿ + (15 − 7√5)/30 · r₂ⁿ (seção 13). -/
+theorem formula_fechada (n : ℕ) :
+    chanceSem n = (15 + 7 * √5) / 30 * ((5 + 3 * √5) / 12) ^ n +
+      (15 - 7 * √5) / 30 * ((5 - 3 * √5) / 12) ^ n := by
+  obtain ⟨h0, h1, hr⟩ := recorrencia_chance
+  have hs : √5 ^ 2 = (5 : ℝ) := Real.sq_sqrt (by norm_num)
+  have q1 : ((5 + 3 * √5) / 12) ^ 2 = 5 / 6 * ((5 + 3 * √5) / 12) + 5 / 36 := by
+    linear_combination (1 / 16) * hs
+  have q2 : ((5 - 3 * √5) / 12) ^ 2 = 5 / 6 * ((5 - 3 * √5) / 12) + 5 / 36 := by
+    linear_combination (1 / 16) * hs
+  induction n using Nat.twoStepInduction with
+  | zero => rw [h0]; ring
+  | one => rw [h1]; linear_combination (-7 / 60) * hs
+  | more n ih0 ih1 =>
+    rw [hr, ih0, ih1, pow_add _ n 2, pow_add _ n 2, q1, q2]
+    ring
+
+/-- Em média são 42 lançamentos até o primeiro par de 6 seguidos: a espera média é a soma
+das chances de ele ainda não ter saído depois de n = 0, 1, 2, … lançamentos (seção 13). -/
+theorem espera_dois_seis : ∑' n, chanceSem n = 42 := by
+  have hs : √5 ^ 2 = (5 : ℝ) := Real.sq_sqrt (by norm_num)
+  have hp : 0 < √5 := Real.sqrt_pos.mpr (by norm_num)
+  have hlt : √5 < 7 / 3 := by nlinarith
+  have g1 := (hasSum_geometric_of_lt_one (r := (5 + 3 * √5) / 12) (by positivity)
+    (by linarith)).mul_left ((15 + 7 * √5) / 30)
+  have g2 := (hasSum_geometric_of_abs_lt_one (r := (5 - 3 * √5) / 12)
+    (by rw [abs_lt]; constructor <;> linarith)).mul_left ((15 - 7 * √5) / 30)
+  have g := g1.add g2
+  simp only [← formula_fechada] at g
+  rw [g.tsum_eq]
+  have n1 : 1 - (5 + 3 * √5) / 12 ≠ 0 := (by linarith : 0 < 1 - (5 + 3 * √5) / 12).ne'
+  have n2 : 1 - (5 - 3 * √5) / 12 ≠ 0 := (by linarith : 0 < 1 - (5 - 3 * √5) / 12).ne'
+  rw [← div_eq_mul_inv, ← div_eq_mul_inv, div_add_div _ _ n1 n2, div_eq_iff (mul_ne_zero n1 n2)]
+  linear_combination (329 / 120) * hs
+
+/-- O 30º lançamento é o primeiro em que a chance de dois 6 seguidos passa de 1/2
+(seção 13). -/
+theorem trinta_lancamentos : 1 - chanceSem 29 < 1 / 2 ∧ 1 / 2 < 1 - chanceSem 30 := by
+  obtain ⟨h0, h1, hr⟩ := recorrencia_chance
+  constructor <;> norm_num [hr, h0, h1]
+
 end Provas.Dados

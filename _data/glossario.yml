@@ -2166,7 +2166,7 @@ pt:
     ordem: "distribuicao geometrica"
     def: "Conta quantas tentativas independentes, cada uma com a mesma chance p de sucesso, são precisas até o primeiro sucesso. A média é 1/p: com um dado, 6 lançamentos até o primeiro 6."
     veja:
-      - { t: "100 dados, 12 contas", u: "/contas-com-100-dados/#7-quanto-tempo-até-o-primeiro-6" }
+      - { t: "100 dados, 13 contas", u: "/contas-com-100-dados/#7-quanto-tempo-até-o-primeiro-6" }
       - { t: "Fórmula interativa", u: "/formulas/distribuicao-geometrica.html" }
 
   - termo: "Problema do colecionador"
@@ -2175,7 +2175,7 @@ pt:
     tambem: ["problema das figurinhas"]
     def: "Quantas tentativas, em média, são precisas para ver todos os n resultados possíveis quando cada um tem a mesma chance. Com um dado, são 14,7 lançamentos para ver as seis faces."
     veja:
-      - { t: "100 dados, 12 contas", u: "/contas-com-100-dados/#8-quanto-tempo-até-ver-as-seis-faces" }
+      - { t: "100 dados, 13 contas", u: "/contas-com-100-dados/#8-quanto-tempo-até-ver-as-seis-faces" }
       - { t: "Fórmula interativa", u: "/formulas/problema-figurinhas.html" }
 
   - termo: "Convolução"
@@ -2183,7 +2183,15 @@ pt:
     ordem: "convolucao"
     def: "A conta que dá a distribuição da soma de duas variáveis independentes, somando as chances de todas as combinações que dão cada total. Repetida 100 vezes, dá a distribuição exata da soma de 100 dados."
     veja:
-      - { t: "100 dados, 12 contas", u: "/contas-com-100-dados/#9-a-soma-dos-100-dados" }
+      - { t: "100 dados, 13 contas", u: "/contas-com-100-dados/#9-a-soma-dos-100-dados" }
+
+  - termo: "Relação de recorrência"
+    slug: relacao-de-recorrencia
+    ordem: "relacao de recorrencia"
+    tambem: ["recorrência"]
+    def: "Fórmula que calcula cada termo de uma sequência a partir dos termos anteriores. Precisa de valores iniciais para começar: com a(0) = a(1) = 1, por exemplo, calculam-se a(2), a(3) e assim por diante."
+    veja:
+      - { t: "100 dados, 13 contas", u: "/contas-com-100-dados/#13-dois-6-seguidos-em-n-lançamentos" }
 
 en:
   - termo: "Neyman allocation"
@@ -4327,7 +4335,7 @@ en:
     ordem: "geometric distribution"
     def: "Counts how many independent trials, each with the same chance p of success, it takes to get the first success. The mean is 1/p: with a die, 6 rolls until the first 6."
     veja:
-      - { t: "100 dice, 12 calculations", u: "/math-with-100-dice/#7-how-long-until-the-first-6" }
+      - { t: "100 dice, 13 calculations", u: "/math-with-100-dice/#7-how-long-until-the-first-6" }
       - { t: "Interactive formula", u: "/en/formulas/geometric-distribution.html" }
 
   - termo: "Coupon collector's problem"
@@ -4336,7 +4344,7 @@ en:
     tambem: ["coupon collector problem"]
     def: "How many trials it takes, on average, to see all n possible outcomes when each one is equally likely. With a die, it takes 14.7 rolls to see all six faces."
     veja:
-      - { t: "100 dice, 12 calculations", u: "/math-with-100-dice/#8-how-long-until-you-see-all-six-faces" }
+      - { t: "100 dice, 13 calculations", u: "/math-with-100-dice/#8-how-long-until-you-see-all-six-faces" }
       - { t: "Interactive formula", u: "/en/formulas/coupon-collector-problem.html" }
 
   - termo: "Convolution"
@@ -4344,4 +4352,12 @@ en:
     ordem: "convolution"
     def: "The calculation that gives the distribution of the sum of two independent variables, adding the chances of every combination that gives each total. Repeated 100 times, it gives the exact distribution of the sum of 100 dice."
     veja:
-      - { t: "100 dice, 12 calculations", u: "/math-with-100-dice/#9-the-sum-of-the-100-dice" }
+      - { t: "100 dice, 13 calculations", u: "/math-with-100-dice/#9-the-sum-of-the-100-dice" }
+
+  - termo: "Recurrence relation"
+    slug: recurrence-relation
+    ordem: "recurrence relation"
+    tambem: ["recurrence"]
+    def: "A formula that computes each term of a sequence from the previous terms. It needs starting values to get going: with a(0) = a(1) = 1, for example, you compute a(2), a(3) and so on."
+    veja:
+      - { t: "100 dice, 13 calculations", u: "/math-with-100-dice/#13-two-6s-in-a-row-in-n-rolls" }
