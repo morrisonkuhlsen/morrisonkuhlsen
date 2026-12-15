@@ -1,18 +1,18 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dados, 14 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
+title: "100 dados, 23 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
 categories: [PROBABILIDADE, ESTATÍSTICA, JULIA]
 tags: [Probabilidade, Simulação, Julia, R, Python]
 lang: pt
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Catorze contas à mão com dados: média, variância, binomial, geométrica, soma de 100 dados, qui-quadrado, meia-vida, dois 6 seguidos e Teorema de Bayes."
+description: "Vinte e três contas à mão com dados: média, variância, binomial, Poisson, qui-quadrado, Teorema de Bayes, cadeia de Markov e ruína do jogador."
 mathjax: true
 slug: contas-com-100-dados
 ---
 
-Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 14 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
+Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 23 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
 
 Cada conta segue o mesmo roteiro: os dados do problema, a fórmula, os números no lugar das letras, a conta uma operação por vez, o resultado e o que ele quer dizer. O código, em Julia, R e Python, confere as contas.
 
@@ -1703,11 +1703,690 @@ não saiu 6 -&gt; 0.1406</pre>
   </div>
 </div>
 
+## 15) Uma informação muda a chance: probabilidade condicional
+
+**Pergunta.** Dois dados são jogados. Qual a chance de a soma ser 10 ou mais? E se alguém contar que o 1º dado deu 6?
+
+**Dados:** as 36 combinações da seção 2. Soma 10 ou mais acontece em $3 + 2 + 1 = 6$ delas.
+
+**Fórmula.** A chance de $A$ **sabendo que** $B$ aconteceu é a parte de $B$ em que $A$ também acontece (vale quando $P(B) > 0$):
+
+$$
+P(A \mid B) = \frac{P(A \text{ e } B)}{P(B)}.
+$$
+
+**Conta.** Aqui $A$ é "soma 10 ou mais".
+
+- Sem informação: $P(A) = \dfrac{6}{36} = \dfrac{1}{6} = 0{,}1667$.
+- Sabendo que o 1º deu 6: sobram 6 combinações, e servem (6, 4), (6, 5) e (6, 6):
+
+$$
+P(A \mid \text{1º é 6}) = \frac{\frac{3}{36}}{\frac{6}{36}} = \frac{3}{6} = 0{,}5
+$$
+
+- Sabendo só que **saiu pelo menos um 6**: sobram 11 combinações (6 com o 1º igual a 6, mais 6 com o 2º, menos a (6, 6), contada duas vezes), e servem 5 delas, (4, 6), (5, 6), (6, 6), (6, 5) e (6, 4):
+
+$$
+P(A \mid \text{algum 6}) = \frac{\frac{5}{36}}{\frac{11}{36}} = \frac{5}{11} = 0{,}4545
+$$
+
+**Interpretação.** A chance vai de 16,67% para 50% ou para 45,45%, conforme a informação. "O 1º deu 6" e "saiu pelo menos um 6" parecem a mesma notícia, mas deixam conjuntos diferentes de casos possíveis. Os dados não mudaram; mudou o que se sabe sobre eles.
+
+## 16) O maior de três dados
+
+**Pergunta.** Jogando três dados, qual a chance de o maior resultado ser 6? E, em média, quanto vale o maior?
+
+**Ideia.** O maior é no máximo $m$ quando **os três** são no máximo $m$. Pela independência, sendo $M$ o maior:
+
+$$
+P(M \le m) = \left(\frac{m}{6}\right)^3 = \frac{m^3}{216}.
+$$
+
+Para o maior ser **exatamente** $m$, tira-se a chance de ele ser no máximo $m - 1$:
+
+$$
+P(M = m) = \frac{m^3 - (m-1)^3}{216}.
+$$
+
+**Conta:**
+
+| $m$ | Casos: $m^3 - (m-1)^3$ | $P(M = m)$ | $m$ vezes casos |
+|---:|---:|---:|---:|
+| 1 | 1 − 0 = 1 | 0,0046 | 1 |
+| 2 | 8 − 1 = 7 | 0,0324 | 14 |
+| 3 | 27 − 8 = 19 | 0,0880 | 57 |
+| 4 | 64 − 27 = 37 | 0,1713 | 148 |
+| 5 | 125 − 64 = 61 | 0,2824 | 305 |
+| 6 | 216 − 125 = 91 | 0,4213 | 546 |
+| **Soma** | **216** | **1** | **1.071** |
+
+- $P(M = 6) = \dfrac{91}{216} = 0{,}4213$
+- $E[M] = \dfrac{1.071}{216} = 4{,}9583$
+
+**Interpretação.** O maior de três dados é 6 em 42,13% das vezes e vale, em média, 4,96, contra 3,5 de um dado só. Escolher o melhor de vários resultados puxa a média para cima, mesmo com dados honestos: é um viés de seleção em miniatura.
+
+## 17) Quanto tempo até o terceiro 6
+
+**Pergunta.** Quantos lançamentos são precisos, em média, até sair o 3º 6? E qual a chance de ele já ter saído até esse número de lançamentos?
+
+**Dados:** um dado jogado em sequência; $T_3$ é o número do lançamento em que sai o 3º 6.
+
+**Média.** São três esperas geométricas em fila (seção 7), cada uma com média 6. A média da soma é a soma das médias: $6 + 6 + 6 = 18$.
+
+**Distribuição.** O 3º 6 sai no lançamento $n$ quando há exatamente dois 6 nos $n - 1$ primeiros e outro 6 no $n$-ésimo. Para $n \ge 3$:
+
+$$
+P(T_3 = n) = \binom{n-1}{2}\left(\frac{1}{6}\right)^3\left(\frac{5}{6}\right)^{n-3}.
+$$
+
+Essa é a **distribuição binomial negativa**, na versão que conta todos os lançamentos. Os programas costumam usar outra versão, que conta só os fracassos antes do 3º sucesso: 18 lançamentos viram 15 fracassos.
+
+**Conta de $P(T_3 \le 18)$.** O 3º 6 sai até o 18º lançamento quando há três ou mais 6 em 18 lançamentos. Pelo complemento, com a binomial da seção 6:
+
+- nenhum 6: $\left(\dfrac{5}{6}\right)^{18} = 0{,}037561$
+- um 6: $18 \cdot \dfrac{1}{6} \cdot \left(\dfrac{5}{6}\right)^{17} = 0{,}135220$
+- dois 6: $153 \cdot \dfrac{1}{36} \cdot \left(\dfrac{5}{6}\right)^{16} = 0{,}229874$
+- soma, com todas as casas: $0{,}402654$
+- $P(T_3 \le 18) = 1 - 0{,}402654 = 0{,}597346$
+
+**Interpretação.** A espera média é de 18 lançamentos, e em 59,73% das vezes o 3º 6 já saiu até lá. Nos outros 40,27% ele demora mais, às vezes bem mais. Como na seção 7, a média não é um prazo.
+
+## 18) Dados viciados no saco: sorteio sem reposição
+
+**Pergunta.** Suponha (números inventados) que 10 dos 100 dados sejam viciados. Você tira 5 do saco, **sem devolver**. Qual a chance de vir pelo menos um viciado?
+
+**Por que não é binomial.** Cada dado retirado muda o que sobra no saco, então as retiradas não são independentes. O número de viciados entre os 5 segue a **distribuição hipergeométrica**:
+
+$$
+P(X = k) = \frac{\binom{10}{k}\binom{90}{5-k}}{\binom{100}{5}},
+$$
+
+em que se contam os grupos com $k$ dos 10 viciados e $5 - k$ dos 90 honestos, entre todos os grupos de 5.
+
+**Conta, pelo complemento:**
+
+$$
+\begin{aligned}
+P(X = 0) &= \frac{\binom{90}{5}}{\binom{100}{5}} \\
+&= \frac{43.949.268}{75.287.520} = 0{,}583752 \\[6pt]
+P(X \ge 1) &= 1 - 0{,}583752 \\
+&= 0{,}416248
+\end{aligned}
+$$
+
+O mesmo valor sai tirando um dado por vez, todos honestos: $\frac{90}{100} \cdot \frac{89}{99} \cdot \frac{88}{98} \cdot \frac{87}{97} \cdot \frac{86}{96} = 0{,}583752$.
+
+**Interpretação.** Em 41,62% das vezes vem pelo menos um viciado, embora o número médio de viciados entre os 5 seja só $5 \cdot \frac{10}{100} = 0{,}5$. Se cada dado voltasse para o saco, a conta seria $1 - 0{,}9^5 = 0{,}40951$, ou 40,95%: parecida, porque 5 é pouco perto de 100. Com amostras maiores em relação ao total, a diferença cresce.
+
+## 19) Doze dados, cada face duas vezes
+
+**Pergunta.** Jogando 12 dados, o número esperado de cada face é $\frac{12}{6} = 2$. Qual a chance de sair **exatamente** isso, cada face 2 vezes?
+
+**Fórmula.** É a binomial com mais de dois resultados possíveis, a **distribuição multinomial**. Com 12 dados e as contagens $n_1, \dots, n_6$ das faces:
+
+$$
+P = \frac{12!}{n_1!\, n_2! \cdots n_6!}\left(\frac{1}{6}\right)^{12}.
+$$
+
+A fração conta em quantas ordens essas faces podem aparecer; cada ordem tem chance $\left(\frac{1}{6}\right)^{12}$.
+
+**Conta:**
+
+- $12! = 479.001.600$
+- $(2!)^6 = 2^6 = 64$
+- número de ordens: $\dfrac{479.001.600}{64} = 7.484.400$
+- total de jogadas: $6^{12} = 2.176.782.336$
+- $P = \dfrac{7.484.400}{2.176.782.336} = 0{,}003438$
+
+**Resultado:** 0,34%, cerca de 1 jogada em cada 291.
+
+**Interpretação.** O resultado "perfeito" é raro. Frequências desiguais são o normal, mesmo com dados honestos, e é por isso que o teste da seção 11 pergunta se a desigualdade é **grande demais**, e não se ela existe.
+
+O código confere as contas das seções 15 a 19:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Seção 15: probabilidade condicional, contando as 36 combinações de dois dados
+pares = vec(collect(Iterators.product(1:6, 1:6)))
+soma_alta(j) = sum(j) &gt;= 10
+function condicional(condicao)
+    possiveis = filter(condicao, pares)          # só os casos em que a condição vale
+    favoraveis = count(soma_alta, possiveis)
+    return "$favoraveis de $(length(possiveis)) = " * @sprintf("%.4f", favoraveis / length(possiveis))
+end
+println("Soma &gt;= 10: ", condicional(j -&gt; true))
+println("Sabendo que o 1º deu 6: ", condicional(j -&gt; j[1] == 6))
+println("Sabendo que saiu pelo menos um 6: ", condicional(j -&gt; 6 in j))
+
+# Seção 16: o maior de três dados, contando as 216 jogadas
+maiores = [maximum(j) for j in Iterators.product(1:6, 1:6, 1:6)]
+for m in 1:6
+    @printf("maior = %d: %2d de 216 = %.4f\n", m, count(==(m), maiores), count(==(m), maiores) / 216)
+end
+@printf("Média do maior: %.4f\n", sum(maiores) / 216)
+
+# Seção 17: NegativeBinomial conta os fracassos antes do 3º sucesso; 18 lançamentos = 15 fracassos
+@printf("3º seis até o 18º lançamento: %.4f\n", cdf(NegativeBinomial(3, 1 / 6), 15))
+
+# Seção 18: 5 dados tirados de 100, dos quais 10 são viciados (viciados, honestos, retirados)
+@printf("Pelo menos um viciado em 5:   %.4f\n", 1 - pdf(Hypergeometric(10, 90, 5), 0))
+
+# Seção 19: 12 dados, cada face exatamente 2 vezes
+@printf("Cada face 2 vezes em 12:      %.6f\n", pdf(Multinomial(12, fill(1 / 6, 6)), fill(2, 6)))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Soma &gt;= 10: 6 de 36 = 0.1667
+Sabendo que o 1º deu 6: 3 de 6 = 0.5000
+Sabendo que saiu pelo menos um 6: 5 de 11 = 0.4545
+maior = 1:  1 de 216 = 0.0046
+maior = 2:  7 de 216 = 0.0324
+maior = 3: 19 de 216 = 0.0880
+maior = 4: 37 de 216 = 0.1713
+maior = 5: 61 de 216 = 0.2824
+maior = 6: 91 de 216 = 0.4213
+Média do maior: 4.9583
+3º seis até o 18º lançamento: 0.5973
+Pelo menos um viciado em 5:   0.4162
+Cada face 2 vezes em 12:      0.003438</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Seção 15: probabilidade condicional, contando as 36 combinações de dois dados
+pares &lt;- expand.grid(a = 1:6, b = 1:6)
+soma_alta &lt;- pares$a + pares$b &gt;= 10
+condicional &lt;- function(condicao) {
+  favoraveis &lt;- sum(soma_alta &amp; condicao)        # só os casos em que a condição vale
+  sprintf("%d de %d = %.4f", favoraveis, sum(condicao), favoraveis / sum(condicao))
+}
+cat("Soma &gt;= 10: ", condicional(rep(TRUE, 36)), "\n", sep = "")
+cat("Sabendo que o 1º deu 6: ", condicional(pares$a == 6), "\n", sep = "")
+cat("Sabendo que saiu pelo menos um 6: ", condicional(pares$a == 6 | pares$b == 6), "\n", sep = "")
+
+# Seção 16: o maior de três dados, contando as 216 jogadas
+maiores &lt;- apply(expand.grid(1:6, 1:6, 1:6), 1, max)
+for (m in 1:6) {
+  cat(sprintf("maior = %d: %2d de 216 = %.4f\n", m, sum(maiores == m), mean(maiores == m)))
+}
+cat(sprintf("Média do maior: %.4f\n", mean(maiores)))
+
+# Seção 17: pnbinom conta os fracassos antes do 3º sucesso; 18 lançamentos = 15 fracassos
+cat(sprintf("3º seis até o 18º lançamento: %.4f\n", pnbinom(15, size = 3, prob = 1 / 6)))
+
+# Seção 18: 5 dados tirados de 100, dos quais 10 são viciados (viciados, honestos, retirados)
+cat(sprintf("Pelo menos um viciado em 5:   %.4f\n", 1 - dhyper(0, 10, 90, 5)))
+
+# Seção 19: 12 dados, cada face exatamente 2 vezes
+cat(sprintf("Cada face 2 vezes em 12:      %.6f\n", dmultinom(rep(2, 6), prob = rep(1 / 6, 6))))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Soma &gt;= 10: 6 de 36 = 0.1667
+Sabendo que o 1º deu 6: 3 de 6 = 0.5000
+Sabendo que saiu pelo menos um 6: 5 de 11 = 0.4545
+maior = 1:  1 de 216 = 0.0046
+maior = 2:  7 de 216 = 0.0324
+maior = 3: 19 de 216 = 0.0880
+maior = 4: 37 de 216 = 0.1713
+maior = 5: 61 de 216 = 0.2824
+maior = 6: 91 de 216 = 0.4213
+Média do maior: 4.9583
+3º seis até o 18º lançamento: 0.5973
+Pelo menos um viciado em 5:   0.4162
+Cada face 2 vezes em 12:      0.003438</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from itertools import product
+from scipy.stats import hypergeom, multinomial, nbinom
+
+# Seção 15: probabilidade condicional, contando as 36 combinações de dois dados
+pares = list(product(range(1, 7), repeat=2))
+def condicional(condicao):
+    possiveis = [j for j in pares if condicao(j)]   # só os casos em que a condição vale
+    favoraveis = sum(sum(j) &gt;= 10 for j in possiveis)
+    return f"{favoraveis} de {len(possiveis)} = {favoraveis / len(possiveis):.4f}"
+
+print("Soma &gt;= 10: ", condicional(lambda j: True), sep="")
+print("Sabendo que o 1º deu 6: ", condicional(lambda j: j[0] == 6), sep="")
+print("Sabendo que saiu pelo menos um 6: ", condicional(lambda j: 6 in j), sep="")
+
+# Seção 16: o maior de três dados, contando as 216 jogadas
+maiores = [max(j) for j in product(range(1, 7), repeat=3)]
+for m in range(1, 7):
+    print(f"maior = {m}: {maiores.count(m):2d} de 216 = {maiores.count(m) / 216:.4f}")
+print(f"Média do maior: {sum(maiores) / 216:.4f}")
+
+# Seção 17: nbinom conta os fracassos antes do 3º sucesso; 18 lançamentos = 15 fracassos
+print(f"3º seis até o 18º lançamento: {nbinom.cdf(15, 3, 1 / 6):.4f}")
+
+# Seção 18: 5 dados tirados de 100, dos quais 10 são viciados (total, viciados, retirados)
+print(f"Pelo menos um viciado em 5:   {1 - hypergeom.pmf(0, 100, 10, 5):.4f}")
+
+# Seção 19: 12 dados, cada face exatamente 2 vezes
+print(f"Cada face 2 vezes em 12:      {multinomial.pmf([2] * 6, 12, [1 / 6] * 6):.6f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Soma &gt;= 10: 6 de 36 = 0.1667
+Sabendo que o 1º deu 6: 3 de 6 = 0.5000
+Sabendo que saiu pelo menos um 6: 5 de 11 = 0.4545
+maior = 1:  1 de 216 = 0.0046
+maior = 2:  7 de 216 = 0.0324
+maior = 3: 19 de 216 = 0.0880
+maior = 4: 37 de 216 = 0.1713
+maior = 5: 61 de 216 = 0.2824
+maior = 6: 91 de 216 = 0.4213
+Média do maior: 4.9583
+3º seis até o 18º lançamento: 0.5973
+Pelo menos um viciado em 5:   0.4162
+Cada face 2 vezes em 12:      0.003438</pre>
+</div>
+  </div>
+</div>
+
+## 20) Eventos raros: a distribuição de Poisson
+
+**Pergunta.** Jogando três dados, a chance de um triplo 6 é $\left(\frac{1}{6}\right)^3 = \frac{1}{216}$. Em 216 jogadas, qual a chance de não sair nenhum? E de sair um, dois, três?
+
+**Modelo.** A conta exata é uma binomial com $n = 216$ e $p = \frac{1}{216}$. Quando $n$ é grande e $p$ é pequeno, ela fica próxima da **distribuição de Poisson**, que só precisa da média $\lambda = n p$:
+
+$$
+P(X = k) \approx \frac{e^{-\lambda}\, \lambda^k}{k!},
+$$
+
+em que $e = 2{,}71828\dots$ é a base do logaritmo natural.
+
+**Conta:**
+
+- $\lambda = 216 \cdot \dfrac{1}{216} = 1$
+- nenhum triplo 6: $\dfrac{e^{-1} \cdot 1^0}{0!} = e^{-1} = 0{,}3679$
+- um triplo 6: $\dfrac{e^{-1} \cdot 1^1}{1!} = 0{,}3679$
+- dois triplos 6: $\dfrac{e^{-1} \cdot 1^2}{2!} = \dfrac{0{,}3679}{2} = 0{,}1839$
+
+| Triplos 6 | Exata (binomial) | Poisson |
+|---:|---:|---:|
+| 0 | 0,3670 | 0,3679 |
+| 1 | 0,3687 | 0,3679 |
+| 2 | 0,1844 | 0,1839 |
+| 3 | 0,0612 | 0,0613 |
+| 4 | 0,0152 | 0,0153 |
+
+**Interpretação.** Um evento de "1 em 216" não tem presença garantida em 216 tentativas: em 36,70% das vezes ele não aparece nenhuma vez. A aproximação errou menos de 0,001 em cada linha.
+
+**Quando não usar.** A Poisson pede $p$ pequeno. Para o número de 6 em 100 dados (seção 6), com $p = \frac{1}{6}$ e $\lambda = 16{,}67$, ela erra bastante: dá 3,36% para 25 ou mais seis, contra 2,17% da conta exata. O motivo é que a variância da Poisson é igual à média (16,67), e a da binomial aqui é 13,89.
+
+## 21) A média se aproxima de 3,5: a lei dos grandes números
+
+**Pergunta.** Quantos dados é preciso jogar para a média ficar perto de 3,5?
+
+**A lei.** Com lançamentos independentes do mesmo dado honesto, a média dos $n$ primeiros resultados tende a 3,5 quando $n$ cresce, com probabilidade 1. É a **lei dos grandes números**.
+
+**Conta.** O erro padrão da média (seção 10) mostra a velocidade: $\frac{1{,}7078}{\sqrt{n}}$. A chance de a média ficar entre 3,4 e 3,6 foi calculada de forma exata, com a mesma técnica da seção 9:
+
+| Dados $n$ | Erro padrão da média | Chance de a média ficar entre 3,4 e 3,6 | Desvio padrão da soma |
+|---:|---:|---:|---:|
+| 10 | 0,5401 | 21,58% | 5,40 |
+| 100 | 0,1708 | 46,08% | 17,08 |
+| 1.000 | 0,0540 | 93,73% | 54,01 |
+
+**Interpretação.** Para o erro da média cair 10 vezes, são precisos 100 vezes mais dados. Repare na última coluna, que é $1{,}7078 \cdot \sqrt{n}$: a **soma** se afasta cada vez mais do esperado, em pontos, enquanto a **média** se aproxima. Os lançamentos futuros não compensam os passados; eles só diluem o desvio. Esperar uma compensação ("saiu pouco 6, agora vai sair mais") é a falácia do jogador.
+
+## 22) Três 6 seguidos: uma cadeia de Markov
+
+**Pergunta.** A seção 13 resolveu dois 6 seguidos. E três? Uma **cadeia de Markov** resolve os dois casos com a mesma receita: descreve-se a situação por um **estado**, e a chance do próximo estado depende só do estado atual.
+
+**Estados**, para dois 6 seguidos: 0 (o último lançamento não foi 6), 1 (o último foi 6) e 2 (já saíram dois seguidos; o jogo acabou).
+
+| De \ para | 0 | 1 | 2 |
+|---|---:|---:|---:|
+| **0** | $\dfrac{5}{6}$ | $\dfrac{1}{6}$ | 0 |
+| **1** | $\dfrac{5}{6}$ | 0 | $\dfrac{1}{6}$ |
+| **2** | 0 | 0 | 1 |
+
+**Conta, lançamento a lançamento.** Começa-se no estado 0 com certeza. A cada lançamento, $\frac{5}{6}$ da chance dos estados 0 e 1 vai para o estado 0; $\frac{1}{6}$ da chance do 0 vai para o 1; e $\frac{1}{6}$ da chance do 1 se junta ao 2:
+
+| Lançamentos | Estado 0 | Estado 1 | Estado 2 |
+|---:|---:|---:|---:|
+| 0 | 1 | 0 | 0 |
+| 1 | $\dfrac{5}{6}$ | $\dfrac{1}{6}$ | 0 |
+| 2 | $\dfrac{30}{36}$ | $\dfrac{5}{36}$ | $\dfrac{1}{36}$ |
+| 3 | $\dfrac{175}{216}$ | $\dfrac{30}{216}$ | $\dfrac{11}{216}$ |
+| 4 | $\dfrac{1.025}{1.296}$ | $\dfrac{175}{1.296}$ | $\dfrac{96}{1.296}$ |
+
+O último valor, $\frac{96}{1.296} = 7{,}41\%$, é o mesmo da seção 13, por outro caminho.
+
+**Três 6 seguidos.** Basta um estado a mais. O computador faz as 100 rodadas: a chance de três 6 seguidos em 100 lançamentos é **31,89%**, contra 91,29% para dois.
+
+**Espera média.** Seja $E_k$ a média de lançamentos até saírem $k$ seis seguidos. Primeiro espera-se por $k - 1$ seguidos; depois vem mais um lançamento, e, se ele não for 6 (chance $\frac{5}{6}$), recomeça-se do zero:
+
+$$
+\begin{aligned}
+E_k &= E_{k-1} + 1 + \frac{5}{6} E_k \\
+\frac{1}{6} E_k &= E_{k-1} + 1 \\
+E_k &= 6\,(E_{k-1} + 1)
+\end{aligned}
+$$
+
+- $E_1 = 6 \cdot (0 + 1) = 6$ (seção 7)
+- $E_2 = 6 \cdot (6 + 1) = 42$ (seção 13)
+- $E_3 = 6 \cdot (42 + 1) = 258$
+
+**Interpretação.** Cada 6 a mais na sequência multiplica a espera por um pouco mais que 6. Uma sequência longa de um mesmo resultado é rara em poucos lançamentos e comum em muitos.
+
+## 23) A ruína do jogador
+
+**Pergunta.** Na seção 4, a chance de sair um duplo 6 em 24 jogadas é 49,14%, quase meio a meio. Um jogador com 10 fichas aposta 1 ficha por rodada nesse evento: ganha 1 se sair o duplo 6, perde 1 se não sair. Ele só para quando dobrar (20 fichas) ou zerar. Qual a chance de dobrar?
+
+**Dados:**
+
+- chance de ganhar a rodada: $p = 0{,}491404$
+- chance de perder: $1 - p = 0{,}508596$
+- valor esperado por rodada: $0{,}491404 - 0{,}508596 = -0{,}0172$ ficha, menos de 2 centésimos
+
+**Fórmula.** Seja $s_i$ a chance de chegar à meta $N$ tendo $i$ fichas. Depois de uma rodada, tem-se $i + 1$ ou $i - 1$ fichas:
+
+$$
+s_i = p\, s_{i+1} + (1 - p)\, s_{i-1},
+$$
+
+com $s_0 = 0$ (zerou) e $s_N = 1$ (chegou à meta). Para $p \ne \frac{1}{2}$, a solução é
+
+$$
+s_i = \frac{1 - r^i}{1 - r^N}, \quad r = \frac{1 - p}{p}.
+$$
+
+Se a meta é o dobro das fichas, $N = 2i$, o denominador é $1 - r^{2i} = (1 - r^i)(1 + r^i)$, e a fórmula fica mais curta:
+
+$$
+s_i = \frac{1}{1 + r^i}.
+$$
+
+No jogo justo, $p = \frac{1}{2}$, a solução é $s_i = \frac{i}{N}$: dobrar tem chance de 50%, com qualquer número de fichas.
+
+**Conta, com 10 fichas:**
+
+- $r = \dfrac{0{,}508596}{0{,}491404} = 1{,}034986$
+- $r^{10} = 1{,}410408$
+- $s_{10} = \dfrac{1}{1 + 1{,}410408} = \dfrac{1}{2{,}410408} = 0{,}4149$
+
+| Fichas no início | Meta | Chance de dobrar antes de zerar |
+|---:|---:|---:|
+| 1 | 2 | 49,14% |
+| 10 | 20 | 41,49% |
+| 50 | 100 | 15,19% |
+| 100 | 200 | 3,11% |
+
+**Interpretação.** Uma desvantagem que mal se nota em uma rodada domina o resultado quando o jogo se repete muitas vezes: com 100 fichas, a chance de dobrar cai para 3,11%. Esse é o mecanismo por trás dos jogos em que a banca tem uma pequena vantagem. Nenhum jeito de apostar torna positivo um valor esperado negativo; a conta explica por que se perde, não como ganhar.
+
+O código confere as contas das seções 20 a 23:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Seção 20: triplos 6 em 216 jogadas de três dados, conta exata (binomial) e Poisson
+println("triplos 6   exata    Poisson")
+for k in 0:4
+    @printf("%9d   %.4f   %.4f\n", k, pdf(Binomial(216, 1 / 216), k), pdf(Poisson(1), k))
+end
+
+# Seção 21: chance exata de a média de n dados ficar entre 3,4 e 3,6
+println("\n   n   média a até 0,1 de 3,5")
+for n in [10, 100, 1000]
+    dist = [1.0]                                  # dist[s + 1] = P(soma = s)
+    for _ in 1:n
+        dist = sum([zeros(face); dist; zeros(6 - face)] for face in 1:6) / 6
+    end
+    @printf("%4d   %.4f\n", n, sum(dist[34n÷10+1:36n÷10+1]))
+end
+
+# Seção 22: cadeia de Markov; o estado é o número de 6 seguidos até agora (0, 1, ..., alvo)
+function chance_seguidos(alvo, n)
+    P = zeros(alvo + 1, alvo + 1)
+    for i in 1:alvo
+        P[i, 1] = 5 / 6                           # não saiu 6: volta ao zero
+        P[i, i+1] = 1 / 6                         # saiu 6: avança um estado
+    end
+    P[end, end] = 1                               # alvo atingido: fica lá
+    return (P^n)[1, end]
+end
+@printf("\nDois 6 seguidos em 4 lançamentos:   %.4f\n", chance_seguidos(2, 4))
+@printf("Dois 6 seguidos em 100 lançamentos: %.4f\n", chance_seguidos(2, 100))
+@printf("Três 6 seguidos em 100 lançamentos: %.4f\n", chance_seguidos(3, 100))
+
+# Seção 23: ruína do jogador, apostando 1 ficha por vez no duplo 6 em 24 jogadas
+p = 1 - (35 / 36)^24
+r = (1 - p) / p
+println("\nfichas   chance de dobrar antes de zerar")
+for a in [1, 10, 50, 100]
+    @printf("%6d   %.4f\n", a, (1 - r^a) / (1 - r^(2a)))
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">triplos 6   exata    Poisson
+        0   0.3670   0.3679
+        1   0.3687   0.3679
+        2   0.1844   0.1839
+        3   0.0612   0.0613
+        4   0.0152   0.0153
+
+   n   média a até 0,1 de 3,5
+  10   0.2158
+ 100   0.4608
+1000   0.9373
+
+Dois 6 seguidos em 4 lançamentos:   0.0741
+Dois 6 seguidos em 100 lançamentos: 0.9129
+Três 6 seguidos em 100 lançamentos: 0.3189
+
+fichas   chance de dobrar antes de zerar
+     1   0.4914
+    10   0.4149
+    50   0.1519
+   100   0.0311</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Seção 20: triplos 6 em 216 jogadas de três dados, conta exata (binomial) e Poisson
+cat("triplos 6   exata    Poisson\n")
+for (k in 0:4) {
+  cat(sprintf("%9d   %.4f   %.4f\n", k, dbinom(k, 216, 1 / 216), dpois(k, 1)))
+}
+
+# Seção 21: chance exata de a média de n dados ficar entre 3,4 e 3,6
+cat("\n   n   média a até 0,1 de 3,5\n")
+for (n in c(10, 100, 1000)) {
+  dist &lt;- 1                                       # dist[s + 1] = P(soma = s)
+  for (dado in 1:n) {
+    dist &lt;- Reduce(`+`, lapply(1:6, function(face) c(numeric(face), dist, numeric(6 - face)))) / 6
+  }
+  somas &lt;- (34 * n / 10):(36 * n / 10)
+  cat(sprintf("%4d   %.4f\n", n, sum(dist[somas + 1])))
+}
+
+# Seção 22: cadeia de Markov; o estado é o número de 6 seguidos até agora (0, 1, ..., alvo)
+chance_seguidos &lt;- function(alvo, n) {
+  P &lt;- matrix(0, alvo + 1, alvo + 1)
+  for (i in 1:alvo) {
+    P[i, 1] &lt;- 5 / 6                              # não saiu 6: volta ao zero
+    P[i, i + 1] &lt;- 1 / 6                          # saiu 6: avança um estado
+  }
+  P[alvo + 1, alvo + 1] &lt;- 1                      # alvo atingido: fica lá
+  chances &lt;- c(1, numeric(alvo))                  # começa no estado 0
+  for (lancamento in 1:n) chances &lt;- chances %*% P
+  chances[alvo + 1]
+}
+cat(sprintf("\nDois 6 seguidos em 4 lançamentos:   %.4f\n", chance_seguidos(2, 4)))
+cat(sprintf("Dois 6 seguidos em 100 lançamentos: %.4f\n", chance_seguidos(2, 100)))
+cat(sprintf("Três 6 seguidos em 100 lançamentos: %.4f\n", chance_seguidos(3, 100)))
+
+# Seção 23: ruína do jogador, apostando 1 ficha por vez no duplo 6 em 24 jogadas
+p &lt;- 1 - (35 / 36)^24
+r &lt;- (1 - p) / p
+cat("\nfichas   chance de dobrar antes de zerar\n")
+for (a in c(1, 10, 50, 100)) {
+  cat(sprintf("%6d   %.4f\n", a, (1 - r^a) / (1 - r^(2 * a))))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">triplos 6   exata    Poisson
+        0   0.3670   0.3679
+        1   0.3687   0.3679
+        2   0.1844   0.1839
+        3   0.0612   0.0613
+        4   0.0152   0.0153
+
+   n   média a até 0,1 de 3,5
+  10   0.2158
+ 100   0.4608
+1000   0.9373
+
+Dois 6 seguidos em 4 lançamentos:   0.0741
+Dois 6 seguidos em 100 lançamentos: 0.9129
+Três 6 seguidos em 100 lançamentos: 0.3189
+
+fichas   chance de dobrar antes de zerar
+     1   0.4914
+    10   0.4149
+    50   0.1519
+   100   0.0311</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+from scipy.stats import binom, poisson
+
+# Seção 20: triplos 6 em 216 jogadas de três dados, conta exata (binomial) e Poisson
+print("triplos 6   exata    Poisson")
+for k in range(5):
+    print(f"{k:9d}   {binom.pmf(k, 216, 1 / 216):.4f}   {poisson.pmf(k, 1):.4f}")
+
+# Seção 21: chance exata de a média de n dados ficar entre 3,4 e 3,6
+print("\n   n   média a até 0,1 de 3,5")
+um_dado = np.array([0] + [1 / 6] * 6)             # um_dado[k] = P(face = k)
+for n in [10, 100, 1000]:
+    dist = np.array([1.0])                        # dist[s] = P(soma = s)
+    for _ in range(n):
+        dist = np.convolve(dist, um_dado)
+    print(f"{n:4d}   {dist[34 * n // 10 : 36 * n // 10 + 1].sum():.4f}")
+
+# Seção 22: cadeia de Markov; o estado é o número de 6 seguidos até agora (0, 1, ..., alvo)
+def chance_seguidos(alvo, n):
+    P = np.zeros((alvo + 1, alvo + 1))
+    for i in range(alvo):
+        P[i, 0] = 5 / 6                           # não saiu 6: volta ao zero
+        P[i, i + 1] = 1 / 6                       # saiu 6: avança um estado
+    P[alvo, alvo] = 1                             # alvo atingido: fica lá
+    return np.linalg.matrix_power(P, n)[0, alvo]
+
+print(f"\nDois 6 seguidos em 4 lançamentos:   {chance_seguidos(2, 4):.4f}")
+print(f"Dois 6 seguidos em 100 lançamentos: {chance_seguidos(2, 100):.4f}")
+print(f"Três 6 seguidos em 100 lançamentos: {chance_seguidos(3, 100):.4f}")
+
+# Seção 23: ruína do jogador, apostando 1 ficha por vez no duplo 6 em 24 jogadas
+p = 1 - (35 / 36) ** 24
+r = (1 - p) / p
+print("\nfichas   chance de dobrar antes de zerar")
+for a in [1, 10, 50, 100]:
+    print(f"{a:6d}   {(1 - r**a) / (1 - r ** (2 * a)):.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">triplos 6   exata    Poisson
+        0   0.3670   0.3679
+        1   0.3687   0.3679
+        2   0.1844   0.1839
+        3   0.0612   0.0613
+        4   0.0152   0.0153
+
+   n   média a até 0,1 de 3,5
+  10   0.2158
+ 100   0.4608
+1000   0.9373
+
+Dois 6 seguidos em 4 lançamentos:   0.0741
+Dois 6 seguidos em 100 lançamentos: 0.9129
+Três 6 seguidos em 100 lançamentos: 0.3189
+
+fichas   chance de dobrar antes de zerar
+     1   0.4914
+    10   0.4149
+    50   0.1519
+   100   0.0311</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## O que estas contas não dizem
 
-- **Dados reais podem não ser honestos.** As contas das seções 1 a 13 supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
+- **Dados reais podem não ser honestos.** Todas as contas, menos a da seção 14, supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
 - **Média não é previsão.** "Em média 6 lançamentos até o primeiro 6" não garante o 6 no sexto lançamento, e "16,67 seis em 100 dados" não é um resultado possível.
 - **O dado não tem memória.** Depois de cinco lançamentos sem 6, a chance de sair 6 no próximo continua $\dfrac{1}{6}$: os lançamentos são independentes, e um 6 "atrasado" não fica mais provável (a falácia do jogador).
 - **As aproximações têm limites.** A normal funcionou bem para a soma de 100 dados, mas foi conferida contra a conta exata; com poucos dados, ou para valores muito longe da média, ela pode errar mais.
@@ -1730,12 +2409,21 @@ não saiu 6 -&gt; 0.1406</pre>
 | 12 | Meia-vida tirando os 6 | 3,80 rodadas |
 | 13 | Dois 6 seguidos em 100 lançamentos | 91,29% |
 | 14 | Chance de ser o dado viciado (1 em 100) após três 6 | 21,43% |
+| 15 | Soma 10 ou mais com dois dados, sabendo que o 1º deu 6 | 50% |
+| 16 | O maior de três dados é 6 | 42,13% |
+| 17 | Média de lançamentos até o 3º 6 | 18 |
+| 18 | Ao menos um viciado em 5 dados tirados de 100 (10 viciados) | 41,62% |
+| 19 | Doze dados com cada face exatamente 2 vezes | 0,34% |
+| 20 | Nenhum triplo 6 em 216 jogadas de três dados | 36,70% (Poisson: 36,79%) |
+| 21 | Média de 1.000 dados entre 3,4 e 3,6 | 93,73% |
+| 22 | Três 6 seguidos em 100 lançamentos | 31,89% |
+| 23 | Dobrar 10 fichas antes de zerar, com $p$ = 49,14% | 41,49% |
 
 ## Provas formais
 
 As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no repositório do site:
 
-- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42; na seção 14, a fórmula $\dfrac{3^k}{3^k + 99}$ e a passagem de 50% no quinto 6;
+- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42; na seção 14, a fórmula $\dfrac{3^k}{3^k + 99}$ e a passagem de 50% no quinto 6; nas seções 15 a 23, as contagens e as contas exatas, a aproximação da binomial pela Poisson, a lei dos grandes números, os quatro passos da cadeia de Markov, as esperas 6, 42 e 258 e a fórmula da ruína do jogador;
 - em `provas/Provas/Condicional.lean`: o Teorema de Bayes;
 - em `provas/Provas/VariaveisAleatorias.lean`: a média 3,5 e a variância $\dfrac{35}{12}$ de um dado;
 - em `provas/Provas/Distribuicoes.lean`: a média $np$ e a variância $np(1-p)$ da binomial;
@@ -1750,4 +2438,8 @@ As contas deste post foram feitas e conferidas aqui, sem depender de uma fonte e
 - [Teorema do Limite Central](/pt/probabilidade/teorema-limite-central) (seção 9);
 - [Teste Qui-Quadrado](/formulas/qui-quadrado.html) (seção 11);
 - [Crescimento Exponencial](/matematica-basica/exponencial.html) (seção 12);
-- [Teorema de Bayes](/formulas/teorema-bayes.html) (seção 14).
+- [Teorema de Bayes](/formulas/teorema-bayes.html) (seção 14);
+- [Probabilidade Condicional](/formulas/probabilidade-condicional.html) (seção 15);
+- [Distribuição Binomial Negativa](/formulas/distribuicao-binomial-negativa.html) (seção 17) e [Distribuição Hipergeométrica](/formulas/distribuicao-hipergeometrica.html) (seção 18);
+- [Distribuição de Poisson](/formulas/distribuicao-poisson.html) (seção 20) e [Lei dos Grandes Números](/formulas/lei-grandes-numeros.html) (seção 21);
+- [Ruína do Jogador](/formulas/ruina-jogador.html) (seção 23).

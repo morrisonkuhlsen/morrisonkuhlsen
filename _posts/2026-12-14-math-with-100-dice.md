@@ -1,18 +1,18 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dice, 14 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
+title: "100 dice, 23 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
 categories: [PROBABILITY, STATISTICS, JULIA]
 tags: [Probability, Simulation, Julia, R, Python]
 lang: en
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Fourteen calculations by hand with dice: mean, variance, binomial, geometric, sum of 100 dice, chi-square, half-life, two 6s in a row and Bayes' theorem."
+description: "Twenty-three calculations by hand with dice: mean, variance, binomial, Poisson, chi-square, Bayes' theorem, a Markov chain and gambler's ruin."
 mathjax: true
 slug: math-with-100-dice
 ---
 
-I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 14 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
+I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 23 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
 
 Every calculation follows the same script: the data of the problem, the formula, the numbers in place of the letters, the arithmetic one operation at a time, the result and what it means. The code, in Julia, R and Python, checks the arithmetic.
 
@@ -1703,11 +1703,690 @@ no 6       -&gt; 0.1406</pre>
   </div>
 </div>
 
+## 15) One piece of information changes the chance: conditional probability
+
+**Question.** Two dice are rolled. What is the chance that the sum is 10 or more? And what if someone tells you that the 1st die is a 6?
+
+**Data:** the 36 combinations from section 2. A sum of 10 or more happens in $3 + 2 + 1 = 6$ of them.
+
+**Formula.** The chance of $A$ **given that** $B$ happened is the part of $B$ in which $A$ also happens (valid when $P(B) > 0$):
+
+$$
+P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}.
+$$
+
+**Calculation.** Here $A$ is "sum of 10 or more".
+
+- With no information: $P(A) = \dfrac{6}{36} = \dfrac{1}{6} = 0.1667$.
+- Given that the 1st is a 6: 6 combinations remain, and (6, 4), (6, 5) and (6, 6) qualify:
+
+$$
+P(A \mid \text{1st is 6}) = \frac{\frac{3}{36}}{\frac{6}{36}} = \frac{3}{6} = 0.5
+$$
+
+- Given only that **at least one 6 came up**: 11 combinations remain (6 with a 6 on the 1st, plus 6 with a 6 on the 2nd, minus (6, 6), counted twice), and 5 of them qualify, (4, 6), (5, 6), (6, 6), (6, 5) and (6, 4):
+
+$$
+P(A \mid \text{at least one 6}) = \frac{\frac{5}{36}}{\frac{11}{36}} = \frac{5}{11} = 0.4545
+$$
+
+**Interpretation.** The chance goes from 16.67% to 50% or to 45.45%, depending on the information. "The 1st is a 6" and "at least one 6 came up" sound like the same news, but they leave different sets of possible cases. The dice did not change; what is known about them did.
+
+## 16) The largest of three dice
+
+**Question.** Rolling three dice, what is the chance that the largest result is a 6? And what is the largest worth on average?
+
+**Idea.** The largest is at most $m$ when **all three** are at most $m$. By independence, with $M$ the largest:
+
+$$
+P(M \le m) = \left(\frac{m}{6}\right)^3 = \frac{m^3}{216}.
+$$
+
+For the largest to be **exactly** $m$, subtract the chance that it is at most $m - 1$:
+
+$$
+P(M = m) = \frac{m^3 - (m-1)^3}{216}.
+$$
+
+**Calculation:**
+
+| $m$ | Cases: $m^3 - (m-1)^3$ | $P(M = m)$ | $m$ times cases |
+|---:|---:|---:|---:|
+| 1 | 1 − 0 = 1 | 0.0046 | 1 |
+| 2 | 8 − 1 = 7 | 0.0324 | 14 |
+| 3 | 27 − 8 = 19 | 0.0880 | 57 |
+| 4 | 64 − 27 = 37 | 0.1713 | 148 |
+| 5 | 125 − 64 = 61 | 0.2824 | 305 |
+| 6 | 216 − 125 = 91 | 0.4213 | 546 |
+| **Sum** | **216** | **1** | **1,071** |
+
+- $P(M = 6) = \dfrac{91}{216} = 0.4213$
+- $E[M] = \dfrac{1{,}071}{216} = 4.9583$
+
+**Interpretation.** The largest of three dice is a 6 in 42.13% of throws and is worth 4.96 on average, against 3.5 for a single die. Picking the best of several results pulls the mean up, even with fair dice: it is a selection bias in miniature.
+
+## 17) How long until the third 6
+
+**Question.** How many rolls does it take, on average, to get the 3rd 6? And what is the chance that it has already come up by that number of rolls?
+
+**Data:** one die rolled in sequence; $T_3$ is the number of the roll on which the 3rd 6 comes up.
+
+**Mean.** It is three geometric waits in a row (section 7), each with mean 6. The mean of the sum is the sum of the means: $6 + 6 + 6 = 18$.
+
+**Distribution.** The 3rd 6 comes up on roll $n$ when there are exactly two 6s in the first $n - 1$ and another 6 on the $n$-th. For $n \ge 3$:
+
+$$
+P(T_3 = n) = \binom{n-1}{2}\left(\frac{1}{6}\right)^3\left(\frac{5}{6}\right)^{n-3}.
+$$
+
+This is the **negative binomial distribution**, in the version that counts all the rolls. Software usually takes another version, which counts only the failures before the 3rd success: 18 rolls become 15 failures.
+
+**Calculating $P(T_3 \le 18)$.** The 3rd 6 comes up by the 18th roll when there are three or more 6s in 18 rolls. By the complement, with the binomial from section 6:
+
+- no 6: $\left(\dfrac{5}{6}\right)^{18} = 0.037561$
+- one 6: $18 \cdot \dfrac{1}{6} \cdot \left(\dfrac{5}{6}\right)^{17} = 0.135220$
+- two 6s: $153 \cdot \dfrac{1}{36} \cdot \left(\dfrac{5}{6}\right)^{16} = 0.229874$
+- sum, with all the decimal places: $0.402654$
+- $P(T_3 \le 18) = 1 - 0.402654 = 0.597346$
+
+**Interpretation.** The mean wait is 18 rolls, and in 59.73% of cases the 3rd 6 has come up by then. In the other 40.27% it takes longer, sometimes much longer. As in section 7, the mean is not a deadline.
+
+## 18) Loaded dice in the bag: drawing without replacement
+
+**Question.** Suppose (made-up numbers) that 10 of the 100 dice are loaded. You draw 5 from the bag, **without putting them back**. What is the chance of getting at least one loaded die?
+
+**Why it is not binomial.** Each die drawn changes what is left in the bag, so the draws are not independent. The number of loaded dice among the 5 follows the **hypergeometric distribution**:
+
+$$
+P(X = k) = \frac{\binom{10}{k}\binom{90}{5-k}}{\binom{100}{5}},
+$$
+
+which counts the groups with $k$ of the 10 loaded dice and $5 - k$ of the 90 fair ones, among all groups of 5.
+
+**Calculation, by the complement:**
+
+$$
+\begin{aligned}
+P(X = 0) &= \frac{\binom{90}{5}}{\binom{100}{5}} \\
+&= \frac{43{,}949{,}268}{75{,}287{,}520} = 0.583752 \\[6pt]
+P(X \ge 1) &= 1 - 0.583752 \\
+&= 0.416248
+\end{aligned}
+$$
+
+Drawing one die at a time, all fair, gives the same value: $\frac{90}{100} \cdot \frac{89}{99} \cdot \frac{88}{98} \cdot \frac{87}{97} \cdot \frac{86}{96} = 0.583752$.
+
+**Interpretation.** In 41.62% of draws at least one loaded die turns up, even though the mean number of loaded dice among the 5 is only $5 \cdot \frac{10}{100} = 0.5$. If each die went back into the bag, the calculation would be $1 - 0.9^5 = 0.40951$, or 40.95%: similar, because 5 is small next to 100. With samples that are larger relative to the total, the difference grows.
+
+## 19) Twelve dice, each face twice
+
+**Question.** Rolling 12 dice, the expected count of each face is $\frac{12}{6} = 2$. What is the chance of getting **exactly** that, each face 2 times?
+
+**Formula.** It is the binomial with more than two possible results, the **multinomial distribution**. With 12 dice and face counts $n_1, \dots, n_6$:
+
+$$
+P = \frac{12!}{n_1!\, n_2! \cdots n_6!}\left(\frac{1}{6}\right)^{12}.
+$$
+
+The fraction counts in how many orders those faces can appear; each order has chance $\left(\frac{1}{6}\right)^{12}$.
+
+**Calculation:**
+
+- $12! = 479{,}001{,}600$
+- $(2!)^6 = 2^6 = 64$
+- number of orders: $\dfrac{479{,}001{,}600}{64} = 7{,}484{,}400$
+- total number of throws: $6^{12} = 2{,}176{,}782{,}336$
+- $P = \dfrac{7{,}484{,}400}{2{,}176{,}782{,}336} = 0.003438$
+
+**Result:** 0.34%, about 1 throw in 291.
+
+**Interpretation.** The "perfect" result is rare. Uneven frequencies are normal, even with fair dice, and that is why the test in section 11 asks whether the unevenness is **too large**, not whether it exists.
+
+The code checks the calculations in sections 15 to 19:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Section 15: conditional probability, counting the 36 combinations of two dice
+pairs = vec(collect(Iterators.product(1:6, 1:6)))
+high_sum(j) = sum(j) &gt;= 10
+function conditional(condition)
+    possible = filter(condition, pairs)          # only the cases where the condition holds
+    favorable = count(high_sum, possible)
+    return "$favorable of $(length(possible)) = " * @sprintf("%.4f", favorable / length(possible))
+end
+println("Sum &gt;= 10: ", conditional(j -&gt; true))
+println("Given that the 1st is a 6: ", conditional(j -&gt; j[1] == 6))
+println("Given at least one 6: ", conditional(j -&gt; 6 in j))
+
+# Section 16: the largest of three dice, counting the 216 throws
+largest = [maximum(j) for j in Iterators.product(1:6, 1:6, 1:6)]
+for m in 1:6
+    @printf("largest = %d: %2d of 216 = %.4f\n", m, count(==(m), largest), count(==(m), largest) / 216)
+end
+@printf("Mean of the largest: %.4f\n", sum(largest) / 216)
+
+# Section 17: NegativeBinomial counts the failures before the 3rd success; 18 rolls = 15 failures
+@printf("3rd six by the 18th roll: %.4f\n", cdf(NegativeBinomial(3, 1 / 6), 15))
+
+# Section 18: 5 dice drawn from 100, of which 10 are loaded (loaded, fair, drawn)
+@printf("At least one loaded in 5: %.4f\n", 1 - pdf(Hypergeometric(10, 90, 5), 0))
+
+# Section 19: 12 dice, each face exactly 2 times
+@printf("Each face 2 times in 12:  %.6f\n", pdf(Multinomial(12, fill(1 / 6, 6)), fill(2, 6)))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Sum &gt;= 10: 6 of 36 = 0.1667
+Given that the 1st is a 6: 3 of 6 = 0.5000
+Given at least one 6: 5 of 11 = 0.4545
+largest = 1:  1 of 216 = 0.0046
+largest = 2:  7 of 216 = 0.0324
+largest = 3: 19 of 216 = 0.0880
+largest = 4: 37 of 216 = 0.1713
+largest = 5: 61 of 216 = 0.2824
+largest = 6: 91 of 216 = 0.4213
+Mean of the largest: 4.9583
+3rd six by the 18th roll: 0.5973
+At least one loaded in 5: 0.4162
+Each face 2 times in 12:  0.003438</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Section 15: conditional probability, counting the 36 combinations of two dice
+pairs &lt;- expand.grid(a = 1:6, b = 1:6)
+high_sum &lt;- pairs$a + pairs$b &gt;= 10
+conditional &lt;- function(condition) {
+  favorable &lt;- sum(high_sum &amp; condition)        # only the cases where the condition holds
+  sprintf("%d of %d = %.4f", favorable, sum(condition), favorable / sum(condition))
+}
+cat("Sum &gt;= 10: ", conditional(rep(TRUE, 36)), "\n", sep = "")
+cat("Given that the 1st is a 6: ", conditional(pairs$a == 6), "\n", sep = "")
+cat("Given at least one 6: ", conditional(pairs$a == 6 | pairs$b == 6), "\n", sep = "")
+
+# Section 16: the largest of three dice, counting the 216 throws
+largest &lt;- apply(expand.grid(1:6, 1:6, 1:6), 1, max)
+for (m in 1:6) {
+  cat(sprintf("largest = %d: %2d of 216 = %.4f\n", m, sum(largest == m), mean(largest == m)))
+}
+cat(sprintf("Mean of the largest: %.4f\n", mean(largest)))
+
+# Section 17: pnbinom counts the failures before the 3rd success; 18 rolls = 15 failures
+cat(sprintf("3rd six by the 18th roll: %.4f\n", pnbinom(15, size = 3, prob = 1 / 6)))
+
+# Section 18: 5 dice drawn from 100, of which 10 are loaded (loaded, fair, drawn)
+cat(sprintf("At least one loaded in 5: %.4f\n", 1 - dhyper(0, 10, 90, 5)))
+
+# Section 19: 12 dice, each face exactly 2 times
+cat(sprintf("Each face 2 times in 12:  %.6f\n", dmultinom(rep(2, 6), prob = rep(1 / 6, 6))))</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Sum &gt;= 10: 6 of 36 = 0.1667
+Given that the 1st is a 6: 3 of 6 = 0.5000
+Given at least one 6: 5 of 11 = 0.4545
+largest = 1:  1 of 216 = 0.0046
+largest = 2:  7 of 216 = 0.0324
+largest = 3: 19 of 216 = 0.0880
+largest = 4: 37 of 216 = 0.1713
+largest = 5: 61 of 216 = 0.2824
+largest = 6: 91 of 216 = 0.4213
+Mean of the largest: 4.9583
+3rd six by the 18th roll: 0.5973
+At least one loaded in 5: 0.4162
+Each face 2 times in 12:  0.003438</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from itertools import product
+from scipy.stats import hypergeom, multinomial, nbinom
+
+# Section 15: conditional probability, counting the 36 combinations of two dice
+pairs = list(product(range(1, 7), repeat=2))
+def conditional(condition):
+    possible = [j for j in pairs if condition(j)]   # only the cases where the condition holds
+    favorable = sum(sum(j) &gt;= 10 for j in possible)
+    return f"{favorable} of {len(possible)} = {favorable / len(possible):.4f}"
+
+print("Sum &gt;= 10: ", conditional(lambda j: True), sep="")
+print("Given that the 1st is a 6: ", conditional(lambda j: j[0] == 6), sep="")
+print("Given at least one 6: ", conditional(lambda j: 6 in j), sep="")
+
+# Section 16: the largest of three dice, counting the 216 throws
+largest = [max(j) for j in product(range(1, 7), repeat=3)]
+for m in range(1, 7):
+    print(f"largest = {m}: {largest.count(m):2d} of 216 = {largest.count(m) / 216:.4f}")
+print(f"Mean of the largest: {sum(largest) / 216:.4f}")
+
+# Section 17: nbinom counts the failures before the 3rd success; 18 rolls = 15 failures
+print(f"3rd six by the 18th roll: {nbinom.cdf(15, 3, 1 / 6):.4f}")
+
+# Section 18: 5 dice drawn from 100, of which 10 are loaded (total, loaded, drawn)
+print(f"At least one loaded in 5: {1 - hypergeom.pmf(0, 100, 10, 5):.4f}")
+
+# Section 19: 12 dice, each face exactly 2 times
+print(f"Each face 2 times in 12:  {multinomial.pmf([2] * 6, 12, [1 / 6] * 6):.6f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Sum &gt;= 10: 6 of 36 = 0.1667
+Given that the 1st is a 6: 3 of 6 = 0.5000
+Given at least one 6: 5 of 11 = 0.4545
+largest = 1:  1 of 216 = 0.0046
+largest = 2:  7 of 216 = 0.0324
+largest = 3: 19 of 216 = 0.0880
+largest = 4: 37 of 216 = 0.1713
+largest = 5: 61 of 216 = 0.2824
+largest = 6: 91 of 216 = 0.4213
+Mean of the largest: 4.9583
+3rd six by the 18th roll: 0.5973
+At least one loaded in 5: 0.4162
+Each face 2 times in 12:  0.003438</pre>
+</div>
+  </div>
+</div>
+
+## 20) Rare events: the Poisson distribution
+
+**Question.** Rolling three dice, the chance of a triple 6 is $\left(\frac{1}{6}\right)^3 = \frac{1}{216}$. In 216 throws, what is the chance of getting none? And one, two, three?
+
+**Model.** The exact calculation is a binomial with $n = 216$ and $p = \frac{1}{216}$. When $n$ is large and $p$ is small, it is close to the **Poisson distribution**, which needs only the mean $\lambda = n p$:
+
+$$
+P(X = k) \approx \frac{e^{-\lambda}\, \lambda^k}{k!},
+$$
+
+where $e = 2.71828\dots$ is the base of the natural logarithm.
+
+**Calculation:**
+
+- $\lambda = 216 \cdot \dfrac{1}{216} = 1$
+- no triple 6: $\dfrac{e^{-1} \cdot 1^0}{0!} = e^{-1} = 0.3679$
+- one triple 6: $\dfrac{e^{-1} \cdot 1^1}{1!} = 0.3679$
+- two triple 6s: $\dfrac{e^{-1} \cdot 1^2}{2!} = \dfrac{0.3679}{2} = 0.1839$
+
+| Triple 6s | Exact (binomial) | Poisson |
+|---:|---:|---:|
+| 0 | 0.3670 | 0.3679 |
+| 1 | 0.3687 | 0.3679 |
+| 2 | 0.1844 | 0.1839 |
+| 3 | 0.0612 | 0.0613 |
+| 4 | 0.0152 | 0.0153 |
+
+**Interpretation.** A "1 in 216" event is not guaranteed to show up in 216 tries: in 36.70% of cases it does not appear at all. The approximation was off by less than 0.001 in every row.
+
+**When not to use it.** The Poisson needs a small $p$. For the number of 6s in 100 dice (section 6), with $p = \frac{1}{6}$ and $\lambda = 16.67$, it is well off: it gives 3.36% for 25 or more sixes, against 2.17% from the exact calculation. The reason is that the variance of the Poisson equals its mean (16.67), while that of the binomial here is 13.89.
+
+## 21) The mean approaches 3.5: the law of large numbers
+
+**Question.** How many dice do you need to roll for the mean to get close to 3.5?
+
+**The law.** With independent rolls of the same fair die, the mean of the first $n$ results tends to 3.5 as $n$ grows, with probability 1. This is the **law of large numbers**.
+
+**Calculation.** The standard error of the mean (section 10) shows the speed: $\frac{1.7078}{\sqrt{n}}$. The chance that the mean falls between 3.4 and 3.6 was calculated exactly, with the same technique as in section 9:
+
+| Dice $n$ | Standard error of the mean | Chance that the mean falls between 3.4 and 3.6 | Standard deviation of the sum |
+|---:|---:|---:|---:|
+| 10 | 0.5401 | 21.58% | 5.40 |
+| 100 | 0.1708 | 46.08% | 17.08 |
+| 1,000 | 0.0540 | 93.73% | 54.01 |
+
+**Interpretation.** For the error of the mean to shrink 10 times, you need 100 times more dice. Look at the last column, which is $1.7078 \cdot \sqrt{n}$: the **sum** strays further and further from the expected value, in points, while the **mean** gets closer. Future rolls do not make up for past ones; they only dilute the deviation. Expecting compensation ("few 6s so far, so more are coming") is the gambler's fallacy.
+
+## 22) Three 6s in a row: a Markov chain
+
+**Question.** Section 13 solved two 6s in a row. What about three? A **Markov chain** solves both cases with the same recipe: describe the situation by a **state**, and the chance of the next state depends only on the current state.
+
+**States**, for two 6s in a row: 0 (the last roll was not a 6), 1 (the last was a 6) and 2 (two in a row have come up; the game is over).
+
+| From \ to | 0 | 1 | 2 |
+|---|---:|---:|---:|
+| **0** | $\dfrac{5}{6}$ | $\dfrac{1}{6}$ | 0 |
+| **1** | $\dfrac{5}{6}$ | 0 | $\dfrac{1}{6}$ |
+| **2** | 0 | 0 | 1 |
+
+**Calculation, roll by roll.** You start in state 0 with certainty. On each roll, $\frac{5}{6}$ of the chance in states 0 and 1 goes to state 0; $\frac{1}{6}$ of the chance in 0 goes to 1; and $\frac{1}{6}$ of the chance in 1 joins state 2:
+
+| Rolls | State 0 | State 1 | State 2 |
+|---:|---:|---:|---:|
+| 0 | 1 | 0 | 0 |
+| 1 | $\dfrac{5}{6}$ | $\dfrac{1}{6}$ | 0 |
+| 2 | $\dfrac{30}{36}$ | $\dfrac{5}{36}$ | $\dfrac{1}{36}$ |
+| 3 | $\dfrac{175}{216}$ | $\dfrac{30}{216}$ | $\dfrac{11}{216}$ |
+| 4 | $\dfrac{1{,}025}{1{,}296}$ | $\dfrac{175}{1{,}296}$ | $\dfrac{96}{1{,}296}$ |
+
+The last value, $\frac{96}{1{,}296} = 7.41\%$, is the same as in section 13, by another route.
+
+**Three 6s in a row.** One more state is enough. The computer does the 100 rounds: the chance of three 6s in a row in 100 rolls is **31.89%**, against 91.29% for two.
+
+**Mean wait.** Let $E_k$ be the mean number of rolls until $k$ 6s in a row. First you wait for $k - 1$ in a row; then comes one more roll, and if it is not a 6 (chance $\frac{5}{6}$), you start from scratch:
+
+$$
+\begin{aligned}
+E_k &= E_{k-1} + 1 + \frac{5}{6} E_k \\
+\frac{1}{6} E_k &= E_{k-1} + 1 \\
+E_k &= 6\,(E_{k-1} + 1)
+\end{aligned}
+$$
+
+- $E_1 = 6 \cdot (0 + 1) = 6$ (section 7)
+- $E_2 = 6 \cdot (6 + 1) = 42$ (section 13)
+- $E_3 = 6 \cdot (42 + 1) = 258$
+
+**Interpretation.** Each extra 6 in the run multiplies the wait by a little more than 6. A long run of the same result is rare in a few rolls and common in many.
+
+## 23) Gambler's ruin
+
+**Question.** In section 4, the chance of a double 6 in 24 throws is 49.14%, almost fifty-fifty. A player with 10 tokens bets 1 token per round on that event: they win 1 if the double 6 comes up and lose 1 if it does not. They stop only when they double up (20 tokens) or hit zero. What is the chance of doubling?
+
+**Data:**
+
+- chance of winning the round: $p = 0.491404$
+- chance of losing: $1 - p = 0.508596$
+- expected value per round: $0.491404 - 0.508596 = -0.0172$ token, less than 2 hundredths
+
+**Formula.** Let $s_i$ be the chance of reaching the target $N$ when holding $i$ tokens. After one round, you have $i + 1$ or $i - 1$ tokens:
+
+$$
+s_i = p\, s_{i+1} + (1 - p)\, s_{i-1},
+$$
+
+with $s_0 = 0$ (hit zero) and $s_N = 1$ (reached the target). For $p \ne \frac{1}{2}$, the solution is
+
+$$
+s_i = \frac{1 - r^i}{1 - r^N}, \quad r = \frac{1 - p}{p}.
+$$
+
+If the target is double the tokens, $N = 2i$, the denominator is $1 - r^{2i} = (1 - r^i)(1 + r^i)$, and the formula gets shorter:
+
+$$
+s_i = \frac{1}{1 + r^i}.
+$$
+
+In the fair game, $p = \frac{1}{2}$, the solution is $s_i = \frac{i}{N}$: doubling has a 50% chance, with any number of tokens.
+
+**Calculation, with 10 tokens:**
+
+- $r = \dfrac{0.508596}{0.491404} = 1.034986$
+- $r^{10} = 1.410408$
+- $s_{10} = \dfrac{1}{1 + 1.410408} = \dfrac{1}{2.410408} = 0.4149$
+
+| Starting tokens | Target | Chance of doubling before hitting zero |
+|---:|---:|---:|
+| 1 | 2 | 49.14% |
+| 10 | 20 | 41.49% |
+| 50 | 100 | 15.19% |
+| 100 | 200 | 3.11% |
+
+**Interpretation.** A disadvantage that is barely noticeable in one round dominates the result when the game is repeated many times: with 100 tokens, the chance of doubling drops to 3.11%. This is the mechanism behind games in which the house has a small edge. No way of betting turns a negative expected value positive; the calculation explains why players lose, not how to win.
+
+The code checks the calculations in sections 20 to 23:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Section 20: triple 6s in 216 throws of three dice, exact calculation (binomial) and Poisson
+println("triple 6s   exact    Poisson")
+for k in 0:4
+    @printf("%9d   %.4f   %.4f\n", k, pdf(Binomial(216, 1 / 216), k), pdf(Poisson(1), k))
+end
+
+# Section 21: exact chance that the mean of n dice falls between 3.4 and 3.6
+println("\n   n   mean within 0.1 of 3.5")
+for n in [10, 100, 1000]
+    dist = [1.0]                                  # dist[s + 1] = P(sum = s)
+    for _ in 1:n
+        dist = sum([zeros(face); dist; zeros(6 - face)] for face in 1:6) / 6
+    end
+    @printf("%4d   %.4f\n", n, sum(dist[34n÷10+1:36n÷10+1]))
+end
+
+# Section 22: Markov chain; the state is the number of 6s in a row so far (0, 1, ..., target)
+function chance_in_a_row(target, n)
+    P = zeros(target + 1, target + 1)
+    for i in 1:target
+        P[i, 1] = 5 / 6                           # no 6: back to zero
+        P[i, i+1] = 1 / 6                         # a 6: move up one state
+    end
+    P[end, end] = 1                               # target reached: stay there
+    return (P^n)[1, end]
+end
+@printf("\nTwo 6s in a row in 4 rolls:   %.4f\n", chance_in_a_row(2, 4))
+@printf("Two 6s in a row in 100 rolls: %.4f\n", chance_in_a_row(2, 100))
+@printf("Three 6s in a row in 100 rolls: %.4f\n", chance_in_a_row(3, 100))
+
+# Section 23: gambler's ruin, betting 1 token at a time on a double 6 in 24 throws
+p = 1 - (35 / 36)^24
+r = (1 - p) / p
+println("\ntokens   chance of doubling before hitting zero")
+for a in [1, 10, 50, 100]
+    @printf("%6d   %.4f\n", a, (1 - r^a) / (1 - r^(2a)))
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">triple 6s   exact    Poisson
+        0   0.3670   0.3679
+        1   0.3687   0.3679
+        2   0.1844   0.1839
+        3   0.0612   0.0613
+        4   0.0152   0.0153
+
+   n   mean within 0.1 of 3.5
+  10   0.2158
+ 100   0.4608
+1000   0.9373
+
+Two 6s in a row in 4 rolls:   0.0741
+Two 6s in a row in 100 rolls: 0.9129
+Three 6s in a row in 100 rolls: 0.3189
+
+tokens   chance of doubling before hitting zero
+     1   0.4914
+    10   0.4149
+    50   0.1519
+   100   0.0311</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Section 20: triple 6s in 216 throws of three dice, exact calculation (binomial) and Poisson
+cat("triple 6s   exact    Poisson\n")
+for (k in 0:4) {
+  cat(sprintf("%9d   %.4f   %.4f\n", k, dbinom(k, 216, 1 / 216), dpois(k, 1)))
+}
+
+# Section 21: exact chance that the mean of n dice falls between 3.4 and 3.6
+cat("\n   n   mean within 0.1 of 3.5\n")
+for (n in c(10, 100, 1000)) {
+  dist &lt;- 1                                       # dist[s + 1] = P(sum = s)
+  for (die in 1:n) {
+    dist &lt;- Reduce(`+`, lapply(1:6, function(face) c(numeric(face), dist, numeric(6 - face)))) / 6
+  }
+  sums &lt;- (34 * n / 10):(36 * n / 10)
+  cat(sprintf("%4d   %.4f\n", n, sum(dist[sums + 1])))
+}
+
+# Section 22: Markov chain; the state is the number of 6s in a row so far (0, 1, ..., target)
+chance_in_a_row &lt;- function(target, n) {
+  P &lt;- matrix(0, target + 1, target + 1)
+  for (i in 1:target) {
+    P[i, 1] &lt;- 5 / 6                              # no 6: back to zero
+    P[i, i + 1] &lt;- 1 / 6                          # a 6: move up one state
+  }
+  P[target + 1, target + 1] &lt;- 1                      # target reached: stay there
+  probs &lt;- c(1, numeric(target))                  # start in state 0
+  for (roll in 1:n) probs &lt;- probs %*% P
+  probs[target + 1]
+}
+cat(sprintf("\nTwo 6s in a row in 4 rolls:   %.4f\n", chance_in_a_row(2, 4)))
+cat(sprintf("Two 6s in a row in 100 rolls: %.4f\n", chance_in_a_row(2, 100)))
+cat(sprintf("Three 6s in a row in 100 rolls: %.4f\n", chance_in_a_row(3, 100)))
+
+# Section 23: gambler's ruin, betting 1 token at a time on a double 6 in 24 throws
+p &lt;- 1 - (35 / 36)^24
+r &lt;- (1 - p) / p
+cat("\ntokens   chance of doubling before hitting zero\n")
+for (a in c(1, 10, 50, 100)) {
+  cat(sprintf("%6d   %.4f\n", a, (1 - r^a) / (1 - r^(2 * a))))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">triple 6s   exact    Poisson
+        0   0.3670   0.3679
+        1   0.3687   0.3679
+        2   0.1844   0.1839
+        3   0.0612   0.0613
+        4   0.0152   0.0153
+
+   n   mean within 0.1 of 3.5
+  10   0.2158
+ 100   0.4608
+1000   0.9373
+
+Two 6s in a row in 4 rolls:   0.0741
+Two 6s in a row in 100 rolls: 0.9129
+Three 6s in a row in 100 rolls: 0.3189
+
+tokens   chance of doubling before hitting zero
+     1   0.4914
+    10   0.4149
+    50   0.1519
+   100   0.0311</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+from scipy.stats import binom, poisson
+
+# Section 20: triple 6s in 216 throws of three dice, exact calculation (binomial) and Poisson
+print("triple 6s   exact    Poisson")
+for k in range(5):
+    print(f"{k:9d}   {binom.pmf(k, 216, 1 / 216):.4f}   {poisson.pmf(k, 1):.4f}")
+
+# Section 21: exact chance that the mean of n dice falls between 3.4 and 3.6
+print("\n   n   mean within 0.1 of 3.5")
+one_die = np.array([0] + [1 / 6] * 6)             # one_die[k] = P(face = k)
+for n in [10, 100, 1000]:
+    dist = np.array([1.0])                        # dist[s] = P(sum = s)
+    for _ in range(n):
+        dist = np.convolve(dist, one_die)
+    print(f"{n:4d}   {dist[34 * n // 10 : 36 * n // 10 + 1].sum():.4f}")
+
+# Section 22: Markov chain; the state is the number of 6s in a row so far (0, 1, ..., target)
+def chance_in_a_row(target, n):
+    P = np.zeros((target + 1, target + 1))
+    for i in range(target):
+        P[i, 0] = 5 / 6                           # no 6: back to zero
+        P[i, i + 1] = 1 / 6                       # a 6: move up one state
+    P[target, target] = 1                             # target reached: stay there
+    return np.linalg.matrix_power(P, n)[0, target]
+
+print(f"\nTwo 6s in a row in 4 rolls:   {chance_in_a_row(2, 4):.4f}")
+print(f"Two 6s in a row in 100 rolls: {chance_in_a_row(2, 100):.4f}")
+print(f"Three 6s in a row in 100 rolls: {chance_in_a_row(3, 100):.4f}")
+
+# Section 23: gambler's ruin, betting 1 token at a time on a double 6 in 24 throws
+p = 1 - (35 / 36) ** 24
+r = (1 - p) / p
+print("\ntokens   chance of doubling before hitting zero")
+for a in [1, 10, 50, 100]:
+    print(f"{a:6d}   {(1 - r**a) / (1 - r ** (2 * a)):.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">triple 6s   exact    Poisson
+        0   0.3670   0.3679
+        1   0.3687   0.3679
+        2   0.1844   0.1839
+        3   0.0612   0.0613
+        4   0.0152   0.0153
+
+   n   mean within 0.1 of 3.5
+  10   0.2158
+ 100   0.4608
+1000   0.9373
+
+Two 6s in a row in 4 rolls:   0.0741
+Two 6s in a row in 100 rolls: 0.9129
+Three 6s in a row in 100 rolls: 0.3189
+
+tokens   chance of doubling before hitting zero
+     1   0.4914
+    10   0.4149
+    50   0.1519
+   100   0.0311</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## What these calculations do not say
 
-- **Real dice may not be fair.** The calculations in sections 1 to 13 assume faces with chance $\dfrac{1}{6}$. Cheap dice may have some faces slightly more likely than others; the test in section 11 helps investigate, but it needs many rolls to see small biases.
+- **Real dice may not be fair.** Every calculation except the one in section 14 assumes faces with chance $\dfrac{1}{6}$. Cheap dice may have some faces slightly more likely than others; the test in section 11 helps investigate, but it needs many rolls to see small biases.
 - **A mean is not a prediction.** "On average 6 rolls until the first 6" does not guarantee a 6 on the sixth roll, and "16.67 sixes in 100 dice" is not a possible result.
 - **The die has no memory.** After five rolls without a 6, the chance of a 6 on the next roll is still $\dfrac{1}{6}$: the rolls are independent, and an "overdue" 6 does not become more likely (the gambler's fallacy).
 - **Approximations have limits.** The normal worked well for the sum of 100 dice, but it was checked against the exact calculation; with few dice, or for values far from the mean, it can be further off.
@@ -1730,12 +2409,21 @@ no 6       -&gt; 0.1406</pre>
 | 12 | Half-life removing the 6s | 3.80 rounds |
 | 13 | Two 6s in a row in 100 rolls | 91.29% |
 | 14 | Chance of holding the loaded die (1 in 100) after three 6s | 21.43% |
+| 15 | Sum of 10 or more with two dice, given that the 1st is a 6 | 50% |
+| 16 | The largest of three dice is a 6 | 42.13% |
+| 17 | Mean number of rolls until the 3rd 6 | 18 |
+| 18 | At least one loaded die in 5 drawn from 100 (10 loaded) | 41.62% |
+| 19 | Twelve dice with each face exactly 2 times | 0.34% |
+| 20 | No triple 6 in 216 throws of three dice | 36.70% (Poisson: 36.79%) |
+| 21 | Mean of 1,000 dice between 3.4 and 3.6 | 93.73% |
+| 22 | Three 6s in a row in 100 rolls | 31.89% |
+| 23 | Doubling 10 tokens before hitting zero, with $p$ = 49.14% | 41.49% |
 
 ## Formal proofs
 
 The statements in this post that always hold are proved in Lean 4 with Mathlib, in the site's repository:
 
-- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42; in section 14, the formula $\dfrac{3^k}{3^k + 99}$ and the crossing of 50% at the fifth 6;
+- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42; in section 14, the formula $\dfrac{3^k}{3^k + 99}$ and the crossing of 50% at the fifth 6; in sections 15 to 23, the counts and exact calculations, the Poisson approximation to the binomial, the law of large numbers, the four steps of the Markov chain, the waits 6, 42 and 258, and the gambler's ruin formula;
 - in `provas/Provas/Condicional.lean`: Bayes' theorem;
 - in `provas/Provas/VariaveisAleatorias.lean`: the mean 3.5 and the variance $\dfrac{35}{12}$ of one die;
 - in `provas/Provas/Distribuicoes.lean`: the mean $np$ and the variance $np(1-p)$ of the binomial;
@@ -1750,4 +2438,8 @@ The calculations in this post were done and checked here, without relying on an 
 - [Central Limit Theorem](/en/probability/central-limit-theorem) (section 9);
 - [Chi-Square Test](/en/formulas/chi-square-test.html) (section 11);
 - [Exponential Growth](/en/elementary-math/exponential-growth.html) (section 12);
-- [Bayes' Theorem](/en/formulas/bayes-theorem.html) (section 14).
+- [Bayes' Theorem](/en/formulas/bayes-theorem.html) (section 14);
+- [Conditional Probability](/en/formulas/conditional-probability.html) (section 15);
+- [Negative Binomial Distribution](/en/formulas/negative-binomial-distribution.html) (section 17) and [Hypergeometric Distribution](/en/formulas/hypergeometric-distribution.html) (section 18);
+- [Poisson Distribution](/en/formulas/poisson-distribution.html) (section 20) and [Law of Large Numbers](/en/formulas/law-of-large-numbers.html) (section 21);
+- [Gambler's Ruin](/en/formulas/gamblers-ruin.html) (section 23).

@@ -343,4 +343,160 @@ theorem viciado_tres_seis : (3 : ℚ) ^ 3 / (3 ^ 3 + 99) = 3 / 14 ∧
     (1 / 2 : ℚ) * (3 / 14) / (1 / 2 * (3 / 14) + 5 / 6 * (11 / 14)) = 9 / 64 := by
   norm_num
 
+/-! ## Condicional, máximo e sorteios -/
+
+/-- Soma ≥ 10 com dois dados: 6 de 36 casos; sabendo que o 1º deu 6, 3 de 6; sabendo que
+saiu pelo menos um 6, 5 de 11 (seção 15). As faces vão de 0 a 5, e a face 6 é o `5`. -/
+theorem casos_condicional :
+    (univ.filter fun p : Fin 6 × Fin 6 => 10 ≤ p.1.val + p.2.val + 2).card = 6 ∧
+    (univ.filter fun p : Fin 6 × Fin 6 => p.1 = 5).card = 6 ∧
+    (univ.filter fun p : Fin 6 × Fin 6 => p.1 = 5 ∧ 10 ≤ p.1.val + p.2.val + 2).card = 3 ∧
+    (univ.filter fun p : Fin 6 × Fin 6 => p.1 = 5 ∨ p.2 = 5).card = 11 ∧
+    (univ.filter fun p : Fin 6 × Fin 6 =>
+      (p.1 = 5 ∨ p.2 = 5) ∧ 10 ≤ p.1.val + p.2.val + 2).card = 5 := by
+  decide
+
+/-- O maior de três dados vale 1, …, 6 em 1, 7, 19, 37, 61 e 91 dos 216 casos, isto é,
+m³ − (m − 1)³, e a média do maior é 1071/216 = 119/24 (seção 16). -/
+theorem maior_de_tres :
+    ((List.range 6).map fun m => (univ.filter fun t : Fin 6 × Fin 6 × Fin 6 =>
+      max t.1.val (max t.2.1.val t.2.2.val) = m).card) = [1, 7, 19, 37, 61, 91] ∧
+    ((List.range 6).map fun m => (m + 1) ^ 3 - m ^ 3) = [1, 7, 19, 37, 61, 91] ∧
+    ((1 * 1 + 2 * 7 + 3 * 19 + 4 * 37 + 5 * 61 + 6 * 91 : ℚ) / 216 = 119 / 24) := by
+  refine ⟨by decide +kernel, by decide, by norm_num⟩
+
+/-- A chance de o 3º seis sair até o 18º lançamento, 1 − P(0) − P(1) − P(2) com a binomial
+de 18 lançamentos, está entre 0,59734 e 0,59735 (seção 17). -/
+theorem terceiro_seis :
+    let c : ℚ := 1 - ∑ k ∈ range 3, (Nat.choose 18 k : ℚ) * (1 / 6) ^ k * (5 / 6) ^ (18 - k)
+    59734 / 100000 < c ∧ c < 59735 / 100000 := by
+  norm_num [sum_range_succ, Nat.choose]
+
+/-- Tirando 5 de 100 dados, 10 deles viciados: a conta pelas combinações e a conta dado a
+dado dão a mesma chance de nenhum viciado, e o complemento é 79137/190120 (seção 18). -/
+theorem cinco_de_cem :
+    (Nat.choose 90 5 : ℚ) / Nat.choose 100 5
+      = 90 / 100 * (89 / 99) * (88 / 98) * (87 / 97) * (86 / 96) ∧
+    1 - (Nat.choose 90 5 : ℚ) / Nat.choose 100 5 = 79137 / 190120 := by
+  have h1 : Nat.choose 90 5 = 43949268 := by
+    norm_num [Nat.choose_eq_descFactorial_div_factorial, Nat.descFactorial, Nat.factorial]
+  have h2 : Nat.choose 100 5 = 75287520 := by
+    norm_num [Nat.choose_eq_descFactorial_div_factorial, Nat.descFactorial, Nat.factorial]
+  rw [h1, h2]; norm_num
+
+/-- Doze dados com cada face exatamente 2 vezes: 12!/(2!)⁶ = 7.484.400 ordens, entre
+6¹² = 2.176.782.336 (seção 19). -/
+theorem doze_dados :
+    Nat.multinomial (univ : Finset (Fin 6)) (fun _ => 2) = 7484400 ∧ 6 ^ 12 = 2176782336 := by
+  constructor
+  · simp [Nat.multinomial, Nat.factorial]
+  · norm_num
+
+/-! ## Poisson e a lei dos grandes números -/
+
+/-- A binomial tende à Poisson: se n·pₙ → r, então C(n,k)·pₙᵏ·(1 − pₙ)ⁿ⁻ᵏ → e⁻ʳ·rᵏ/k!
+(seção 20). -/
+theorem binomial_tende_poisson {p : ℕ → ℝ} {r : ℝ} (k : ℕ)
+    (hr : Filter.Tendsto (fun n : ℕ => n * p n) Filter.atTop (nhds r)) :
+    Filter.Tendsto (fun n : ℕ => (n.choose k : ℝ) * p n ^ k * (1 - p n) ^ (n - k))
+      Filter.atTop (nhds (Real.exp (-r) * r ^ k / k.factorial)) :=
+  tendsto_choose_mul_pow_of_tendsto_mul_atTop k hr
+
+/-- Lei dos grandes números: se os lançamentos são independentes e têm todos a mesma
+distribuição, com média finita, a média dos n primeiros tende à média de um lançamento,
+com probabilidade 1 (seção 21). -/
+theorem lei_grandes_numeros {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} (X : ℕ → Ω → ℝ)
+    (hint : Integrable (X 0) P) (hindep : Pairwise (Function.onFun (IndepFun · · P) X))
+    (hident : ∀ i, IdentDistrib (X i) (X 0) P P) :
+    ∀ᵐ ω ∂P, Filter.Tendsto (fun n : ℕ => (∑ i ∈ range n, X i ω) / n) Filter.atTop
+      (nhds (∫ ω, X 0 ω ∂P)) :=
+  strong_law_ae_real X hint hindep hident
+
+/-! ## Cadeia de Markov -/
+
+/-- Matriz de transição dos 6 seguidos: estados 0, 1 e 2 (seção 22). -/
+def transicao : Matrix (Fin 3) (Fin 3) ℚ := !![5/6, 1/6, 0; 5/6, 0, 1/6; 0, 0, 1]
+
+/-- Começando no estado 0, depois de 4 lançamentos as chances dos estados são 1025/1296,
+175/1296 e 96/1296; a última é a mesma da seção 13 (seção 22). -/
+theorem quatro_passos :
+    Matrix.vecMul ![1, 0, 0] (transicao ^ 4) = ![1025/1296, 175/1296, 96/1296] := by
+  decide +kernel
+
+/-- Espera média por k seis seguidos, com E₀ = 0 e Eₖ₊₁ = 6·(Eₖ + 1) (seção 22). -/
+def esperaSeguidos : ℕ → ℚ
+  | 0 => 0
+  | k + 1 => 6 * (esperaSeguidos k + 1)
+
+/-- E₁ = 6, E₂ = 42, E₃ = 258 e, em geral, Eₖ = (6ᵏ⁺¹ − 6)/5 (seção 22). -/
+theorem espera_seguidos : esperaSeguidos 1 = 6 ∧ esperaSeguidos 2 = 42 ∧
+    esperaSeguidos 3 = 258 ∧ ∀ k, esperaSeguidos k = (6 ^ (k + 1) - 6) / 5 := by
+  refine ⟨by norm_num [esperaSeguidos], by norm_num [esperaSeguidos],
+    by norm_num [esperaSeguidos], fun k => ?_⟩
+  induction k with
+  | zero => norm_num [esperaSeguidos]
+  | succ k ih => rw [esperaSeguidos, ih]; ring
+
+/-! ## Ruína do jogador -/
+
+/-- Ruína do jogador: se s(0) = 0, s(N) = 1 e s(i) = p·s(i+1) + (1−p)·s(i−1) no meio, com
+0 < p < 1 e p ≠ 1/2, então s(i) = (1 − rⁱ)/(1 − rᴺ), com r = (1−p)/p (seção 23). -/
+theorem ruina_jogador {p : ℝ} (h0 : 0 < p) (h1 : p < 1) (hp : p ≠ 1 / 2) {N : ℕ} (hN : 0 < N)
+    (s : ℕ → ℝ) (s0 : s 0 = 0) (sN : s N = 1)
+    (hs : ∀ i, i + 1 < N → s (i + 1) = p * s (i + 2) + (1 - p) * s i) :
+    ∀ i ≤ N, s i = (1 - ((1 - p) / p) ^ i) / (1 - ((1 - p) / p) ^ N) := by
+  set r := (1 - p) / p with hr
+  have hp' : p ≠ 0 := h0.ne'
+  have hrp : p * r = 1 - p := by rw [hr]; field_simp
+  have r0 : 0 < r := div_pos (by linarith) h0
+  have r1 : r ≠ 1 := by
+    intro h; rw [h] at hrp; apply hp; linarith
+  have key : ∀ i, i < N → (1 - r) * s i = s 1 * (1 - r ^ i) ∧
+      (1 - r) * s (i + 1) = s 1 * (1 - r ^ (i + 1)) := by
+    intro i
+    induction i with
+    | zero => intro _; constructor <;> simp [s0]; ring
+    | succ i ih =>
+      intro hi
+      obtain ⟨a, b⟩ := ih (by omega)
+      refine ⟨b, ?_⟩
+      have e := hs i hi
+      have : p * ((1 - r) * s (i + 2)) = p * (s 1 * (1 - r ^ (i + 2))) := by
+        have : p * ((1 - r) * s (i + 2)) = (1 - r) * s (i + 1) - (1 - p) * ((1 - r) * s i) := by
+          rw [e]; ring
+        rw [this, a, b, ← hrp]
+        have hq : p = 1 - p * r := by linarith
+        linear_combination (-(s 1) * (1 - r ^ (i + 1))) * (hrp)
+      exact mul_left_cancel₀ hp' this
+  have all : ∀ i ≤ N, (1 - r) * s i = s 1 * (1 - r ^ i) := by
+    intro i hi
+    rcases Nat.lt_or_ge i N with h | h
+    · exact (key i h).1
+    · have : i = (N - 1) + 1 := by omega
+      rw [this]; exact (key (N - 1) (by omega)).2
+  have hrN : 1 - r ^ N ≠ 0 := by
+    intro h
+    exact r1 ((pow_eq_one_iff_of_nonneg r0.le hN.ne').mp (by linarith))
+  have h1r : 1 - r ≠ 0 := sub_ne_zero.mpr r1.symm
+  have eN := all N le_rfl
+  rw [sN, mul_one] at eN
+  intro i hi
+  rw [eq_div_iff hrN]
+  apply mul_left_cancel₀ h1r
+  have := all i hi
+  rw [eN] at this ⊢
+  linear_combination (1 - r ^ N) * this
+
+/-- Com a meta no dobro das fichas, a fórmula vira 1/(1 + rᵃ) (seção 23). -/
+theorem dobrar_fichas {r : ℝ} (a : ℕ) (h0 : 0 < r) (h : r ^ a ≠ 1) :
+    (1 - r ^ a) / (1 - r ^ (2 * a)) = 1 / (1 + r ^ a) := by
+  have h1 : 1 - r ^ a ≠ 0 := sub_ne_zero.mpr h.symm
+  have h2 : 1 + r ^ a ≠ 0 := by positivity
+  rw [show 1 - r ^ (2 * a) = (1 - r ^ a) * (1 + r ^ a) by ring]
+  field_simp
+
+/-- No jogo justo, s(i) = i/N também cumpre a condição do meio (seção 23). -/
+theorem ruina_justa (i N : ℝ) :
+    (i + 1) / N = 1 / 2 * ((i + 2) / N) + 1 / 2 * (i / N) := by ring
+
 end Provas.Dados

@@ -770,6 +770,11 @@ mesmo commit, sem esperar pedido:
 | problema do colecionador (das figurinhas) | coupon collector's problem |
 | convolução | convolution |
 | relação de recorrência | recurrence relation |
+| distribuição binomial negativa | negative binomial distribution |
+| distribuição multinomial | multinomial distribution |
+| cadeia de Markov | Markov chain |
+| matriz de transição | transition matrix |
+| ruína do jogador | gambler's ruin |
 
 ---
 
