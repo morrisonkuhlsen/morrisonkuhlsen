@@ -961,7 +961,7 @@ $$
 
 **Result:** the half-life is 3.80 rounds. In the table: after 3 rounds the expected value is still 57.87 (more than half); after 4, it is already 48.23.
 
-**Interpretation.** The number of dice always drops by the same **proportion** (1/6 of those left), not by the same amount. That is why the drop is fast at first and slow at the end: it is a decreasing exponential function, the same idea of half-life as in the lesson [Exponential Growth](/en/elementary-math/exponential-growth.html). The code simulates the experiment once in each language:
+**Interpretation.** The number of dice always drops by the same **proportion** ($\frac{1}{6}$ of those left), not by the same amount. That is why the drop is fast at first and slow at the end: it is a decreasing exponential function, the same idea of half-life as in the lesson [Exponential Growth](/en/elementary-math/exponential-growth.html). The code simulates the experiment once in each language:
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">

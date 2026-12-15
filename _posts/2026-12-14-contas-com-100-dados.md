@@ -961,7 +961,7 @@ $$
 
 **Resultado:** a meia-vida é de 3,80 rodadas. Na tabela: depois de 3 rodadas o esperado ainda é 57,87 (mais da metade); depois de 4, já é 48,23.
 
-**Interpretação.** O número de dados cai sempre na mesma **proporção** (1/6 dos que restam), não na mesma quantidade. Por isso a queda é rápida no começo e lenta no fim: é uma função exponencial decrescente, a mesma ideia de meia-vida da lição [Crescimento Exponencial](/matematica-basica/exponencial.html). O código simula o experimento uma vez em cada linguagem:
+**Interpretação.** O número de dados cai sempre na mesma **proporção** ($\frac{1}{6}$ dos que restam), não na mesma quantidade. Por isso a queda é rápida no começo e lenta no fim: é uma função exponencial decrescente, a mesma ideia de meia-vida da lição [Crescimento Exponencial](/matematica-basica/exponencial.html). O código simula o experimento uma vez em cada linguagem:
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">

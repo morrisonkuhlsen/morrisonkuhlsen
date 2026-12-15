@@ -424,7 +424,7 @@ The product in section 3 has 23 factors, and you cannot do it in your head. But 
 Each factor has the form $1 - \frac{k}{d}$, with $k = 0, 1, \dots, n-1$. When a number $x$ is small, $1 - x$ is very close to $e^{-x}$ (the number $e \approx 2.71828$ is the base of the natural logarithm). For example, for $x = 0.01$: $1 - x = 0.99$ and $e^{-0.01} = 0.990050$. Replacing each factor:
 
 $$
-P(\text{all different}) \approx e^{-0/d}\cdot e^{-1/d}\cdots e^{-(n-1)/d}
+P(\text{all different}) \approx e^{-\frac{0}{d}}\cdot e^{-\frac{1}{d}}\cdots e^{-\frac{n-1}{d}}
 = e^{-\frac{0+1+\cdots+(n-1)}{d}}
 = e^{-\frac{n(n-1)}{2d}}.
 $$
@@ -432,7 +432,7 @@ $$
 The second step uses the rule for powers with the same base (multiplying means adding the exponents), and the third uses the sum $0+1+\cdots+(n-1) = \frac{n(n-1)}{2}$, which is exactly the number of pairs from section 2. The approximation becomes:
 
 $$
-P(\text{at least one match}) \approx 1 - e^{-\text{pairs}/d}.
+P(\text{at least one match}) \approx 1 - e^{-\frac{\text{pairs}}{d}}.
 $$
 
 **For $n = 23$:**
@@ -444,7 +444,7 @@ $$
 
 The exact calculation gave 50.73%; the approximation is off by 0.73 percentage point.
 
-**Why 50% lands near 23.** The chance passes 50% when $e^{-\text{pairs}/d}$ drops below $\frac{1}{2}$, that is, when $\frac{\text{pairs}}{d}$ passes $\ln 2 = 0.693147$. That requires
+**Why 50% lands near 23.** The chance passes 50% when $e^{-\frac{\text{pairs}}{d}}$ drops below $\frac{1}{2}$, that is, when $\frac{\text{pairs}}{d}$ passes $\ln 2 = 0.693147$. That requires
 
 $$
 \text{pairs} > 365 \times 0.693147 = 252.9987,
@@ -452,7 +452,7 @@ $$
 
 that is, 253 pairs, which is what 23 people form. Solving $\frac{n(n-1)}{2} = 252.9987$ with the quadratic formula gives $n = 22.9999$.
 
-**The approximation always stays below the exact calculation.** For every real number $x$, $1 - x \le e^{-x}$. Since all factors are positive or zero (as long as $n \le d$), the product of the $1 - \frac{k}{d}$ never exceeds the product of the $e^{-k/d}$. So the chance of all different never exceeds $e^{-n(n-1)/(2d)}$, and the chance of a match is **always at least** $1 - e^{-n(n-1)/(2d)}$. In Figure 1, the dashed curve never goes above the blue one. This inequality is proved in Lean (see "Formal proofs" at the end).
+**The approximation always stays below the exact calculation.** For every real number $x$, $1 - x \le e^{-x}$. Since all factors are positive or zero (as long as $n \le d$), the product of the $1 - \frac{k}{d}$ never exceeds the product of the $e^{-\frac{k}{d}}$. So the chance of all different never exceeds $e^{-\frac{n(n-1)}{2d}}$, and the chance of a match is **always at least** $1 - e^{-\frac{n(n-1)}{2d}}$. In Figure 1, the dashed curve never goes above the blue one. This inequality is proved in Lean (see "Formal proofs" at the end).
 
 ## 6) Checking by simulation
 
@@ -803,14 +803,14 @@ This calculation assumes codes that behave like uniform draws. It says nothing a
 - In a group of 23 people, with 365 equally likely days and independent birthdays, the chance that at least two birthdays match is 50.73%.
 - The simplest calculation goes through the complement: $1 - \dfrac{365}{365}\cdot\dfrac{364}{365}\cdots\dfrac{343}{365}$.
 - What grows fast is the number of pairs, $\dfrac{n(n-1)}{2}$: 23 people form 253 pairs.
-- The approximation $1 - e^{-n(n-1)/(2d)}$ gives 50.00% for 23 people and always stays a little below the exact calculation.
+- The approximation $1 - e^{-\frac{n(n-1)}{2d}}$ gives 50.00% for 23 people and always stays a little below the exact calculation.
 - For someone to match **you** with a chance above 50%, it takes 253 other people.
 - With 366 people, a match is certain (pigeonhole principle).
 - In hash functions, the chance of a collision reaches 50% at about the square root of the number of possible codes: with 24 bits, the first collision comes after 5,134 texts on average.
 
 ## Formal proofs
 
-The statements in this post that always hold are proved in Lean 4 with Mathlib, in the file `provas/Provas/Aniversario.lean` of the site's repository: the number of pairs, the count of lists (all of them and those without repeats), the complement rule applied to the count, the pigeonhole principle, writing the fraction as a product, the bound $1 - e^{-n(n-1)/(2d)}$ and the case of two people with unequal days. The post [Lean: the language in which the computer checks your proof](/lean-language-computer-checks-your-proof/) explains what that means.
+The statements in this post that always hold are proved in Lean 4 with Mathlib, in the file `provas/Provas/Aniversario.lean` of the site's repository: the number of pairs, the count of lists (all of them and those without repeats), the complement rule applied to the count, the pigeonhole principle, writing the fraction as a product, the bound $1 - e^{-\frac{n(n-1)}{2d}}$ and the case of two people with unequal days. The post [Lean: the language in which the computer checks your proof](/lean-language-computer-checks-your-proof/) explains what that means.
 
 ## References
 

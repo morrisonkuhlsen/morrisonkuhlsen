@@ -424,7 +424,7 @@ O produto da seção 3 tem 23 fatores, e não dá para fazer de cabeça. Mas exi
 Cada fator tem a forma $1 - \frac{k}{d}$, com $k = 0, 1, \dots, n-1$. Quando um número $x$ é pequeno, $1 - x$ fica muito perto de $e^{-x}$ (o número $e \approx 2{,}71828$ é a base do logaritmo natural). Por exemplo, para $x = 0{,}01$: $1 - x = 0{,}99$ e $e^{-0{,}01} = 0{,}990050$. Trocando cada fator:
 
 $$
-P(\text{todos diferentes}) \approx e^{-0/d}\cdot e^{-1/d}\cdots e^{-(n-1)/d}
+P(\text{todos diferentes}) \approx e^{-\frac{0}{d}}\cdot e^{-\frac{1}{d}}\cdots e^{-\frac{n-1}{d}}
 = e^{-\frac{0+1+\cdots+(n-1)}{d}}
 = e^{-\frac{n(n-1)}{2d}}.
 $$
@@ -432,7 +432,7 @@ $$
 O segundo passo usa a regra das potências de mesma base (multiplicar é somar os expoentes), e o terceiro usa a soma $0+1+\cdots+(n-1) = \frac{n(n-1)}{2}$, que é justamente o número de pares da seção 2. A aproximação fica:
 
 $$
-P(\text{pelo menos uma repetição}) \approx 1 - e^{-\text{pares}/d}.
+P(\text{pelo menos uma repetição}) \approx 1 - e^{-\frac{\text{pares}}{d}}.
 $$
 
 **Para $n = 23$:**
@@ -444,7 +444,7 @@ $$
 
 A conta exata deu 50,73%; a aproximação errou por 0,73 ponto percentual.
 
-**Por que o 50% cai perto de 23.** A chance passa de 50% quando $e^{-\text{pares}/d}$ fica abaixo de $\frac{1}{2}$, ou seja, quando $\frac{\text{pares}}{d}$ passa de $\ln 2 = 0{,}693147$. Isso exige
+**Por que o 50% cai perto de 23.** A chance passa de 50% quando $e^{-\frac{\text{pares}}{d}}$ fica abaixo de $\frac{1}{2}$, ou seja, quando $\frac{\text{pares}}{d}$ passa de $\ln 2 = 0{,}693147$. Isso exige
 
 $$
 \text{pares} > 365 \times 0{,}693147 = 252{,}9987,
@@ -452,7 +452,7 @@ $$
 
 isto é, 253 pares, que é o que 23 pessoas formam. Resolvendo $\frac{n(n-1)}{2} = 252{,}9987$ pela fórmula quadrática, $n = 22{,}9999$.
 
-**A aproximação sempre fica abaixo da conta exata.** Para qualquer número real $x$, vale $1 - x \le e^{-x}$. Como todos os fatores são positivos ou zero (enquanto $n \le d$), o produto dos $1 - \frac{k}{d}$ nunca passa do produto dos $e^{-k/d}$. Então a chance de todos diferentes nunca passa de $e^{-n(n-1)/(2d)}$, e a chance de repetição é **sempre pelo menos** $1 - e^{-n(n-1)/(2d)}$. Na Figura 1, a curva tracejada nunca passa da azul. Essa desigualdade está provada em Lean (ver "Provas formais", no fim).
+**A aproximação sempre fica abaixo da conta exata.** Para qualquer número real $x$, vale $1 - x \le e^{-x}$. Como todos os fatores são positivos ou zero (enquanto $n \le d$), o produto dos $1 - \frac{k}{d}$ nunca passa do produto dos $e^{-\frac{k}{d}}$. Então a chance de todos diferentes nunca passa de $e^{-\frac{n(n-1)}{2d}}$, e a chance de repetição é **sempre pelo menos** $1 - e^{-\frac{n(n-1)}{2d}}$. Na Figura 1, a curva tracejada nunca passa da azul. Essa desigualdade está provada em Lean (ver "Provas formais", no fim).
 
 ## 6) Conferindo por simulação
 
@@ -803,14 +803,14 @@ Essa conta supõe códigos que se comportam como sorteios uniformes. Ela não di
 - Num grupo de 23 pessoas, com 365 dias igualmente prováveis e aniversários independentes, a chance de pelo menos dois aniversários iguais é de 50,73%.
 - A conta mais simples é pelo complemento: $1 - \dfrac{365}{365}\cdot\dfrac{364}{365}\cdots\dfrac{343}{365}$.
 - O que cresce depressa é o número de pares, $\dfrac{n(n-1)}{2}$: 23 pessoas formam 253 pares.
-- A aproximação $1 - e^{-n(n-1)/(2d)}$ dá 50,00% para 23 pessoas e fica sempre um pouco abaixo da conta exata.
+- A aproximação $1 - e^{-\frac{n(n-1)}{2d}}$ dá 50,00% para 23 pessoas e fica sempre um pouco abaixo da conta exata.
 - Para alguém coincidir com **você** com chance acima de 50%, são precisas 253 outras pessoas.
 - Com 366 pessoas, a repetição é certa (princípio da casa dos pombos).
 - Em funções hash, a colisão chega a 50% de chance com cerca da raiz quadrada do número de códigos possíveis: com 24 bits, a primeira colisão vem em média depois de 5.134 textos.
 
 ## Provas formais
 
-As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no arquivo `provas/Provas/Aniversario.lean` do repositório do site: o número de pares, a contagem das listas (todas e as sem repetição), a regra do complemento aplicada à contagem, o princípio da casa dos pombos, a escrita da fração como produto, a cota $1 - e^{-n(n-1)/(2d)}$ e o caso de duas pessoas com dias de chances diferentes. O post [Lean: a linguagem em que o computador confere a sua prova](/lean-linguagem-computador-confere-prova/) explica o que isso quer dizer.
+As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no arquivo `provas/Provas/Aniversario.lean` do repositório do site: o número de pares, a contagem das listas (todas e as sem repetição), a regra do complemento aplicada à contagem, o princípio da casa dos pombos, a escrita da fração como produto, a cota $1 - e^{-\frac{n(n-1)}{2d}}$ e o caso de duas pessoas com dias de chances diferentes. O post [Lean: a linguagem em que o computador confere a sua prova](/lean-linguagem-computador-confere-prova/) explica o que isso quer dizer.
 
 ## Referências
 

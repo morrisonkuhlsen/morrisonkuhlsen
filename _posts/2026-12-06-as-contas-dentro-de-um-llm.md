@@ -274,7 +274,7 @@ soma dos pesos = 1.0000</pre>
 
 Depois da atenção, cada posição passa sozinha por uma rede pequena: multiplica por $W_1$ (32 × 128), aplica a função **GELU** em cada um dos 128 números e multiplica por $W_2$ (128 × 32). A GELU é uma curva suave que deixa os positivos quase iguais e apaga quase todos os negativos; este modelo usa a aproximação de Hendrycks e Gimpel (2016):
 
-$$\text{GELU}(u) \approx 0{,}5\,u\left(1 + \tanh\!\left[\sqrt{2/\pi}\,\left(u + 0{,}044715\,u^3\right)\right]\right)$$
+$$\text{GELU}(u) \approx 0{,}5\,u\left(1 + \tanh\!\left[\sqrt{\frac{2}{\pi}}\,\left(u + 0{,}044715\,u^3\right)\right]\right)$$
 
 A largura de 128, quatro vezes a do vetor, segue a proporção do artigo original do transformer, que usou 512 e 2048 (Vaswani et al., 2017).
 
@@ -288,7 +288,7 @@ No painel, as colunas "depois da camada 1" e "depois da camada 2" mostram o veto
 
 No fim, o vetor da última posição passa por uma última normalização e é multiplicado por $W_s$ (32 × 60). Saem 60 números, um por símbolo, chamados de **logits**: notas sem escala, que podem ser negativas. (A palavra é a mesma do logit da regressão logística, mas aqui é só o nome dessas notas antes do softmax.) O **softmax** com **temperatura** $T$ transforma as notas em probabilidades:
 
-$$p_c = \frac{e^{z_c / T}}{\sum_{c'} e^{z_{c'} / T}}$$
+$$p_c = \frac{e^{\frac{z_c}{T}}}{\sum_{c'} e^{\frac{z_{c'}}{T}}}$$
 
 **Exemplo**, com o texto "a soma" e $T = 1$. As quatro maiores notas são as do espaço (6,1016), do "t" (3,9096), do "r" (3,7498) e do "n" (3,5825). Subtraindo a maior, 6,1016, e tirando a exponencial: 1 para o espaço, $e^{-2{,}192} = 0{,}1117$ para o "t", 0,0952 para o "r" e 0,0805 para o "n". A soma das 60 exponenciais (as 56 restantes somam bem menos) é 1,6306. Então:
 
@@ -436,7 +436,7 @@ O mesmo erro em bits, a unidade da [entropia de Shannon](/formulas/entropia-shan
 
 - Um modelo de linguagem dá uma distribuição de probabilidade para o próximo token; escrever é sortear dessa distribuição, acrescentar e repetir.
 - No meio há só contas: embeddings (linhas de uma matriz), normalizações (escore z com divisor $n$), atenção (produtos escalares, softmax e médias ponderadas), uma rede pequena por posição e somas.
-- A atenção da posição $i$ é uma média ponderada das posições até $i$, com pesos dados pelo softmax de $q_i \cdot k_j / \sqrt{d}$.
+- A atenção da posição $i$ é uma média ponderada das posições até $i$, com pesos dados pelo softmax de $\frac{q_i \cdot k_j}{\sqrt{d}}$.
 - O softmax com temperatura transforma as notas finais em probabilidades: $T < 1$ concentra, $T > 1$ espalha.
 - O treino ajusta os pesos para diminuir a entropia cruzada média; este modelo foi de 4,10 a 1,53 nats por caractere na validação.
 

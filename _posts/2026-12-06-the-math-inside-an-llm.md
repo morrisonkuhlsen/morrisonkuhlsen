@@ -274,7 +274,7 @@ sum of weights = 1.0000</pre>
 
 After attention, each position goes on its own through a small network: multiply by $W_1$ (32 × 128), apply the **GELU** function to each of the 128 numbers and multiply by $W_2$ (128 × 32). GELU is a smooth curve that leaves positive numbers almost unchanged and wipes out most negative ones; this model uses the approximation from Hendrycks and Gimpel (2016):
 
-$$\text{GELU}(u) \approx 0.5\,u\left(1 + \tanh\!\left[\sqrt{2/\pi}\,\left(u + 0.044715\,u^3\right)\right]\right)$$
+$$\text{GELU}(u) \approx 0.5\,u\left(1 + \tanh\!\left[\sqrt{\frac{2}{\pi}}\,\left(u + 0.044715\,u^3\right)\right]\right)$$
 
 The width of 128, four times the vector's, follows the ratio in the original transformer paper, which used 512 and 2048 (Vaswani et al., 2017).
 
@@ -288,7 +288,7 @@ In the dashboard, the "after layer 1" and "after layer 2" columns show each posi
 
 At the end, the last position's vector goes through one final normalization and is multiplied by $W_s$ (32 × 60). Out come 60 numbers, one per symbol, called **logits**: scores with no scale, which can be negative. (The word is the same as the logit of logistic regression, but here it is just the name of these scores before the softmax.) The **softmax** with **temperature** $T$ turns the scores into probabilities:
 
-$$p_c = \frac{e^{z_c / T}}{\sum_{c'} e^{z_{c'} / T}}$$
+$$p_c = \frac{e^{\frac{z_c}{T}}}{\sum_{c'} e^{\frac{z_{c'}}{T}}}$$
 
 **Example**, with the text "a soma" and $T = 1$. The four largest scores are those of the space (6.1016), "t" (3.9096), "r" (3.7498) and "n" (3.5825). Subtracting the largest, 6.1016, and taking the exponential: 1 for the space, $e^{-2.192} = 0.1117$ for "t", 0.0952 for "r" and 0.0805 for "n". The sum of all 60 exponentials (the remaining 56 add up to much less) is 1.6306. So:
 
@@ -436,7 +436,7 @@ The same error in bits, the unit of [Shannon entropy](/en/formulas/shannon-entro
 
 - A language model gives a probability distribution for the next token; writing means drawing from that distribution, appending and repeating.
 - In between there is only arithmetic: embeddings (rows of a matrix), normalizations (a z-score with divisor $n$), attention (dot products, softmax and weighted averages), a small per-position network and sums.
-- The attention of position $i$ is a weighted average of the positions up to $i$, with weights given by the softmax of $q_i \cdot k_j / \sqrt{d}$.
+- The attention of position $i$ is a weighted average of the positions up to $i$, with weights given by the softmax of $\frac{q_i \cdot k_j}{\sqrt{d}}$.
 - The softmax with temperature turns the final scores into probabilities: $T < 1$ concentrates, $T > 1$ spreads out.
 - Training adjusts the weights to lower the average cross-entropy; this model went from 4.10 to 1.53 nats per character on validation.
 
