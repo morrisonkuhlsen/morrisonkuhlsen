@@ -2228,6 +2228,29 @@ pt:
       - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#23-a-ruína-do-jogador" }
       - { t: "Fórmula interativa", u: "/formulas/ruina-jogador.html" }
 
+  - termo: "Leis de De Morgan"
+    slug: leis-de-de-morgan
+    ordem: "leis de de morgan"
+    tambem: ["lei de De Morgan"]
+    def: "Duas regras para negar um “ou” e um “e”: o complemento da união é a interseção dos complementos, e o complemento da interseção é a união dos complementos. Em frase: o contrário de “A ou B” é “nem A nem B”."
+    veja:
+      - { t: "Leis de De Morgan", u: "/matematica-basica/leis-de-morgan.html" }
+
+  - termo: "Tabela-verdade"
+    slug: tabela-verdade
+    ordem: "tabela-verdade"
+    def: "Tabela que lista todas as combinações de verdadeiro (1) e falso (0) das partes de uma frase lógica e o valor da frase em cada uma. Com duas partes, são 4 linhas."
+    veja:
+      - { t: "Leis de De Morgan", u: "/matematica-basica/leis-de-morgan.html#linguagens" }
+
+  - termo: "Porta lógica"
+    slug: porta-logica
+    ordem: "porta logica"
+    tambem: ["portas lógicas"]
+    def: "Peça de circuito que recebe sinais 0 ou 1 e devolve 0 ou 1 segundo uma operação lógica, como E, OU ou NÃO."
+    veja:
+      - { t: "Leis de De Morgan", u: "/matematica-basica/leis-de-morgan.html#linguagens" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -4431,3 +4454,25 @@ en:
     veja:
       - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#23-gamblers-ruin" }
       - { t: "Interactive formula", u: "/en/formulas/gamblers-ruin.html" }
+
+  - termo: "De Morgan's laws"
+    slug: de-morgans-laws
+    ordem: "de morgans laws"
+    def: "Two rules for negating an “or” and an “and”: the complement of a union is the intersection of the complements, and the complement of an intersection is the union of the complements. In words: the opposite of “A or B” is “neither A nor B”."
+    veja:
+      - { t: "De Morgan’s Laws", u: "/en/elementary-math/de-morgans-laws.html" }
+
+  - termo: "Truth table"
+    slug: truth-table
+    ordem: "truth table"
+    def: "A table listing every combination of true (1) and false (0) for the parts of a logical statement, and the value of the statement in each. With two parts, there are 4 rows."
+    veja:
+      - { t: "De Morgan’s Laws", u: "/en/elementary-math/de-morgans-laws.html#linguagens" }
+
+  - termo: "Logic gate"
+    slug: logic-gate
+    ordem: "logic gate"
+    tambem: ["logic gates"]
+    def: "A circuit component that takes signals 0 or 1 and returns 0 or 1 according to a logical operation, such as AND, OR or NOT."
+    veja:
+      - { t: "De Morgan’s Laws", u: "/en/elementary-math/de-morgans-laws.html#linguagens" }

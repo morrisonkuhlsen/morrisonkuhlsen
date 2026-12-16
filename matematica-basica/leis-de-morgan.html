@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Leis de De Morgan — O “Não” que Troca “Ou” por “E”</title>
+  <meta name="description" content="As leis de De Morgan do zero: empurre o “não” para dentro dos parênteses e veja, com folhas recortadas, por que o “ou” vira “e”. Com exercícios.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/leis-de-morgan.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/leis-de-morgan.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/de-morgans-laws.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/leis-de-morgan.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/leis-de-morgan.html">
+  <meta property="og:title" content="Leis de De Morgan — O “Não” que Troca “Ou” por “E”">
+  <meta property="og:description" content="As leis de De Morgan do zero: empurre o “não” para dentro dos parênteses e veja, com folhas recortadas, por que o “ou” vira “e”. Com exercícios.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Leis de De Morgan — O “Não” que Troca “Ou” por “E”">
+  <meta name="twitter:description" content="As leis de De Morgan do zero: empurre o “não” para dentro dos parênteses e veja, com folhas recortadas, por que o “ou” vira “e”. Com exercícios.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também. Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/leis-de-morgan.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/de-morgans-laws.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Leis de De Morgan — O “Não” que Troca “Ou” por “E”</h1>
+    <p class="page-lede">Quando um “não” entra nos parênteses, o <strong>“ou” vira “e”</strong>, e o <strong>“e” vira “ou”</strong>. São as duas leis de De Morgan. Empurre o “não” e repare: a frase muda, mas a região verde termina igual.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#folhas">Experimente</a>
+      <a href="#ideia">A ideia</a>
+      <a href="#porque">Por que vale</a>
+      <a href="#exemplo">Exemplo resolvido</a>
+      <a href="#linguagens">Três linguagens</a>
+      <a href="#probabilidade">Probabilidade</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <!-- 1. Laboratório; estado em ?lei=&r=&x=. -->
+    <section class="calc dob" id="folhas" aria-labelledby="dob-title">
+      <h2 id="dob-title" class="visually-hidden">Empurre o “não”</h2>
+      <div class="dob-leis" role="group" aria-label="Escolha a lei">
+        <button type="button" data-lei="1">1ª lei</button>
+        <button type="button" data-lei="2">2ª lei</button>
+      </div>
+      <div class="dob-dito"></div>
+      <div class="dob-controle">
+        <button type="button" class="dob-ir"></button>
+        <input class="dob-regua" type="range" min="0" max="100" value="0" aria-label="Posição do “não”: de fora para dentro dos parênteses">
+      </div>
+      <p class="dob-legenda"></p>
+      <div class="dob-cena"></div>
+      <p class="dob-result" aria-live="polite">Em verde, no começo e no fim: <strong class="dob-conj"></strong></p>
+      <p class="dob-dica">Arraste os números para onde quiser (no teclado, use as setas).
+        <button type="button" class="dob-mistura">misturar</button> <button type="button" class="dob-volta">voltar ao exemplo</button></p>
+
+      <h3>Para lembrar: conte as folhas</h3>
+      <div class="dob-conta">
+        <div data-folhas="0"><span class="dob-pilha" aria-hidden="true"><i></i><i></i></span><b>nenhuma folha</b><span class="dob-lista"></span><span class="dob-vale"></span></div>
+        <div data-folhas="1"><span class="dob-pilha" aria-hidden="true"><i></i><i></i></span><b>uma folha</b><span class="dob-lista"></span><span class="dob-vale"></span></div>
+        <div data-folhas="2"><span class="dob-pilha" aria-hidden="true"><i></i><i></i></span><b>duas folhas</b><span class="dob-lista"></span><span class="dob-vale"></span></div>
+      </div>
+      <p class="dob-porque" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">A ideia, em português corrente</h2>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="(A \cup B)' = A' \cap B'"></span>
+          <p><strong>Primeira lei.</strong> “Não é verdade que chove <em>ou</em> faz frio” quer dizer “não chove <em>e</em> não faz frio”. Estar fora da união é estar fora de A e também fora de B.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(A \cap B)' = A' \cup B'"></span>
+          <p><strong>Segunda lei.</strong> “Não é verdade que chove <em>e</em> faz frio” quer dizer “não chove <em>ou</em> não faz frio”. Para ficar fora da interseção, basta faltar um dos dois.</p>
+        </div>
+      </div>
+      <p><strong>A′</strong> (lê-se “A linha”) é o <strong>complemento</strong> de A: tudo o que está no universo U e fora de A. É a folha com o furo em A. O sinal ∪ é a união (“ou”) e o ∩ é a interseção (“e”).</p>
+      <p>O “ou” aqui é sempre <strong>inclusivo</strong>: vale também quando as duas coisas acontecem.</p>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="porque-title">
+      <h2 id="porque-title">Por que vale sempre</h2>
+      <p>Experimentar com dez números convence, mas não prova: outro número poderia falhar. A prova vem de olhar para as possibilidades. Qualquer elemento x do universo cai em uma de quatro situações, e só quatro: fora dos dois conjuntos, só em A, só em B ou nos dois. São as quatro linhas desta tabela.</p>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>Onde x está</th><th>(A ∪ B)′</th><th>A′ ∩ B′</th><th>(A ∩ B)′</th><th>A′ ∪ B′</th></tr></thead>
+          <tbody>
+            <tr><td>fora dos dois</td><td>sim</td><td>sim</td><td>sim</td><td>sim</td></tr>
+            <tr><td>só em B</td><td>não</td><td>não</td><td>sim</td><td>sim</td></tr>
+            <tr><td>só em A</td><td>não</td><td>não</td><td>sim</td><td>sim</td></tr>
+            <tr><td>nos dois</td><td>não</td><td>não</td><td>não</td><td>não</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Em cada linha, a segunda coluna é igual à terceira, e a quarta é igual à quinta. Como não existe uma quinta situação, cada par tem exatamente os mesmos elementos, e conjuntos com os mesmos elementos são iguais. Se uma região estiver vazia, a linha dela apenas fica sem nenhum elemento, e o argumento continua valendo.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Exemplo resolvido com números</h2>
+      <p><strong>Dados.</strong> O universo tem os inteiros de 1 a 10. A são os pares e B são os múltiplos de 3:</p>
+      <span class="tex-block" data-tex="\begin{aligned} U &amp;= \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\} \\ A &amp;= \{2, 4, 6, 8, 10\} \\ B &amp;= \{3, 6, 9\} \end{aligned}"></span>
+      <p><strong>Complementos.</strong> Em cada um, o que sobra de U:</p>
+      <span class="tex-block" data-tex="\begin{aligned} A&#x27; &amp;= \{1, 3, 5, 7, 9\} \\ B&#x27; &amp;= \{1, 2, 4, 5, 7, 8, 10\} \end{aligned}"></span>
+      <p><strong>Primeira lei.</strong> Do lado esquerdo, primeiro a união e depois o complemento. Do lado direito, o que é comum a A′ e B′:</p>
+      <span class="tex-block" data-tex="\begin{aligned} A \cup B &amp;= \{2, 3, 4, 6, 8, 9, 10\} \\ (A \cup B)&#x27; &amp;= \{1, 5, 7\} \\ A&#x27; \cap B&#x27; &amp;= \{1, 5, 7\} \end{aligned}"></span>
+      <p><strong>Segunda lei.</strong> Do lado esquerdo, primeiro a interseção e depois o complemento. Do lado direito, tudo o que está em A′ ou em B′:</p>
+      <span class="tex-block" data-tex="\begin{aligned} A \cap B &amp;= \{6\} \\ (A \cap B)&#x27; &amp;= \{1, 2, 3, 4, 5, 7, 8, 9, 10\} \\ A&#x27; \cup B&#x27; &amp;= \{1, 2, 3, 4, 5, 7, 8, 9, 10\} \end{aligned}"></span>
+      <p><strong>Interpretação.</strong> Os números 1, 5 e 7 não são pares nem múltiplos de 3. Já o 6 é o único que é as duas coisas, e por isso é o único que falta na segunda lei. Um exemplo confere a lei, mas quem a prova é a tabela da seção anterior.</p>
+    </section>
+
+    <section class="lesson" id="linguagens" aria-labelledby="ling-title">
+      <h2 id="ling-title">A mesma lei em três linguagens</h2>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th></th><th>Conjuntos</th><th>Lógica</th><th>Circuitos</th></tr></thead>
+          <tbody>
+            <tr><td>não</td><td><span data-tex="A'"></span></td><td><span data-tex="\neg p"></span></td><td><span data-tex="A'"></span> (porta NÃO)</td></tr>
+            <tr><td>ou</td><td><span data-tex="A \cup B"></span></td><td><span data-tex="p \lor q"></span></td><td><span data-tex="A + B"></span> (porta OU)</td></tr>
+            <tr><td>e</td><td><span data-tex="A \cap B"></span></td><td><span data-tex="p \land q"></span></td><td><span data-tex="A \cdot B"></span> (porta E)</td></tr>
+            <tr><td>1ª lei</td><td><span data-tex="(A \cup B)' = A' \cap B'"></span></td><td><span data-tex="\neg(p \lor q) \Leftrightarrow \neg p \land \neg q"></span></td><td><span data-tex="(A + B)' = A' \cdot B'"></span></td></tr>
+            <tr><td>2ª lei</td><td><span data-tex="(A \cap B)' = A' \cup B'"></span></td><td><span data-tex="\neg(p \land q) \Leftrightarrow \neg p \lor \neg q"></span></td><td><span data-tex="(A \cdot B)' = A' + B'"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A ligação entre elas é uma só: p é a frase “x está em A” e q é a frase “x está em B”. Uma <strong>porta lógica</strong> é a versão física da operação: recebe sinais 0 (não) ou 1 (sim) e devolve 0 ou 1. A lista de resultados para todas as entradas é a <strong>tabela-verdade</strong>; a da seção “Por que vale sempre” é uma delas, com “sim” no lugar de 1.</p>
+      <div class="tip"><strong>Cuidado com o +.</strong> Em circuitos, A + B é “A ou B”, não é a soma comum: ligado com ligado dá ligado, ou seja, 1 + 1 = 1.</div>
+    </section>
+
+    <section class="lesson" id="probabilidade" aria-labelledby="prob-title">
+      <h2 id="prob-title">Para que serve em probabilidade</h2>
+      <p>As leis traduzem “nenhum dos dois” e “não os dois” em contas com o complemento, P(E′) = 1 − P(E):</p>
+      <span class="tex-block" data-tex="\begin{aligned} P(A&#x27; \cap B&#x27;) &amp;= P\big((A \cup B)&#x27;\big) = 1 - P(A \cup B) \\ P(A&#x27; \cup B&#x27;) &amp;= P\big((A \cap B)&#x27;\big) = 1 - P(A \cap B) \end{aligned}"></span>
+      <p><strong>Dados (números ilustrativos).</strong> Numa turma de 40 alunos, 25 gostam de café (A), 18 gostam de chá (B) e 8 gostam dos dois. Sorteia-se um aluno ao acaso. Qual é a chance de ele não gostar de nenhum dos dois?</p>
+      <p><strong>Passo 1: a união.</strong> Somam-se os dois grupos e desconta-se quem foi contado duas vezes:</p>
+      <span class="tex-block" data-tex="\begin{aligned} P(A \cup B) &amp;= P(A) + P(B) - P(A \cap B) \\ &amp;= \frac{25}{40} + \frac{18}{40} - \frac{8}{40} \\ &amp;= \frac{43}{40} - \frac{8}{40} \\ &amp;= \frac{35}{40} \end{aligned}"></span>
+      <p><strong>Passo 2: o complemento.</strong> Pela primeira lei, “nem café nem chá” é o complemento da união:</p>
+      <span class="tex-block" data-tex="\begin{aligned} P(A&#x27; \cap B&#x27;) &amp;= 1 - \frac{35}{40} \\ &amp;= \frac{40}{40} - \frac{35}{40} \\ &amp;= \frac{5}{40} = 0{,}125 \end{aligned}"></span>
+      <p><strong>Interpretação.</strong> Dos 40 alunos, 5 não gostam de nenhum dos dois, ou 12,5% da turma. Pela segunda lei, quem não gosta <em>dos dois ao mesmo tempo</em> é um grupo bem maior: 40 − 8 = 32 alunos, que inclui quem gosta só de café ou só de chá.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="arm-title">
+      <h2 id="arm-title">Armadilhas</h2>
+      <p><strong>Distribuir o “não” sem trocar o sinal.</strong> Em geral, (A ∪ B)′ <em>não</em> é A′ ∪ B′. No exemplo dos números de 1 a 10, o primeiro é {1, 5, 7} e o segundo é {1, 2, 3, 4, 5, 7, 8, 9, 10}.</p>
+      <p><strong>Esquecer os parênteses.</strong> ¬p ∨ q nega só o p; ¬(p ∨ q) nega a frase inteira. Com p = 1 e q = 1, o primeiro vale 1 e o segundo vale 0.</p>
+      <p><strong>Multiplicar sem independência.</strong> De Morgan diz que “nenhum dos dois” é A′ ∩ B′, mas não diz que P(A′ ∩ B′) = P(A′) · P(B′). Isso só vale quando A e B são independentes. Na turma do café, o produto daria um valor errado:</p>
+      <span class="tex-block" data-tex="P(A&#x27;) \cdot P(B&#x27;) = \frac{15}{40} \cdot \frac{22}{40} = \frac{330}{1600} = 0{,}20625 \;\ne\; 0{,}125"></span>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+      <div class="exercise">
+        <p><strong>1.</strong> Com U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {1, 2, 3, 4} e B = {3, 4, 5}, ache (A ∪ B)′ e (A ∩ B)′ e confira cada um pelo outro lado da lei.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>A ∪ B = {1, 2, 3, 4, 5}, então (A ∪ B)′ = <strong>{6, 7, 8}</strong>. A ∩ B = {3, 4}, então (A ∩ B)′ = <strong>{1, 2, 5, 6, 7, 8}</strong>.</p><p>Conferindo: A′ = {5, 6, 7, 8} e B′ = {1, 2, 6, 7, 8}. O que é comum aos dois é {6, 7, 8}, e tudo o que está em pelo menos um deles é {1, 2, 5, 6, 7, 8}.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>2.</strong> Escreva a negação de “Ana estuda estatística e programa em Julia”.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>“<strong>Ana não estuda estatística ou não programa em Julia</strong>.” Basta uma das duas coisas falhar para a frase original ser falsa. Dizer “não estuda e não programa” afirmaria mais do que a negação.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>3.</strong> Um filtro de dados guarda as linhas com idade ≥ 18 <strong>e</strong> renda &lt; 2.000. Qual condição descreve as linhas descartadas? (Nenhum valor está faltando.)</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>Pela segunda lei, nega-se cada parte e o “e” vira “ou”: <strong>idade &lt; 18 ou renda ≥ 2.000</strong>. A negação de ≥ é &lt;, e a de &lt; é ≥: o valor do limite muda de lado.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>4.</strong> Um dado equilibrado é lançado 4 vezes, com lançamentos independentes. Qual é a probabilidade de sair pelo menos um 6?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>A lei vale para quantos conjuntos houver: o contrário de “6 no 1º, ou no 2º, ou no 3º, ou no 4º” é “não 6 no 1º, <em>e</em> não no 2º, <em>e</em> não no 3º, <em>e</em> não no 4º”. Como os lançamentos são independentes, aqui se pode multiplicar:</p><span class="tex-block" data-tex="\begin{aligned} P(\text{nenhum 6}) &amp;= \left(\frac{5}{6}\right)^4 = \frac{625}{1296} \\ P(\text{pelo menos um 6}) &amp;= 1 - \frac{625}{1296} \\ &amp;= \frac{1296}{1296} - \frac{625}{1296} \\ &amp;= \frac{671}{1296} \approx 0{,}5177 \end{aligned}"></span><p>A chance é de <strong>cerca de 51,77%</strong>, pouco mais da metade.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax (em inglês). Seção 1.5 (a primeira lei em conjuntos, demonstrada com diagramas de Venn, e a segunda proposta como exercício) e seção 2.6 (as leis na lógica, com tabelas-verdade). <a href="https://openstax.org/books/contemporary-mathematics/pages/1-5-set-operations-with-three-sets">openstax.org (1.5)</a>, <a href="https://openstax.org/books/contemporary-mathematics/pages/2-6-de-morgans-laws">openstax.org (2.6)</a></li>
+      </ul>
+      <p>As duas leis, a versão com qualquer número de conjuntos, os exemplos e as contas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/DeMorgan.lean</code>, no repositório do site). O laboratório foi conferido contra todas as combinações possíveis de regiões.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="/matematica-basica/conjuntos.html" rel="prev"><span>Anterior</span>Conjuntos — Diagrama de Venn Interativo</a>
+      <a class="pager-next" href="/matematica-basica/constantes.html" rel="next"><span>Próximo</span>Constantes — π, e e o Número de Ouro</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -3227,3 +3227,190 @@
 #lab .lab-lines { margin-top: .8rem; }
 #lab .lab-note { margin: .4rem 0 0; font-size: .92rem; line-height: 1.5; }
 #lab .var[hidden] { display: none; }
+
+/* ================================================================ leis de De Morgan */
+
+.lesson .plain-table .katex { white-space: nowrap; }
+
+.dob {
+  --dob-res: color-mix(in srgb, var(--tone-3) 34%, var(--surface));
+  padding-top: 1.6rem;
+}
+
+.dob-leis {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.dob-leis button {
+  padding: .35rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: .92rem;
+  cursor: pointer;
+}
+
+.dob-leis button[aria-pressed="true"] { background: var(--text-strong); color: var(--bg); font-weight: 600; }
+
+/* A frase */
+.dob-frase { display: block; width: 100%; max-width: 560px; margin: .2rem auto 0; }
+
+.dob-peca text {
+  font-size: 23px;
+  font-weight: 600;
+  fill: var(--text-strong);
+  text-anchor: middle;
+}
+
+.dob-peca.is-par text { font-size: 38px; font-weight: 300; fill: var(--text-muted); }
+.dob-peca.is-a text,
+.dob-peca.is-b text { font: italic 34px KaTeX_Math, serif; }
+.dob-peca.is-a text { fill: var(--tone-1); }
+.dob-peca.is-b text { fill: var(--tone-2); }
+.dob-peca.is-op rect { fill: var(--bg); stroke: var(--text-muted); stroke-width: 1.4; }
+.dob-peca.is-op.is-virou rect { stroke: var(--tone-3); stroke-width: 2.2; }
+.dob-peca.is-nao { cursor: pointer; }
+.dob-peca.is-nao rect { fill: var(--text-strong); }
+.dob-peca.is-nao text { fill: var(--bg); }
+
+.dob-controle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem 1.1rem;
+  margin: .5rem 0 1rem;
+}
+
+.dob-ir {
+  min-width: 16.5rem;
+  padding: .6rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tone-3);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dob-ir:hover { filter: brightness(1.08); }
+.dob-regua { flex: 0 1 220px; accent-color: var(--tone-3); }
+
+.dob-legenda {
+  max-width: 33rem;
+  min-height: 3.2em;
+  margin: 0 auto .3rem;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.dob-legenda b { color: var(--text-strong); }
+
+/* A mesa e as folhas */
+.dob-mesa { display: block; overflow: visible; width: 100%; max-width: 600px; margin: 0 auto; }
+.dob-u { fill: var(--bg); stroke: var(--border); }
+
+.dob-folha { pointer-events: none; stroke-width: 1.3; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .22)); }
+.dob-folha.is-a { fill: color-mix(in srgb, var(--tone-1) 36%, transparent); stroke: var(--tone-1); }
+.dob-folha.is-b { fill: color-mix(in srgb, var(--tone-2) 36%, transparent); stroke: var(--tone-2); }
+.dob-folha.is-res { fill: var(--dob-res); stroke: var(--tone-3); }
+
+.dob-contorno circle { fill: none; stroke-width: 2; }
+.dob-contorno circle.is-a { stroke: var(--tone-1); }
+.dob-contorno circle.is-b { stroke: var(--tone-2); stroke-dasharray: 7 5; }
+.dob-nome { font: italic 25px KaTeX_Math, serif; fill: var(--text-strong); text-anchor: middle; }
+.dob-nome.is-a,
+.dob-nome.is-b { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.dob-nome.is-a { fill: var(--tone-1); }
+.dob-nome.is-b { fill: var(--tone-2); }
+
+.dob-ficha { cursor: grab; touch-action: none; transition: transform .35s cubic-bezier(.3, 1.3, .5, 1); }
+.dob-ficha circle { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.2; }
+.dob-ficha text {
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--text-strong);
+  text-anchor: middle;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dob-ficha.is-in circle { stroke: var(--tone-3); stroke-width: 2.4; }
+.dob-ficha.is-sel circle { fill: var(--text-strong); }
+.dob-ficha.is-sel text { fill: var(--bg); }
+.dob-ficha.is-drag { cursor: grabbing; transition: none; }
+.dob-ficha:focus-visible { outline: none; }
+.dob-ficha:focus-visible circle { stroke: var(--tone-2); stroke-width: 4; }
+
+.dob-result { margin: .1rem 0 0; text-align: center; }
+.dob-conj { color: var(--tone-3); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.dob-dica { margin: .35rem 0 0; font-size: .85rem; line-height: 1.7; text-align: center; color: var(--text-muted); }
+
+.dob-dica button {
+  padding: 0 .2rem;
+  border: 0;
+  background: none;
+  color: var(--tone-1);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Conte as folhas */
+.dob-conta { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+
+.dob-conta > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  min-width: 0;
+  padding: .9rem .4rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: .9rem;
+  text-align: center;
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.dob-conta b { color: var(--text-strong); }
+.dob-conta .is-in { border-color: var(--tone-3); background: color-mix(in srgb, var(--tone-3) 13%, transparent); }
+.dob-lista { font-variant-numeric: tabular-nums; }
+.dob-vale { margin-top: auto; font-size: .82rem; color: var(--text-muted); }
+.dob-conta .is-in .dob-vale { color: var(--tone-3); font-weight: 600; }
+
+.dob-pilha { position: relative; width: 52px; height: 36px; }
+.dob-pilha i {
+  position: absolute;
+  inset: 0 10px 8px 0;
+  border: 1.4px dashed var(--border);
+  border-radius: 5px;
+}
+.dob-pilha i + i { inset: 8px 0 0 10px; }
+[data-folhas="1"] .dob-pilha i:first-child,
+[data-folhas="2"] .dob-pilha i:first-child { border: 1.4px solid var(--tone-1); background: color-mix(in srgb, var(--tone-1) 36%, transparent); }
+[data-folhas="2"] .dob-pilha i + i { border: 1.4px solid var(--tone-2); background: color-mix(in srgb, var(--tone-2) 36%, transparent); }
+
+.dob-porque { min-height: 3em; margin: .9rem 0 0; line-height: 1.5; text-align: center; text-wrap: balance; }
+
+@media (max-width: 560px) {
+  .dob { padding-inline: .8rem; }
+  .dob-conta { gap: .4rem; }
+  .dob-conta > div { font-size: .82rem; }
+  .dob-legenda { min-height: 4.7em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dob-ficha,
+  .dob-conta > div { transition: none; }
+}

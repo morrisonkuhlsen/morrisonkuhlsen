@@ -55,3 +55,4 @@ import Provas.Modulo
 import Provas.Sistemas
 import Provas.Aniversario
 import Provas.Dados
+import Provas.DeMorgan

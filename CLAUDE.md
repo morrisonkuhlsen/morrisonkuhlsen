@@ -775,6 +775,9 @@ mesmo commit, sem esperar pedido:
 | cadeia de Markov | Markov chain |
 | matriz de transição | transition matrix |
 | ruína do jogador | gambler's ruin |
+| leis de De Morgan | De Morgan's laws |
+| tabela-verdade | truth table |
+| porta lógica (E, OU, NÃO) | logic gate (AND, OR, NOT) |
 
 ---
 

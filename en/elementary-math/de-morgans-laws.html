@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>De Morgan's Laws — The “Not” That Swaps “Or” and “And”</title>
+  <meta name="description" content="De Morgan's laws from scratch: push the “not” inside the brackets and see, with cut-out sheets of paper, why “or” turns into “and”. With exercises.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/de-morgans-laws.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/leis-de-morgan.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/de-morgans-laws.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/leis-de-morgan.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/de-morgans-laws.html">
+  <meta property="og:title" content="De Morgan's Laws — The “Not” That Swaps “Or” and “And”">
+  <meta property="og:description" content="De Morgan's laws from scratch: push the “not” inside the brackets and see, with cut-out sheets of paper, why “or” turns into “and”. With exercises.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="De Morgan's Laws — The “Not” That Swaps “Or” and “And”">
+  <meta name="twitter:description" content="De Morgan's laws from scratch: push the “not” inside the brackets and see, with cut-out sheets of paper, why “or” turns into “and”. With exercises.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too. It comes before the stylesheet so the page does not flash the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/leis-de-morgan.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/leis-de-morgan.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">De Morgan's Laws — The “Not” That Swaps “Or” and “And”</h1>
+    <p class="page-lede">When a “not” goes through brackets, <strong>“or” turns into “and”</strong>, and <strong>“and” turns into “or”</strong>. Those are De Morgan's two laws. Push the “not” and notice: the sentence changes, but the green region ends up the same.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#folhas">Try it</a>
+      <a href="#ideia">The idea</a>
+      <a href="#porque">Why it works</a>
+      <a href="#exemplo">Worked example</a>
+      <a href="#linguagens">Three languages</a>
+      <a href="#probabilidade">Probability</a>
+      <a href="#armadilhas">Pitfalls</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- 1. Lab; state in ?lei=&r=&x=. -->
+    <section class="calc dob" id="folhas" aria-labelledby="dob-title">
+      <h2 id="dob-title" class="visually-hidden">Push the “not”</h2>
+      <div class="dob-leis" role="group" aria-label="Choose the law">
+        <button type="button" data-lei="1">1st law</button>
+        <button type="button" data-lei="2">2nd law</button>
+      </div>
+      <div class="dob-dito"></div>
+      <div class="dob-controle">
+        <button type="button" class="dob-ir"></button>
+        <input class="dob-regua" type="range" min="0" max="100" value="0" aria-label="Position of the “not”: from outside to inside the brackets">
+      </div>
+      <p class="dob-legenda"></p>
+      <div class="dob-cena"></div>
+      <p class="dob-result" aria-live="polite">In green, at the start and at the end: <strong class="dob-conj"></strong></p>
+      <p class="dob-dica">Drag the numbers anywhere you like (on the keyboard, use the arrow keys).
+        <button type="button" class="dob-mistura">shuffle</button> <button type="button" class="dob-volta">back to the example</button></p>
+
+      <h3>To remember: count the sheets</h3>
+      <div class="dob-conta">
+        <div data-folhas="0"><span class="dob-pilha" aria-hidden="true"><i></i><i></i></span><b>no sheets</b><span class="dob-lista"></span><span class="dob-vale"></span></div>
+        <div data-folhas="1"><span class="dob-pilha" aria-hidden="true"><i></i><i></i></span><b>one sheet</b><span class="dob-lista"></span><span class="dob-vale"></span></div>
+        <div data-folhas="2"><span class="dob-pilha" aria-hidden="true"><i></i><i></i></span><b>two sheets</b><span class="dob-lista"></span><span class="dob-vale"></span></div>
+      </div>
+      <p class="dob-porque" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">The idea, in plain English</h2>
+      <div class="facts is-pairs">
+        <div class="fact">
+          <span class="rule-tex" data-tex="(A \cup B)' = A' \cap B'"></span>
+          <p><strong>First law.</strong> “It is not true that it is raining <em>or</em> cold” means “it is not raining <em>and</em> it is not cold”. Being outside the union means being outside A and also outside B.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(A \cap B)' = A' \cup B'"></span>
+          <p><strong>Second law.</strong> “It is not true that it is raining <em>and</em> cold” means “it is not raining <em>or</em> it is not cold”. To be outside the intersection, missing one of the two is enough.</p>
+        </div>
+      </div>
+      <p><strong>A′</strong> (read “A prime”) is the <strong>complement</strong> of A: everything in the universe U that is outside A. It is the sheet with the hole at A. The sign ∪ is the union (“or”) and ∩ is the intersection (“and”).</p>
+      <p>The “or” here is always <strong>inclusive</strong>: it also holds when both things happen.</p>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="porque-title">
+      <h2 id="porque-title">Why it always works</h2>
+      <p>Trying it with ten numbers is convincing, but it is not a proof: some other number might fail. The proof comes from looking at the possibilities. Any element x of the universe falls into one of four situations, and only four: outside both sets, only in A, only in B, or in both. Those are the four rows of this table.</p>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>Where x is</th><th>(A ∪ B)′</th><th>A′ ∩ B′</th><th>(A ∩ B)′</th><th>A′ ∪ B′</th></tr></thead>
+          <tbody>
+            <tr><td>outside both</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+            <tr><td>only in B</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr>
+            <tr><td>only in A</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr>
+            <tr><td>in both</td><td>no</td><td>no</td><td>no</td><td>no</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In every row, the second column equals the third, and the fourth equals the fifth. Since there is no fifth situation, each pair has exactly the same elements, and sets with the same elements are equal. If a region is empty, its row simply has no elements, and the argument still holds.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Worked example with numbers</h2>
+      <p><strong>Data.</strong> The universe has the integers from 1 to 10. A is the even numbers and B is the multiples of 3:</p>
+      <span class="tex-block" data-tex="\begin{aligned} U &amp;= \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\} \\ A &amp;= \{2, 4, 6, 8, 10\} \\ B &amp;= \{3, 6, 9\} \end{aligned}"></span>
+      <p><strong>Complements.</strong> For each one, what is left of U:</p>
+      <span class="tex-block" data-tex="\begin{aligned} A&#x27; &amp;= \{1, 3, 5, 7, 9\} \\ B&#x27; &amp;= \{1, 2, 4, 5, 7, 8, 10\} \end{aligned}"></span>
+      <p><strong>First law.</strong> On the left side, first the union and then the complement. On the right side, what A′ and B′ have in common:</p>
+      <span class="tex-block" data-tex="\begin{aligned} A \cup B &amp;= \{2, 3, 4, 6, 8, 9, 10\} \\ (A \cup B)&#x27; &amp;= \{1, 5, 7\} \\ A&#x27; \cap B&#x27; &amp;= \{1, 5, 7\} \end{aligned}"></span>
+      <p><strong>Second law.</strong> On the left side, first the intersection and then the complement. On the right side, everything in A′ or in B′:</p>
+      <span class="tex-block" data-tex="\begin{aligned} A \cap B &amp;= \{6\} \\ (A \cap B)&#x27; &amp;= \{1, 2, 3, 4, 5, 7, 8, 9, 10\} \\ A&#x27; \cup B&#x27; &amp;= \{1, 2, 3, 4, 5, 7, 8, 9, 10\} \end{aligned}"></span>
+      <p><strong>Interpretation.</strong> The numbers 1, 5 and 7 are neither even nor multiples of 3. And 6 is the only one that is both, which is why it is the only one missing in the second law. An example checks the law, but what proves it is the table in the previous section.</p>
+    </section>
+
+    <section class="lesson" id="linguagens" aria-labelledby="ling-title">
+      <h2 id="ling-title">The same law in three languages</h2>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th></th><th>Sets</th><th>Logic</th><th>Circuits</th></tr></thead>
+          <tbody>
+            <tr><td>not</td><td><span data-tex="A'"></span></td><td><span data-tex="\neg p"></span></td><td><span data-tex="A'"></span> (NOT gate)</td></tr>
+            <tr><td>or</td><td><span data-tex="A \cup B"></span></td><td><span data-tex="p \lor q"></span></td><td><span data-tex="A + B"></span> (OR gate)</td></tr>
+            <tr><td>and</td><td><span data-tex="A \cap B"></span></td><td><span data-tex="p \land q"></span></td><td><span data-tex="A \cdot B"></span> (AND gate)</td></tr>
+            <tr><td>1st law</td><td><span data-tex="(A \cup B)' = A' \cap B'"></span></td><td><span data-tex="\neg(p \lor q) \Leftrightarrow \neg p \land \neg q"></span></td><td><span data-tex="(A + B)' = A' \cdot B'"></span></td></tr>
+            <tr><td>2nd law</td><td><span data-tex="(A \cap B)' = A' \cup B'"></span></td><td><span data-tex="\neg(p \land q) \Leftrightarrow \neg p \lor \neg q"></span></td><td><span data-tex="(A \cdot B)' = A' + B'"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A single link connects them: p is the statement “x is in A” and q is the statement “x is in B”. A <strong>logic gate</strong> is the physical version of the operation: it takes signals 0 (no) or 1 (yes) and returns 0 or 1. The list of results for every input is the <strong>truth table</strong>; the one in “Why it always works” is one of these, with “yes” in place of 1.</p>
+      <div class="tip"><strong>Careful with the +.</strong> In circuits, A + B means “A or B”, not ordinary addition: on with on gives on, so 1 + 1 = 1.</div>
+    </section>
+
+    <section class="lesson" id="probabilidade" aria-labelledby="prob-title">
+      <h2 id="prob-title">Where it helps in probability</h2>
+      <p>The laws turn “neither” and “not both” into calculations with the complement, P(E′) = 1 − P(E):</p>
+      <span class="tex-block" data-tex="\begin{aligned} P(A&#x27; \cap B&#x27;) &amp;= P\big((A \cup B)&#x27;\big) = 1 - P(A \cup B) \\ P(A&#x27; \cup B&#x27;) &amp;= P\big((A \cap B)&#x27;\big) = 1 - P(A \cap B) \end{aligned}"></span>
+      <p><strong>Data (made-up numbers).</strong> In a class of 40 students, 25 like coffee (A), 18 like tea (B) and 8 like both. One student is picked at random. What is the chance that they like neither?</p>
+      <p><strong>Step 1: the union.</strong> Add the two groups and subtract those counted twice:</p>
+      <span class="tex-block" data-tex="\begin{aligned} P(A \cup B) &amp;= P(A) + P(B) - P(A \cap B) \\ &amp;= \frac{25}{40} + \frac{18}{40} - \frac{8}{40} \\ &amp;= \frac{43}{40} - \frac{8}{40} \\ &amp;= \frac{35}{40} \end{aligned}"></span>
+      <p><strong>Step 2: the complement.</strong> By the first law, “neither coffee nor tea” is the complement of the union:</p>
+      <span class="tex-block" data-tex="\begin{aligned} P(A&#x27; \cap B&#x27;) &amp;= 1 - \frac{35}{40} \\ &amp;= \frac{40}{40} - \frac{35}{40} \\ &amp;= \frac{5}{40} = 0.125 \end{aligned}"></span>
+      <p><strong>Interpretation.</strong> Of the 40 students, 5 like neither, or 12.5% of the class. By the second law, those who do not like <em>both at once</em> form a much larger group: 40 − 8 = 32 students, which includes those who like only coffee or only tea.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="arm-title">
+      <h2 id="arm-title">Pitfalls</h2>
+      <p><strong>Distributing the “not” without switching the sign.</strong> In general, (A ∪ B)′ is <em>not</em> A′ ∪ B′. In the example with the numbers from 1 to 10, the first is {1, 5, 7} and the second is {1, 2, 3, 4, 5, 7, 8, 9, 10}.</p>
+      <p><strong>Forgetting the brackets.</strong> ¬p ∨ q negates only p; ¬(p ∨ q) negates the whole statement. With p = 1 and q = 1, the first is 1 and the second is 0.</p>
+      <p><strong>Multiplying without independence.</strong> De Morgan says that “neither” is A′ ∩ B′, but it does not say that P(A′ ∩ B′) = P(A′) · P(B′). That only holds when A and B are independent. In the coffee class, the product would give a wrong value:</p>
+      <span class="tex-block" data-tex="P(A&#x27;) \cdot P(B&#x27;) = \frac{15}{40} \cdot \frac{22}{40} = \frac{330}{1600} = 0.20625 \;\ne\; 0.125"></span>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+      <div class="exercise">
+        <p><strong>1.</strong> With U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {1, 2, 3, 4} and B = {3, 4, 5}, find (A ∪ B)′ and (A ∩ B)′ and check each one using the other side of the law.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>A ∪ B = {1, 2, 3, 4, 5}, so (A ∪ B)′ = <strong>{6, 7, 8}</strong>. A ∩ B = {3, 4}, so (A ∩ B)′ = <strong>{1, 2, 5, 6, 7, 8}</strong>.</p><p>Check: A′ = {5, 6, 7, 8} and B′ = {1, 2, 6, 7, 8}. What they have in common is {6, 7, 8}, and everything in at least one of them is {1, 2, 5, 6, 7, 8}.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>2.</strong> Write the negation of “Ana studies statistics and codes in Julia”.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>“<strong>Ana does not study statistics or does not code in Julia</strong>.” One of the two failing is enough to make the original statement false. Saying “does not study and does not code” would claim more than the negation does.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>3.</strong> A data filter keeps the rows with age ≥ 18 <strong>and</strong> income &lt; 2,000. Which condition describes the discarded rows? (No values are missing.)</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>By the second law, negate each part and “and” becomes “or”: <strong>age &lt; 18 or income ≥ 2,000</strong>. The negation of ≥ is &lt;, and that of &lt; is ≥: the boundary value switches sides.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>4.</strong> A fair die is rolled 4 times, with independent rolls. What is the probability of getting at least one 6?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>The law holds for any number of sets: the opposite of “6 on the 1st, or the 2nd, or the 3rd, or the 4th” is “no 6 on the 1st, <em>and</em> none on the 2nd, <em>and</em> none on the 3rd, <em>and</em> none on the 4th”. Since the rolls are independent, multiplying is allowed here:</p><span class="tex-block" data-tex="\begin{aligned} P(\text{no 6}) &amp;= \left(\frac{5}{6}\right)^4 = \frac{625}{1296} \\ P(\text{at least one 6}) &amp;= 1 - \frac{625}{1296} \\ &amp;= \frac{1296}{1296} - \frac{625}{1296} \\ &amp;= \frac{671}{1296} \approx 0.5177 \end{aligned}"></span><p>The chance is <strong>about 51.77%</strong>, slightly more than half.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Kirk, D. (2023). <i>Contemporary Mathematics</i>. OpenStax. Section 1.5 (the first law for sets, proved with Venn diagrams, and the second set as an exercise) and section 2.6 (the laws in logic, with truth tables). <a href="https://openstax.org/books/contemporary-mathematics/pages/1-5-set-operations-with-three-sets">openstax.org (1.5)</a>, <a href="https://openstax.org/books/contemporary-mathematics/pages/2-6-de-morgans-laws">openstax.org (2.6)</a></li>
+      </ul>
+      <p>Both laws, the version for any number of sets, the examples and the calculations in the exercises are proved in the Lean proof assistant (<code>provas/Provas/DeMorgan.lean</code>, in the site repository). The lab was checked against every possible combination of regions.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/conjuntos.html" rel="prev"><span>Previous</span>Sets (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/constantes.html" rel="next"><span>Next</span>Constants (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>
