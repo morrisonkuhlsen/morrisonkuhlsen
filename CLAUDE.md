@@ -778,6 +778,10 @@ mesmo commit, sem esperar pedido:
 | leis de De Morgan | De Morgan's laws |
 | tabela-verdade | truth table |
 | porta lógica (E, OU, NÃO) | logic gate (AND, OR, NOT) |
+| distribuição beta | beta distribution |
+| distribuição a priori / a posteriori | prior / posterior distribution |
+| intervalo de credibilidade | credible interval |
+| parada ótima | optimal stopping |
 
 ---
 

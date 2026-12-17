@@ -1,22 +1,22 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dice, 23 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
+title: "100 dice, 31 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
 categories: [PROBABILITY, STATISTICS, JULIA]
 tags: [Probability, Simulation, Julia, R, Python]
 lang: en
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Twenty-three calculations by hand with dice: mean, variance, binomial, Poisson, chi-square, Bayes' theorem, a Markov chain and gambler's ruin."
+description: "Thirty-one calculations by hand with dice: mean, variance, binomial, Poisson, chi-square, Bayes' theorem, a Markov chain, gambler's ruin and optimal stopping."
 mathjax: true
 slug: math-with-100-dice
 ---
 
-I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 23 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life").
+I bought 100 six-sided dice. Dice are the cheapest material there is for learning probability: every calculation in this post can be checked by rolling the dice on a table. There are 31 calculations, from the simplest (the mean of one die) to the ones that only work with many dice (the sum of 100 dice, a fairness test and a "half-life"), including a problem Pepys sent to Newton in 1693.
 
 Every calculation follows the same script: the data of the problem, the formula, the numbers in place of the letters, the arithmetic one operation at a time, the result and what it means. The code, in Julia, R and Python, checks the arithmetic.
 
-**Assumptions used throughout the post:** each die is fair (all six faces have the same chance, $\frac{1}{6}$) and the rolls are independent (the result of one die changes nothing about the others). Section 11 shows how to test the first assumption with your own dice, and section 14 is the exception: there, one of the 100 dice is loaded.
+**Assumptions used throughout the post:** each die is fair (all six faces have the same chance, $\frac{1}{6}$) and the rolls are independent (the result of one die changes nothing about the others). Section 11 shows how to test the first assumption with your own dice, and sections 14 and 30 are the exceptions: in 14, one of the 100 dice is loaded, and in 30 the chance of a 6 is unknown.
 
 ---
 
@@ -2382,11 +2382,868 @@ tokens   chance of doubling before hitting zero
   </div>
 </div>
 
+## 24) Two dice showing the same face
+
+**Question.** Two dice are rolled together. What is the chance that both show the same face, whichever face it is?
+
+**Data:** two fair, independent dice (the assumptions of the post). As in section 2, there are $6 \times 6 = 36$ pairs of outcomes, all with the same chance, $\dfrac{1}{6} \cdot \dfrac{1}{6} = \dfrac{1}{36}$.
+
+**Formula.** When all cases have the same chance, the chance of an event is the fraction of cases in which it happens:
+
+$$
+P(A) = \frac{\text{favorable cases}}{\text{possible cases}}.
+$$
+
+**Favorable cases.** The faces are equal in the pairs (1, 1), (2, 2), (3, 3), (4, 4), (5, 5) and (6, 6): 6 of them, the diagonal of the table of 36.
+
+**Calculation:**
+
+$$
+\begin{aligned}
+P(\text{same face}) &= \frac{6}{36} \\
+&= \frac{1}{6} \\
+&= 0.1667
+\end{aligned}
+$$
+
+**Second route: the complement.** The faces are different when the 1st die shows any of the 6 faces and the 2nd shows one of the other 5: that is $6 \times 5 = 30$ cases.
+
+$$
+\begin{aligned}
+P(\text{different faces}) &= \frac{30}{36} \\
+&= \frac{5}{6}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(\text{same face}) &= 1 - \frac{5}{6} \\
+&= \frac{1}{6}
+\end{aligned}
+$$
+
+**Intuition.** The 1st die can land on any face, because it does not have to hit anything. Only the 2nd has to match it, and that has chance $\frac{1}{6}$. With two dice of $n$ faces, the same reasoning gives $n$ matching pairs out of $n^2$, that is, $\frac{n}{n^2} = \frac{1}{n}$.
+
+**Interpretation.** The faces match in 16.67% of rolls of two dice: 1 roll in 6, as a long-run average. That does not guarantee a match every 6 rolls.
+
+## 25) Two 6s: a face chosen in advance
+
+**Question.** What if the face is chosen before the roll? What is the chance of a 6 on both dice?
+
+**Data:** the same as in section 24. Now only one of the 36 pairs works: (6, 6).
+
+**Calculation, by counting:**
+
+$$
+P(\text{two 6s}) = \frac{1}{36} = 0.0278
+$$
+
+**Second route: independence.** Since the dice are independent, the chance that both show a 6 is the product of the chances that each one shows a 6:
+
+$$
+\begin{aligned}
+P(\text{two 6s}) &= P(\text{1st shows 6}) \cdot P(\text{2nd shows 6}) \\
+&= \frac{1}{6} \cdot \frac{1}{6} \\
+&= \frac{1}{36}
+\end{aligned}
+$$
+
+**Third route: the complement.** The opposite of "two 6s" is "at least one of the dice does not show a 6". Each die fails to show a 6 with chance $\frac{5}{6}$, and both fail together with chance $\frac{5}{6} \cdot \frac{5}{6} = \frac{25}{36}$. By the addition rule, which removes the case counted twice:
+
+$$
+\begin{aligned}
+P(\text{some die is not a 6}) &= \frac{5}{6} + \frac{5}{6} - \frac{25}{36} \\
+&= \frac{30}{36} + \frac{30}{36} - \frac{25}{36} \\
+&= \frac{35}{36}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(\text{two 6s}) &= 1 - \frac{35}{36} \\
+&= \frac{1}{36}
+\end{aligned}
+$$
+
+**Link to section 24.** "Same face" brings together six cases that cannot happen at the same time: two 1s, two 2s, and so on up to two 6s. Each has chance $\frac{1}{36}$, and the sum gives the chance in section 24:
+
+$$
+\begin{aligned}
+P(\text{same face}) &= 6 \cdot \frac{1}{36} \\
+&= \frac{6}{36} \\
+&= \frac{1}{6}
+\end{aligned}
+$$
+
+**Interpretation.** Two 6s come up in 2.78% of rolls, 1 in 36. "Did they match?" and "did two 6s come up?" sound like the same question, but the first accepts six outcomes and the second only one: choosing the face in advance makes the event 6 times less likely. The same holds for any coincidence: it is much more likely that *some* coincidence happens than one named beforehand.
+
+## 26) Exactly two 6s on four dice
+
+**Question.** Four dice are rolled together. What is the chance that exactly two of them show a 6?
+
+**Data:**
+
+- number of dice: $n = 4$ (from the question);
+- chance of a 6 on one die: $p = \frac{1}{6}$; chance of another face: $1 - p = \frac{5}{6}$;
+- $S$ is the number of dice showing a 6.
+
+**Step 1: which two dice show the 6.** Call the dice A, B, C and D. The two that show a 6 can be:
+
+- A and B, A and C, A and D;
+- B and C, B and D;
+- C and D.
+
+That is 6 ways. To count without listing: the 1st die chosen has 4 options and the 2nd has the 3 left, which gives $4 \times 3 = 12$. But each pair was counted twice ("A, then B" is the same pair as "B, then A"), so divide by 2:
+
+$$
+\frac{4 \times 3}{2} = \frac{12}{2} = 6.
+$$
+
+This count is the **combination** of 4 items taken 2 at a time, written $\binom{4}{2}$ (read "4 choose 2"). With factorials ($4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$ and $2! = 2 \cdot 1 = 2$):
+
+$$
+\begin{aligned}
+\binom{4}{2} &= \frac{4!}{2! \cdot 2!} \\
+&= \frac{24}{2 \cdot 2} \\
+&= \frac{24}{4} \\
+&= 6.
+\end{aligned}
+$$
+
+In the denominator, one $2!$ removes the order of the 2 dice chosen, and the other the order of the 2 left out. The 6 here counts **ways**; it is a coincidence that it equals the number of faces.
+
+**Step 2: the chance of each way.** Fix one of them, for example A and B with a 6, C and D without. Since the dice are independent, multiply the four chances:
+
+$$
+\begin{aligned}
+\frac{1}{6} \cdot \frac{1}{6} \cdot \frac{5}{6} \cdot \frac{5}{6} &= \frac{1 \cdot 1 \cdot 5 \cdot 5}{6 \cdot 6 \cdot 6 \cdot 6} \\
+&= \frac{25}{1{,}296}
+\end{aligned}
+$$
+
+The other five ways have the same chance: only the order of the factors changes.
+
+**Step 3: add the ways.** The 6 ways cannot happen at the same time (with exactly two 6s, a single pair of dice shows the 6s), so the chances add up:
+
+$$
+\begin{aligned}
+P(S &= 2) \\
+&= 6 \times \frac{25}{1{,}296} \\
+&= \frac{150}{1{,}296}
+\end{aligned}
+$$
+
+Dividing the numerator and the denominator by 6:
+
+$$
+P(S = 2) = \frac{25}{216} = 0.1157
+$$
+
+**The general formula** is that of the binomial distribution (section 6), with $n = 4$:
+
+$$
+\begin{aligned}
+P(S &= s) \\
+&= \binom{4}{s}\left(\frac{1}{6}\right)^{s}\left(\frac{5}{6}\right)^{4-s}.
+\end{aligned}
+$$
+
+**Check by counting everything.** The four dice have $6^4 = 1{,}296$ equally likely outcomes (section 3). For each number $s$ of 6s, there are $\binom{4}{s}$ choices of which dice show a 6, and each of the other $4 - s$ dice has 5 possible faces:
+
+| How many 6s ($s$) | Cases: $\binom{4}{s} \cdot 5^{4-s}$ | $P(S = s)$ |
+|---:|---:|---:|
+| 0 | 1 · 625 = 625 | 0.4823 |
+| 1 | 4 · 125 = 500 | 0.3858 |
+| 2 | 6 · 25 = 150 | 0.1157 |
+| 3 | 4 · 5 = 20 | 0.0154 |
+| 4 | 1 · 1 = 1 | 0.0008 |
+| **Sum** | **1,296** | **1** |
+
+**If the question is "at least two 6s":** three or four 6s also count.
+
+$$
+\begin{aligned}
+P(S \ge 2) &= \frac{150 + 20 + 1}{1{,}296} \\
+&= \frac{171}{1{,}296}
+\end{aligned}
+$$
+
+Dividing the numerator and the denominator by 9:
+
+$$
+P(S \ge 2) = \frac{19}{144} = 0.1319
+$$
+
+**Interpretation.** Exactly two 6s come up in 11.57% of rolls of the four dice, about 1 in 9; also accepting three or four 6s, the chance rises to 13.19%. Rolling the four at once or one at a time makes no difference, because the dice are independent.
+
+## 27) How many rounds until exactly two 6s come up
+
+**Question.** Rolling the four dice over and over, how many rounds does it take until exactly two 6s come up?
+
+**Data:**
+
+- chance of success in one round: $p = \frac{25}{216}$ (section 26);
+- chance of failure: $1 - p = \frac{216 - 25}{216} = \frac{191}{216}$;
+- $T$ is the number of the round in which the first success comes, counting that round ($T = 1, 2, 3, \dots$).
+
+**Formula.** The rounds are independent and have the same chance $p$, so $T$ follows the geometric distribution of section 7, with a different $p$:
+
+$$
+\begin{aligned}
+P(T &= t) \\
+&= \left(\frac{191}{216}\right)^{t-1} \cdot \frac{25}{216}.
+\end{aligned}
+$$
+
+**Mean.** By section 7, the mean of the geometric is $\frac{1}{p}$. One way to see why: the first round is always spent; with chance $p$ it settles the matter, and with chance $1 - p$ everything starts over, with the same mean wait as before. So $E[T] = 1 + (1 - p)\,E[T]$, which gives $p\,E[T] = 1$. Substituting:
+
+$$
+\begin{aligned}
+E[T] &= \frac{1}{p} \\
+&= \frac{1}{\frac{25}{216}} \\
+&= \frac{216}{25} \\
+&= 8.64 \text{ rounds}
+\end{aligned}
+$$
+
+**How many rounds for a given chance.** Taking more than $t$ rounds means failing in the first $t$, which has chance $\left(\frac{191}{216}\right)^t$. So:
+
+$$
+P(T \le t) = 1 - \left(\frac{191}{216}\right)^t.
+$$
+
+For this chance to reach a level $c$, we need $\left(\frac{191}{216}\right)^t \le 1 - c$. Taking the natural logarithm of both sides and dividing by $\ln\left(\frac{191}{216}\right) = -0.1230$, which is negative and therefore flips the inequality:
+
+$$
+t \ge \frac{\ln(1 - c)}{\ln\left(\frac{191}{216}\right)} = \frac{\ln(1 - c)}{-0.1230}.
+$$
+
+Since $t$ is a whole number of rounds, round up. The divisions use the logarithm with all its digits:
+
+| Chance $c$ | $\ln(1 - c)$ | $\dfrac{\ln(1 - c)}{-0.1230}$ | Rounds |
+|---:|---:|---:|---:|
+| 50% | −0.6931 | 5.64 | 6 |
+| 90% | −2.3026 | 18.72 | 19 |
+| 95% | −2.9957 | 24.35 | 25 |
+| 99% | −4.6052 | 37.44 | 38 |
+
+Checking the first row: $P(T \le 5) = 1 - 0.5406 = 0.4594$, below 50%, and $P(T \le 6) = 1 - 0.4781 = 0.5219$, above it.
+
+**Interpretation.** On average it takes 8.64 rounds, about 9. But the wait varies a lot: half the time the success comes by the 6th round, and 10.93% of the time ($\left(\frac{191}{216}\right)^{18} = 0.1093$) it still has not come after 18 rounds. The median (6) is below the mean (8.64) because a few long waits pull the mean up. And the process has no memory: after 10 rounds without success, the mean wait from then on is still 8.64 rounds. If "at least two 6s" counts ($p = \frac{19}{144}$), the mean drops to $\frac{144}{19} = 7.58$ rounds.
+
+The code checks the calculations in sections 24 to 27:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Section 24: two dice showing the same face, counting the 36 pairs
+pairs = [(a, b) for a in 1:6 for b in 1:6]
+same = count(((a, b),) -&gt; a == b, pairs)
+@printf("Same face: %d of %d = %.4f\n", same, length(pairs), same / length(pairs))
+
+# Section 25: both dice showing a 6
+double_six = count(((a, b),) -&gt; a == 6 &amp;&amp; b == 6, pairs)
+@printf("Two 6s: %d of %d = %.4f\n", double_six, length(pairs), double_six / length(pairs))
+
+# Section 26: how many 6s come up on four dice, counting the 1,296 outcomes and with the binomial
+println("\nhow many 6s   cases   count    binomial")
+outcomes = Iterators.product(1:6, 1:6, 1:6, 1:6)
+for s in 0:4
+    cases = count(r -&gt; count(==(6), r) == s, outcomes)
+    @printf("%11d   %5d   %.4f   %.4f\n", s, cases, cases / 6^4, pdf(Binomial(4, 1 / 6), s))
+end
+@printf("At least two 6s: %.4f\n", 1 - cdf(Binomial(4, 1 / 6), 1))
+
+# Section 27: rounds of the four dice until exactly two 6s come up
+p = pdf(Binomial(4, 1 / 6), 2)
+@printf("\nMean number of rounds: %.2f\n", 1 / p)
+# Julia's Geometric(p) counts the failures before the 1st success; add 1 to count rounds
+wait = Geometric(p)
+for c in [0.50, 0.90, 0.95, 0.99]
+    @printf("%2.0f%% chance: %2d rounds\n", 100c, quantile(wait, c) + 1)
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Same face: 6 of 36 = 0.1667
+Two 6s: 1 of 36 = 0.0278
+
+how many 6s   cases   count    binomial
+          0     625   0.4823   0.4823
+          1     500   0.3858   0.3858
+          2     150   0.1157   0.1157
+          3      20   0.0154   0.0154
+          4       1   0.0008   0.0008
+At least two 6s: 0.1319
+
+Mean number of rounds: 8.64
+50% chance:  6 rounds
+90% chance: 19 rounds
+95% chance: 25 rounds
+99% chance: 38 rounds</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Section 24: two dice showing the same face, counting the 36 pairs
+pairs &lt;- expand.grid(a = 1:6, b = 1:6)
+same &lt;- sum(pairs$a == pairs$b)
+cat(sprintf("Same face: %d of %d = %.4f\n", same, nrow(pairs), same / nrow(pairs)))
+
+# Section 25: both dice showing a 6
+double_six &lt;- sum(pairs$a == 6 &amp; pairs$b == 6)
+cat(sprintf("Two 6s: %d of %d = %.4f\n", double_six, nrow(pairs), double_six / nrow(pairs)))
+
+# Section 26: how many 6s come up on four dice, counting the 1,296 outcomes and with the binomial
+cat("\nhow many 6s   cases   count    binomial\n")
+outcomes &lt;- expand.grid(rep(list(1:6), 4))
+sixes &lt;- rowSums(outcomes == 6)
+for (s in 0:4) {
+  cases &lt;- sum(sixes == s)
+  cat(sprintf("%11d   %5d   %.4f   %.4f\n", s, cases, cases / 6^4, dbinom(s, 4, 1 / 6)))
+}
+cat(sprintf("At least two 6s: %.4f\n", 1 - pbinom(1, 4, 1 / 6)))
+
+# Section 27: rounds of the four dice until exactly two 6s come up
+p &lt;- dbinom(2, 4, 1 / 6)
+cat(sprintf("\nMean number of rounds: %.2f\n", 1 / p))
+# R's qgeom counts the failures before the 1st success; add 1 to count rounds
+for (c in c(0.50, 0.90, 0.95, 0.99)) {
+  cat(sprintf("%2.0f%% chance: %2d rounds\n", 100 * c, qgeom(c, p) + 1))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Same face: 6 of 36 = 0.1667
+Two 6s: 1 of 36 = 0.0278
+
+how many 6s   cases   count    binomial
+          0     625   0.4823   0.4823
+          1     500   0.3858   0.3858
+          2     150   0.1157   0.1157
+          3      20   0.0154   0.0154
+          4       1   0.0008   0.0008
+At least two 6s: 0.1319
+
+Mean number of rounds: 8.64
+50% chance:  6 rounds
+90% chance: 19 rounds
+95% chance: 25 rounds
+99% chance: 38 rounds</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from itertools import product
+from scipy.stats import binom, geom
+
+# Section 24: two dice showing the same face, counting the 36 pairs
+pairs = list(product(range(1, 7), repeat=2))
+same = sum(a == b for a, b in pairs)
+print(f"Same face: {same} of {len(pairs)} = {same / len(pairs):.4f}")
+
+# Section 25: both dice showing a 6
+double_six = sum(a == 6 and b == 6 for a, b in pairs)
+print(f"Two 6s: {double_six} of {len(pairs)} = {double_six / len(pairs):.4f}")
+
+# Section 26: how many 6s come up on four dice, counting the 1,296 outcomes and with the binomial
+print("\nhow many 6s   cases   count    binomial")
+outcomes = list(product(range(1, 7), repeat=4))
+for s in range(5):
+    cases = sum(r.count(6) == s for r in outcomes)
+    print(f"{s:11d}   {cases:5d}   {cases / 6**4:.4f}   {binom.pmf(s, 4, 1 / 6):.4f}")
+print(f"At least two 6s: {1 - binom.cdf(1, 4, 1 / 6):.4f}")
+
+# Section 27: rounds of the four dice until exactly two 6s come up
+p = binom.pmf(2, 4, 1 / 6)
+print(f"\nMean number of rounds: {1 / p:.2f}")
+# SciPy's geom already counts the trials up to the 1st success (k ≥ 1): no need to add 1
+for c in [0.50, 0.90, 0.95, 0.99]:
+    print(f"{100 * c:2.0f}% chance: {geom.ppf(c, p):2.0f} rounds")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Same face: 6 of 36 = 0.1667
+Two 6s: 1 of 36 = 0.0278
+
+how many 6s   cases   count    binomial
+          0     625   0.4823   0.4823
+          1     500   0.3858   0.3858
+          2     150   0.1157   0.1157
+          3      20   0.0154   0.0154
+          4       1   0.0008   0.0008
+At least two 6s: 0.1319
+
+Mean number of rounds: 8.64
+50% chance:  6 rounds
+90% chance: 19 rounds
+95% chance: 25 rounds
+99% chance: 38 rounds</pre>
+</div>
+  </div>
+</div>
+
+## 28) Newton and Pepys: one 6 on 6 dice, two on 12 or three on 18?
+
+**A bit of history.** In November 1693, Samuel Pepys wrote to Isaac Newton with a question about a bet on dice, and Newton replied in three letters. Pepys thought the third option below was the most likely; Newton showed it was the first. According to Stigler (2006), who analyzed the letters, Newton's answer was right and his exact enumeration was correct, but the logical argument he gave to justify it contained an error. The question, in the form in which Stigler sums it up:
+
+**Question.** With fair dice, which is more likely?
+
+- A: at least one 6, rolling 6 dice;
+- B: at least two 6s, rolling 12 dice;
+- C: at least three 6s, rolling 18 dice.
+
+At first sight the three look equal, because all of them ask for the same proportion: one 6 for every 6 dice.
+
+**Data:** chance of a 6 on one die, $p = \frac{1}{6}$. The number of 6s on $n$ dice follows the binomial (section 6). In each case we use the complement: "at least $k$" is 1 minus the chance of "fewer than $k$".
+
+**A, with 6 dice:**
+
+- no 6: $\left(\dfrac{5}{6}\right)^6 = 0.334898$
+- $P_A = 1 - 0.334898 = 0.665102$
+
+**B, with 12 dice:**
+
+- no 6: $\left(\dfrac{5}{6}\right)^{12} = 0.112157$
+- one 6: $\dbinom{12}{1} \cdot \dfrac{1}{6} \cdot \left(\dfrac{5}{6}\right)^{11} = 12 \cdot \dfrac{1}{6} \cdot \left(\dfrac{5}{6}\right)^{11} = 0.269176$
+- sum: $0.112157 + 0.269176 = 0.381333$
+- $P_B = 1 - 0.381333 = 0.618667$
+
+**C, with 18 dice:** this is the calculation in section 17, because three or more 6s on 18 dice is the same as the 3rd 6 coming by the 18th roll.
+
+- no 6, one 6 and two 6s: $0.037561 + 0.135220 + 0.229874 = 0.402654$ (with all digits)
+- $P_C = 1 - 0.402654 = 0.597346$
+
+| Bet | Asks for | Chance | Chance of hitting the mean exactly |
+|---|---|---:|---:|
+| A | at least 1 six on 6 dice | 66.51% | 40.19% |
+| B | at least 2 sixes on 12 dice | 61.87% | 29.61% |
+| C | at least 3 sixes on 18 dice | 59.73% | 24.52% |
+
+**Why the chance drops.** In all three cases the bet asks for "at least the mean". Stigler (2006) explains that, in these cases, the chance of landing at the mean or above exceeds 50% by a fraction of the chance of landing **exactly** on the mean. That chance of hitting the mean exactly shrinks as the number of dice grows, because the results spread over more values (last column of the table). So the edge over 50% shrinks from A to C.
+
+**Interpretation.** Bet A is the best: 66.51%, against 61.87% and 59.73%. Asking for the same proportion with more dice does not give the same chance. The result depends on the dice being fair: Stigler (2006) cites an example in which, with chance $\frac{1}{4}$ per roll instead of $\frac{1}{6}$, B becomes more likely than A (84.16% against 82.20%).
+
+## 29) 6-6 or 6-5: which sequence takes longer?
+
+**Question.** A die is rolled over and over. On average, how many rolls does it take until a 6 followed by another 6 (6-6) appears? And until a 6 followed by a 5 (6-5)?
+
+At first sight the waits should be equal: in each pair of consecutive rolls, the two sequences have the same chance, $\frac{1}{36}$.
+
+**Data:** chance of each face, $\frac{1}{6}$. The calculation uses two states, as in section 13:
+
+- state 0: the last roll was not a 6 (or nothing has been rolled yet);
+- state 1: the last roll was a 6;
+- $E_0$ and $E_1$ are the mean waits, in rolls still to go, from each state.
+
+**Equations for 6-6.** From state 0, one roll is spent; with chance $\frac{1}{6}$ a 6 comes up and we move to state 1, and with chance $\frac{5}{6}$ we stay in state 0. From state 1, one roll is spent; with chance $\frac{1}{6}$ a 6 comes up and the wait is over, and with chance $\frac{5}{6}$ we go back to state 0:
+
+$$
+\begin{gathered}
+E_0 = 1 + \frac{1}{6}E_1 + \frac{5}{6}E_0 \\
+E_1 = 1 + \frac{5}{6}E_0.
+\end{gathered}
+$$
+
+In the first equation, subtracting $\frac{5}{6}E_0$ from both sides leaves $\frac{1}{6}E_0 = 1 + \frac{1}{6}E_1$; multiplying by 6, $E_0 = 6 + E_1$. Substituting into the second:
+
+$$
+\begin{aligned}
+E_1 &= 1 + \frac{5}{6}(6 + E_1) \\
+&= 1 + 5 + \frac{5}{6}E_1 \\
+&= 6 + \frac{5}{6}E_1
+\end{aligned}
+$$
+
+Subtracting $\frac{5}{6}E_1$ from both sides, $\frac{1}{6}E_1 = 6$, so $E_1 = 36$ and $E_0 = 6 + 36 = 42$.
+
+**Equations for 6-5.** The equation for state 0 is the same, and $E_0 = 6 + E_1$ still holds. The one for state 1 changes: with chance $\frac{1}{6}$ a 5 comes up and the wait is over; with chance $\frac{1}{6}$ another 6 comes up, which already serves as a start, and we stay in state 1; with chance $\frac{4}{6}$ a 1 to 4 comes up and we go back to state 0:
+
+$$
+E_1 = 1 + \frac{1}{6}E_1 + \frac{4}{6}E_0
+$$
+
+Substituting $E_0 = 6 + E_1$:
+
+$$
+\begin{aligned}
+E_1 &= 1 + \frac{1}{6}E_1 + \frac{4}{6}(6 + E_1) \\
+&= 1 + 4 + \frac{1}{6}E_1 + \frac{4}{6}E_1 \\
+&= 5 + \frac{5}{6}E_1
+\end{aligned}
+$$
+
+Subtracting $\frac{5}{6}E_1$ from both sides, $\frac{1}{6}E_1 = 5$, so $E_1 = 30$ and $E_0 = 6 + 30 = 36$.
+
+**Where the difference comes from.** When 6-6 fails after a 6, the roll that failed is never a 6, and everything starts from scratch. When 6-5 fails because another 6 came up, that 6 already serves as a start. Another way to see it: in the long run both sequences appear with the same frequency, but 6-6s come in clusters (6-6-6 contains two overlapping 6-6s), so the gaps between them are more irregular and the first appearance takes longer.
+
+**A race between the two.** If both sequences are awaited on the same die, which comes first? Let $x$ be the chance that 6-5 comes first, starting from state 0, and $y$, starting from state 1. From state 1, a 5 gives the win to 6-5, a 6 gives the win to 6-6, and a 1 to 4 sends us back to state 0:
+
+$$
+\begin{gathered}
+x = \frac{1}{6}y + \frac{5}{6}x \\
+y = \frac{1}{6} \cdot 1 + \frac{1}{6} \cdot 0 + \frac{4}{6}x.
+\end{gathered}
+$$
+
+The first gives $\frac{1}{6}x = \frac{1}{6}y$, that is, $x = y$. In the second, $y = \frac{1}{6} + \frac{4}{6}y$, so $\frac{2}{6}y = \frac{1}{6}$ and $y = \frac{1}{2}$. Hence $x = \frac{1}{2}$.
+
+**Interpretation.** The mean wait for 6-6 is 42 rolls (the same as in section 13), and for 6-5 it is 36. Even so, in a race, each sequence comes first 50% of the time: after a 6, the next roll decides, and 5 and 6 have the same chance. Waiting longer on average does not mean losing more often: mean waiting time and chance of coming first answer different questions.
+
+## 30) Bayes with infinitely many hypotheses: what is this die's chance of a 6?
+
+**Question.** Suppose a die was rolled 100 times and gave 18 sixes (an illustrative result; a fair die gives exactly that 9.71% of the time, section 6). Without assuming that the die is fair, what can be said about the chance $p$ that this die shows a 6?
+
+**Idea.** In section 14 there were only two hypotheses: the fair die or the loaded one. Here $p$ can be any number between 0 and 1. Bayes' theorem still holds: what we believe about $p$ after the data (the **posterior distribution**) is proportional to what we believed before (the **prior distribution**) times the chance of the data for each value of $p$.
+
+**Data:**
+
+- $n = 100$ rolls and $k = 18$ sixes (from the question);
+- uniform prior: before the rolls, all values of $p$ between 0 and 1 are treated as equally plausible (density 1 on $[0, 1]$). This is a choice, and the result depends on it.
+
+**Formula.** For each $p$, the chance of 18 sixes in 100 is the binomial one, $\binom{100}{18}p^{18}(1-p)^{82}$. Multiplying by the prior, which equals 1, and setting aside the constant $\binom{100}{18}$, which does not depend on $p$, for $p$ between 0 and 1:
+
+$$
+f(p \mid \text{data}) \propto p^{18}(1-p)^{82}.
+$$
+
+The symbol $\propto$ means "proportional to": all that is missing is the constant that makes the area under the curve equal to 1. A density of the form $p^{a-1}(1-p)^{b-1}$ is that of the **beta distribution**, Beta($a$, $b$). Here $a - 1 = 18$ and $b - 1 = 82$: the posterior is Beta(19, 83). In general, with a uniform prior and $k$ successes in $n$ trials, the posterior is Beta($k + 1$, $n - k + 1$).
+
+**Posterior mean.** It is the mean of $p$ weighted by the density:
+
+$$
+\begin{aligned}
+E[p \mid \text{data}] &= \frac{\int_0^1 p \cdot p^{18}(1-p)^{82}\,dp}{\int_0^1 p^{18}(1-p)^{82}\,dp} \\
+&= \frac{\int_0^1 p^{19}(1-p)^{82}\,dp}{\int_0^1 p^{18}(1-p)^{82}\,dp}.
+\end{aligned}
+$$
+
+To do this division without computing the integrals, we use a relation between them. For whole numbers $a, b \ge 0$, let $I(a, b) = \int_0^1 p^{a}(1-p)^{b}\,dp$. Integrating $I(a + 1, b)$ by parts, with $u = p^{a+1}$ and $dv = (1-p)^b\,dp$ (so $du = (a+1)p^a\,dp$ and $v = -\frac{(1-p)^{b+1}}{b+1}$), the boundary term $u \cdot v$ is zero at $p = 0$ and at $p = 1$, and what remains is:
+
+$$
+I(a + 1, b) = \frac{a + 1}{b + 1}\, I(a, b + 1).
+$$
+
+Since $(1-p)^{b+1} = (1-p)^b - p(1-p)^b$, we have $I(a, b + 1) = I(a, b) - I(a + 1, b)$. Substituting and multiplying by $b + 1$:
+
+$$
+\begin{aligned}
+(b + 1)\, I(a + 1, b) &= (a + 1)\, I(a, b) \\
+&\quad - (a + 1)\, I(a + 1, b)
+\end{aligned}
+$$
+
+$$
+(a + b + 2)\, I(a + 1, b) = (a + 1)\, I(a, b)
+$$
+
+$$
+\frac{I(a + 1, b)}{I(a, b)} = \frac{a + 1}{a + b + 2}
+$$
+
+With $a = 18$ and $b = 82$:
+
+$$
+\begin{aligned}
+E[p \mid \text{data}] &= \frac{18 + 1}{18 + 82 + 2} \\
+&= \frac{19}{102} \\
+&= 0.1863
+\end{aligned}
+$$
+
+In general, the posterior mean is $\frac{k + 1}{n + 2}$: it is as if one success and one failure were added to the data.
+
+**Credible interval.** The values that leave 2.5% of the area of Beta(19, 83) on each side have no simple formula; they come from software (`quantile(Beta(19, 83), 0.025)` in Julia, `qbeta(0.025, 19, 83)` in R, `beta.ppf(0.025, 19, 83)` in SciPy, and the same with 0.975):
+
+- 95% credible interval: $[0.1172, 0.2670]$;
+- $P(p > \tfrac{1}{6} \mid \text{data}) = 0.6803$.
+
+**Interpretation.** With 18 sixes in 100, the mean estimate of the chance of a 6 is 18.63%, a little above the observed proportion, 18%, because the uniform prior pulls the estimate toward 50%. Within this model, there is a 95% probability that $p$ lies between 11.72% and 26.70%. That sentence is valid for a credible interval, but **not** for a confidence interval like the one in section 10, where the parameter is a fixed number and the 95% describes the method. The price is depending on the prior: a different prior gives a different interval. The interval contains $\frac{1}{6} = 16.67\%$, and the posterior chance that $p$ exceeds $\frac{1}{6}$ is 68.03%: 100 rolls are not enough to say whether this die shows more 6s than a fair one.
+
+## 31) Stop or roll again: optimal stopping
+
+**Question.** You roll a die and win, in points, the value of the face. After seeing the face you can stop or roll again, but if you roll again you lose the previous value and keep the new one. With up to 2 rolls, when is it worth rolling again, and what is the game worth on average? And with up to 3?
+
+**Idea.** Work backwards. On the last roll there is no choice: you keep the face, and the mean is 3.5 (section 1). On an earlier roll, compare the face with what you expect to win by continuing: if the face is larger, stop; if it is smaller, roll again.
+
+**Data:** $V_k$ is the mean value of the game with up to $k$ rolls, playing in the best way. $V_1 = 3.5$.
+
+**Formula.** For each face, keep the larger of the face and the value of continuing, $V_k$:
+
+$$
+V_{k+1} = \frac{1}{6}\sum_{\text{face} = 1}^{6} \max(\text{face},\ V_k).
+$$
+
+**With up to 2 rolls.** Continuing is worth $V_1 = 3.5$. So you stop on 4, 5 or 6 and roll again on 1, 2 or 3 (and in those three cases the mean value is 3.5):
+
+$$
+\begin{aligned}
+V_2 &= \frac{3.5 + 3.5 + 3.5 + 4 + 5 + 6}{6} \\
+&= \frac{10.5 + 15}{6} \\
+&= \frac{25.5}{6} \\
+&= 4.25
+\end{aligned}
+$$
+
+**With up to 3 rolls.** On the 1st roll, continuing is worth $V_2 = 4.25$. So you stop on 5 or 6 and roll again on 1, 2, 3 or 4:
+
+$$
+\begin{aligned}
+V_3 &= \frac{4 \times 4.25 + 5 + 6}{6} \\
+&= \frac{17 + 11}{6} \\
+&= \frac{28}{6} \\
+&= \frac{14}{3} \\
+&= 4.6667
+\end{aligned}
+$$
+
+**More rolls.** The same calculation, repeated:
+
+| Up to $k$ rolls | Stop on the 1st roll with | $V_k$ |
+|---:|---|---:|
+| 1 | any face | 3.5000 |
+| 2 | 4, 5 or 6 | 4.2500 |
+| 3 | 5 or 6 | 4.6667 |
+| 4 | 5 or 6 | 4.9444 |
+| 5 | 5 or 6 | 5.1296 |
+
+**Interpretation.** The rule "stop when what you have is worth more than what you expect to win by continuing" takes the mean value from 3.5 to 4.25 with one extra chance and to 4.67 with two. With up to 3 rolls, a 4 on the first roll should be rolled again, even though it is above the mean of one die: the comparison is with the value of continuing (4.25), not with 3.5. Each extra roll helps less than the previous one (+0.75, +0.42, +0.28, +0.19), and the value never exceeds 6. A limit of the calculation: it only looks at the mean. Someone who cannot take the risk of ending with a 1 may prefer to stop earlier, even at a small cost to the mean.
+
+The code checks the calculations in sections 28 to 31:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Section 28: Newton and Pepys, at least k sixes on 6k dice
+for k in 1:3
+    @printf("At least %d of %2d dice show a 6: %.4f\n", k, 6k, 1 - cdf(Binomial(6k, 1 / 6), k - 1))
+end
+
+# Section 29: mean wait for 6-6 and for 6-5; E₀ and E₁ are the waits from the states
+# "the last roll was not a 6" and "the last roll was a 6"; each row is an equation of the section
+six_six = [1/6 -1/6; -5/6 1] \ [1, 1]
+six_five = [1/6 -1/6; -4/6 5/6] \ [1, 1]
+@printf("\nMean wait for 6-6: %.2f rolls\n", six_six[1])
+@printf("Mean wait for 6-5: %.2f rolls\n", six_five[1])
+# race: x and y are the chances that 6-5 comes before 6-6, starting from each state
+race = [1/6 -1/6; -4/6 1] \ [0, 1/6]
+@printf("Chance that 6-5 comes before 6-6: %.4f\n", race[1])
+
+# Section 30: a uniform prior and 18 sixes in 100 rolls give the posterior Beta(19, 83)
+posterior = Beta(19, 83)
+@printf("\nPosterior mean: %.4f\n", mean(posterior))
+@printf("95%% credible interval: [%.4f, %.4f]\n",
+        quantile(posterior, 0.025), quantile(posterior, 0.975))
+@printf("P(p &gt; 1/6 | data): %.4f\n", 1 - cdf(posterior, 1 / 6))
+
+# Section 31: value of the game with up to k rolls; roll again when the face is below
+# the value of continuing
+println("\nrolls   value of the game")
+value = 3.5                                       # a single roll: the mean of one die
+@printf("%5d   %.4f\n", 1, value)
+for k in 2:5
+    global value = sum(max.(1:6, value)) / 6
+    @printf("%5d   %.4f\n", k, value)
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">At least 1 of  6 dice show a 6: 0.6651
+At least 2 of 12 dice show a 6: 0.6187
+At least 3 of 18 dice show a 6: 0.5973
+
+Mean wait for 6-6: 42.00 rolls
+Mean wait for 6-5: 36.00 rolls
+Chance that 6-5 comes before 6-6: 0.5000
+
+Posterior mean: 0.1863
+95% credible interval: [0.1172, 0.2670]
+P(p &gt; 1/6 | data): 0.6803
+
+rolls   value of the game
+    1   3.5000
+    2   4.2500
+    3   4.6667
+    4   4.9444
+    5   5.1296</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Section 28: Newton and Pepys, at least k sixes on 6k dice
+for (k in 1:3) {
+  cat(sprintf("At least %d of %2d dice show a 6: %.4f\n", k, 6 * k, 1 - pbinom(k - 1, 6 * k, 1 / 6)))
+}
+
+# Section 29: mean wait for 6-6 and for 6-5; E₀ and E₁ are the waits from the states
+# "the last roll was not a 6" and "the last roll was a 6"; each row is an equation of the section
+six_six &lt;- solve(matrix(c(1/6, -1/6, -5/6, 1), 2, byrow = TRUE), c(1, 1))
+six_five &lt;- solve(matrix(c(1/6, -1/6, -4/6, 5/6), 2, byrow = TRUE), c(1, 1))
+cat(sprintf("\nMean wait for 6-6: %.2f rolls\n", six_six[1]))
+cat(sprintf("Mean wait for 6-5: %.2f rolls\n", six_five[1]))
+# race: x and y are the chances that 6-5 comes before 6-6, starting from each state
+race &lt;- solve(matrix(c(1/6, -1/6, -4/6, 1), 2, byrow = TRUE), c(0, 1/6))
+cat(sprintf("Chance that 6-5 comes before 6-6: %.4f\n", race[1]))
+
+# Section 30: a uniform prior and 18 sixes in 100 rolls give the posterior Beta(19, 83)
+cat(sprintf("\nPosterior mean: %.4f\n", 19 / (19 + 83)))
+cat(sprintf("95%% credible interval: [%.4f, %.4f]\n",
+            qbeta(0.025, 19, 83), qbeta(0.975, 19, 83)))
+cat(sprintf("P(p &gt; 1/6 | data): %.4f\n", 1 - pbeta(1 / 6, 19, 83)))
+
+# Section 31: value of the game with up to k rolls; roll again when the face is below
+# the value of continuing
+cat("\nrolls   value of the game\n")
+value &lt;- 3.5                                      # a single roll: the mean of one die
+cat(sprintf("%5d   %.4f\n", 1, value))
+for (k in 2:5) {
+  value &lt;- mean(pmax(1:6, value))
+  cat(sprintf("%5d   %.4f\n", k, value))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">At least 1 of  6 dice show a 6: 0.6651
+At least 2 of 12 dice show a 6: 0.6187
+At least 3 of 18 dice show a 6: 0.5973
+
+Mean wait for 6-6: 42.00 rolls
+Mean wait for 6-5: 36.00 rolls
+Chance that 6-5 comes before 6-6: 0.5000
+
+Posterior mean: 0.1863
+95% credible interval: [0.1172, 0.2670]
+P(p &gt; 1/6 | data): 0.6803
+
+rolls   value of the game
+    1   3.5000
+    2   4.2500
+    3   4.6667
+    4   4.9444
+    5   5.1296</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copy
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+from scipy.stats import beta, binom
+
+# Section 28: Newton and Pepys, at least k sixes on 6k dice
+for k in range(1, 4):
+    print(f"At least {k} of {6 * k:2d} dice show a 6: {1 - binom.cdf(k - 1, 6 * k, 1 / 6):.4f}")
+
+# Section 29: mean wait for 6-6 and for 6-5; E₀ and E₁ are the waits from the states
+# "the last roll was not a 6" and "the last roll was a 6"; each row is an equation of the section
+six_six = np.linalg.solve([[1 / 6, -1 / 6], [-5 / 6, 1]], [1, 1])
+six_five = np.linalg.solve([[1 / 6, -1 / 6], [-4 / 6, 5 / 6]], [1, 1])
+print(f"\nMean wait for 6-6: {six_six[0]:.2f} rolls")
+print(f"Mean wait for 6-5: {six_five[0]:.2f} rolls")
+# race: x and y are the chances that 6-5 comes before 6-6, starting from each state
+race = np.linalg.solve([[1 / 6, -1 / 6], [-4 / 6, 1]], [0, 1 / 6])
+print(f"Chance that 6-5 comes before 6-6: {race[0]:.4f}")
+
+# Section 30: a uniform prior and 18 sixes in 100 rolls give the posterior Beta(19, 83)
+posterior = beta(19, 83)
+print(f"\nPosterior mean: {posterior.mean():.4f}")
+print(f"95% credible interval: [{posterior.ppf(0.025):.4f}, {posterior.ppf(0.975):.4f}]")
+print(f"P(p &gt; 1/6 | data): {posterior.sf(1 / 6):.4f}")
+
+# Section 31: value of the game with up to k rolls; roll again when the face is below
+# the value of continuing
+print("\nrolls   value of the game")
+value = 3.5                                       # a single roll: the mean of one die
+print(f"{1:5d}   {value:.4f}")
+for k in range(2, 6):
+    value = np.maximum(np.arange(1, 7), value).mean()
+    print(f"{k:5d}   {value:.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Output</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">At least 1 of  6 dice show a 6: 0.6651
+At least 2 of 12 dice show a 6: 0.6187
+At least 3 of 18 dice show a 6: 0.5973
+
+Mean wait for 6-6: 42.00 rolls
+Mean wait for 6-5: 36.00 rolls
+Chance that 6-5 comes before 6-6: 0.5000
+
+Posterior mean: 0.1863
+95% credible interval: [0.1172, 0.2670]
+P(p &gt; 1/6 | data): 0.6803
+
+rolls   value of the game
+    1   3.5000
+    2   4.2500
+    3   4.6667
+    4   4.9444
+    5   5.1296</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## What these calculations do not say
 
-- **Real dice may not be fair.** Every calculation except the one in section 14 assumes faces with chance $\dfrac{1}{6}$. Cheap dice may have some faces slightly more likely than others; the test in section 11 helps investigate, but it needs many rolls to see small biases.
+- **Real dice may not be fair.** Every calculation except those in sections 14 and 30 assumes faces with chance $\dfrac{1}{6}$. Cheap dice may have some faces slightly more likely than others; the test in section 11 helps investigate, but it needs many rolls to see small biases.
 - **A mean is not a prediction.** "On average 6 rolls until the first 6" does not guarantee a 6 on the sixth roll, and "16.67 sixes in 100 dice" is not a possible result.
 - **The die has no memory.** After five rolls without a 6, the chance of a 6 on the next roll is still $\dfrac{1}{6}$: the rolls are independent, and an "overdue" 6 does not become more likely (the gambler's fallacy).
 - **Approximations have limits.** The normal worked well for the sum of 100 dice, but it was checked against the exact calculation; with few dice, or for values far from the mean, it can be further off.
@@ -2418,12 +3275,20 @@ tokens   chance of doubling before hitting zero
 | 21 | Mean of 1,000 dice between 3.4 and 3.6 | 93.73% |
 | 22 | Three 6s in a row in 100 rolls | 31.89% |
 | 23 | Doubling 10 tokens before hitting zero, with $p$ = 49.14% | 41.49% |
+| 24 | Two dice showing the same face | $\dfrac{1}{6}$ = 16.67% |
+| 25 | Two 6s on two dice | $\dfrac{1}{36}$ = 2.78% |
+| 26 | Exactly two 6s on four dice | $\dfrac{25}{216}$ = 11.57% |
+| 27 | Mean number of rounds of four dice until exactly two 6s | 8.64 |
+| 28 | At least one 6 on 6 dice, two on 12, three on 18 | 66.51%, 61.87% and 59.73% |
+| 29 | Mean wait for 6-6 and for 6-5 | 42 and 36 rolls |
+| 30 | Posterior mean of the chance of a 6, after 18 sixes in 100 (uniform prior) | 0.1863 |
+| 31 | Value of the stop-or-roll-again game, with up to 3 rolls | 4.67 |
 
 ## Formal proofs
 
 The statements in this post that always hold are proved in Lean 4 with Mathlib, in the site's repository:
 
-- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42; in section 14, the formula $\dfrac{3^k}{3^k + 99}$ and the crossing of 50% at the fifth 6; in sections 15 to 23, the counts and exact calculations, the Poisson approximation to the binomial, the law of large numbers, the four steps of the Markov chain, the waits 6, 42 and 258, and the gambler's ruin formula;
+- in `provas/Provas/Dados.lean`: the counts for the sum of two dice, the mean 7 and the variance $\dfrac{35}{6}$ of the sum, the calculations in sections 3 to 5 (including that $1 - \left(\dfrac{35}{36}\right)^{24}$ is below $\dfrac{1}{2}$ and $1 - \left(\dfrac{5}{6}\right)^4$ above it), the tail $\left(\dfrac{5}{6}\right)^k$ and the means of the geometric distribution ($6$ and, in general, $\dfrac{1}{p}$), the 14.7 rolls to see all six faces, the variance of a sum of independent variables, the sum-of-squares and chi-square shortcuts, the half-life $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ and, in section 13, the recurrence, the direct formula, the crossing of 50% at the 30th roll and the mean wait of 42; in section 14, the formula $\dfrac{3^k}{3^k + 99}$ and the crossing of 50% at the fifth 6; in sections 15 to 23, the counts and exact calculations, the Poisson approximation to the binomial, the law of large numbers, the four steps of the Markov chain, the waits 6, 42 and 258, and the gambler's ruin formula; in sections 24 to 31, the chance $\dfrac{1}{n}$ of matching faces with dice of $n$ faces, the calculations for two 6s, the count of the 1,296 outcomes of four dice, the waits $\dfrac{216}{25}$ and $\dfrac{144}{19}$ and the number of rounds for 50%, 90%, 95% and 99%, the exact values of Newton and Pepys, the waits 42 and 36 and the tied race between 6-6 and 6-5, the posterior mean $\dfrac{k + 1}{n + 2}$ (via integration by parts) and the values 4.25 and 4.67 of the stop-or-roll-again game;
 - in `provas/Provas/Condicional.lean`: Bayes' theorem;
 - in `provas/Provas/VariaveisAleatorias.lean`: the mean 3.5 and the variance $\dfrac{35}{12}$ of one die;
 - in `provas/Provas/Distribuicoes.lean`: the mean $np$ and the variance $np(1-p)$ of the binomial;
@@ -2431,7 +3296,11 @@ The statements in this post that always hold are proved in Lean 4 with Mathlib, 
 
 ## References
 
-The calculations in this post were done and checked here, without relying on an outside source. To go deeper on each topic on this site:
+The calculations in this post were done and checked here, without relying on an outside source. The exception is the history in section 28, checked in:
+
+- Stigler, S. M. (2006). Isaac Newton as a Probabilist. *Statistical Science*, 21(3), 400–403. [DOI: 10.1214/088342306000000312](https://doi.org/10.1214/088342306000000312).
+
+To go deeper on each topic on this site:
 
 - [Binomial Distribution](/en/formulas/binomial-distribution.html) and [Geometric Distribution](/en/formulas/geometric-distribution.html) (calculators with step-by-step solutions);
 - [Coupon Collector's Problem](/en/formulas/coupon-collector-problem.html) (section 8);
@@ -2442,4 +3311,5 @@ The calculations in this post were done and checked here, without relying on an 
 - [Conditional Probability](/en/formulas/conditional-probability.html) (section 15);
 - [Negative Binomial Distribution](/en/formulas/negative-binomial-distribution.html) (section 17) and [Hypergeometric Distribution](/en/formulas/hypergeometric-distribution.html) (section 18);
 - [Poisson Distribution](/en/formulas/poisson-distribution.html) (section 20) and [Law of Large Numbers](/en/formulas/law-of-large-numbers.html) (section 21);
-- [Gambler's Ruin](/en/formulas/gamblers-ruin.html) (section 23).
+- [Gambler's Ruin](/en/formulas/gamblers-ruin.html) (section 23);
+- [Binomial Coefficient](/en/formulas/binomial-coefficient.html) (section 26) and [Beta Distribution](/en/formulas/beta-distribution.html) (section 30).

@@ -499,4 +499,163 @@ theorem dobrar_fichas {r : ℝ} (a : ℕ) (h0 : 0 < r) (h : r ^ a ≠ 1) :
 theorem ruina_justa (i N : ℝ) :
     (i + 1) / N = 1 / 2 * ((i + 2) / N) + 1 / 2 * (i / N) := by ring
 
+
+/-! ## Seções 24 a 31 -/
+
+/-! ## Faces iguais, dois 6 e quatro dados -/
+
+/-- Em dois dados de n faces, há n pares com as duas faces iguais entre os n² pares, e a chance
+é n/n² = 1/n; com 6 faces, 6/36 = 1/6 (seção 24). -/
+theorem faces_iguais (n : ℕ) (hn : 0 < n) :
+    (univ.filter (fun p : Fin n × Fin n => p.1 = p.2)).card = n ∧
+      ((n : ℚ) / (n : ℚ) ^ 2 = 1 / n) := by
+  constructor
+  · have : univ.filter (fun p : Fin n × Fin n => p.1 = p.2) = univ.image (fun i => (i, i)) := by
+      ext ⟨a, b⟩; simp [eq_comm]
+    rw [this, card_image_of_injective _ (fun x y h => by simpa using h)]
+    simp
+  · have : (n : ℚ) ≠ 0 := by exact_mod_cast hn.ne'
+    field_simp
+
+/-- Dois 6: 1/6 · 1/6 = 1/36; pelo complemento, 5/6 + 5/6 − 25/36 = 35/36; e as seis faces
+iguais somam 6 · 1/36 = 1/6 (seção 25). -/
+theorem dois_seis :
+    (univ.filter (fun p : Fin 6 × Fin 6 => p.1 = 5 ∧ p.2 = 5)).card = 1 ∧
+    (1 / 6 : ℚ) * (1 / 6) = 1 / 36 ∧ (5 / 6 : ℚ) + 5 / 6 - 25 / 36 = 35 / 36 ∧
+    1 - (35 / 36 : ℚ) = 1 / 36 ∧ 6 * (1 / 36 : ℚ) = 1 / 6 := by
+  refine ⟨by decide, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxRecDepth 100000 in
+/-- Quatro dados: entre os 6⁴ = 1.296 resultados, 625, 500, 150, 20 e 1 têm 0, 1, 2, 3 e 4
+faces 6 (seção 26). A face 6 é `5` em `Fin 6`. -/
+theorem quatro_dados_casos :
+    (List.range 5).map (fun s =>
+      (univ.filter (fun d : Fin 6 × Fin 6 × Fin 6 × Fin 6 =>
+        [d.1, d.2.1, d.2.2.1, d.2.2.2].count 5 = s)).card) = [625, 500, 150, 20, 1] := by
+  decide
+
+/-- Exatamente dois 6 em quatro dados: C(4, 2) = 6 posições, cada uma com (1/6)²(5/6)² = 25/1296,
+total 150/1296 = 25/216; pelo menos dois 6: 171/1296 = 19/144 (seção 26). -/
+theorem dois_seis_em_quatro :
+    Nat.choose 4 2 = 6 ∧ (1 / 6 : ℚ) ^ 2 * (5 / 6) ^ 2 = 25 / 1296 ∧
+    6 * (25 / 1296 : ℚ) = 25 / 216 ∧ ((150 + 20 + 1) / 1296 : ℚ) = 19 / 144 ∧
+    (625 + 500 + 150 + 20 + 1 : ℕ) = 6 ^ 4 := by
+  refine ⟨by decide, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+/-- Espera até sair exatamente dois 6 nos quatro dados: média 216/25 = 8,64, e o primeiro número
+de rodadas que garante 50%, 90%, 95% e 99% de chance é 6, 19, 25 e 38 (seção 27). -/
+theorem espera_dois_seis_em_quatro :
+    1 / (25 / 216 : ℚ) = 216 / 25 ∧ 1 / (19 / 144 : ℚ) = 144 / 19 ∧
+    (1 - (191 / 216 : ℚ) ^ 5 < 1 / 2 ∧ 1 / 2 ≤ 1 - (191 / 216 : ℚ) ^ 6) ∧
+    (1 - (191 / 216 : ℚ) ^ 18 < 9 / 10 ∧ 9 / 10 ≤ 1 - (191 / 216 : ℚ) ^ 19) ∧
+    (1 - (191 / 216 : ℚ) ^ 24 < 95 / 100 ∧ 95 / 100 ≤ 1 - (191 / 216 : ℚ) ^ 25) ∧
+    (1 - (191 / 216 : ℚ) ^ 37 < 99 / 100 ∧ 99 / 100 ≤ 1 - (191 / 216 : ℚ) ^ 38) := by
+  norm_num
+
+/-! ## Newton e Pepys -/
+
+/-- Pelo menos um 6 em 6 dados, dois em 12 e três em 18: 31031/46656 > 1346704211/2176782336 >
+15166600495229/25389989167104 (seção 28). -/
+theorem newton_pepys :
+    1 - (5 / 6 : ℚ) ^ 6 = 31031 / 46656 ∧
+    1 - ((5 / 6 : ℚ) ^ 12 + 12 * (1 / 6) * (5 / 6) ^ 11) = 1346704211 / 2176782336 ∧
+    1 - ((5 / 6 : ℚ) ^ 18 + 18 * (1 / 6) * (5 / 6) ^ 17 + 153 * (1 / 6) ^ 2 * (5 / 6) ^ 16)
+      = 15166600495229 / 25389989167104 ∧
+    (15166600495229 / 25389989167104 : ℚ) < 1346704211 / 2176782336 ∧
+    (1346704211 / 2176782336 : ℚ) < 31031 / 46656 := by
+  norm_num
+
+/-! ## 6-6 contra 6-5 -/
+
+/-- Espera por 6-5: se E₀ = 1 + E₁/6 + 5E₀/6 e E₁ = 1 + E₁/6 + 4E₀/6 (o 5 encerra), então
+E₀ = 36 (seção 29). -/
+theorem espera_seis_cinco {E₀ E₁ : ℝ} (h0 : E₀ = 1 + E₁ / 6 + 5 * E₀ / 6)
+    (h1 : E₁ = 1 + E₁ / 6 + 4 * E₀ / 6) : E₀ = 36 ∧ E₁ = 30 := by
+  constructor <;> linarith
+
+/-- Espera por 6-6: se E₀ = 1 + E₁/6 + 5E₀/6 e E₁ = 1 + 5E₀/6 (o 6 encerra), então E₀ = 42
+(seção 29). -/
+theorem espera_seis_seis {E₀ E₁ : ℝ} (h0 : E₀ = 1 + E₁ / 6 + 5 * E₀ / 6)
+    (h1 : E₁ = 1 + 5 * E₀ / 6) : E₀ = 42 ∧ E₁ = 36 := by
+  constructor <;> linarith
+
+/-- Corrida entre 6-5 e 6-6: se x = y/6 + 5x/6 e y = 1/6 + 4x/6, então x = y = 1/2 (seção 29). -/
+theorem corrida_seis_cinco {x y : ℝ} (h0 : x = y / 6 + 5 * x / 6) (h1 : y = 1 / 6 + 4 * x / 6) :
+    x = 1 / 2 ∧ y = 1 / 2 := by
+  constructor <;> linarith
+
+/-! ## Parada ótima -/
+
+/-- Valor do jogo com k lançamentos: V₁ = 7/2 e Vₖ₊₁ = (1/6)·Σ max(face, Vₖ). -/
+def valorJogo : ℕ → ℚ
+  | 0 => 0
+  | 1 => 7 / 2
+  | k + 1 => (∑ face ∈ Icc (1 : ℕ) 6, max (face : ℚ) (valorJogo k)) / 6
+
+/-- V₁ = 7/2, V₂ = 17/4 e V₃ = 14/3 (seção 31). -/
+theorem parada_otima : valorJogo 1 = 7 / 2 ∧ valorJogo 2 = 17 / 4 ∧ valorJogo 3 = 14 / 3 := by
+  refine ⟨rfl, ?_, ?_⟩ <;> norm_num [valorJogo, Finset.sum_Icc_succ_top]
+
+
+/-! ## Bayes com p contínuo -/
+
+/-- Integração por partes: (a + b + 2)·∫₀¹ xᵃ⁺¹(1 − x)ᵇ dx = (a + 1)·∫₀¹ xᵃ(1 − x)ᵇ dx
+(seção 30). -/
+theorem beta_recorrencia (a b : ℕ) :
+    ((a : ℝ) + b + 2) * ∫ x in (0:ℝ)..1, x ^ (a + 1) * (1 - x) ^ b
+      = ((a : ℝ) + 1) * ∫ x in (0:ℝ)..1, x ^ a * (1 - x) ^ b := by
+  have hb : (b : ℝ) + 1 ≠ 0 := by positivity
+  -- integração por partes: u = x^(a+1), v = -(1-x)^(b+1)/(b+1)
+  have ibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul (a := (0:ℝ)) (b := 1)
+    (u := fun x => x ^ (a + 1)) (u' := fun x => ((a:ℝ) + 1) * x ^ a)
+    (v := fun x => -(1 - x) ^ (b + 1) / ((b:ℝ) + 1)) (v' := fun x => (1 - x) ^ b)
+    (fun x _ => by
+      have := (hasDerivAt_pow (a + 1) x)
+      simpa [Nat.cast_add, Nat.cast_one] using this)
+    (fun x _ => by
+      have h1 : HasDerivAt (fun x : ℝ => 1 - x) (-1) x := by
+        simpa using (hasDerivAt_id x).const_sub 1
+      have h2 := (h1.pow (b + 1)).neg.div_const ((b:ℝ) + 1)
+      convert h2 using 1
+      push_cast
+      field_simp)
+    (by apply Continuous.intervalIntegrable; fun_prop)
+    (by apply Continuous.intervalIntegrable; fun_prop)
+  simp only [one_pow, zero_pow (Nat.succ_ne_zero _), sub_self, sub_zero, mul_zero,
+    zero_mul, neg_zero, zero_div] at ibp
+  have split : ∀ x : ℝ, ((a:ℝ) + 1) * x ^ a * (-(1 - x) ^ (b + 1) / ((b:ℝ) + 1))
+      = -(((a:ℝ) + 1) / ((b:ℝ) + 1)) * (x ^ a * (1 - x) ^ b - x ^ (a + 1) * (1 - x) ^ b) := by
+    intro x; field_simp; ring
+  simp_rw [split] at ibp
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_sub
+    (by apply Continuous.intervalIntegrable; fun_prop)
+    (by apply Continuous.intervalIntegrable; fun_prop)] at ibp
+  field_simp at ibp
+  linear_combination ibp
+
+/-- A integral ∫₀¹ xᵃ(1 − x)ᵇ dx é positiva. -/
+theorem integral_beta_pos (a b : ℕ) : 0 < ∫ x in (0:ℝ)..1, x ^ a * (1 - x) ^ b := by
+  apply intervalIntegral.intervalIntegral_pos_of_pos_on
+  · apply Continuous.intervalIntegrable; fun_prop
+  · intro x hx
+    have h1 : 0 < 1 - x := by linarith [hx.2]
+    exact mul_pos (pow_pos hx.1 _) (pow_pos h1 _)
+  · norm_num
+
+/-- Com priori uniforme e k sucessos em k + m ensaios, a média a posteriori de p é
+(k + 1)/(k + m + 2) (seção 30). -/
+theorem media_posteriori (k m : ℕ) :
+    (∫ x in (0:ℝ)..1, x ^ (k + 1) * (1 - x) ^ m) / (∫ x in (0:ℝ)..1, x ^ k * (1 - x) ^ m)
+      = ((k : ℝ) + 1) / ((k : ℝ) + m + 2) := by
+  have h := beta_recorrencia k m
+  have hI := (integral_beta_pos k m).ne'
+  have hd : (k : ℝ) + m + 2 ≠ 0 := by positivity
+  rw [div_eq_div_iff hI hd]
+  linear_combination h
+
+/-- 18 seis em 100 lançamentos: média a posteriori 19/102 (seção 30). -/
+theorem media_posteriori_dezoito : (∫ x in (0:ℝ)..1, x ^ 19 * (1 - x) ^ 82) / (∫ x in (0:ℝ)..1, x ^ 18 * (1 - x) ^ 82)
+    = 19 / 102 := by
+  rw [media_posteriori 18 82]; norm_num
+
 end Provas.Dados

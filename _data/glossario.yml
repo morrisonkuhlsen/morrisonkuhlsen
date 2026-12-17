@@ -167,7 +167,7 @@ pt:
     def: "Modela a contagem de eventos raros num intervalo fixo de tempo ou espaço, quando ocorrem de forma independente e a uma taxa média constante."
     veja:
       - { t: "Fórmula interativa", u: "/formulas/distribuicao-poisson.html" }
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#20-eventos-raros-a-distribuição-de-poisson" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#20-eventos-raros-a-distribuição-de-poisson" }
 
   - termo: "Distribuição normal"
     slug: distribuicao-normal
@@ -331,7 +331,7 @@ pt:
     def: "Com muitas repetições, a média observada se aproxima da esperança. É o que faz a frequência longa convergir, e o que não garante nada sobre a próxima jogada."
     veja:
       - { t: "Cara ou coroa", u: "/cara-ou-coroa/" }
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#21-a-média-se-aproxima-de-35-a-lei-dos-grandes-números" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#21-a-média-se-aproxima-de-35-a-lei-dos-grandes-números" }
 
   - termo: "Média aritmética"
     slug: media-aritmetica
@@ -430,7 +430,7 @@ pt:
     veja:
       - { t: "Probabilidade condicional", u: "/pt/probabilidade/probabilidade-condicional" }
       - { t: "Fórmula interativa", u: "/formulas/probabilidade-condicional.html" }
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#15-uma-informação-muda-a-chance-probabilidade-condicional" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#15-uma-informação-muda-a-chance-probabilidade-condicional" }
 
   - termo: "Quartil"
     slug: quartil
@@ -504,7 +504,7 @@ pt:
     def: "Inverte o condicionamento: converte P(B|A) em P(A|B), pesando pela probabilidade a priori. Explica por que um teste muito preciso ainda gera muitos falsos positivos quando a condição é rara."
     veja:
       - { t: "Fórmula interativa", u: "/formulas/teorema-bayes.html" }
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#14-qual-dado-está-na-mão-o-teorema-de-bayes" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#14-qual-dado-está-na-mão-o-teorema-de-bayes" }
       - { t: "Frequentista vs bayesiano", u: "/frequentista-vs-bayesiano-duas-formas-de-pensar-a-incerteza/" }
 
   - termo: "Teste t de Student"
@@ -755,7 +755,7 @@ pt:
     def: "Conta quantos sucessos aparecem numa amostra tirada sem reposição de uma população finita com um número conhecido de sucessos. Dá, por exemplo, a chance de acertar 4, 5 ou 6 dezenas numa aposta da Mega-Sena."
     veja:
       - { t: "Mega-Sena: o que dá para concluir só com frequências", u: "/mega-sena-frequencias/" }
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#18-dados-viciados-no-saco-sorteio-sem-reposição" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#18-dados-viciados-no-saco-sorteio-sem-reposição" }
 
   - termo: "Falácia do jogador"
     slug: falacia-do-jogador
@@ -2171,7 +2171,7 @@ pt:
     ordem: "distribuicao geometrica"
     def: "Conta quantas tentativas independentes, cada uma com a mesma chance p de sucesso, são precisas até o primeiro sucesso. A média é 1/p: com um dado, 6 lançamentos até o primeiro 6."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#7-quanto-tempo-até-o-primeiro-6" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#7-quanto-tempo-até-o-primeiro-6" }
       - { t: "Fórmula interativa", u: "/formulas/distribuicao-geometrica.html" }
 
   - termo: "Problema do colecionador"
@@ -2180,7 +2180,7 @@ pt:
     tambem: ["problema das figurinhas"]
     def: "Quantas tentativas, em média, são precisas para ver todos os n resultados possíveis quando cada um tem a mesma chance. Com um dado, são 14,7 lançamentos para ver as seis faces."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#8-quanto-tempo-até-ver-as-seis-faces" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#8-quanto-tempo-até-ver-as-seis-faces" }
       - { t: "Fórmula interativa", u: "/formulas/problema-figurinhas.html" }
 
   - termo: "Convolução"
@@ -2188,7 +2188,7 @@ pt:
     ordem: "convolucao"
     def: "A conta que dá a distribuição da soma de duas variáveis independentes, somando as chances de todas as combinações que dão cada total. Repetida 100 vezes, dá a distribuição exata da soma de 100 dados."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#9-a-soma-dos-100-dados" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#9-a-soma-dos-100-dados" }
 
   - termo: "Relação de recorrência"
     slug: relacao-de-recorrencia
@@ -2196,14 +2196,14 @@ pt:
     tambem: ["recorrência"]
     def: "Fórmula que calcula cada termo de uma sequência a partir dos termos anteriores. Precisa de valores iniciais para começar: com a(0) = a(1) = 1, por exemplo, calculam-se a(2), a(3) e assim por diante."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#13-dois-6-seguidos-em-n-lançamentos" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#13-dois-6-seguidos-em-n-lançamentos" }
 
   - termo: "Distribuição binomial negativa"
     slug: distribuicao-binomial-negativa
     ordem: "distribuicao binomial negativa"
     def: "Conta quantas tentativas independentes são precisas até o r-ésimo sucesso; em outra versão, só os fracassos antes dele. A média de tentativas é r/p: com um dado, 18 lançamentos até o 3º 6."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#17-quanto-tempo-até-o-terceiro-6" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#17-quanto-tempo-até-o-terceiro-6" }
       - { t: "Fórmula interativa", u: "/formulas/distribuicao-binomial-negativa.html" }
 
   - termo: "Distribuição multinomial"
@@ -2211,21 +2211,21 @@ pt:
     ordem: "distribuicao multinomial"
     def: "Generaliza a binomial para mais de dois resultados: dá a chance de cada combinação de contagens, como quantas vezes sai cada face em 12 dados."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#19-doze-dados-cada-face-duas-vezes" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#19-doze-dados-cada-face-duas-vezes" }
 
   - termo: "Cadeia de Markov"
     slug: cadeia-de-markov
     ordem: "cadeia de markov"
     def: "Sequência de estados em que a chance do próximo estado depende só do estado atual, e não do caminho até ele. As chances de passagem ficam na matriz de transição."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#22-três-6-seguidos-uma-cadeia-de-markov" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#22-três-6-seguidos-uma-cadeia-de-markov" }
 
   - termo: "Ruína do jogador"
     slug: ruina-do-jogador
     ordem: "ruina do jogador"
     def: "Problema que calcula a chance de chegar a uma meta antes de perder tudo, apostando rodada após rodada. Uma pequena desvantagem por rodada derruba essa chance quando o jogo é longo."
     veja:
-      - { t: "100 dados, 23 contas", u: "/contas-com-100-dados/#23-a-ruína-do-jogador" }
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#23-a-ruína-do-jogador" }
       - { t: "Fórmula interativa", u: "/formulas/ruina-jogador.html" }
 
   - termo: "Leis de De Morgan"
@@ -2250,6 +2250,44 @@ pt:
     def: "Peça de circuito que recebe sinais 0 ou 1 e devolve 0 ou 1 segundo uma operação lógica, como E, OU ou NÃO."
     veja:
       - { t: "Leis de De Morgan", u: "/matematica-basica/leis-de-morgan.html#linguagens" }
+
+  - termo: "Distribuição beta"
+    slug: distribuicao-beta
+    ordem: "distribuicao beta"
+    def: "Distribuição de um número entre 0 e 1, com densidade proporcional a pᵃ⁻¹(1 − p)ᵇ⁻¹. Descreve a incerteza sobre uma proporção: com priori uniforme e k sucessos em n tentativas, a posteriori é Beta(k + 1, n − k + 1)."
+    veja:
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#30-bayes-com-infinitas-hipóteses-qual-a-chance-de-6-deste-dado" }
+      - { t: "Distribuição Beta", u: "/formulas/distribuicao-beta.html" }
+
+  - termo: "Distribuição a priori"
+    slug: distribuicao-a-priori
+    ordem: "distribuicao a priori"
+    def: "O que se pensa sobre um valor desconhecido antes de ver os dados, descrito por uma distribuição. O Teorema de Bayes a combina com os dados e produz a distribuição a posteriori."
+    veja:
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#30-bayes-com-infinitas-hipóteses-qual-a-chance-de-6-deste-dado" }
+      - { t: "Teorema de Bayes", u: "/formulas/teorema-bayes.html" }
+
+  - termo: "Distribuição a posteriori"
+    slug: distribuicao-a-posteriori
+    ordem: "distribuicao a posteriori"
+    def: "O que se pensa sobre um valor desconhecido depois de ver os dados: a priori multiplicada pela chance dos dados, ajustada para a área total dar 1. É o resultado do Teorema de Bayes."
+    veja:
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#30-bayes-com-infinitas-hipóteses-qual-a-chance-de-6-deste-dado" }
+      - { t: "Teorema de Bayes", u: "/formulas/teorema-bayes.html" }
+
+  - termo: "Intervalo de credibilidade"
+    slug: intervalo-de-credibilidade
+    ordem: "intervalo de credibilidade"
+    def: "Intervalo que contém o valor desconhecido com uma probabilidade dada, calculada pela distribuição a posteriori. Ao contrário do intervalo de confiança, permite dizer \"há 95% de probabilidade de o valor estar aqui\", dentro do modelo e da priori escolhidos."
+    veja:
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#30-bayes-com-infinitas-hipóteses-qual-a-chance-de-6-deste-dado" }
+
+  - termo: "Parada ótima"
+    slug: parada-otima
+    ordem: "parada otima"
+    def: "Problema de decidir quando parar, comparando o que se tem com o valor esperado de continuar. Resolve-se de trás para frente, a partir da última escolha."
+    veja:
+      - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#31-parar-ou-jogar-de-novo-parada-ótima" }
 
 en:
   - termo: "Neyman allocation"
@@ -2405,7 +2443,7 @@ en:
     def: "Models the count of rare events in a fixed interval of time or space, when they occur independently and at a constant average rate."
     veja:
       - { t: "Interactive formula", u: "/en/formulas/poisson-distribution.html" }
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#20-rare-events-the-poisson-distribution" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#20-rare-events-the-poisson-distribution" }
 
   - termo: "Normal distribution"
     slug: normal-distribution
@@ -2569,7 +2607,7 @@ en:
     def: "With many repetitions, the observed average approaches the expected value. It is what makes the long-run frequency converge, and it guarantees nothing about the next play."
     veja:
       - { t: "Mysteries of the coin toss", u: "/coin-toss-mysteries/" }
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#21-the-mean-approaches-35-the-law-of-large-numbers" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#21-the-mean-approaches-35-the-law-of-large-numbers" }
 
   - termo: "Arithmetic mean"
     slug: arithmetic-mean
@@ -2669,7 +2707,7 @@ en:
     veja:
       - { t: "Conditional probability", u: "/en/probability/conditional-probability" }
       - { t: "Interactive formula", u: "/en/formulas/conditional-probability.html" }
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#15-one-piece-of-information-changes-the-chance-conditional-probability" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#15-one-piece-of-information-changes-the-chance-conditional-probability" }
 
   - termo: "Quartile"
     slug: quartile
@@ -2743,7 +2781,7 @@ en:
     def: "Reverses the conditioning: it turns P(B|A) into P(A|B), weighting by the prior probability. It explains why a very accurate test still produces many false positives when the condition is rare."
     veja:
       - { t: "Interactive formula", u: "/en/formulas/bayes-theorem.html" }
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#14-which-die-is-in-your-hand-bayes-theorem" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#14-which-die-is-in-your-hand-bayes-theorem" }
       - { t: "Frequentist vs. Bayesian (in Portuguese)", u: "/frequentista-vs-bayesiano-duas-formas-de-pensar-a-incerteza/" }
 
   - termo: "Student's t-test"
@@ -2994,7 +3032,7 @@ en:
     def: "Counts how many successes appear in a sample drawn without replacement from a finite population with a known number of successes. It gives, for example, the chance of matching 4, 5 or 6 numbers in a Mega-Sena bet."
     veja:
       - { t: "Mega-Sena: what frequencies can tell you", u: "/mega-sena-frequencies/" }
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#18-loaded-dice-in-the-bag-drawing-without-replacement" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#18-loaded-dice-in-the-bag-drawing-without-replacement" }
 
   - termo: "Gambler's fallacy"
     slug: gamblers-fallacy
@@ -4398,7 +4436,7 @@ en:
     ordem: "geometric distribution"
     def: "Counts how many independent trials, each with the same chance p of success, it takes to get the first success. The mean is 1/p: with a die, 6 rolls until the first 6."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#7-how-long-until-the-first-6" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#7-how-long-until-the-first-6" }
       - { t: "Interactive formula", u: "/en/formulas/geometric-distribution.html" }
 
   - termo: "Coupon collector's problem"
@@ -4407,7 +4445,7 @@ en:
     tambem: ["coupon collector problem"]
     def: "How many trials it takes, on average, to see all n possible outcomes when each one is equally likely. With a die, it takes 14.7 rolls to see all six faces."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#8-how-long-until-you-see-all-six-faces" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#8-how-long-until-you-see-all-six-faces" }
       - { t: "Interactive formula", u: "/en/formulas/coupon-collector-problem.html" }
 
   - termo: "Convolution"
@@ -4415,7 +4453,7 @@ en:
     ordem: "convolution"
     def: "The calculation that gives the distribution of the sum of two independent variables, adding the chances of every combination that gives each total. Repeated 100 times, it gives the exact distribution of the sum of 100 dice."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#9-the-sum-of-the-100-dice" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#9-the-sum-of-the-100-dice" }
 
   - termo: "Recurrence relation"
     slug: recurrence-relation
@@ -4423,14 +4461,14 @@ en:
     tambem: ["recurrence"]
     def: "A formula that computes each term of a sequence from the previous terms. It needs starting values to get going: with a(0) = a(1) = 1, for example, you compute a(2), a(3) and so on."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#13-two-6s-in-a-row-in-n-rolls" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#13-two-6s-in-a-row-in-n-rolls" }
 
   - termo: "Negative binomial distribution"
     slug: negative-binomial-distribution
     ordem: "negative binomial distribution"
     def: "Counts how many independent trials it takes to get the r-th success; in another version, only the failures before it. The mean number of trials is r/p: with a die, 18 rolls until the 3rd 6."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#17-how-long-until-the-third-6" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#17-how-long-until-the-third-6" }
       - { t: "Interactive formula", u: "/en/formulas/negative-binomial-distribution.html" }
 
   - termo: "Multinomial distribution"
@@ -4438,21 +4476,21 @@ en:
     ordem: "multinomial distribution"
     def: "Extends the binomial to more than two outcomes: it gives the chance of each combination of counts, such as how many times each face comes up in 12 dice."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#19-twelve-dice-each-face-twice" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#19-twelve-dice-each-face-twice" }
 
   - termo: "Markov chain"
     slug: markov-chain
     ordem: "markov chain"
     def: "A sequence of states in which the chance of the next state depends only on the current state, not on the path to it. The chances of moving between states form the transition matrix."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#22-three-6s-in-a-row-a-markov-chain" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#22-three-6s-in-a-row-a-markov-chain" }
 
   - termo: "Gambler's ruin"
     slug: gamblers-ruin
     ordem: "gamblers ruin"
     def: "A problem that finds the chance of reaching a target before losing everything, betting round after round. A small disadvantage per round wrecks that chance when the game is long."
     veja:
-      - { t: "100 dice, 23 calculations", u: "/math-with-100-dice/#23-gamblers-ruin" }
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#23-gamblers-ruin" }
       - { t: "Interactive formula", u: "/en/formulas/gamblers-ruin.html" }
 
   - termo: "De Morgan's laws"
@@ -4476,3 +4514,41 @@ en:
     def: "A circuit component that takes signals 0 or 1 and returns 0 or 1 according to a logical operation, such as AND, OR or NOT."
     veja:
       - { t: "De Morgan’s Laws", u: "/en/elementary-math/de-morgans-laws.html#linguagens" }
+
+  - termo: "Beta distribution"
+    slug: beta-distribution
+    ordem: "beta distribution"
+    def: "The distribution of a number between 0 and 1, with density proportional to pᵃ⁻¹(1 − p)ᵇ⁻¹. It describes uncertainty about a proportion: with a uniform prior and k successes in n trials, the posterior is Beta(k + 1, n − k + 1)."
+    veja:
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#30-bayes-with-infinitely-many-hypotheses-what-is-this-dies-chance-of-a-6" }
+      - { t: "Beta Distribution", u: "/en/formulas/beta-distribution.html" }
+
+  - termo: "Prior distribution"
+    slug: prior-distribution
+    ordem: "prior distribution"
+    def: "What is believed about an unknown value before seeing the data, described by a distribution. Bayes' theorem combines it with the data and produces the posterior distribution."
+    veja:
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#30-bayes-with-infinitely-many-hypotheses-what-is-this-dies-chance-of-a-6" }
+      - { t: "Bayes' Theorem", u: "/en/formulas/bayes-theorem.html" }
+
+  - termo: "Posterior distribution"
+    slug: posterior-distribution
+    ordem: "posterior distribution"
+    def: "What is believed about an unknown value after seeing the data: the prior multiplied by the chance of the data, scaled so the total area is 1. It is the result of Bayes' theorem."
+    veja:
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#30-bayes-with-infinitely-many-hypotheses-what-is-this-dies-chance-of-a-6" }
+      - { t: "Bayes' Theorem", u: "/en/formulas/bayes-theorem.html" }
+
+  - termo: "Credible interval"
+    slug: credible-interval
+    ordem: "credible interval"
+    def: "An interval that contains the unknown value with a given probability, computed from the posterior distribution. Unlike a confidence interval, it allows saying \"there is a 95% probability that the value is here\", within the chosen model and prior."
+    veja:
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#30-bayes-with-infinitely-many-hypotheses-what-is-this-dies-chance-of-a-6" }
+
+  - termo: "Optimal stopping"
+    slug: optimal-stopping
+    ordem: "optimal stopping"
+    def: "The problem of deciding when to stop, by comparing what you have with the expected value of continuing. It is solved backwards, starting from the last choice."
+    veja:
+      - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#31-stop-or-roll-again-optimal-stopping" }

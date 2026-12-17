@@ -1,22 +1,22 @@
 ---
 layout: post
 image: /assets/images/capa-100-dados.avif
-title: "100 dados, 23 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
+title: "100 dados, 31 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
 categories: [PROBABILIDADE, ESTATÍSTICA, JULIA]
 tags: [Probabilidade, Simulação, Julia, R, Python]
 lang: pt
 ref: contas-com-100-dados
 author: dante-bertuzzi
-description: "Vinte e três contas à mão com dados: média, variância, binomial, Poisson, qui-quadrado, Teorema de Bayes, cadeia de Markov e ruína do jogador."
+description: "Trinta e uma contas à mão com dados: média, variância, binomial, Poisson, qui-quadrado, Teorema de Bayes, cadeia de Markov, ruína do jogador e parada ótima."
 mathjax: true
 slug: contas-com-100-dados
 ---
 
-Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 23 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida").
+Comprei 100 dados de seis faces. Dados são o material mais barato que existe para aprender probabilidade: cada conta deste post pode ser conferida jogando os dados na mesa. São 31 contas, da mais simples (a média de um dado) às que só funcionam com muitos dados (a soma de 100 dados, um teste de honestidade e uma "meia-vida"), passando por um problema que Pepys mandou para Newton em 1693.
 
 Cada conta segue o mesmo roteiro: os dados do problema, a fórmula, os números no lugar das letras, a conta uma operação por vez, o resultado e o que ele quer dizer. O código, em Julia, R e Python, confere as contas.
 
-**Hipóteses usadas em todo o post:** cada dado é honesto (as seis faces têm a mesma chance, $\frac{1}{6}$) e os lançamentos são independentes (o resultado de um dado não muda nada nos outros). A seção 11 mostra como testar a primeira hipótese com os seus próprios dados, e a seção 14 é a exceção: nela, um dos 100 dados é viciado.
+**Hipóteses usadas em todo o post:** cada dado é honesto (as seis faces têm a mesma chance, $\frac{1}{6}$) e os lançamentos são independentes (o resultado de um dado não muda nada nos outros). A seção 11 mostra como testar a primeira hipótese com os seus próprios dados, e as seções 14 e 30 são as exceções: na 14, um dos 100 dados é viciado, e na 30 a chance de 6 é desconhecida.
 
 ---
 
@@ -2382,11 +2382,868 @@ fichas   chance de dobrar antes de zerar
   </div>
 </div>
 
+## 24) Dois dados com a mesma face
+
+**Pergunta.** Dois dados são jogados juntos. Qual a chance de os dois mostrarem a mesma face, qualquer que seja ela?
+
+**Dados:** dois dados honestos e independentes (as hipóteses do post). Como na seção 2, há $6 \times 6 = 36$ pares de resultados, todos com a mesma chance, $\dfrac{1}{6} \cdot \dfrac{1}{6} = \dfrac{1}{36}$.
+
+**Fórmula.** Quando os casos têm a mesma chance, a chance de um evento é a fração dos casos em que ele acontece:
+
+$$
+P(A) = \frac{\text{casos favoráveis}}{\text{casos possíveis}}.
+$$
+
+**Casos favoráveis.** As faces são iguais nos pares (1, 1), (2, 2), (3, 3), (4, 4), (5, 5) e (6, 6): são 6, a diagonal da tabela de 36.
+
+**Conta:**
+
+$$
+\begin{aligned}
+P(\text{faces iguais}) &= \frac{6}{36} \\
+&= \frac{1}{6} \\
+&= 0{,}1667
+\end{aligned}
+$$
+
+**Segundo caminho: pelo complemento.** As faces são diferentes quando o 1º dado dá qualquer uma das 6 faces e o 2º dá uma das outras 5: são $6 \times 5 = 30$ casos.
+
+$$
+\begin{aligned}
+P(\text{faces diferentes}) &= \frac{30}{36} \\
+&= \frac{5}{6}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(\text{faces iguais}) &= 1 - \frac{5}{6} \\
+&= \frac{1}{6}
+\end{aligned}
+$$
+
+**Intuição.** O 1º dado pode cair em qualquer face, porque não precisa acertar nada. Só o 2º precisa coincidir com ele, e isso tem chance $\frac{1}{6}$. Com dois dados de $n$ faces, o mesmo raciocínio dá $n$ pares iguais entre $n^2$, ou seja, $\frac{n}{n^2} = \frac{1}{n}$.
+
+**Interpretação.** As faces saem iguais em 16,67% dos lançamentos de dois dados: 1 lançamento em 6, na média de muitos lançamentos. Isso não garante faces iguais a cada 6 lançamentos.
+
+## 25) Dois 6: a face escolhida antes
+
+**Pergunta.** E se a face for escolhida antes do lançamento? Qual a chance de sair 6 nos dois dados?
+
+**Dados:** os mesmos da seção 24. Agora só um dos 36 pares serve: o (6, 6).
+
+**Conta, pela contagem:**
+
+$$
+P(\text{dois 6}) = \frac{1}{36} = 0{,}0278
+$$
+
+**Segundo caminho: pela independência.** Como os dados são independentes, a chance de os dois darem 6 é o produto das chances de cada um dar 6:
+
+$$
+\begin{aligned}
+P(\text{dois 6}) &= P(\text{1º dá 6}) \cdot P(\text{2º dá 6}) \\
+&= \frac{1}{6} \cdot \frac{1}{6} \\
+&= \frac{1}{36}
+\end{aligned}
+$$
+
+**Terceiro caminho: pelo complemento.** O contrário de "dois 6" é "pelo menos um dos dados não dá 6". Cada dado deixa de dar 6 com chance $\frac{5}{6}$, e os dois deixam de dar 6 juntos com chance $\frac{5}{6} \cdot \frac{5}{6} = \frac{25}{36}$. Pela regra da adição, que desconta o caso contado duas vezes:
+
+$$
+\begin{aligned}
+P(\text{algum não dá 6}) &= \frac{5}{6} + \frac{5}{6} - \frac{25}{36} \\
+&= \frac{30}{36} + \frac{30}{36} - \frac{25}{36} \\
+&= \frac{35}{36}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(\text{dois 6}) &= 1 - \frac{35}{36} \\
+&= \frac{1}{36}
+\end{aligned}
+$$
+
+**Ligação com a seção 24.** "Faces iguais" junta seis casos que não acontecem ao mesmo tempo: dois 1, dois 2, e assim por diante, até dois 6. Cada um tem chance $\frac{1}{36}$, e a soma dá a chance da seção 24:
+
+$$
+\begin{aligned}
+P(\text{faces iguais}) &= 6 \cdot \frac{1}{36} \\
+&= \frac{6}{36} \\
+&= \frac{1}{6}
+\end{aligned}
+$$
+
+**Interpretação.** Dois 6 saem em 2,78% dos lançamentos, 1 em 36. "Saíram iguais?" e "saíram dois 6?" parecem a mesma pergunta, mas a primeira aceita seis resultados e a segunda só um: escolher a face antes torna o evento 6 vezes menos provável. O mesmo vale para qualquer coincidência: é bem mais provável que aconteça *alguma* coincidência do que uma coincidência marcada de antemão.
+
+## 26) Exatamente dois 6 em quatro dados
+
+**Pergunta.** Quatro dados são jogados juntos. Qual a chance de sair 6 em exatamente dois deles?
+
+**Dados:**
+
+- número de dados: $n = 4$ (do enunciado);
+- chance de 6 em um dado: $p = \frac{1}{6}$; chance de outra face: $1 - p = \frac{5}{6}$;
+- $S$ é a quantidade de dados que mostram 6.
+
+**Passo 1: em quais dois dados sai o 6.** Chame os dados de A, B, C e D. Os dois que mostram 6 podem ser:
+
+- A e B, A e C, A e D;
+- B e C, B e D;
+- C e D.
+
+São 6 maneiras. Para contar sem listar: o 1º dado escolhido tem 4 opções e o 2º tem as 3 que sobram, o que dá $4 \times 3 = 12$. Só que cada par foi contado duas vezes ("A, depois B" é o mesmo par que "B, depois A"), então se divide por 2:
+
+$$
+\frac{4 \times 3}{2} = \frac{12}{2} = 6.
+$$
+
+Essa conta é a **combinação** de 4 elementos, 2 a 2, escrita $\binom{4}{2}$ (lê-se "4 escolhe 2"). Com fatoriais ($4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$ e $2! = 2 \cdot 1 = 2$):
+
+$$
+\begin{aligned}
+\binom{4}{2} &= \frac{4!}{2! \cdot 2!} \\
+&= \frac{24}{2 \cdot 2} \\
+&= \frac{24}{4} \\
+&= 6.
+\end{aligned}
+$$
+
+No denominador, um $2!$ desconta a ordem dos 2 dados escolhidos, e o outro, a ordem dos 2 que ficaram de fora. O 6 aqui conta **maneiras**; é coincidência ser igual ao número de faces.
+
+**Passo 2: a chance de cada maneira.** Fixe uma delas, por exemplo A e B com 6, C e D sem 6. Como os dados são independentes, multiplicam-se as quatro chances:
+
+$$
+\begin{aligned}
+\frac{1}{6} \cdot \frac{1}{6} \cdot \frac{5}{6} \cdot \frac{5}{6} &= \frac{1 \cdot 1 \cdot 5 \cdot 5}{6 \cdot 6 \cdot 6 \cdot 6} \\
+&= \frac{25}{1.296}
+\end{aligned}
+$$
+
+As outras cinco maneiras têm a mesma chance: só muda a ordem dos fatores.
+
+**Passo 3: somar as maneiras.** As 6 maneiras não acontecem ao mesmo tempo (com exatamente dois 6, um único par de dados mostra os 6), então as chances se somam:
+
+$$
+\begin{aligned}
+P(S &= 2) \\
+&= 6 \times \frac{25}{1.296} \\
+&= \frac{150}{1.296}
+\end{aligned}
+$$
+
+Dividindo o numerador e o denominador por 6:
+
+$$
+P(S = 2) = \frac{25}{216} = 0{,}1157
+$$
+
+**A fórmula geral** é a da distribuição binomial (seção 6), com $n = 4$:
+
+$$
+\begin{aligned}
+P(S &= s) \\
+&= \binom{4}{s}\left(\frac{1}{6}\right)^{s}\left(\frac{5}{6}\right)^{4-s}.
+\end{aligned}
+$$
+
+**Conferência pela contagem completa.** Os quatro dados têm $6^4 = 1.296$ resultados igualmente prováveis (seção 3). Para cada quantidade $s$ de 6, há $\binom{4}{s}$ escolhas de quais dados mostram 6, e cada um dos outros $4 - s$ dados tem 5 faces possíveis:
+
+| Quantos 6 ($s$) | Casos: $\binom{4}{s} \cdot 5^{4-s}$ | $P(S = s)$ |
+|---:|---:|---:|
+| 0 | 1 · 625 = 625 | 0,4823 |
+| 1 | 4 · 125 = 500 | 0,3858 |
+| 2 | 6 · 25 = 150 | 0,1157 |
+| 3 | 4 · 5 = 20 | 0,0154 |
+| 4 | 1 · 1 = 1 | 0,0008 |
+| **Soma** | **1.296** | **1** |
+
+**Se a pergunta for "pelo menos dois 6":** três ou quatro 6 também contam.
+
+$$
+\begin{aligned}
+P(S \ge 2) &= \frac{150 + 20 + 1}{1.296} \\
+&= \frac{171}{1.296}
+\end{aligned}
+$$
+
+Dividindo o numerador e o denominador por 9:
+
+$$
+P(S \ge 2) = \frac{19}{144} = 0{,}1319
+$$
+
+**Interpretação.** Exatamente dois 6 saem em 11,57% dos lançamentos dos quatro dados, cerca de 1 em 9; aceitando também três ou quatro 6, a chance sobe para 13,19%. Jogar os quatro de uma vez ou um de cada vez dá no mesmo, porque os dados são independentes.
+
+## 27) Quantas rodadas até sair exatamente dois 6
+
+**Pergunta.** Jogando os quatro dados repetidas vezes, quantas rodadas são precisas até sair exatamente dois 6?
+
+**Dados:**
+
+- chance de sucesso em uma rodada: $p = \frac{25}{216}$ (seção 26);
+- chance de fracasso: $1 - p = \frac{216 - 25}{216} = \frac{191}{216}$;
+- $T$ é o número da rodada em que sai o primeiro sucesso, contando essa rodada ($T = 1, 2, 3, \dots$).
+
+**Fórmula.** As rodadas são independentes e têm a mesma chance $p$, então $T$ segue a distribuição geométrica da seção 7, com outro $p$:
+
+$$
+\begin{aligned}
+P(T &= t) \\
+&= \left(\frac{191}{216}\right)^{t-1} \cdot \frac{25}{216}.
+\end{aligned}
+$$
+
+**Média.** Pela seção 7, a média da geométrica é $\frac{1}{p}$. Uma forma de ver por quê: a primeira rodada sempre é gasta; com chance $p$ ela resolve, e com chance $1 - p$ tudo recomeça, com a mesma espera média de antes. Assim, $E[T] = 1 + (1 - p)\,E[T]$, o que dá $p\,E[T] = 1$. Substituindo:
+
+$$
+\begin{aligned}
+E[T] &= \frac{1}{p} \\
+&= \frac{1}{\frac{25}{216}} \\
+&= \frac{216}{25} \\
+&= 8{,}64 \text{ rodadas}
+\end{aligned}
+$$
+
+**Quantas rodadas para ter uma certa chance.** Demorar mais de $t$ rodadas é falhar nas $t$ primeiras, o que tem chance $\left(\frac{191}{216}\right)^t$. Logo:
+
+$$
+P(T \le t) = 1 - \left(\frac{191}{216}\right)^t.
+$$
+
+Para essa chance chegar a um nível $c$, é preciso $\left(\frac{191}{216}\right)^t \le 1 - c$. Aplicando o logaritmo natural dos dois lados e dividindo por $\ln\left(\frac{191}{216}\right) = -0{,}1230$, que é negativo e por isso inverte a desigualdade:
+
+$$
+t \ge \frac{\ln(1 - c)}{\ln\left(\frac{191}{216}\right)} = \frac{\ln(1 - c)}{-0{,}1230}.
+$$
+
+Como $t$ é um número inteiro de rodadas, arredonda-se para cima. As divisões usam o logaritmo com todas as casas:
+
+| Chance $c$ | $\ln(1 - c)$ | $\dfrac{\ln(1 - c)}{-0{,}1230}$ | Rodadas |
+|---:|---:|---:|---:|
+| 50% | −0,6931 | 5,64 | 6 |
+| 90% | −2,3026 | 18,72 | 19 |
+| 95% | −2,9957 | 24,35 | 25 |
+| 99% | −4,6052 | 37,44 | 38 |
+
+Conferindo a primeira linha: $P(T \le 5) = 1 - 0{,}5406 = 0{,}4594$, abaixo de 50%, e $P(T \le 6) = 1 - 0{,}4781 = 0{,}5219$, acima.
+
+**Interpretação.** Em média, são 8,64 rodadas, cerca de 9. Mas a espera varia muito: em metade das vezes o sucesso vem até a 6ª rodada, e em 10,93% das vezes ($\left(\frac{191}{216}\right)^{18} = 0{,}1093$) ele ainda não veio depois de 18 rodadas. A mediana (6) fica abaixo da média (8,64) porque algumas esperas longas puxam a média para cima. E o processo não tem memória: depois de 10 rodadas sem sucesso, a espera média dali em diante continua sendo 8,64 rodadas. Se valer "pelo menos dois 6" ($p = \frac{19}{144}$), a média cai para $\frac{144}{19} = 7{,}58$ rodadas.
+
+O código confere as contas das seções 24 a 27:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Seção 24: dois dados com a mesma face, contando os 36 pares
+pares = [(a, b) for a in 1:6 for b in 1:6]
+iguais = count(((a, b),) -&gt; a == b, pares)
+@printf("Faces iguais: %d de %d = %.4f\n", iguais, length(pares), iguais / length(pares))
+
+# Seção 25: os dois dados com a face 6
+dois_seis = count(((a, b),) -&gt; a == 6 &amp;&amp; b == 6, pares)
+@printf("Dois 6: %d de %d = %.4f\n", dois_seis, length(pares), dois_seis / length(pares))
+
+# Seção 26: quantos 6 saem em quatro dados, contando os 1.296 resultados e pela binomial
+println("\nquantos 6   casos   contagem   binomial")
+resultados = Iterators.product(1:6, 1:6, 1:6, 1:6)
+for s in 0:4
+    casos = count(r -&gt; count(==(6), r) == s, resultados)
+    @printf("%9d   %5d   %.4f     %.4f\n", s, casos, casos / 6^4, pdf(Binomial(4, 1 / 6), s))
+end
+@printf("Pelo menos dois 6: %.4f\n", 1 - cdf(Binomial(4, 1 / 6), 1))
+
+# Seção 27: rodadas dos quatro dados até sair exatamente dois 6
+p = pdf(Binomial(4, 1 / 6), 2)
+@printf("\nMédia de rodadas: %.2f\n", 1 / p)
+# Geometric(p) do Julia conta os fracassos antes do 1º sucesso; soma-se 1 para contar as rodadas
+espera = Geometric(p)
+for c in [0.50, 0.90, 0.95, 0.99]
+    @printf("Chance de %2.0f%%: %2d rodadas\n", 100c, quantile(espera, c) + 1)
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Faces iguais: 6 de 36 = 0.1667
+Dois 6: 1 de 36 = 0.0278
+
+quantos 6   casos   contagem   binomial
+        0     625   0.4823     0.4823
+        1     500   0.3858     0.3858
+        2     150   0.1157     0.1157
+        3      20   0.0154     0.0154
+        4       1   0.0008     0.0008
+Pelo menos dois 6: 0.1319
+
+Média de rodadas: 8.64
+Chance de 50%:  6 rodadas
+Chance de 90%: 19 rodadas
+Chance de 95%: 25 rodadas
+Chance de 99%: 38 rodadas</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Seção 24: dois dados com a mesma face, contando os 36 pares
+pares &lt;- expand.grid(a = 1:6, b = 1:6)
+iguais &lt;- sum(pares$a == pares$b)
+cat(sprintf("Faces iguais: %d de %d = %.4f\n", iguais, nrow(pares), iguais / nrow(pares)))
+
+# Seção 25: os dois dados com a face 6
+dois_seis &lt;- sum(pares$a == 6 &amp; pares$b == 6)
+cat(sprintf("Dois 6: %d de %d = %.4f\n", dois_seis, nrow(pares), dois_seis / nrow(pares)))
+
+# Seção 26: quantos 6 saem em quatro dados, contando os 1.296 resultados e pela binomial
+cat("\nquantos 6   casos   contagem   binomial\n")
+resultados &lt;- expand.grid(rep(list(1:6), 4))
+seis &lt;- rowSums(resultados == 6)
+for (s in 0:4) {
+  casos &lt;- sum(seis == s)
+  cat(sprintf("%9d   %5d   %.4f     %.4f\n", s, casos, casos / 6^4, dbinom(s, 4, 1 / 6)))
+}
+cat(sprintf("Pelo menos dois 6: %.4f\n", 1 - pbinom(1, 4, 1 / 6)))
+
+# Seção 27: rodadas dos quatro dados até sair exatamente dois 6
+p &lt;- dbinom(2, 4, 1 / 6)
+cat(sprintf("\nMédia de rodadas: %.2f\n", 1 / p))
+# qgeom do R conta os fracassos antes do 1º sucesso; soma-se 1 para contar as rodadas
+for (c in c(0.50, 0.90, 0.95, 0.99)) {
+  cat(sprintf("Chance de %2.0f%%: %2d rodadas\n", 100 * c, qgeom(c, p) + 1))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Faces iguais: 6 de 36 = 0.1667
+Dois 6: 1 de 36 = 0.0278
+
+quantos 6   casos   contagem   binomial
+        0     625   0.4823     0.4823
+        1     500   0.3858     0.3858
+        2     150   0.1157     0.1157
+        3      20   0.0154     0.0154
+        4       1   0.0008     0.0008
+Pelo menos dois 6: 0.1319
+
+Média de rodadas: 8.64
+Chance de 50%:  6 rodadas
+Chance de 90%: 19 rodadas
+Chance de 95%: 25 rodadas
+Chance de 99%: 38 rodadas</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>from itertools import product
+from scipy.stats import binom, geom
+
+# Seção 24: dois dados com a mesma face, contando os 36 pares
+pares = list(product(range(1, 7), repeat=2))
+iguais = sum(a == b for a, b in pares)
+print(f"Faces iguais: {iguais} de {len(pares)} = {iguais / len(pares):.4f}")
+
+# Seção 25: os dois dados com a face 6
+dois_seis = sum(a == 6 and b == 6 for a, b in pares)
+print(f"Dois 6: {dois_seis} de {len(pares)} = {dois_seis / len(pares):.4f}")
+
+# Seção 26: quantos 6 saem em quatro dados, contando os 1.296 resultados e pela binomial
+print("\nquantos 6   casos   contagem   binomial")
+resultados = list(product(range(1, 7), repeat=4))
+for s in range(5):
+    casos = sum(r.count(6) == s for r in resultados)
+    print(f"{s:9d}   {casos:5d}   {casos / 6**4:.4f}     {binom.pmf(s, 4, 1 / 6):.4f}")
+print(f"Pelo menos dois 6: {1 - binom.cdf(1, 4, 1 / 6):.4f}")
+
+# Seção 27: rodadas dos quatro dados até sair exatamente dois 6
+p = binom.pmf(2, 4, 1 / 6)
+print(f"\nMédia de rodadas: {1 / p:.2f}")
+# geom do SciPy já conta as tentativas até o 1º sucesso (k ≥ 1): não é preciso somar 1
+for c in [0.50, 0.90, 0.95, 0.99]:
+    print(f"Chance de {100 * c:2.0f}%: {geom.ppf(c, p):2.0f} rodadas")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Faces iguais: 6 de 36 = 0.1667
+Dois 6: 1 de 36 = 0.0278
+
+quantos 6   casos   contagem   binomial
+        0     625   0.4823     0.4823
+        1     500   0.3858     0.3858
+        2     150   0.1157     0.1157
+        3      20   0.0154     0.0154
+        4       1   0.0008     0.0008
+Pelo menos dois 6: 0.1319
+
+Média de rodadas: 8.64
+Chance de 50%:  6 rodadas
+Chance de 90%: 19 rodadas
+Chance de 95%: 25 rodadas
+Chance de 99%: 38 rodadas</pre>
+</div>
+  </div>
+</div>
+
+## 28) Newton e Pepys: um 6 em 6 dados, dois em 12 ou três em 18?
+
+**Um pouco de história.** Em novembro de 1693, Samuel Pepys escreveu a Isaac Newton com uma pergunta sobre uma aposta com dados, e Newton respondeu em três cartas. Pepys achava que a terceira opção abaixo era a mais provável; Newton mostrou que era a primeira. Segundo Stigler (2006), que analisou as cartas, a resposta de Newton estava certa e a sua contagem exata estava correta, mas o argumento lógico que ele deu para justificá-la tinha um erro. A pergunta, na forma em que Stigler a resume:
+
+**Pergunta.** Com dados honestos, o que é mais provável?
+
+- A: pelo menos um 6, jogando 6 dados;
+- B: pelo menos dois 6, jogando 12 dados;
+- C: pelo menos três 6, jogando 18 dados.
+
+À primeira vista, as três parecem iguais, porque em todas se pede a mesma proporção: um 6 para cada 6 dados.
+
+**Dados:** chance de 6 em um dado, $p = \frac{1}{6}$. O número de 6 em $n$ dados segue a binomial (seção 6). Em cada caso se usa o complemento: "pelo menos $k$" é 1 menos a chance de "menos de $k$".
+
+**A, com 6 dados:**
+
+- nenhum 6: $\left(\dfrac{5}{6}\right)^6 = 0{,}334898$
+- $P_A = 1 - 0{,}334898 = 0{,}665102$
+
+**B, com 12 dados:**
+
+- nenhum 6: $\left(\dfrac{5}{6}\right)^{12} = 0{,}112157$
+- um 6: $\dbinom{12}{1} \cdot \dfrac{1}{6} \cdot \left(\dfrac{5}{6}\right)^{11} = 12 \cdot \dfrac{1}{6} \cdot \left(\dfrac{5}{6}\right)^{11} = 0{,}269176$
+- soma: $0{,}112157 + 0{,}269176 = 0{,}381333$
+- $P_B = 1 - 0{,}381333 = 0{,}618667$
+
+**C, com 18 dados:** é a conta da seção 17, porque ter três ou mais 6 em 18 dados é o mesmo que o 3º 6 sair até o 18º lançamento.
+
+- nenhum 6, um 6 e dois 6: $0{,}037561 + 0{,}135220 + 0{,}229874 = 0{,}402654$ (com todas as casas)
+- $P_C = 1 - 0{,}402654 = 0{,}597346$
+
+| Aposta | Pede | Chance | Chance de acertar exatamente a média |
+|---|---|---:|---:|
+| A | pelo menos 1 seis em 6 dados | 66,51% | 40,19% |
+| B | pelo menos 2 seis em 12 dados | 61,87% | 29,61% |
+| C | pelo menos 3 seis em 18 dados | 59,73% | 24,52% |
+
+**Por que a chance cai.** Nos três casos se pede "pelo menos a média". Stigler (2006) explica que, nesses casos, a chance de ficar na média ou acima dela passa de 50% por uma parte da chance de cair **exatamente** na média. Essa chance de acertar a média em cheio diminui quando o número de dados cresce, porque os resultados se espalham por mais valores (última coluna da tabela). Assim, a vantagem sobre 50% encolhe de A para C.
+
+**Interpretação.** A aposta A é a melhor: 66,51%, contra 61,87% e 59,73%. Pedir a mesma proporção com mais dados não dá a mesma chance. O resultado depende de o dado ser honesto: Stigler (2006) cita um exemplo em que, com chance $\frac{1}{4}$ por lançamento em vez de $\frac{1}{6}$, B passa a ser mais provável que A (84,16% contra 82,20%).
+
+## 29) 6-6 ou 6-5: qual sequência demora mais?
+
+**Pergunta.** Um dado é jogado várias vezes seguidas. Em média, quantos lançamentos são precisos até aparecer um 6 seguido de outro 6 (6-6)? E até aparecer um 6 seguido de um 5 (6-5)?
+
+À primeira vista, as esperas deveriam ser iguais: em cada par de lançamentos seguidos, as duas sequências têm a mesma chance, $\frac{1}{36}$.
+
+**Dados:** chance de cada face, $\frac{1}{6}$. A conta usa dois estados, como na seção 13:
+
+- estado 0: o último lançamento não foi 6 (ou ainda não se jogou nada);
+- estado 1: o último lançamento foi 6;
+- $E_0$ e $E_1$ são as esperas médias, em lançamentos que ainda faltam, a partir de cada estado.
+
+**Equações para 6-6.** A partir do estado 0, gasta-se um lançamento; com chance $\frac{1}{6}$ sai 6 e se passa ao estado 1, e com chance $\frac{5}{6}$ se continua no 0. A partir do estado 1, gasta-se um lançamento; com chance $\frac{1}{6}$ sai 6 e a espera acaba, e com chance $\frac{5}{6}$ se volta ao estado 0:
+
+$$
+\begin{gathered}
+E_0 = 1 + \frac{1}{6}E_1 + \frac{5}{6}E_0 \\
+E_1 = 1 + \frac{5}{6}E_0.
+\end{gathered}
+$$
+
+Na primeira equação, tirando $\frac{5}{6}E_0$ dos dois lados, fica $\frac{1}{6}E_0 = 1 + \frac{1}{6}E_1$; multiplicando por 6, $E_0 = 6 + E_1$. Substituindo na segunda:
+
+$$
+\begin{aligned}
+E_1 &= 1 + \frac{5}{6}(6 + E_1) \\
+&= 1 + 5 + \frac{5}{6}E_1 \\
+&= 6 + \frac{5}{6}E_1
+\end{aligned}
+$$
+
+Tirando $\frac{5}{6}E_1$ dos dois lados, $\frac{1}{6}E_1 = 6$, logo $E_1 = 36$ e $E_0 = 6 + 36 = 42$.
+
+**Equações para 6-5.** A equação do estado 0 é a mesma, e continua valendo $E_0 = 6 + E_1$. A do estado 1 muda: com chance $\frac{1}{6}$ sai 5 e a espera acaba; com chance $\frac{1}{6}$ sai outro 6, que já serve de começo, e se fica no estado 1; com chance $\frac{4}{6}$ sai de 1 a 4 e se volta ao estado 0:
+
+$$
+E_1 = 1 + \frac{1}{6}E_1 + \frac{4}{6}E_0
+$$
+
+Substituindo $E_0 = 6 + E_1$:
+
+$$
+\begin{aligned}
+E_1 &= 1 + \frac{1}{6}E_1 + \frac{4}{6}(6 + E_1) \\
+&= 1 + 4 + \frac{1}{6}E_1 + \frac{4}{6}E_1 \\
+&= 5 + \frac{5}{6}E_1
+\end{aligned}
+$$
+
+Tirando $\frac{5}{6}E_1$ dos dois lados, $\frac{1}{6}E_1 = 5$, logo $E_1 = 30$ e $E_0 = 6 + 30 = 36$.
+
+**De onde vem a diferença.** Quando o 6-6 falha depois de um 6, o lançamento que falhou nunca é um 6, e tudo recomeça do zero. Quando o 6-5 falha porque saiu outro 6, esse 6 já serve como começo. Outra forma de ver: no longo prazo, as duas sequências aparecem com a mesma frequência, mas os 6-6 vêm agrupados (6-6-6 contém dois 6-6 sobrepostos), e por isso os intervalos entre eles são mais irregulares e a primeira aparição demora mais.
+
+**Uma corrida entre as duas.** Se as duas sequências forem esperadas no mesmo dado, qual sai primeiro? Seja $x$ a chance de o 6-5 sair antes, a partir do estado 0, e $y$, a partir do estado 1. Do estado 1, o 5 dá a vitória ao 6-5, o 6 dá a vitória ao 6-6, e de 1 a 4 se volta ao estado 0:
+
+$$
+\begin{gathered}
+x = \frac{1}{6}y + \frac{5}{6}x \\
+y = \frac{1}{6} \cdot 1 + \frac{1}{6} \cdot 0 + \frac{4}{6}x.
+\end{gathered}
+$$
+
+A primeira dá $\frac{1}{6}x = \frac{1}{6}y$, ou seja, $x = y$. Na segunda, $y = \frac{1}{6} + \frac{4}{6}y$, logo $\frac{2}{6}y = \frac{1}{6}$ e $y = \frac{1}{2}$. Então $x = \frac{1}{2}$.
+
+**Interpretação.** A espera média por 6-6 é de 42 lançamentos (a mesma da seção 13), e por 6-5, de 36. Mesmo assim, numa corrida, cada sequência sai primeiro em 50% das vezes: depois de um 6, o lançamento seguinte decide, e 5 e 6 têm a mesma chance. Esperar mais em média não quer dizer perder mais vezes: média de espera e chance de chegar primeiro respondem a perguntas diferentes.
+
+## 30) Bayes com infinitas hipóteses: qual a chance de 6 deste dado?
+
+**Pergunta.** Suponha que um dado foi jogado 100 vezes e deu 18 seis (um resultado ilustrativo; num dado honesto, sai exatamente isso em 9,71% das vezes, seção 6). Sem supor que o dado é honesto, o que dá para dizer da chance $p$ de esse dado dar 6?
+
+**Ideia.** Na seção 14, havia só duas hipóteses: o dado honesto ou o viciado. Aqui, $p$ pode ser qualquer número entre 0 e 1. O Teorema de Bayes continua valendo: o que se pensa de $p$ depois dos dados (a **distribuição a posteriori**) é proporcional ao que se pensava antes (a **distribuição a priori**) vezes a chance dos dados para cada valor de $p$.
+
+**Dados:**
+
+- $n = 100$ lançamentos e $k = 18$ seis (do enunciado);
+- priori uniforme: antes dos lançamentos, todos os valores de $p$ entre 0 e 1 são tratados como igualmente plausíveis (densidade 1 em $[0, 1]$). É uma escolha, e o resultado depende dela.
+
+**Fórmula.** Para cada $p$, a chance de 18 seis em 100 é a da binomial, $\binom{100}{18}p^{18}(1-p)^{82}$. Multiplicando pela priori, que vale 1, e deixando de lado a constante $\binom{100}{18}$, que não depende de $p$, para $p$ entre 0 e 1:
+
+$$
+f(p \mid \text{dados}) \propto p^{18}(1-p)^{82}.
+$$
+
+O símbolo $\propto$ quer dizer "proporcional a": falta só a constante que faz a área sob a curva dar 1. Uma densidade da forma $p^{a-1}(1-p)^{b-1}$ é a da **distribuição beta**, Beta($a$, $b$). Aqui, $a - 1 = 18$ e $b - 1 = 82$: a posteriori é a Beta(19, 83). Em geral, com priori uniforme e $k$ sucessos em $n$ tentativas, a posteriori é a Beta($k + 1$, $n - k + 1$).
+
+**Média a posteriori.** É a média de $p$ pesada pela densidade:
+
+$$
+\begin{aligned}
+E[p \mid \text{dados}] &= \frac{\int_0^1 p \cdot p^{18}(1-p)^{82}\,dp}{\int_0^1 p^{18}(1-p)^{82}\,dp} \\
+&= \frac{\int_0^1 p^{19}(1-p)^{82}\,dp}{\int_0^1 p^{18}(1-p)^{82}\,dp}.
+\end{aligned}
+$$
+
+Para fazer essa divisão sem calcular as integrais, usa-se uma relação entre elas. Para inteiros $a, b \ge 0$, chame $I(a, b) = \int_0^1 p^{a}(1-p)^{b}\,dp$. Integrando $I(a + 1, b)$ por partes, com $u = p^{a+1}$ e $dv = (1-p)^b\,dp$ (então $du = (a+1)p^a\,dp$ e $v = -\frac{(1-p)^{b+1}}{b+1}$), o termo de fronteira $u \cdot v$ vale zero em $p = 0$ e em $p = 1$, e sobra:
+
+$$
+I(a + 1, b) = \frac{a + 1}{b + 1}\, I(a, b + 1).
+$$
+
+Como $(1-p)^{b+1} = (1-p)^b - p(1-p)^b$, vale $I(a, b + 1) = I(a, b) - I(a + 1, b)$. Substituindo e multiplicando por $b + 1$:
+
+$$
+\begin{aligned}
+(b + 1)\, I(a + 1, b) &= (a + 1)\, I(a, b) \\
+&\quad - (a + 1)\, I(a + 1, b)
+\end{aligned}
+$$
+
+$$
+(a + b + 2)\, I(a + 1, b) = (a + 1)\, I(a, b)
+$$
+
+$$
+\frac{I(a + 1, b)}{I(a, b)} = \frac{a + 1}{a + b + 2}
+$$
+
+Com $a = 18$ e $b = 82$:
+
+$$
+\begin{aligned}
+E[p \mid \text{dados}] &= \frac{18 + 1}{18 + 82 + 2} \\
+&= \frac{19}{102} \\
+&= 0{,}1863
+\end{aligned}
+$$
+
+Em geral, a média a posteriori é $\frac{k + 1}{n + 2}$: é como se, aos dados, se somassem um sucesso e um fracasso.
+
+**Intervalo de credibilidade.** Os valores que deixam 2,5% da área da Beta(19, 83) de cada lado não têm fórmula simples; vêm do software (`quantile(Beta(19, 83), 0.025)` no Julia, `qbeta(0.025, 19, 83)` no R, `beta.ppf(0.025, 19, 83)` no SciPy, e o mesmo com 0,975):
+
+- intervalo de credibilidade de 95%: $[0{,}1172;\ 0{,}2670]$;
+- $P(p > \tfrac{1}{6} \mid \text{dados}) = 0{,}6803$.
+
+**Interpretação.** Com 18 seis em 100, a estimativa média da chance de 6 é 18,63%, um pouco acima da proporção observada, 18%, porque a priori uniforme puxa a estimativa na direção de 50%. Dentro deste modelo, há 95% de probabilidade de $p$ estar entre 11,72% e 26,70%. Essa frase vale para um intervalo de credibilidade, mas **não** para um intervalo de confiança como o da seção 10, em que o parâmetro é um número fixo e os 95% descrevem o método. O preço é depender da priori: com outra priori, outro intervalo. O intervalo contém $\frac{1}{6} = 16{,}67\%$, e a chance a posteriori de $p$ passar de $\frac{1}{6}$ é de 68,03%: 100 lançamentos não bastam para dizer se este dado dá mais 6 que um dado honesto.
+
+## 31) Parar ou jogar de novo: parada ótima
+
+**Pergunta.** Você joga um dado e ganha, em pontos, o valor da face. Depois de ver a face, pode parar ou jogar de novo, mas, se jogar de novo, perde o valor anterior e fica com o novo. Com até 2 lançamentos, quando vale a pena jogar de novo, e quanto vale o jogo em média? E com até 3?
+
+**Ideia.** Resolve-se de trás para frente. No último lançamento não há escolha: fica-se com a face, e a média é 3,5 (seção 1). Num lançamento anterior, compara-se a face com o que se espera ganhar continuando: se a face for maior, para; se for menor, joga de novo.
+
+**Dados:** $V_k$ é o valor médio do jogo com até $k$ lançamentos, jogando da melhor maneira. $V_1 = 3{,}5$.
+
+**Fórmula.** Para cada face, fica-se com o maior entre a face e o valor de continuar, $V_k$:
+
+$$
+V_{k+1} = \frac{1}{6}\sum_{\text{face} = 1}^{6} \max(\text{face},\ V_k).
+$$
+
+**Com até 2 lançamentos.** Continuar vale $V_1 = 3{,}5$. Então se para com 4, 5 ou 6 e se joga de novo com 1, 2 ou 3 (e, nesses três casos, o valor médio é 3,5):
+
+$$
+\begin{aligned}
+V_2 &= \frac{3{,}5 + 3{,}5 + 3{,}5 + 4 + 5 + 6}{6} \\
+&= \frac{10{,}5 + 15}{6} \\
+&= \frac{25{,}5}{6} \\
+&= 4{,}25
+\end{aligned}
+$$
+
+**Com até 3 lançamentos.** No 1º lançamento, continuar vale $V_2 = 4{,}25$. Então se para com 5 ou 6 e se joga de novo com 1, 2, 3 ou 4:
+
+$$
+\begin{aligned}
+V_3 &= \frac{4 \times 4{,}25 + 5 + 6}{6} \\
+&= \frac{17 + 11}{6} \\
+&= \frac{28}{6} \\
+&= \frac{14}{3} \\
+&= 4{,}6667
+\end{aligned}
+$$
+
+**Mais lançamentos.** A mesma conta, repetida:
+
+| Até $k$ lançamentos | Para no 1º lançamento com | $V_k$ |
+|---:|---|---:|
+| 1 | qualquer face | 3,5000 |
+| 2 | 4, 5 ou 6 | 4,2500 |
+| 3 | 5 ou 6 | 4,6667 |
+| 4 | 5 ou 6 | 4,9444 |
+| 5 | 5 ou 6 | 5,1296 |
+
+**Interpretação.** A regra "pare quando o que você tem vale mais do que o que espera ganhar continuando" leva o valor médio de 3,5 para 4,25 com uma chance a mais e para 4,67 com duas. Com até 3 lançamentos, um 4 no primeiro deve ser jogado de novo, embora esteja acima da média de um dado: a comparação é com o valor de continuar (4,25), não com 3,5. Cada lançamento extra ajuda menos que o anterior (+0,75, +0,42, +0,28, +0,19), e o valor nunca passa de 6. Limite da conta: ela só olha a média. Quem não pode correr o risco de terminar com um 1 pode preferir parar antes, mesmo perdendo um pouco na média.
+
+O código confere as contas das seções 28 a 31:
+
+<div class="code-tabs">
+  <div class="code-tab" data-lang="julia">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Julia</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>using Distributions, Printf
+
+# Seção 28: Newton e Pepys, pelo menos k seis em 6k dados
+for k in 1:3
+    @printf("Pelo menos %d seis em %2d dados: %.4f\n", k, 6k, 1 - cdf(Binomial(6k, 1 / 6), k - 1))
+end
+
+# Seção 29: espera média por 6-6 e por 6-5; E₀ e E₁ são as esperas a partir dos estados
+# "o último lançamento não foi 6" e "o último foi 6"; cada linha é uma equação da seção
+seis_seis = [1/6 -1/6; -5/6 1] \ [1, 1]
+seis_cinco = [1/6 -1/6; -4/6 5/6] \ [1, 1]
+@printf("\nEspera média por 6-6: %.2f lançamentos\n", seis_seis[1])
+@printf("Espera média por 6-5: %.2f lançamentos\n", seis_cinco[1])
+# corrida: x e y são as chances de o 6-5 sair antes do 6-6, a partir de cada estado
+corrida = [1/6 -1/6; -4/6 1] \ [0, 1/6]
+@printf("Chance de o 6-5 sair antes do 6-6: %.4f\n", corrida[1])
+
+# Seção 30: priori uniforme e 18 seis em 100 lançamentos dão a posteriori Beta(19, 83)
+posteriori = Beta(19, 83)
+@printf("\nMédia a posteriori: %.4f\n", mean(posteriori))
+@printf("Intervalo de credibilidade de 95%%: [%.4f, %.4f]\n",
+        quantile(posteriori, 0.025), quantile(posteriori, 0.975))
+@printf("P(p &gt; 1/6 | dados): %.4f\n", 1 - cdf(posteriori, 1 / 6))
+
+# Seção 31: valor do jogo com até k lançamentos; relança quando a face fica abaixo
+# do valor de continuar
+println("\nlançamentos   valor do jogo")
+valor = 3.5                                       # um lançamento só: a média de um dado
+@printf("%11d   %.4f\n", 1, valor)
+for k in 2:5
+    global valor = sum(max.(1:6, valor)) / 6
+    @printf("%11d   %.4f\n", k, valor)
+end</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Pelo menos 1 seis em  6 dados: 0.6651
+Pelo menos 2 seis em 12 dados: 0.6187
+Pelo menos 3 seis em 18 dados: 0.5973
+
+Espera média por 6-6: 42.00 lançamentos
+Espera média por 6-5: 36.00 lançamentos
+Chance de o 6-5 sair antes do 6-6: 0.5000
+
+Média a posteriori: 0.1863
+Intervalo de credibilidade de 95%: [0.1172, 0.2670]
+P(p &gt; 1/6 | dados): 0.6803
+
+lançamentos   valor do jogo
+          1   3.5000
+          2   4.2500
+          3   4.6667
+          4   4.9444
+          5   5.1296</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="r">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">R</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code># Seção 28: Newton e Pepys, pelo menos k seis em 6k dados
+for (k in 1:3) {
+  cat(sprintf("Pelo menos %d seis em %2d dados: %.4f\n", k, 6 * k, 1 - pbinom(k - 1, 6 * k, 1 / 6)))
+}
+
+# Seção 29: espera média por 6-6 e por 6-5; E₀ e E₁ são as esperas a partir dos estados
+# "o último lançamento não foi 6" e "o último foi 6"; cada linha é uma equação da seção
+seis_seis &lt;- solve(matrix(c(1/6, -1/6, -5/6, 1), 2, byrow = TRUE), c(1, 1))
+seis_cinco &lt;- solve(matrix(c(1/6, -1/6, -4/6, 5/6), 2, byrow = TRUE), c(1, 1))
+cat(sprintf("\nEspera média por 6-6: %.2f lançamentos\n", seis_seis[1]))
+cat(sprintf("Espera média por 6-5: %.2f lançamentos\n", seis_cinco[1]))
+# corrida: x e y são as chances de o 6-5 sair antes do 6-6, a partir de cada estado
+corrida &lt;- solve(matrix(c(1/6, -1/6, -4/6, 1), 2, byrow = TRUE), c(0, 1/6))
+cat(sprintf("Chance de o 6-5 sair antes do 6-6: %.4f\n", corrida[1]))
+
+# Seção 30: priori uniforme e 18 seis em 100 lançamentos dão a posteriori Beta(19, 83)
+cat(sprintf("\nMédia a posteriori: %.4f\n", 19 / (19 + 83)))
+cat(sprintf("Intervalo de credibilidade de 95%%: [%.4f, %.4f]\n",
+            qbeta(0.025, 19, 83), qbeta(0.975, 19, 83)))
+cat(sprintf("P(p &gt; 1/6 | dados): %.4f\n", 1 - pbeta(1 / 6, 19, 83)))
+
+# Seção 31: valor do jogo com até k lançamentos; relança quando a face fica abaixo
+# do valor de continuar
+cat("\nlançamentos   valor do jogo\n")
+valor &lt;- 3.5                                      # um lançamento só: a média de um dado
+cat(sprintf("%11d   %.4f\n", 1, valor))
+for (k in 2:5) {
+  valor &lt;- mean(pmax(1:6, valor))
+  cat(sprintf("%11d   %.4f\n", k, valor))
+}</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Pelo menos 1 seis em  6 dados: 0.6651
+Pelo menos 2 seis em 12 dados: 0.6187
+Pelo menos 3 seis em 18 dados: 0.5973
+
+Espera média por 6-6: 42.00 lançamentos
+Espera média por 6-5: 36.00 lançamentos
+Chance de o 6-5 sair antes do 6-6: 0.5000
+
+Média a posteriori: 0.1863
+Intervalo de credibilidade de 95%: [0.1172, 0.2670]
+P(p &gt; 1/6 | dados): 0.6803
+
+lançamentos   valor do jogo
+          1   3.5000
+          2   4.2500
+          3   4.6667
+          4   4.9444
+          5   5.1296</pre>
+</div>
+  </div>
+  <div class="code-tab" data-lang="python">
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-lang">Python</div>
+    <div style="flex-grow: 1;"></div>
+    <button class="copy-button" onclick="copyCode(this)">
+      <i class="bi bi-clipboard"></i>Copiar
+    </button>
+  </div>
+  <div class="code-content">
+    <pre><code>import numpy as np
+from scipy.stats import beta, binom
+
+# Seção 28: Newton e Pepys, pelo menos k seis em 6k dados
+for k in range(1, 4):
+    print(f"Pelo menos {k} seis em {6 * k:2d} dados: {1 - binom.cdf(k - 1, 6 * k, 1 / 6):.4f}")
+
+# Seção 29: espera média por 6-6 e por 6-5; E₀ e E₁ são as esperas a partir dos estados
+# "o último lançamento não foi 6" e "o último foi 6"; cada linha é uma equação da seção
+seis_seis = np.linalg.solve([[1 / 6, -1 / 6], [-5 / 6, 1]], [1, 1])
+seis_cinco = np.linalg.solve([[1 / 6, -1 / 6], [-4 / 6, 5 / 6]], [1, 1])
+print(f"\nEspera média por 6-6: {seis_seis[0]:.2f} lançamentos")
+print(f"Espera média por 6-5: {seis_cinco[0]:.2f} lançamentos")
+# corrida: x e y são as chances de o 6-5 sair antes do 6-6, a partir de cada estado
+corrida = np.linalg.solve([[1 / 6, -1 / 6], [-4 / 6, 1]], [0, 1 / 6])
+print(f"Chance de o 6-5 sair antes do 6-6: {corrida[0]:.4f}")
+
+# Seção 30: priori uniforme e 18 seis em 100 lançamentos dão a posteriori Beta(19, 83)
+posteriori = beta(19, 83)
+print(f"\nMédia a posteriori: {posteriori.mean():.4f}")
+print(f"Intervalo de credibilidade de 95%: [{posteriori.ppf(0.025):.4f}, {posteriori.ppf(0.975):.4f}]")
+print(f"P(p &gt; 1/6 | dados): {posteriori.sf(1 / 6):.4f}")
+
+# Seção 31: valor do jogo com até k lançamentos; relança quando a face fica abaixo
+# do valor de continuar
+print("\nlançamentos   valor do jogo")
+valor = 3.5                                       # um lançamento só: a média de um dado
+print(f"{1:11d}   {valor:.4f}")
+for k in range(2, 6):
+    valor = np.maximum(np.arange(1, 7), valor).mean()
+    print(f"{k:11d}   {valor:.4f}")</code></pre>
+  </div>
+</div>
+<div class="code-output">
+  <div class="code-output-header"># Saída</div>
+  <pre style="overflow-x: auto; font-size: 0.9em;">Pelo menos 1 seis em  6 dados: 0.6651
+Pelo menos 2 seis em 12 dados: 0.6187
+Pelo menos 3 seis em 18 dados: 0.5973
+
+Espera média por 6-6: 42.00 lançamentos
+Espera média por 6-5: 36.00 lançamentos
+Chance de o 6-5 sair antes do 6-6: 0.5000
+
+Média a posteriori: 0.1863
+Intervalo de credibilidade de 95%: [0.1172, 0.2670]
+P(p &gt; 1/6 | dados): 0.6803
+
+lançamentos   valor do jogo
+          1   3.5000
+          2   4.2500
+          3   4.6667
+          4   4.9444
+          5   5.1296</pre>
+</div>
+  </div>
+</div>
+
 ---
 
 ## O que estas contas não dizem
 
-- **Dados reais podem não ser honestos.** Todas as contas, menos a da seção 14, supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
+- **Dados reais podem não ser honestos.** Todas as contas, menos as das seções 14 e 30, supõem faces com chance $\dfrac{1}{6}$. Dados baratos podem ter faces um pouco mais prováveis que outras; o teste da seção 11 ajuda a investigar, mas precisa de muitos lançamentos para enxergar vieses pequenos.
 - **Média não é previsão.** "Em média 6 lançamentos até o primeiro 6" não garante o 6 no sexto lançamento, e "16,67 seis em 100 dados" não é um resultado possível.
 - **O dado não tem memória.** Depois de cinco lançamentos sem 6, a chance de sair 6 no próximo continua $\dfrac{1}{6}$: os lançamentos são independentes, e um 6 "atrasado" não fica mais provável (a falácia do jogador).
 - **As aproximações têm limites.** A normal funcionou bem para a soma de 100 dados, mas foi conferida contra a conta exata; com poucos dados, ou para valores muito longe da média, ela pode errar mais.
@@ -2418,12 +3275,20 @@ fichas   chance de dobrar antes de zerar
 | 21 | Média de 1.000 dados entre 3,4 e 3,6 | 93,73% |
 | 22 | Três 6 seguidos em 100 lançamentos | 31,89% |
 | 23 | Dobrar 10 fichas antes de zerar, com $p$ = 49,14% | 41,49% |
+| 24 | Dois dados com a mesma face | $\dfrac{1}{6}$ = 16,67% |
+| 25 | Dois 6 em dois dados | $\dfrac{1}{36}$ = 2,78% |
+| 26 | Exatamente dois 6 em quatro dados | $\dfrac{25}{216}$ = 11,57% |
+| 27 | Média de rodadas dos quatro dados até sair exatamente dois 6 | 8,64 |
+| 28 | Pelo menos um 6 em 6 dados, dois em 12, três em 18 | 66,51%, 61,87% e 59,73% |
+| 29 | Espera média por 6-6 e por 6-5 | 42 e 36 lançamentos |
+| 30 | Média a posteriori da chance de 6, após 18 seis em 100 (priori uniforme) | 0,1863 |
+| 31 | Valor do jogo de parar ou jogar de novo, com até 3 lançamentos | 4,67 |
 
 ## Provas formais
 
 As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathlib, no repositório do site:
 
-- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42; na seção 14, a fórmula $\dfrac{3^k}{3^k + 99}$ e a passagem de 50% no quinto 6; nas seções 15 a 23, as contagens e as contas exatas, a aproximação da binomial pela Poisson, a lei dos grandes números, os quatro passos da cadeia de Markov, as esperas 6, 42 e 258 e a fórmula da ruína do jogador;
+- em `provas/Provas/Dados.lean`: as contagens da soma de dois dados, a média 7 e a variância $\dfrac{35}{6}$ da soma, as contas das seções 3 a 5 (incluindo que $1 - \left(\dfrac{35}{36}\right)^{24}$ fica abaixo de $\dfrac{1}{2}$ e $1 - \left(\dfrac{5}{6}\right)^4$ acima), a cauda $\left(\dfrac{5}{6}\right)^k$ e as médias da distribuição geométrica ($6$ e, em geral, $\dfrac{1}{p}$), os 14,7 lançamentos para ver as seis faces, a variância de uma soma de variáveis independentes, os atalhos da soma dos quadrados e do qui-quadrado, a meia-vida $\dfrac{\ln 2}{\ln\left(\dfrac{6}{5}\right)}$ e, na seção 13, a recorrência, a fórmula direta, a passagem de 50% no 30º lançamento e a espera média de 42; na seção 14, a fórmula $\dfrac{3^k}{3^k + 99}$ e a passagem de 50% no quinto 6; nas seções 15 a 23, as contagens e as contas exatas, a aproximação da binomial pela Poisson, a lei dos grandes números, os quatro passos da cadeia de Markov, as esperas 6, 42 e 258 e a fórmula da ruína do jogador; nas seções 24 a 31, a chance $\dfrac{1}{n}$ de faces iguais com dados de $n$ faces, as contas dos dois 6, a contagem dos 1.296 resultados de quatro dados, as esperas $\dfrac{216}{25}$ e $\dfrac{144}{19}$ e o número de rodadas para 50%, 90%, 95% e 99%, os valores exatos de Newton e Pepys, as esperas 42 e 36 e a corrida empatada entre 6-6 e 6-5, a média a posteriori $\dfrac{k + 1}{n + 2}$ (pela integração por partes) e os valores 4,25 e 4,67 do jogo de parar ou jogar de novo;
 - em `provas/Provas/Condicional.lean`: o Teorema de Bayes;
 - em `provas/Provas/VariaveisAleatorias.lean`: a média 3,5 e a variância $\dfrac{35}{12}$ de um dado;
 - em `provas/Provas/Distribuicoes.lean`: a média $np$ e a variância $np(1-p)$ da binomial;
@@ -2431,7 +3296,11 @@ As afirmações deste post que valem sempre estão provadas em Lean 4 com Mathli
 
 ## Referências
 
-As contas deste post foram feitas e conferidas aqui, sem depender de uma fonte externa. Para aprofundar cada tema no próprio site:
+As contas deste post foram feitas e conferidas aqui, sem depender de uma fonte externa. A exceção é a história da seção 28, conferida em:
+
+- Stigler, S. M. (2006). Isaac Newton as a Probabilist. *Statistical Science*, 21(3), 400–403. [DOI: 10.1214/088342306000000312](https://doi.org/10.1214/088342306000000312).
+
+Para aprofundar cada tema no próprio site:
 
 - [Distribuição Binomial](/formulas/distribuicao-binomial.html) e [Distribuição Geométrica](/formulas/distribuicao-geometrica.html) (calculadoras com passo a passo);
 - [Problema das Figurinhas](/formulas/problema-figurinhas.html) (seção 8);
@@ -2442,4 +3311,5 @@ As contas deste post foram feitas e conferidas aqui, sem depender de uma fonte e
 - [Probabilidade Condicional](/formulas/probabilidade-condicional.html) (seção 15);
 - [Distribuição Binomial Negativa](/formulas/distribuicao-binomial-negativa.html) (seção 17) e [Distribuição Hipergeométrica](/formulas/distribuicao-hipergeometrica.html) (seção 18);
 - [Distribuição de Poisson](/formulas/distribuicao-poisson.html) (seção 20) e [Lei dos Grandes Números](/formulas/lei-grandes-numeros.html) (seção 21);
-- [Ruína do Jogador](/formulas/ruina-jogador.html) (seção 23).
+- [Ruína do Jogador](/formulas/ruina-jogador.html) (seção 23);
+- [Coeficiente Binomial](/formulas/coeficiente-binomial.html) (seção 26) e [Distribuição Beta](/formulas/distribuicao-beta.html) (seção 30).
