@@ -6,6 +6,7 @@ lang: pt
 ref: about-us
 permalink: /pt/sobre
 order: 99
+nav_title: Sobre
 ---
 
 <div style="text-align: center; margin: 2rem 0;">

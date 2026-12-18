@@ -6,6 +6,7 @@ lang: pt
 ref: contact
 permalink: /pt/contato
 order: 100
+nav_desktop: false
 ---
 
 Você achou um erro numa conta, um link quebrado ou uma explicação confusa? Tem uma dúvida ou quer sugerir um assunto? Escreva para a gente.

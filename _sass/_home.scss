@@ -599,3 +599,62 @@ a.home-aside__card:hover { transform: translateY(-3px); }
 
 /* Na grade: o card de post, com o rótulo no lugar da data. */
 .home-ad--grade .home-ad__rotulo { text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ─── Faixa das provas formais (home-provas.html) ─────────────────────────── */
+
+.home-provas { padding-block: 0 2.5rem; }
+
+.home-provas__box {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--paper-alt);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.home-provas__selo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.home-provas__selo svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
+
+.home-provas__titulo {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.home-provas__texto p {
+  margin-top: 0.4rem;
+  max-width: 46rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.home-provas__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+.home-provas__links .read-more { margin-top: 0; }
+
+@media (max-width: 47.99rem) {
+  /* Tela estreita: uma coluna, com o selo menor acima do texto. */
+  .home-provas__box { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.25rem; }
+  .home-provas__selo { width: 2.25rem; height: 2.25rem; }
+  .home-provas__selo svg { width: 1.2rem; height: 1.2rem; }
+  .home-provas__links { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+}

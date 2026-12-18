@@ -6,6 +6,7 @@ lang: en
 ref: about-us
 permalink: /en/about-us
 order: 99
+nav_title: About
 ---
 
 <div style="text-align: center; margin: 2rem 0;">

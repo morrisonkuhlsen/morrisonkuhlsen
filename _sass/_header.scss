@@ -267,7 +267,9 @@
   gap: 1.5rem;
 }
 
-@media (min-width: 62rem) { .site-nav { display: flex; } }
+/* A barra só aparece quando cabe inteira: em português ela precisa de uns
+   1.270 px (medido no Chromium). Abaixo de 80rem, fica o menu ☰. */
+@media (min-width: 80rem) { .site-nav { display: flex; } }
 
 .site-nav__link {
   display: inline-flex;
@@ -482,6 +484,6 @@
 }
 
 .nav-toggle { display: inline-flex; }
-@media (min-width: 62rem) { .nav-toggle { display: none; } }
+@media (min-width: 80rem) { .nav-toggle { display: none; } }
 
 .megamenu__link--featured { color: var(--highlight); font-weight: 700; }

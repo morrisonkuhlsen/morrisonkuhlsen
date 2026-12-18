@@ -1,0 +1,35 @@
+{%- comment -%}
+  Faixa da home sobre as provas formais e a Errata: o diferencial do site.
+  Os números vêm de _data/provas.yml (gerado por scripts/gera-provas.py), o
+  mesmo arquivo da página Provas verificadas; nada é escrito à mão aqui.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign P = site.data.provas -%}
+{%- if P -%}
+<section class="section home-provas" aria-labelledby="home-provas-title">
+  <div class="container">
+    <div class="home-provas__box">
+      <span class="home-provas__selo" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
+      <div class="home-provas__texto">
+        <span class="home-aside__kicker">{% if lang == 'en' %}Checked by computer{% else %}Conferido por computador{% endif %}</span>
+        {%- if lang == 'en' %}
+        <h2 id="home-provas-title" class="home-provas__titulo">{{ P.teoremas_en }} theorems proved in Lean</h2>
+        <p>Identities and properties stated in {{ P.arquivos }} topics on this site, from the Pythagorean theorem to the 37% rule, have formal proofs checked line by line by the Lean proof assistant. And every content mistake we have fixed is listed in the Errata.</p>
+        {%- else %}
+        <h2 id="home-provas-title" class="home-provas__titulo">{{ P.teoremas_pt }} teoremas provados em Lean</h2>
+        <p>Identidades e propriedades afirmadas em {{ P.arquivos }} assuntos do site, do teorema de Pitágoras à regra dos 37%, têm prova formal conferida linha a linha pelo assistente de provas Lean. E cada erro de conteúdo que já corrigimos fica registrado na Errata.</p>
+        {%- endif %}
+      </div>
+      <div class="home-provas__links">
+        {%- if lang == 'en' %}
+        <a class="read-more" href="{{ '/en/verified-proofs' | relative_url }}">See the proofs <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a class="read-more" href="{{ '/en/errata' | relative_url }}">Errata <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        {%- else %}
+        <a class="read-more" href="{{ '/pt/provas-verificadas' | relative_url }}">Ver as provas <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a class="read-more" href="{{ '/pt/erratas' | relative_url }}">Errata <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}

@@ -22,7 +22,7 @@
         <h2 class="footer-col__title">{{ ui.menu[lang] }}</h2>
         <ul>
           {%- for item in top_items -%}
-            <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+            <li><a href="{{ item.url | relative_url }}">{{ item.nav_title | default: item.title }}</a></li>
           {%- endfor -%}
         </ul>
       </div>

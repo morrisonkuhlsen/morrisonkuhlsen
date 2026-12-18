@@ -47,20 +47,27 @@
       </span>
     </a>
 
+    {%- comment -%}
+      Na barra do desktop: `nav_title` (rótulo curto) substitui o título, e
+      página com `nav_desktop: false` fica de fora (Contato, que está no
+      rodapé e no menu ☰). Sem isso, FERRAMENTAS passava da borda em telas
+      de notebook (1.280 a 1.440 px).
+    {%- endcomment -%}
     <nav class="site-nav" aria-label="{{ ui.menu[lang] }}">
       {%- for item in top_items -%}
+        {%- if item.nav_desktop == false -%}{%- continue -%}{%- endif -%}
         {%- assign children = menu_pages | where: "parent", item.ref -%}
         {%- if children.size > 0 -%}
           <div class="site-nav__item">
             <button class="site-nav__link" type="button"
                     data-dropdown aria-expanded="false" aria-controls="mm-{{ item.ref }}">
-              <span class="site-nav__label">{{ item.title }}</span>
+              <span class="site-nav__label">{{ item.nav_title | default: item.title }}</span>
               <svg class="site-nav__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
             </button>
           </div>
         {%- else -%}
           <a class="site-nav__link" href="{{ item.url | relative_url }}"
-             {% if page.url == item.url %}aria-current="page"{% endif %}><span class="site-nav__label">{{ item.title }}</span></a>
+             {% if page.url == item.url %}aria-current="page"{% endif %}><span class="site-nav__label">{{ item.nav_title | default: item.title }}</span></a>
         {%- endif -%}
       {%- endfor -%}
 

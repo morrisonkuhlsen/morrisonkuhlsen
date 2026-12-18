@@ -6,6 +6,7 @@ lang: en
 ref: contact
 permalink: /en/contact
 order: 100
+nav_desktop: false
 ---
 
 Found a mistake in a calculation, a broken link or a confusing explanation? Have a question or a topic to suggest? Write to us.

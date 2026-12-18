@@ -8,7 +8,7 @@
   <nav aria-label="{{ ui.menu[lang] }}">
     {%- for item in top_items -%}
       {%- assign children = menu_pages | where: "parent", item.ref -%}
-      <a class="drawer__link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      <a class="drawer__link" href="{{ item.url | relative_url }}">{{ item.nav_title | default: item.title }}</a>
       {%- if children.size > 0 -%}
         <div class="drawer__sub">
           {%- for child in children -%}
