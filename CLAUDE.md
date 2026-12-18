@@ -786,6 +786,11 @@ mesmo commit, sem esperar pedido:
 | distribuição a priori / a posteriori | prior / posterior distribution |
 | intervalo de credibilidade | credible interval |
 | parada ótima | optimal stopping |
+| teorema de Pitágoras | Pythagorean theorem |
+| triângulo retângulo | right triangle |
+| cateto / hipotenusa | leg / hypotenuse |
+| terno pitagórico | Pythagorean triple |
+| lei dos cossenos | law of cosines |
 
 ---
 

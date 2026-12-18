@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Teorema de Pitágoras — Os Quadrados nos Lados</title>
+  <meta name="description" content="O teorema de Pitágoras do zero: os quadrados nos lados, uma prova em que você desliza os triângulos, a recíproca, ternos pitagóricos e o uso na estatística.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/pitagoras.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/pitagoras.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/pythagorean-theorem.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/pitagoras.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/pitagoras.html">
+  <meta property="og:title" content="Teorema de Pitágoras — Os Quadrados nos Lados">
+  <meta property="og:description" content="O teorema de Pitágoras do zero: os quadrados nos lados, uma prova em que você desliza os triângulos, a recíproca, ternos pitagóricos e o uso na estatística.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Teorema de Pitágoras — Os Quadrados nos Lados">
+  <meta name="twitter:description" content="O teorema de Pitágoras do zero: os quadrados nos lados, uma prova em que você desliza os triângulos, a recíproca, ternos pitagóricos e o uso na estatística.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também. Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/pitagoras.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/pythagorean-theorem.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Teorema de Pitágoras — Os Quadrados nos Lados</h1>
+    <p class="page-lede">Desenhe um quadrado sobre cada lado de um triângulo com um ângulo reto. O quadrado do lado maior tem <strong>exatamente a área dos outros dois juntos</strong>. Mude os lados e o ângulo e veja quando isso vale e quando deixa de valer.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#quadrados">Experimente</a>
+      <a href="#ideia">A ideia</a>
+      <a href="#porque">Por que vale</a>
+      <a href="#exemplo">Exemplos resolvidos</a>
+      <a href="#reciproca">A recíproca</a>
+      <a href="#ternos">Ternos</a>
+      <a href="#estatistica">Na estatística</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <!-- 1. Laboratório dos quadrados; estado em ?a=&b=&g=. -->
+    <section class="calc pit-quadrados" id="quadrados" aria-labelledby="quad-title">
+      <h2 id="quad-title" class="visually-hidden">Os quadrados nos lados</h2>
+      <div class="pit-figura pit-fig1"></div>
+      <p class="pit-result" aria-live="polite"></p>
+      <p class="pit-dica">A figura se ajusta à tela, sempre na mesma escala para os três quadrados. <button type="button" class="pit-reto-volta">voltar ao ângulo reto</button></p>
+    </section>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">A ideia, em português corrente</h2>
+      <p>Um <strong>triângulo retângulo</strong> é um triângulo com um ângulo reto, de 90°, como o canto de uma folha de papel. Os dois lados que formam o ângulo reto se chamam <strong>catetos</strong>. O lado oposto ao ângulo reto se chama <strong>hipotenusa</strong>, e é sempre o maior dos três.</p>
+      <span class="tex-block" data-tex="a^2 + b^2 = c^2"></span>
+      <p>Aqui <strong>a</strong> e <strong>b</strong> são as medidas dos catetos, e <strong>c</strong> é a medida da hipotenusa, todas na mesma unidade. Em palavras: a soma dos quadrados dos catetos é igual ao quadrado da hipotenusa. “Quadrado” vale nos dois sentidos: a² é a conta a · a e também a área de um quadrado de lado a.</p>
+      <p>Para achar o lado que falta, isola-se o quadrado dele e tira-se a raiz quadrada (as medidas são positivas, então só a raiz positiva interessa):</p>
+      <span class="tex-block" data-tex="c = \sqrt{a^2 + b^2} \qquad\qquad a = \sqrt{c^2 - b^2}"></span>
+      <div class="tip"><strong>Só no triângulo retângulo.</strong> No laboratório, com γ diferente de 90°, a igualdade falha. A conta do laboratório para qualquer ângulo usa a <em>lei dos cossenos</em>, c² = a² + b² − 2ab · cos γ, que é assunto de trigonometria. Com γ = 90°, o cosseno vale 0 e sobra exatamente Pitágoras.</div>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="porque-title">
+      <h2 id="porque-title">Por que vale sempre</h2>
+      <p>Testar com 3, 4 e 5 convence, mas não prova: outro triângulo poderia falhar. Esta prova serve para qualquer triângulo retângulo. Pegue um quadrado de lado a + b e quatro cópias do mesmo triângulo retângulo, de catetos a e b.</p>
+    </section>
+
+    <!-- 2. Laboratório do rearranjo. -->
+    <section class="calc pit-rearranjo" aria-labelledby="rearr-title">
+      <h3 id="rearr-title" class="visually-hidden">A prova por rearranjo</h3>
+      <div class="pit-figura pit-fig2"></div>
+      <div class="dob-controle">
+        <button type="button" class="dob-ir pit-ir"></button>
+        <input class="dob-regua pit-regua" type="range" min="0" max="100" value="0" aria-label="Posição dos triângulos: da primeira para a segunda arrumação">
+      </div>
+      <p class="pit-legenda" aria-live="polite"></p>
+      <div class="pit-conta-box"><span class="pit-conta"></span></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="porque2-title">
+      <h3 id="porque2-title">A conta da prova</h3>
+      <p>Os triângulos só deslizam: não giram, não encolhem, não se sobrepõem. Então a área que eles deixam livre é a mesma nas duas arrumações. Essa área é a do quadrado grande menos a dos quatro triângulos. Cada triângulo é meio retângulo a × b, com área ab/2:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{área livre} &amp;= (a + b)^2 - 4 \cdot \frac{a \cdot b}{2} \\ &amp;= (a^2 + 2ab + b^2) - 2ab \\ &amp;= a^2 + b^2 \end{aligned}"></span>
+      <p>Na primeira arrumação, a área livre é um quadrado de lado c, ou seja, vale c². Na segunda, são dois quadrados, de lados a e b. Como é a mesma área, <strong>c² = a² + b²</strong>. A passagem de (a + b)² para a² + 2ab + b² é o primeiro <a href="produtos-notaveis.html">produto notável</a>.</p>
+      <p>Falta um detalhe: o buraco do meio é mesmo um quadrado? Os quatro lados dele são hipotenusas, então têm a mesma medida c. E em cada canto dele, os dois ângulos agudos do triângulo somam 90° (os três ângulos de um triângulo somam 180°, e um deles já é o reto), sobrando 180° − 90° = 90° para o canto do buraco.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Exemplos resolvidos</h2>
+      <h3>1. A diagonal de um terreno (achar a hipotenusa)</h3>
+      <p><strong>Dados</strong> (números ilustrativos). Um terreno retangular mede 12 m por 16 m. Qual é o comprimento da diagonal, de um canto ao canto oposto?</p>
+      <p><strong>Por que vale Pitágoras.</strong> Os cantos de um retângulo são ângulos retos. A diagonal divide o terreno em dois triângulos retângulos, com catetos de 12 m e 16 m e a diagonal como hipotenusa.</p>
+      <p><strong>Fórmula e substituição.</strong></p>
+      <span class="tex-block" data-tex="\begin{aligned} c^2 &amp;= a^2 + b^2 \\ c^2 &amp;= 12^2 + 16^2 \\ c^2 &amp;= 144 + 256 \\ c^2 &amp;= 400 \\ c &amp;= \sqrt{400} = 20 \end{aligned}"></span>
+      <p><strong>Resultado e interpretação.</strong> A diagonal mede <strong>20 m</strong>. Atravessar o terreno pela diagonal economiza 8 m em relação a contornar pelos lados (12 + 16 = 28 m).</p>
+
+      <h3>2. Uma escada na parede (achar um cateto)</h3>
+      <p><strong>Dados</strong> (números ilustrativos). Uma escada de 5 m está encostada numa parede, com o pé a 1,4 m da parede. A que altura ela toca a parede?</p>
+      <p><strong>Por que vale Pitágoras.</strong> A parede é vertical e o chão é horizontal, então formam um ângulo reto. A escada é a hipotenusa (c = 5 m), oposta a esse ângulo. A distância do pé à parede é um cateto (b = 1,4 m), e a altura a é o outro.</p>
+      <p><strong>Fórmula e substituição.</strong> Isolando a²:</p>
+      <span class="tex-block" data-tex="\begin{aligned} a^2 &amp;= c^2 - b^2 \\ a^2 &amp;= 5^2 - 1{,}4^2 \\ a^2 &amp;= 25 - 1{,}96 \\ a^2 &amp;= 23{,}04 \\ a &amp;= \sqrt{23{,}04} = 4{,}8 \end{aligned}"></span>
+      <p><strong>Resultado e interpretação.</strong> A escada toca a parede a <strong>4,8 m</strong> do chão. Repare: a altura é só um pouco menor que a escada, porque o pé está perto da parede. Afastando o pé, a altura cai.</p>
+    </section>
+
+    <section class="lesson" id="reciproca" aria-labelledby="rec-title">
+      <h2 id="rec-title">A recíproca: conferir um ângulo reto</h2>
+      <p>O teorema também vale ao contrário. Se os lados de um triângulo cumprem a² + b² = c², então o ângulo entre a e b é reto. E a comparação diz mais, como o laboratório mostrou:</p>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>Se o maior lado c cumpre…</th><th>o ângulo oposto a c é…</th></tr></thead>
+          <tbody>
+            <tr><td>c² = a² + b²</td><td>reto (90°)</td></tr>
+            <tr><td>c² &lt; a² + b²</td><td>agudo (menor que 90°)</td></tr>
+            <tr><td>c² &gt; a² + b²</td><td>obtuso (maior que 90°)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Conferir um canto com a trena.</strong> Para conferir se um canto de parede está no esquadro, marque 60 cm numa parede e 80 cm na outra, a partir do canto. Se a distância entre as duas marcas der 100 cm, o canto é reto:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 60^2 + 80^2 &amp;= 3{.}600 + 6{.}400 \\ &amp;= 10{.}000 \\ &amp;= 100^2 \end{aligned}"></span>
+      <p><strong>Um triângulo que não é retângulo.</strong> Com lados 4, 5 e 6, o maior lado é 6. A soma dos quadrados dos outros dois dá 4² + 5² = 16 + 25 = 41, e o quadrado do maior dá 6² = 36. Como 36 &lt; 41, o ângulo oposto ao lado 6 é <strong>agudo</strong>, e o triângulo não tem ângulo reto.</p>
+    </section>
+
+    <section class="lesson" id="ternos" aria-labelledby="ternos-title">
+      <h2 id="ternos-title">Ternos pitagóricos</h2>
+      <p>Na maioria dos triângulos retângulos, algum lado não é inteiro: com catetos 1 e 1, a hipotenusa é √2. Quando os três lados são números inteiros, eles formam um <strong>terno pitagórico</strong>. O mais famoso é 3, 4, 5. Multiplicar um terno por qualquer inteiro positivo dá outro: 6, 8, 10 e 60, 80, 100 vêm do 3, 4, 5.</p>
+      <p>Uma receita: escolha inteiros m &gt; n ≥ 1 e calcule m² − n², 2mn e m² + n². A identidade abaixo, que se confere abrindo os parênteses, garante que sai um terno:</p>
+      <span class="tex-block" data-tex="(m^2 - n^2)^2 + (2mn)^2 = (m^2 + n^2)^2"></span>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>m</th><th>n</th><th>m² − n²</th><th>2mn</th><th>m² + n²</th><th>Conferindo</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>1</td><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td></tr>
+            <tr><td>3</td><td>2</td><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td></tr>
+            <tr><td>4</td><td>1</td><td>15</td><td>8</td><td>17</td><td>225 + 64 = 289</td></tr>
+            <tr><td>4</td><td>3</td><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A receita dá infinitos ternos, mas sozinha não dá todos: o 9, 12, 15 (três vezes o 3, 4, 5) não sai dela com nenhum m e n.</p>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">Pitágoras na estatística</h2>
+      <p><strong>Distância entre dois pontos.</strong> No <a href="plano-cartesiano.html">plano cartesiano</a>, ir de um ponto a outro andando só na horizontal e na vertical desenha um triângulo retângulo. A distância em linha reta é a hipotenusa:</p>
+      <span class="tex-block" data-tex="d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"></span>
+      <p>É a distância usada para medir quão parecidos são dois registros num conjunto de dados, e ela vale com quantas coordenadas houver (a <a href="/formulas/distancia-pontos.html">distância entre pontos</a> mostra a versão geral).</p>
+      <p><strong>Erros que se somam.</strong> Um comprimento é medido em duas partes com uma trena, e o resultado é a soma das duas medições. Cada medição tem um erro com <a href="/pt/estatistica-descritiva/dispersao">desvio padrão</a> próprio: 3 mm na primeira e 4 mm na segunda (números ilustrativos). Se os dois erros forem <strong>independentes</strong>, as <em>variâncias</em> (os quadrados dos desvios padrão) se somam, e o desvio padrão do erro total sai como uma hipotenusa:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \sigma_{\text{total}} &amp;= \sqrt{\sigma_1^2 + \sigma_2^2} \\ &amp;= \sqrt{3^2 + 4^2} \\ &amp;= \sqrt{9 + 16} \\ &amp;= \sqrt{25} = 5 \text{ mm} \end{aligned}"></span>
+      <p>O erro total tem desvio padrão de <strong>5 mm</strong>, e não 3 + 4 = 7 mm: como os erros são independentes, às vezes um compensa o outro. Essa conta só vale com a condição de independência; com erros que andam juntos, entra um termo a mais (a covariância).</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="arm-title">
+      <h2 id="arm-title">Armadilhas</h2>
+      <p><strong>Trocar a hipotenusa de lugar.</strong> A hipotenusa é o lado oposto ao ângulo reto, o maior. Se um triângulo retângulo tem hipotenusa 13 e um cateto 5, o outro cateto é √(13² − 5²) = √144 = 12. Somar os quadrados (13² + 5² = 194) daria √194 ≈ 13,93, um “cateto” maior que a hipotenusa, o que é impossível.</p>
+      <p><strong>Usar fora do triângulo retângulo.</strong> Com o ângulo diferente de 90°, a² + b² não dá c². No laboratório, com a = 3, b = 4 e γ = 120°, c² vale 37, e não 25.</p>
+      <p><strong>Tirar a raiz de cada parcela.</strong> √(a² + b²) não é a + b. Com 3 e 4: √(9 + 16) = √25 = 5, e não 7. Somar os catetos é andar em L, e não em linha reta.</p>
+      <p><strong>Misturar unidades.</strong> Antes de elevar ao quadrado, ponha todas as medidas na mesma unidade: 1,4 m e 500 cm viram 1,4 m e 5 m.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+      <div class="exercise">
+        <p><strong>1.</strong> Os catetos de um triângulo retângulo medem 5 cm e 12 cm. Quanto mede a hipotenusa?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><span class="tex-block" data-tex="\begin{aligned} c^2 &amp;= 5^2 + 12^2 = 25 + 144 = 169 \\ c &amp;= \sqrt{169} = 13 \end{aligned}"></span><p>A hipotenusa mede <strong>13 cm</strong>.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>2.</strong> Uma rampa reta tem 10 m de comprimento e sobe 6 m de altura. Quanto ela avança na horizontal?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>A rampa é a hipotenusa (c = 10 m), a altura é um cateto (6 m), e o avanço horizontal é o outro:</p><span class="tex-block" data-tex="\begin{aligned} a^2 &amp;= 10^2 - 6^2 = 100 - 36 = 64 \\ a &amp;= \sqrt{64} = 8 \end{aligned}"></span><p>Ela avança <strong>8 m</strong>.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>3.</strong> Um triângulo tem lados 6, 8 e 11. Ele é retângulo?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>O maior lado é 11. De um lado, 6² + 8² = 36 + 64 = 100; do outro, 11² = 121. Como 121 &gt; 100, o ângulo oposto ao lado 11 é <strong>obtuso</strong>: o triângulo <strong>não</strong> é retângulo. (Com lados 6, 8 e 10 ele seria.)</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>4.</strong> Uma caixa mede 3 cm × 4 cm × 12 cm. Qual é o comprimento da maior vareta reta que cabe dentro dela, de um canto ao canto oposto?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>Pitágoras duas vezes. Primeiro, a diagonal do fundo, que tem catetos 3 e 4:</p><span class="tex-block" data-tex="d = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5"></span><p>Depois, essa diagonal e a altura 12 formam um novo triângulo retângulo, porque a altura é perpendicular ao fundo:</p><span class="tex-block" data-tex="D = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13"></span><p>A vareta mede <strong>13 cm</strong>. Em geral, a diagonal de uma caixa a × b × c é √(a² + b² + c²).</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>5.</strong> Dois erros independentes têm desvios padrão de 6 mm e 8 mm. Qual é o desvio padrão do erro total?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><span class="tex-block" data-tex="\sigma_{\text{total}} = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10"></span><p>O desvio padrão do erro total é <strong>10 mm</strong>, e não 6 + 8 = 14 mm.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Euclides. <i>Elementos</i>, Livro I, proposições 47 (o teorema) e 48 (a recíproca). Edição on-line de Joyce, D. E. (1996), Clark University (em inglês). <a href="https://mathcs.clarku.edu/~djoyce/elements/bookI/propI47.html">I.47</a>, <a href="https://mathcs.clarku.edu/~djoyce/elements/bookI/propI48.html">I.48</a></li>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Prealgebra</i>. 2ª ed. OpenStax (em inglês). Seção 9.3, com o enunciado do teorema e exemplos com catetos e hipotenusa. <a href="https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem">openstax.org</a></li>
+      </ul>
+      <p>O teorema, a recíproca, a comparação com ângulos agudos e obtusos, a lei dos cossenos do laboratório, a conta da prova por rearranjo, a receita dos ternos, a regra dos desvios padrão de erros independentes e todas as contas da página estão provados no assistente de provas Lean (<code>provas/Provas/Pitagoras.lean</code>, no repositório do site). Os dois laboratórios foram conferidos em todas as combinações de lados e ângulos que os controles permitem.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="constantes.html" rel="prev"><span>Anterior</span>Constantes — π, e e o Número de Ouro</a>
+      <a class="pager-next" href="somatorio.html" rel="next"><span>Próximo</span>Somatório — A Notação Σ</a>
+    </nav>
+  </main>
+</body>
+</html>

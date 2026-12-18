@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pythagorean Theorem — The Squares on the Sides</title>
+  <meta name="description" content="The Pythagorean theorem from scratch: the squares on the sides, a proof where you slide the triangles, the converse, Pythagorean triples and its use in statistics.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/pythagorean-theorem.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/pitagoras.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/pythagorean-theorem.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/pitagoras.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/pythagorean-theorem.html">
+  <meta property="og:title" content="Pythagorean Theorem — The Squares on the Sides">
+  <meta property="og:description" content="The Pythagorean theorem from scratch: the squares on the sides, a proof where you slide the triangles, the converse, Pythagorean triples and its use in statistics.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Pythagorean Theorem — The Squares on the Sides">
+  <meta name="twitter:description" content="The Pythagorean theorem from scratch: the squares on the sides, a proof where you slide the triangles, the converse, Pythagorean triples and its use in statistics.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too. It comes before the stylesheet so the page does not flash the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/pitagoras.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/pitagoras.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Pythagorean Theorem — The Squares on the Sides</h1>
+    <p class="page-lede">Draw a square on each side of a triangle with a right angle. The square on the longest side has <strong>exactly the area of the other two together</strong>. Change the sides and the angle and see when this holds and when it stops holding.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#quadrados">Try it</a>
+      <a href="#ideia">The idea</a>
+      <a href="#porque">Why it works</a>
+      <a href="#exemplo">Worked examples</a>
+      <a href="#reciproca">The converse</a>
+      <a href="#ternos">Triples</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#armadilhas">Pitfalls</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- 1. Squares lab; state in ?a=&b=&g=. -->
+    <section class="calc pit-quadrados" id="quadrados" aria-labelledby="quad-title">
+      <h2 id="quad-title" class="visually-hidden">The squares on the sides</h2>
+      <div class="pit-figura pit-fig1"></div>
+      <p class="pit-result" aria-live="polite"></p>
+      <p class="pit-dica">The figure is resized to fit the screen, always at the same scale for the three squares. <button type="button" class="pit-reto-volta">back to the right angle</button></p>
+    </section>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">The idea, in plain words</h2>
+      <p>A <strong>right triangle</strong> is a triangle with a right angle, of 90°, like the corner of a sheet of paper. The two sides that form the right angle are called <strong>legs</strong>. The side opposite the right angle is called the <strong>hypotenuse</strong>, and it is always the longest of the three.</p>
+      <span class="tex-block" data-tex="a^2 + b^2 = c^2"></span>
+      <p>Here <strong>a</strong> and <strong>b</strong> are the lengths of the legs, and <strong>c</strong> is the length of the hypotenuse, all in the same unit. In words: the sum of the squares of the legs equals the square of the hypotenuse. “Square” works both ways: a² is the product a · a and also the area of a square with side a.</p>
+      <p>To find the missing side, isolate its square and take the square root (lengths are positive, so only the positive root matters):</p>
+      <span class="tex-block" data-tex="c = \sqrt{a^2 + b^2} \qquad\qquad a = \sqrt{c^2 - b^2}"></span>
+      <div class="tip"><strong>Only in a right triangle.</strong> In the lab, with γ different from 90°, the equality fails. The lab's calculation for any angle uses the <em>law of cosines</em>, c² = a² + b² − 2ab · cos γ, which belongs to trigonometry. With γ = 90°, the cosine is 0 and what is left is exactly Pythagoras.</div>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="porque-title">
+      <h2 id="porque-title">Why it always works</h2>
+      <p>Testing with 3, 4 and 5 is convincing, but it is not a proof: another triangle might fail. This proof works for every right triangle. Take a square with side a + b and four copies of the same right triangle, with legs a and b.</p>
+    </section>
+
+    <!-- 2. Rearrangement lab. -->
+    <section class="calc pit-rearranjo" aria-labelledby="rearr-title">
+      <h3 id="rearr-title" class="visually-hidden">The rearrangement proof</h3>
+      <div class="pit-figura pit-fig2"></div>
+      <div class="dob-controle">
+        <button type="button" class="dob-ir pit-ir"></button>
+        <input class="dob-regua pit-regua" type="range" min="0" max="100" value="0" aria-label="Position of the triangles: from the first to the second arrangement">
+      </div>
+      <p class="pit-legenda" aria-live="polite"></p>
+      <div class="pit-conta-box"><span class="pit-conta"></span></div>
+    </section>
+
+    <section class="lesson" aria-labelledby="porque2-title">
+      <h3 id="porque2-title">The calculation behind the proof</h3>
+      <p>The triangles only slide: they do not turn, shrink or overlap. So the area they leave free is the same in both arrangements. That area is the big square minus the four triangles. Each triangle is half of an a × b rectangle, with area ab/2:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{free area} &amp;= (a + b)^2 - 4 \cdot \frac{a \cdot b}{2} \\ &amp;= (a^2 + 2ab + b^2) - 2ab \\ &amp;= a^2 + b^2 \end{aligned}"></span>
+      <p>In the first arrangement, the free area is a square with side c, so it equals c². In the second, it is two squares, with sides a and b. Since it is the same area, <strong>c² = a² + b²</strong>. Going from (a + b)² to a² + 2ab + b² is the first <a href="/matematica-basica/produtos-notaveis.html">special product (in Portuguese)</a>.</p>
+      <p>One detail is missing: is the hole in the middle really a square? Its four sides are hypotenuses, so they all have the same length c. And at each of its corners, the two acute angles of the triangle add up to 90° (the three angles of a triangle add up to 180°, and one of them is already the right angle), leaving 180° − 90° = 90° for the corner of the hole.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Worked examples</h2>
+      <h3>1. The diagonal of a plot of land (finding the hypotenuse)</h3>
+      <p><strong>Data</strong> (illustrative numbers). A rectangular plot measures 12 m by 16 m. How long is the diagonal, from one corner to the opposite one?</p>
+      <p><strong>Why Pythagoras applies.</strong> The corners of a rectangle are right angles. The diagonal splits the plot into two right triangles, with legs of 12 m and 16 m and the diagonal as the hypotenuse.</p>
+      <p><strong>Formula and substitution.</strong></p>
+      <span class="tex-block" data-tex="\begin{aligned} c^2 &amp;= a^2 + b^2 \\ c^2 &amp;= 12^2 + 16^2 \\ c^2 &amp;= 144 + 256 \\ c^2 &amp;= 400 \\ c &amp;= \sqrt{400} = 20 \end{aligned}"></span>
+      <p><strong>Result and interpretation.</strong> The diagonal is <strong>20 m</strong> long. Crossing the plot along the diagonal saves 8 m compared with walking around the sides (12 + 16 = 28 m).</p>
+
+      <h3>2. A ladder against a wall (finding a leg)</h3>
+      <p><strong>Data</strong> (illustrative numbers). A 5 m ladder leans against a wall, with its foot 1.4 m from the wall. At what height does it touch the wall?</p>
+      <p><strong>Why Pythagoras applies.</strong> The wall is vertical and the floor is horizontal, so they form a right angle. The ladder is the hypotenuse (c = 5 m), opposite that angle. The distance from the foot to the wall is one leg (b = 1.4 m), and the height a is the other.</p>
+      <p><strong>Formula and substitution.</strong> Isolating a²:</p>
+      <span class="tex-block" data-tex="\begin{aligned} a^2 &amp;= c^2 - b^2 \\ a^2 &amp;= 5^2 - 1.4^2 \\ a^2 &amp;= 25 - 1.96 \\ a^2 &amp;= 23.04 \\ a &amp;= \sqrt{23.04} = 4.8 \end{aligned}"></span>
+      <p><strong>Result and interpretation.</strong> The ladder touches the wall <strong>4.8 m</strong> above the floor. Notice that the height is only a little less than the ladder, because the foot is close to the wall. Move the foot away, and the height drops.</p>
+    </section>
+
+    <section class="lesson" id="reciproca" aria-labelledby="rec-title">
+      <h2 id="rec-title">The converse: checking a right angle</h2>
+      <p>The theorem also works the other way round. If the sides of a triangle satisfy a² + b² = c², then the angle between a and b is a right angle. And the comparison tells you more, as the lab showed:</p>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>If the longest side c satisfies…</th><th>the angle opposite c is…</th></tr></thead>
+          <tbody>
+            <tr><td>c² = a² + b²</td><td>right (90°)</td></tr>
+            <tr><td>c² &lt; a² + b²</td><td>acute (less than 90°)</td></tr>
+            <tr><td>c² &gt; a² + b²</td><td>obtuse (more than 90°)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Checking a corner with a tape measure.</strong> To check whether the corner between two walls is square, mark 60 cm on one wall and 80 cm on the other, measured from the corner. If the distance between the two marks is 100 cm, the corner is a right angle:</p>
+      <span class="tex-block" data-tex="\begin{aligned} 60^2 + 80^2 &amp;= 3{,}600 + 6{,}400 \\ &amp;= 10{,}000 \\ &amp;= 100^2 \end{aligned}"></span>
+      <p><strong>A triangle that is not a right triangle.</strong> With sides 4, 5 and 6, the longest side is 6. The sum of the squares of the other two is 4² + 5² = 16 + 25 = 41, and the square of the longest is 6² = 36. Since 36 &lt; 41, the angle opposite side 6 is <strong>acute</strong>, and the triangle has no right angle.</p>
+    </section>
+
+    <section class="lesson" id="ternos" aria-labelledby="ternos-title">
+      <h2 id="ternos-title">Pythagorean triples</h2>
+      <p>In most right triangles, some side is not a whole number: with legs 1 and 1, the hypotenuse is √2. When all three sides are whole numbers, they form a <strong>Pythagorean triple</strong>. The best known is 3, 4, 5. Multiplying a triple by any positive whole number gives another: 6, 8, 10 and 60, 80, 100 come from 3, 4, 5.</p>
+      <p>A recipe: choose whole numbers m &gt; n ≥ 1 and compute m² − n², 2mn and m² + n². The identity below, which you can check by expanding the brackets, guarantees that the result is a triple:</p>
+      <span class="tex-block" data-tex="(m^2 - n^2)^2 + (2mn)^2 = (m^2 + n^2)^2"></span>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>m</th><th>n</th><th>m² − n²</th><th>2mn</th><th>m² + n²</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>1</td><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td></tr>
+            <tr><td>3</td><td>2</td><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td></tr>
+            <tr><td>4</td><td>1</td><td>15</td><td>8</td><td>17</td><td>225 + 64 = 289</td></tr>
+            <tr><td>4</td><td>3</td><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The recipe gives infinitely many triples, but on its own it does not give all of them: 9, 12, 15 (three times 3, 4, 5) does not come out of it for any m and n.</p>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">Pythagoras in statistics</h2>
+      <p><strong>Distance between two points.</strong> On the <a href="/matematica-basica/plano-cartesiano.html">Cartesian plane (in Portuguese)</a>, going from one point to another by moving only horizontally and vertically draws a right triangle. The straight-line distance is the hypotenuse:</p>
+      <span class="tex-block" data-tex="d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"></span>
+      <p>This is the distance used to measure how similar two records in a dataset are, and it works with any number of coordinates (the <a href="/en/formulas/distance-between-points.html">distance between points</a> page shows the general version).</p>
+      <p><strong>Errors that add up.</strong> A length is measured in two parts with a tape measure, and the result is the sum of the two measurements. Each measurement has an error with its own <a href="/en/descriptive-statistics/dispersion">standard deviation</a>: 3 mm for the first and 4 mm for the second (illustrative numbers). If the two errors are <strong>independent</strong>, the <em>variances</em> (the squares of the standard deviations) add up, and the standard deviation of the total error comes out as a hypotenuse:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \sigma_{\text{total}} &amp;= \sqrt{\sigma_1^2 + \sigma_2^2} \\ &amp;= \sqrt{3^2 + 4^2} \\ &amp;= \sqrt{9 + 16} \\ &amp;= \sqrt{25} = 5 \text{ mm} \end{aligned}"></span>
+      <p>The total error has a standard deviation of <strong>5 mm</strong>, not 3 + 4 = 7 mm: since the errors are independent, one sometimes offsets the other. This calculation only holds under the independence condition; with errors that move together, an extra term (the covariance) comes in.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="arm-title">
+      <h2 id="arm-title">Pitfalls</h2>
+      <p><strong>Putting the hypotenuse in the wrong place.</strong> The hypotenuse is the side opposite the right angle, the longest one. If a right triangle has hypotenuse 13 and one leg 5, the other leg is √(13² − 5²) = √144 = 12. Adding the squares (13² + 5² = 194) would give √194 ≈ 13.93, a “leg” longer than the hypotenuse, which is impossible.</p>
+      <p><strong>Using it outside a right triangle.</strong> With an angle other than 90°, a² + b² does not give c². In the lab, with a = 3, b = 4 and γ = 120°, c² is 37, not 25.</p>
+      <p><strong>Taking the root of each term.</strong> √(a² + b²) is not a + b. With 3 and 4: √(9 + 16) = √25 = 5, not 7. Adding the legs is walking in an L shape, not in a straight line.</p>
+      <p><strong>Mixing units.</strong> Before squaring, put all lengths in the same unit: 1.4 m and 500 cm become 1.4 m and 5 m.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+      <div class="exercise">
+        <p><strong>1.</strong> The legs of a right triangle are 5 cm and 12 cm long. How long is the hypotenuse?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><span class="tex-block" data-tex="\begin{aligned} c^2 &amp;= 5^2 + 12^2 = 25 + 144 = 169 \\ c &amp;= \sqrt{169} = 13 \end{aligned}"></span><p>The hypotenuse is <strong>13 cm</strong> long.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>2.</strong> A straight ramp is 10 m long and rises 6 m. How far does it go horizontally?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>The ramp is the hypotenuse (c = 10 m), the rise is one leg (6 m), and the horizontal distance is the other:</p><span class="tex-block" data-tex="\begin{aligned} a^2 &amp;= 10^2 - 6^2 = 100 - 36 = 64 \\ a &amp;= \sqrt{64} = 8 \end{aligned}"></span><p>It goes <strong>8 m</strong> horizontally.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>3.</strong> A triangle has sides 6, 8 and 11. Is it a right triangle?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>The longest side is 11. On one side, 6² + 8² = 36 + 64 = 100; on the other, 11² = 121. Since 121 &gt; 100, the angle opposite side 11 is <strong>obtuse</strong>: the triangle is <strong>not</strong> a right triangle. (With sides 6, 8 and 10 it would be.)</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>4.</strong> A box measures 3 cm × 4 cm × 12 cm. How long is the longest straight rod that fits inside it, from one corner to the opposite one?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Pythagoras twice. First, the diagonal of the bottom, whose legs are 3 and 4:</p><span class="tex-block" data-tex="d = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5"></span><p>Then that diagonal and the height 12 form a new right triangle, because the height is perpendicular to the bottom:</p><span class="tex-block" data-tex="D = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13"></span><p>The rod is <strong>13 cm</strong> long. In general, the diagonal of an a × b × c box is √(a² + b² + c²).</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>5.</strong> Two independent errors have standard deviations of 6 mm and 8 mm. What is the standard deviation of the total error?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><span class="tex-block" data-tex="\sigma_{\text{total}} = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10"></span><p>The standard deviation of the total error is <strong>10 mm</strong>, not 6 + 8 = 14 mm.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Euclid. <i>Elements</i>, Book I, Propositions 47 (the theorem) and 48 (the converse). Online edition by Joyce, D. E. (1996), Clark University. <a href="https://mathcs.clarku.edu/~djoyce/elements/bookI/propI47.html">I.47</a>, <a href="https://mathcs.clarku.edu/~djoyce/elements/bookI/propI48.html">I.48</a></li>
+        <li>Marecek, L., Anthony-Smith, M. and Honeycutt Mathis, A. (2020). <i>Prealgebra</i>. 2nd ed. OpenStax. Section 9.3, with the statement of the theorem and examples with legs and hypotenuse. <a href="https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem">openstax.org</a></li>
+      </ul>
+      <p>The theorem, its converse, the comparison with acute and obtuse angles, the law of cosines used in the lab, the calculation in the rearrangement proof, the recipe for triples, the rule for standard deviations of independent errors and every calculation on this page are proved in the Lean proof assistant (<code>provas/Provas/Pitagoras.lean</code>, in the site's repository). Both labs were checked for every combination of sides and angles that the controls allow.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="/matematica-basica/constantes.html" rel="prev"><span>Previous</span>Constants (in Portuguese)</a>
+      <a class="pager-next" href="/matematica-basica/somatorio.html" rel="next"><span>Next</span>Summation (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

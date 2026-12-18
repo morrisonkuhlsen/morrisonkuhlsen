@@ -1236,7 +1236,7 @@
 
 - title: "Matemática Elementar"
   url: "/matematica-basica/"
-  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, adição de cabeça, subtração, subtração de cabeça, multiplicação, multiplicação de cabeça, divisão, divisão de cabeça, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, leis de De Morgan, constantes, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
+  description: "A matemática de base que a estatística pressupõe, um assunto por página: explicação do zero, calculadora que mostra a conta inteira e exercícios resolvidos. Começando por adição, adição de cabeça, subtração, subtração de cabeça, multiplicação, multiplicação de cabeça, divisão, divisão de cabeça, números negativos, expressões numéricas, decimais, arredondamento, primos, MDC, MMC, frações, dízimas, razão e proporção, porcentagem, potências, raízes, logaritmos, crescimento exponencial, expressões algébricas, equações, inequações e sistemas do 1º grau, módulo, matrizes, produtos notáveis, frações algébricas, equação do 2º grau, conjuntos, leis de De Morgan, constantes, teorema de Pitágoras, somatório, fatorial, contagem, plano cartesiano, o que é uma função e função do 1º grau."
   tags: "matemática elementar matemática básica aritmética exercícios"
   lang: pt
 
@@ -1448,6 +1448,12 @@
   url: "/matematica-basica/constantes.html"
   description: "As constantes π, e e φ construídas na tela: os polígonos de Arquimedes e as séries de π, os juros compostos que levam a e, o retângulo de Fibonacci e a razão áurea — e a constante de estrutura fina."
   tags: "constantes pi número de euler e número de ouro razão áurea phi fibonacci arquimedes série de leibniz ramanujan juros compostos constante de estrutura fina"
+  lang: pt
+
+- title: "Teorema de Pitágoras — Os Quadrados nos Lados"
+  url: "/matematica-basica/pitagoras.html"
+  description: "O teorema de Pitágoras do zero: os quadrados nos lados, uma prova em que você desliza os triângulos, a recíproca, ternos pitagóricos e o uso na estatística."
+  tags: "teorema de pitágoras pitágoras triângulo retângulo cateto catetos hipotenusa terno pitagórico recíproca esquadro diagonal distância lei dos cossenos geometria"
   lang: pt
 
 - title: "Logaritmos — O Expoente que Falta"
@@ -1730,4 +1736,10 @@
   url: "/en/elementary-math/de-morgans-laws.html"
   description: "De Morgan's laws from scratch: push the “not” inside the brackets and see, with cut-out sheets of paper, why “or” turns into “and”. With exercises."
   tags: "de morgan laws complement union intersection venn diagram logic gates circuit truth table negation propositional logic neither at least one"
+  lang: en
+
+- title: "Pythagorean Theorem — The Squares on the Sides"
+  url: "/en/elementary-math/pythagorean-theorem.html"
+  description: "The Pythagorean theorem from scratch: the squares on the sides, a proof where you slide the triangles, the converse, Pythagorean triples and its use in statistics."
+  tags: "pythagorean theorem pythagoras right triangle leg legs hypotenuse pythagorean triple converse diagonal distance law of cosines geometry"
   lang: en

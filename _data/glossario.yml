@@ -2285,6 +2285,56 @@ pt:
     veja:
       - { t: "Leis de De Morgan", u: "/matematica-basica/leis-de-morgan.html#linguagens" }
 
+  - termo: "Teorema de Pitágoras"
+    slug: teorema-de-pitagoras
+    ordem: "teorema de pitagoras"
+    def: "Num triângulo retângulo, a soma dos quadrados dos catetos é igual ao quadrado da hipotenusa: a² + b² = c². Vale só quando há um ângulo reto."
+    veja:
+      - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html" }
+      - { t: "Plano cartesiano", u: "/matematica-basica/plano-cartesiano.html" }
+
+  - termo: "Triângulo retângulo"
+    slug: triangulo-retangulo
+    ordem: "triangulo retangulo"
+    tambem: ["triângulos retângulos"]
+    def: "Triângulo que tem um ângulo reto, de 90°. Os lados que formam esse ângulo são os catetos, e o lado oposto a ele é a hipotenusa."
+    veja:
+      - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ideia" }
+
+  - termo: "Cateto"
+    slug: cateto
+    ordem: "cateto"
+    tambem: ["catetos"]
+    def: "Cada um dos dois lados que formam o ângulo reto de um triângulo retângulo."
+    veja:
+      - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ideia" }
+
+  - termo: "Hipotenusa"
+    slug: hipotenusa
+    ordem: "hipotenusa"
+    def: "O lado oposto ao ângulo reto de um triângulo retângulo. É sempre o maior dos três lados."
+    veja:
+      - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ideia" }
+
+  - termo: "Terno pitagórico"
+    slug: terno-pitagorico
+    ordem: "terno pitagorico"
+    tambem: ["ternos pitagóricos"]
+    def: "Três números inteiros positivos a, b e c com a² + b² = c², como 3, 4 e 5. São os lados de um triângulo retângulo com as três medidas inteiras."
+    veja:
+      - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ternos" }
+
+  - termo: "Lei dos cossenos"
+    slug: lei-dos-cossenos
+    ordem: "lei dos cossenos"
+    def: "Em qualquer triângulo, c² = a² + b² − 2ab · cos γ, em que γ é o ângulo entre os lados a e b. Com γ = 90°, o cosseno é 0 e sobra o teorema de Pitágoras."
+    veja:
+      - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ideia" }
+
+
+
+
+
   - termo: "Distribuição beta"
     slug: distribuicao-beta
     ordem: "distribuicao beta"
@@ -2322,6 +2372,7 @@ pt:
     def: "Problema de decidir quando parar, comparando o que se tem com o valor esperado de continuar. Resolve-se de trás para frente, a partir da última escolha."
     veja:
       - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#31-parar-ou-jogar-de-novo-parada-ótima" }
+
 
 en:
   - termo: "Neyman allocation"
@@ -4583,6 +4634,56 @@ en:
     veja:
       - { t: "De Morgan’s Laws", u: "/en/elementary-math/de-morgans-laws.html#linguagens" }
 
+  - termo: "Pythagorean theorem"
+    slug: pythagorean-theorem
+    ordem: "pythagorean theorem"
+    def: "In a right triangle, the sum of the squares of the legs equals the square of the hypotenuse: a² + b² = c². It holds only when there is a right angle."
+    veja:
+      - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html" }
+      - { t: "Cartesian plane (in Portuguese)", u: "/matematica-basica/plano-cartesiano.html" }
+
+  - termo: "Right triangle"
+    slug: right-triangle
+    ordem: "right triangle"
+    tambem: ["right triangles"]
+    def: "A triangle with a right angle, of 90°. The sides that form that angle are the legs, and the side opposite it is the hypotenuse."
+    veja:
+      - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
+
+  - termo: "Leg (of a right triangle)"
+    slug: leg-right-triangle
+    ordem: "leg"
+    auto: false
+    def: "Each of the two sides that form the right angle of a right triangle."
+    veja:
+      - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
+
+  - termo: "Hypotenuse"
+    slug: hypotenuse
+    ordem: "hypotenuse"
+    def: "The side opposite the right angle of a right triangle. It is always the longest of the three sides."
+    veja:
+      - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
+
+  - termo: "Pythagorean triple"
+    slug: pythagorean-triple
+    ordem: "pythagorean triple"
+    tambem: ["Pythagorean triples"]
+    def: "Three positive integers a, b and c with a² + b² = c², such as 3, 4 and 5. They are the sides of a right triangle whose three lengths are whole numbers."
+    veja:
+      - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ternos" }
+
+  - termo: "Law of cosines"
+    slug: law-of-cosines
+    ordem: "law of cosines"
+    def: "In any triangle, c² = a² + b² − 2ab · cos γ, where γ is the angle between sides a and b. With γ = 90°, the cosine is 0 and what is left is the Pythagorean theorem."
+    veja:
+      - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
+
+
+
+
+
   - termo: "Beta distribution"
     slug: beta-distribution
     ordem: "beta distribution"
@@ -4620,3 +4721,4 @@ en:
     def: "The problem of deciding when to stop, by comparing what you have with the expected value of continuing. It is solved backwards, starting from the last choice."
     veja:
       - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#31-stop-or-roll-again-optimal-stopping" }
+

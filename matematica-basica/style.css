@@ -3414,3 +3414,88 @@
   .dob-ficha,
   .dob-conta > div { transition: none; }
 }
+
+/* ===================================================== Teorema de Pitágoras */
+.pit-quadrados,
+.pit-rearranjo { padding-top: 1.4rem; }
+
+.pit-figura { margin: .6rem 0 .3rem; }
+.pit-cena { display: block; overflow: visible; width: 100%; max-width: 520px; margin: 0 auto; }
+.pit-cena-quadro { max-width: 360px; }
+
+.pit-quad { stroke-width: 1.6; stroke-linejoin: round; }
+.pit-quad.is-a,
+.pit-livre.is-a { fill: color-mix(in srgb, var(--tone-1) 30%, transparent); stroke: var(--tone-1); }
+.pit-quad.is-b,
+.pit-livre.is-b { fill: color-mix(in srgb, var(--tone-2) 30%, transparent); stroke: var(--tone-2); }
+.pit-quad.is-c,
+.pit-livre.is-c { fill: color-mix(in srgb, var(--tone-3) 30%, transparent); stroke: var(--tone-3); }
+.pit-livre { stroke-width: 1.4; }
+
+.pit-tri { fill: var(--surface); stroke: var(--text-strong); stroke-width: 2; stroke-linejoin: round; }
+.pit-tri-movel { fill: color-mix(in srgb, var(--text-muted) 26%, var(--surface)); stroke-width: 1.6; }
+.pit-moldura { fill: none; stroke: var(--text-muted); stroke-width: 1.4; stroke-dasharray: 6 5; }
+
+.pit-reto,
+.pit-arco { fill: none; stroke: var(--text-strong); stroke-width: 1.6; }
+
+.pit-area-nome,
+.pit-area-valor,
+.pit-lado,
+.pit-gama {
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pit-area-nome { font: italic 600 21px KaTeX_Math, serif; }
+.pit-area-valor { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pit-lado { font: italic 19px KaTeX_Math, serif; }
+.pit-gama { font: italic 17px KaTeX_Math, serif; fill: var(--text-strong); }
+.is-a.pit-area-nome, .is-a.pit-area-valor, .pit-lado.is-a { fill: var(--tone-1); }
+.is-b.pit-area-nome, .is-b.pit-area-valor, .pit-lado.is-b { fill: var(--tone-2); }
+.is-c.pit-area-nome, .is-c.pit-area-valor, .pit-lado.is-c { fill: var(--tone-3); }
+
+.pit-result {
+  min-height: 3.1em;
+  margin: .5rem auto 0;
+  max-width: 34rem;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+.pit-result.is-ok b { color: var(--tone-3); }
+.pit-result.is-diff b { color: var(--text-strong); }
+
+.pit-dica { margin: .35rem 0 0; font-size: .85rem; line-height: 1.7; text-align: center; color: var(--text-muted); }
+.pit-dica button {
+  padding: 0 .2rem;
+  border: 0;
+  background: none;
+  color: var(--tone-1);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pit-legenda {
+  max-width: 33rem;
+  min-height: 3.2em;
+  margin: 0 auto .4rem;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+.pit-legenda b { color: var(--text-strong); }
+.pit-conta-box { overflow-x: auto; text-align: center; }
+
+@media (max-width: 560px) {
+  .pit-quadrados,
+  .pit-rearranjo { padding-inline: .8rem; }
+  .pit-legenda,
+  .pit-result { min-height: 4.7em; }
+}
