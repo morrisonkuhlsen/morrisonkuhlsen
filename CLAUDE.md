@@ -581,6 +581,10 @@ mesmo commit, sem esperar pedido:
 | trinômio do 2º grau | quadratic trinomial |
 | eventos mutuamente exclusivos | mutually exclusive events |
 | linearidade da esperança | linearity of expectation |
+| definição clássica de probabilidade | classical definition of probability |
+| regra da multiplicação | multiplication rule |
+| regra do complemento | complement rule |
+| princípio da inclusão-exclusão | inclusion–exclusion principle |
 | aposta simples (loteria) | single bet |
 | volante (loteria) | betting slip |
 | faixa de premiação | prize tier |

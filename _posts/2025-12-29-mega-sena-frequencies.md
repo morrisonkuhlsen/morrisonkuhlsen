@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 image: /assets/images/sorteio.avif
 title: "Mega-Sena: what frequencies can (and can't) tell you"
@@ -91,22 +91,47 @@ $$
 z=\frac{289.5-250}{15}=\frac{39.5}{15}\approx 2.633,\qquad P(Z\ge 2.633)\approx 0.0042.
 $$
 
-The exact binomial calculation gives $$P(X_k\ge 290)\approx 0.0049$$, a little more. The difference is in the tail: the binomial with $$p=0.1$$ is slightly skewed to the right, and the normal underestimates the upper tail. For **a number chosen in advance**, 290 appearances would be rare, about 1 chance in 200.
+The Z table, in steps of one hundredth, gives $$P(Z\ge 2.63)=0.0043$$; with $$z=2.633$$, software gives $$0.0042$$. The exact binomial calculation adds up the probabilities of 290, 291, …, 2,500 appearances, more than 2,200 terms, so it is left to the computer: it gives $$P(X_k\ge 290)\approx 0.0049$$, a little more. The difference is in the tail: the binomial with $$p=0.1$$ is slightly skewed to the right, and the normal underestimates the upper tail. For **a number chosen in advance**, 290 appearances would be rare, about 1 chance in 200.
 
 ### But there are 60 numbers
 
-Nobody chooses the number in advance: the list shows the most frequent of all. Treating the 60 numbers as independent (an approximation), the chance that **at least one** reaches 290 is
+Nobody chooses the number in advance: the list shows the most frequent of all. By the complement rule, the chance that **at least one** of the 60 reaches 290 is 1 minus the chance that none does. Each number stays below 290 with chance $$1-0.0049=0.9951$$. Treating the 60 numbers as independent (an approximation, checked by simulation just below), the chance that all stay below is the product of the 60 chances, and
 
 $$
-P\Big(\max_k X_k\ge 290\Big)\approx 1-(1-0.0049)^{60}\approx 0.25.
+P\Big(\max_k X_k\ge 290\Big)\approx 1-(1-0.0049)^{60}=1-0.9951^{60}.
 $$
+
+To compute $$0.9951^{60}$$ with a scientific calculator, go through the natural logarithm:
+
+$$
+\begin{aligned}
+\ln 0.9951&=-0.004912\\
+60\times(-0.004912)&=-0.2947\\
+0.9951^{60}=e^{-0.2947}&=0.7447\\
+1-0.7447&=0.2553\approx 0.25.
+\end{aligned}
+$$
+
+With the unrounded value, $$0.00488$$, the result is $$0.254$$, as in the code output below.
 
 One in four fair histories of 2,500 draws would have some number with 290 appearances or more. That is why there is always a "top 10 most drawn numbers".
 
-At the other end, $$P(X_k\le 220)\approx 0.023$$ by the binomial ($$0.025$$ by the normal), and the chance that at least one of the 60 stays at 220 or below is
+At the other end, $$P(X_k\le 220)\approx 0.023$$ by the binomial. By the normal, with the continuity correction,
 
 $$
-1-(1-0.023)^{60}\approx 0.75.
+z=\frac{220.5-250}{15}=\frac{-29.5}{15}\approx -1.967,\qquad P(Z\le -1.967)\approx 0.0246,
+$$
+
+or $$0.025$$ (the Z table gives $$0.0244$$ for $$-1.97$$). The chance that at least one of the 60 stays at 220 or below comes out the same way:
+
+$$
+\begin{aligned}
+1-(1-0.023)^{60}&=1-0.977^{60}\\
+\ln 0.977&=-0.023269\\
+60\times(-0.023269)&=-1.3961\\
+0.977^{60}=e^{-1.3961}&=0.2476\\
+1-0.2476&=0.7524\approx 0.75.
+\end{aligned}
 $$
 
 Three in four fair histories would have a "cold" number like that.
@@ -290,16 +315,44 @@ Median of the most frequent: 285   of the least frequent: 216</pre>
 Many people find it odd when a number from the previous draw comes up again. But it happens almost half the time. Given one draw, the next one repeats no number only if its 6 numbers all come from the 54 left out:
 
 $$
-P(\text{no repeat})=\frac{\binom{54}{6}}{\binom{60}{6}}=\frac{25{,}827{,}165}{50{,}063{,}860}\approx 0.516,
+P(\text{no repeat})=\frac{\binom{54}{6}}{\binom{60}{6}}.
 $$
 
-so
+The denominator, $$\binom{60}{6}=50{,}063{,}860$$, is worked out step by step in section 5, which also explains why counting combinations gives a probability. The numerator comes out the same way, cancelling each factor below with one above:
+
+$$
+\begin{aligned}
+\binom{54}{6}
+&=\frac{54\cdot53\cdot52\cdot51\cdot50\cdot49}{6\cdot5\cdot4\cdot3\cdot2\cdot1} \\
+&=\frac{54}{6}\cdot53\cdot\frac{52}{4}\cdot\frac{51}{3}\cdot\frac{50}{5\cdot2}\cdot49 \\
+&=9\cdot53\cdot13\cdot17\cdot5\cdot49=25{,}827{,}165.
+\end{aligned}
+$$
+
+So
+
+$$
+P(\text{no repeat})=\frac{25{,}827{,}165}{50{,}063{,}860}\approx 0.516.
+$$
+
+The same probability comes out another way, drawing the 6 new numbers one at a time. By the multiplication rule, the first has to come from the 54 numbers left out, out of 60; the second, from the 53 that remain, out of 59; and so on:
+
+| Ball | Chance it comes from outside | Running product |
+|---|---|---|
+| 1st | $$\dfrac{54}{60}=0.900000$$ | 0.900000 |
+| 2nd | $$\dfrac{53}{59}=0.898305$$ | 0.808475 |
+| 3rd | $$\dfrac{52}{58}=0.896552$$ | 0.724839 |
+| 4th | $$\dfrac{51}{57}=0.894737$$ | 0.648540 |
+| 5th | $$\dfrac{50}{56}=0.892857$$ | 0.579054 |
+| 6th | $$\dfrac{49}{55}=0.890909$$ | 0.515884 |
+
+Both ways give 0.516. So
 
 $$
 P(\text{at least one repeat})\approx 1-0.516=0.484.
 $$
 
-In 2,500 draws there are 2,499 pairs of consecutive draws, and the expected number of pairs with a repeat is $$2499\cdot 0.484\approx 1210$$.
+In 2,500 draws there are 2,499 pairs of consecutive draws, and the expected number of pairs with a repeat is $$2499\times 0.48412\approx 1209.8$$, or about 1,210.
 
 ---
 
@@ -474,11 +527,71 @@ Consecutive pairs with a repeat: 1414 of 2954 (expected 1430, standard deviation
 
 With $$N=2955$$, the expected count is $$295.5$$ appearances per number, with a standard deviation of $$16.31$$. What the data show:
 
-- **The extremes.** Number 10 came up 345 times ($$z=+3.04$$) and number 26 came up 243 times ($$z=-3.22$$). By the same calculation as in the previous section, the chance that some of the 60 reaches 345 is about 9%, and the chance that some stays at 243 or below is about 3%. On their own, neither is alarming.
-- **The numbers outside the band.** Five numbers ended up more than 2 standard deviations from the expected count (10, 53, 55, 21 and 26). With 60 numbers, about 2.7 would be expected. That is a little more than expected, and the joint test in section 4 says whether the excess is too large.
+- **The extremes.** Number 10 came up 345 times ($$z=+3.04$$) and number 26 came up 243 times ($$z=-3.22$$). By the same calculation as in the previous section, the chance that some of the 60 reaches 345 is about 9%, and the chance that some stays at 243 or below is about 3%. For a number chosen in advance, deviations like these would be rare. But the list looks at all 60 numbers and at both ends at once, and the chance of at least one of these two extremes reaches about $$9\%+3\%=12\%$$ (the sum is an upper bound). Taking that into account, neither is alarming.
+- **The numbers outside the band.** Five numbers ended up more than 2 standard deviations from the expected count (10, 53, 55, 21 and 26). With 60 numbers, about 2.7 would be expected by the normal approximation (2.6 by the exact binomial). That is a little more than expected, and the joint test in section 4 says whether the excess is too large.
 - **The repeats.** There were 1,414 pairs of consecutive draws with at least one repeated number, against 1,430 expected, with a standard deviation of 27. The difference is 0.6 standard deviations: nothing suggests memory from one draw to the next.
 
 The count of pairs with a repeat really does follow a binomial: given the middle draw, a repeat relative to the previous draw and a repeat relative to the next one are independent, and each has a chance of 0.484 whatever the middle draw is.
+
+### The numbers in the list, step by step
+
+**Expected count and standard deviation.** With $$N=2955$$ and $$p=0.1$$:
+
+$$
+\begin{aligned}
+E&=2955\times 0.1=295.5,\\
+\sigma^2&=2955\times 0.1\times 0.9=265.95,\\
+\sigma&=\sqrt{265.95}\approx 16.308.
+\end{aligned}
+$$
+
+**The Z-scores at the two ends.**
+
+$$
+z_{10}=\frac{345-295.5}{16.308}=\frac{49.5}{16.308}\approx +3.04,\qquad
+z_{26}=\frac{243-295.5}{16.308}=\frac{-52.5}{16.308}\approx -3.22.
+$$
+
+**The chance that some number reaches 345.** By the normal, with the continuity correction,
+
+$$
+z=\frac{344.5-295.5}{16.308}=\frac{49}{16.308}\approx 3.005,\qquad P(Z\ge 3.005)\approx 0.001329
+$$
+
+for one number. For all 60, with the same calculation as in section 1:
+
+$$
+\begin{aligned}
+60\times\ln(1-0.001329)&=60\times(-0.0013303)=-0.0798\\
+e^{-0.0798}&=0.9233\\
+1-0.9233&=0.0767.
+\end{aligned}
+$$
+
+The exact binomial, computed by software, gives $$0.001622$$ per number, and the same calculation gives
+
+$$
+\begin{aligned}
+60\times\ln(1-0.001622)&=60\times(-0.0016233)=-0.0974\\
+e^{-0.0974}&=0.9072\\
+1-0.9072&=0.0928,
+\end{aligned}
+$$
+
+the 9% in the list. The gap between 7.7% and 9.3% comes from the right tail of the binomial, heavier than the normal's, as in section 1.
+
+**How many numbers outside the 2-standard-deviation band.** From the Z table, $$P(Z>2)=0.02275$$; adding both ends, $$2\times 0.02275=0.0455$$. Among 60 numbers, the expected count is $$60\times 0.0455=2.73$$.
+
+**The repeats.** There are 2,954 pairs of consecutive draws, each with chance $$q=0.48412$$ of a repeat:
+
+$$
+\begin{aligned}
+\text{expected}&=2954\times 0.48412=1430.1,\\
+\text{variance}&=2954\times 0.48412\times 0.51588=737.8,\\
+\text{standard deviation}&=\sqrt{737.8}=27.16,\\
+z&=\frac{1414-1430.1}{27.16}=\frac{-16.1}{27.16}\approx -0.59.
+\end{aligned}
+$$
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">
@@ -625,7 +738,39 @@ The 10 most frequent numbers of the 1st half came up 146.5 times on average in t
   </div>
 </div>
 
-The correlation between the frequencies in the two halves is 0.07 (p = 0.58), consistent with zero. The 10 most frequent numbers in draws 1 to 1477 came up 146.5 times on average in draws 1478 to 2955, below the mean of all numbers, 147.8. Being "hot" in one half brought no advantage in the other.
+The correlation between the frequencies in the two halves is 0.07 (p = 0.58), consistent with zero. The 10 most frequent numbers in draws 1 to 1477 came up 146.5 times on average in draws 1478 to 2955, below the mean of all numbers, 147.8. (There is a tie for 10th place in the first half: numbers 13, 29 and 50 came up 159 times each. The code keeps the lowest number, 13; with 29 or 50, the mean would be 145.4 or 145.0, and the conclusion does not change.) Being "hot" in one half brought no advantage in the other.
+
+The numbers, step by step. The 10 most frequent numbers of the first half and how often each came up in the second:
+
+| Number | Draws 1 to 1477 | Draws 1478 to 2955 |
+|---|---|---|
+| 05 | 178 | 144 |
+| 33 | 167 | 150 |
+| 04 | 165 | 149 |
+| 51 | 165 | 136 |
+| 54 | 165 | 145 |
+| 53 | 162 | 174 |
+| 43 | 161 | 147 |
+| 24 | 160 | 136 |
+| 52 | 160 | 138 |
+| 13 | 159 | 146 |
+| **Sum** | | **1,465** |
+
+The mean of the 10 is $$1465/10=146.5$$. The mean of all 60 numbers in the second half is the total of numbers drawn divided by 60: $$1478\times 6=8868$$, and $$8868/60=147.8$$.
+
+For the p-value of the correlation, we use the t statistic with $$60-2=58$$ degrees of freedom, with $$r=0.07246$$:
+
+$$
+\begin{aligned}
+r^2&=0.07246^2=0.00525,\\
+1-r^2&=0.99475,\\
+\frac{58}{1-r^2}&=\frac{58}{0.99475}=58.306,\\
+\sqrt{58.306}&=7.636,\\
+t=r\sqrt{\frac{58}{1-r^2}}&=0.07246\times 7.636=0.553.
+\end{aligned}
+$$
+
+In the t table with 58 degrees of freedom, the value that leaves 25% in each tail is 0.679. Since $$0.553<0.679$$, the two-sided p-value is above 0.50; software gives 0.58.
 
 ### The gambler's fallacy
 
@@ -641,13 +786,34 @@ $$
 \mathbb{E}[\text{return}]=p\cdot J\cdot\mathbb{E}\!\left[\frac{1}{W}\right].
 $$
 
-Careful: $$\mathbb{E}[1/W]$$ is not the same as $$1/\mathbb{E}[W]$$. For example, if the number of other winners $$O$$ follows a Poisson distribution with mean $$\lambda$$ and $$W=1+O$$, then
+Careful: $$\mathbb{E}[1/W]$$ is not the same as $$1/\mathbb{E}[W]$$. For example, if the number of other winners $$O$$ follows a Poisson distribution with mean $$\lambda>0$$ and $$W=1+O$$, then
 
 $$
-\mathbb{E}\!\left[\frac{1}{1+O}\right]=\sum_{j=0}^{\infty}\frac{e^{-\lambda}\lambda^j}{(j+1)!}=\frac{1-e^{-\lambda}}{\lambda},
+\begin{aligned}
+\mathbb{E}\!\left[\frac{1}{1+O}\right]
+&=\sum_{j=0}^{\infty}\frac{1}{j+1}\cdot\frac{e^{-\lambda}\lambda^j}{j!}
+=\sum_{j=0}^{\infty}\frac{e^{-\lambda}\lambda^j}{(j+1)!}\\
+&=\frac{e^{-\lambda}}{\lambda}\sum_{j=0}^{\infty}\frac{\lambda^{j+1}}{(j+1)!}
+=\frac{e^{-\lambda}}{\lambda}\left(e^{\lambda}-1\right)
+=\frac{1-e^{-\lambda}}{\lambda}.
+\end{aligned}
 $$
 
-which is always greater than $$1/(1+\lambda)$$:
+In the first step, $$(j+1)\cdot j!=(j+1)!$$. In the second, we multiply and divide by $$\lambda$$. In the third, the sum is the series $$e^{\lambda}=\sum_{m=0}^{\infty}\lambda^m/m!$$ without its first term ($$m=0$$, which equals 1).
+
+This value is always greater than $$1/(1+\lambda)$$ when $$\lambda>0$$. Since $$\lambda>0$$ and $$1+\lambda>0$$, we can multiply both sides by $$\lambda(1+\lambda)$$ without flipping the inequality, and in the last step multiply by $$e^{\lambda}>0$$:
+
+$$
+\begin{aligned}
+\frac{1-e^{-\lambda}}{\lambda}>\frac{1}{1+\lambda}
+&\iff (1+\lambda)(1-e^{-\lambda})>\lambda\\
+&\iff 1+\lambda-(1+\lambda)e^{-\lambda}>\lambda\\
+&\iff 1>(1+\lambda)e^{-\lambda}\\
+&\iff e^{\lambda}>1+\lambda.
+\end{aligned}
+$$
+
+The last inequality holds for every $$\lambda>0$$, because $$e^{\lambda}=1+\lambda+\lambda^2/2!+\lambda^3/3!+\dots$$ and the terms from $$\lambda^2/2!$$ on are positive. The code compares the two values for a few $$\lambda$$:
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">
@@ -715,9 +881,19 @@ E[W] = 2 against E[W] = 5: the ratio of the expected shares is 2.58 (not 2.5)</p
   </div>
 </div>
 
-If popular combinations tend to have $$\mathbb{E}[W]=5$$ and rarely chosen ones $$\mathbb{E}[W]=2$$, the expected share of someone who hits a rarely chosen combination is about 2.6 times larger, not exactly 2.5. The probability of winning stays the same. Only the amount you take home when you win changes.
+If popular combinations tend to have $$\mathbb{E}[W]=5$$ and rarely chosen ones $$\mathbb{E}[W]=2$$ (illustrative numbers), the expected share of someone who hits a rarely chosen combination is about 2.6 times larger, not exactly 2.5. With $$\mathbb{E}[W]=2$$, $$\lambda=1$$, and with $$\mathbb{E}[W]=5$$, $$\lambda=4$$:
 
-In the 2025 New Year's Eve draw (draw 2955), the top prize was split among 6 bets, with R\\$ 181,892,881.09 each, R\\$ 1,091,357,286.54 in total. The numbers drawn were 09, 13, 21, 32, 33 and 59.
+$$
+\begin{aligned}
+\frac{1-e^{-1}}{1}&=1-0.3679=0.6321,\\
+\frac{1-e^{-4}}{4}&=\frac{1-0.0183}{4}=\frac{0.9817}{4}=0.2454,\\
+\frac{0.6321}{0.2454}&\approx 2.58.
+\end{aligned}
+$$
+
+The probability of winning stays the same. Only the amount you take home when you win changes.
+
+In the 2025 New Year's Eve draw (draw 2955), the top prize was split among 6 bets, with R\\$ 181,892,881.09 each, R\\$ 1,091,357,286.54 in total ($$6\times 181{,}892{,}881.09=1{,}091{,}357{,}286.54$$). The numbers drawn were 09, 13, 21, 32, 33 and 59.
 
 That is where the usual advice for reducing the chance of sharing comes from: avoid combinations that many people mark, such as birthdays (numbers up to 31) and shapes on the slip (sequences, columns, diagonals). The data used here contain the results, not the bets placed, so they cannot measure which combinations are popular; this advice holds only to the extent that these betting habits are real.
 
@@ -760,7 +936,13 @@ N(0.11-0.10)=3\sqrt{0.09N}
 \ \Rightarrow\ N=8100.
 $$
 
-More than twice the entire Mega-Sena record.
+More than twice the entire Mega-Sena record. And 8,100 draws would still not guarantee detection. Under $$H_0$$, with $$N=8100$$,
+
+$$
+\mu_0=8100\times 0.1=810,\qquad \sigma=\sqrt{8100\times 0.1\times 0.9}=\sqrt{729}=27,
+$$
+
+and the 3-standard-deviation line sits at $$810+3\times 27=891$$. With the bias, the mean becomes $$\mu_1=8100\times 0.11=891$$, exactly the line: the **expected** deviation is 3 standard deviations, and the count of the biased number lands above or below the line with almost the same chance. The binomial, computed by software, gives $$P(X_k\ge 891)\approx 0.505$$ with $$p=0.11$$: the bias would show up in only about half of the histories. Looking at all 60 numbers at once, the line would have to be higher (because of multiple comparisons), and the number of draws larger still.
 
 ### The chi-square test, and a necessary adjustment
 
@@ -777,9 +959,57 @@ X^2=\frac{100^2}{2500}+\frac{50^2}{2500}+\frac{20^2}{2500}+\frac{100^2}{2500}+\f
 =4+1+0.16+4+0.16+0.04=9.36.
 $$
 
-Here comes a detail that is easy to miss. The usual chi-square table, with $$k-1$$ degrees of freedom, assumes that each number drawn is independent of the others, as if the balls went back into the drum. In the Mega-Sena, the 6 numbers of a draw are distinct, and that makes the counts slightly less variable: when one number comes up, the others lose a slot. With 60 numbers, each count has variance $$Np(1-p)$$, and two different counts have covariance $$-Np(1-p)/59$$. Working it through, the statistic $$X^2$$ has mean $$60(1-p)=54$$, not 59, and its distribution is that of $$\tfrac{54}{59}\chi^2_{59}$$. The same factor $$54/59$$ applies to the 6 classes. The correct test divides $$X^2$$ by $$54/59$$ before looking it up in the table.
+Here comes a detail that is easy to miss. The usual chi-square table, with $$k-1$$ degrees of freedom, assumes that each number drawn is independent of the others, as if the balls went back into the drum. In the Mega-Sena, the 6 numbers of a draw are distinct, and that makes the counts slightly less variable: when one number comes up, the others lose a slot. The calculation, step by step:
 
-In the example, $$9.36/(54/59)\approx 10.23$$, with 5 degrees of freedom, gives p ≈ 0.069. Without the adjustment, p would be 0.096. Neither case is strong evidence against $$H_0$$, but the adjustment matters.
+**1. The covariance between two numbers in one draw.** Let $$j$$ and $$k$$ be two different numbers. By the multiplication rule, the chance that both come up in the same draw is the chance that $$j$$ comes up, $$6/60$$, times the chance that $$k$$ is among the other 5 numbers drawn, chosen from the 59 that remain, $$5/59$$:
+
+$$
+P(j\text{ and }k)=\frac{6}{60}\cdot\frac{5}{59}=\frac{30}{3{,}540}=\frac{1}{118}.
+$$
+
+The covariance of the indicator variables is
+
+$$
+\begin{aligned}
+\mathrm{Cov}(I_{n,j},I_{n,k})&=P(j\text{ and }k)-P(j)\,P(k)=\frac{1}{118}-\frac{1}{100}\\
+&=\frac{100-118}{11{,}800}=\frac{-18}{11{,}800}=-\frac{9}{5{,}900}\approx-0.001525,
+\end{aligned}
+$$
+
+which is the same as $$-p(1-p)/59=-0.09/59$$. Over $$N$$ independent draws the covariances add up, and two different counts have covariance $$-Np(1-p)/59$$.
+
+**2. The mean of $$X^2$$.** Each term of $$X^2$$ has expected value
+
+$$
+\mathbb{E}\!\left[\frac{(X_k-Np)^2}{Np}\right]=\frac{\mathrm{Var}(X_k)}{Np}=\frac{Np(1-p)}{Np}=1-p=0.9.
+$$
+
+By linearity of expectation, the 60 terms add up to $$\mathbb{E}[X^2]=60\times 0.9=54$$. The $$\chi^2_{59}$$ distribution in the table has mean 59.
+
+**3. The factor 54/59.** If the balls went back into the drum, the $$6N$$ numbers would be drawn one at a time, independently, and the counts would follow a multinomial distribution. Per draw, the variance of one count and the covariance between two would be
+
+$$
+6\cdot\frac{1}{60}\cdot\frac{59}{60}=\frac{59}{600}
+\qquad\text{and}\qquad
+-6\cdot\frac{1}{60}\cdot\frac{1}{60}=-\frac{1}{600}.
+$$
+
+Without replacement, as in the Mega-Sena, they are $$0.09=\tfrac{54}{600}$$ and $$-\tfrac{9}{5{,}900}$$. The two ratios are equal:
+
+$$
+\frac{54}{600}\div\frac{59}{600}=\frac{54}{59},\qquad
+\frac{9}{5{,}900}\div\frac{1}{600}=\frac{9\cdot 600}{5{,}900}=\frac{5{,}400}{5{,}900}=\frac{54}{59}.
+$$
+
+The whole covariance matrix is the multinomial one multiplied by $$54/59$$. That is why $$X^2$$ behaves like $$\tfrac{54}{59}\chi^2_{59}$$, whose mean is $$\tfrac{54}{59}\times 59=54$$, in agreement with step 2. The factor is the finite population correction for a sample of 6 balls taken from 60, $$(60-6)/(60-1)=54/59$$, and so it also applies to the 6 classes: with replacement, the count of one class in a draw would have variance $$6\cdot\tfrac{1}{6}\cdot\tfrac{5}{6}=\tfrac{5}{6}$$; without replacement, it has $$\tfrac{5}{6}\cdot\tfrac{54}{59}$$.
+
+The correct test divides $$X^2$$ by $$54/59$$, that is, multiplies it by $$59/54$$, before looking it up in the table. In the example,
+
+$$
+9.36\times\frac{59}{54}=\frac{552.24}{54}\approx 10.23.
+$$
+
+In the chi-square table with 5 degrees of freedom, the critical values are 9.236 (p = 0.10) and 11.070 (p = 0.05). Since 10.23 lies between them, the p-value is between 0.05 and 0.10; software gives p ≈ 0.069. Without the adjustment, 9.36 also lies between the two critical values, and software gives p ≈ 0.096. Neither case is strong evidence against $$H_0$$, but the adjustment matters.
 
 ### The test with the real data
 
@@ -899,9 +1129,15 @@ Example with 6 classes: X² = 9.36   corrected = 10.23   p = 0.069</pre>
   </div>
 </div>
 
-With the 60 numbers and the 2,955 draws, $$X^2=79.06$$. Divided by $$54/59$$, it gives $$86.38$$, with 59 degrees of freedom: **p ≈ 0.012**. The simulation of 2,000 fair histories, which does not depend on the adjustment, agrees: only about 1% of them reach an $$X^2$$ that high.
+With the 60 numbers and the 2,955 draws, the sum of the 60 squares $$(X_k-295.5)^2$$ is 23,363, and
 
-This is the natural test for the question in this post, and it says the record is **hard to reconcile** with 60 exactly equally likely numbers and independent draws. A p of 0.012 happens by chance in about 1 in 86 fair histories. That is rare, but not impossible.
+$$
+X^2=\frac{23{,}363}{295.5}=79.06,\qquad 79.06\times\frac{59}{54}=\frac{4{,}664.5}{54}=86.38.
+$$
+
+With 59 degrees of freedom, the critical values are 77.93 (p = 0.05) and 87.17 (p = 0.01). Since 86.38 lies between them, the p-value is between 0.01 and 0.05; software gives **p ≈ 0.012**. The simulation of 2,000 fair histories, which does not depend on the adjustment, agrees: only about 1% of them reach an $$X^2$$ that high.
+
+This is the natural test for the question in this post, and it says the record is **hard to reconcile** with 60 exactly equally likely numbers and independent draws. A p of 0.012 happens by chance in about 1 in 86 fair histories ($$1/0.0116\approx 86$$). That is rare, but not impossible.
 
 Splitting the record, the deviation is concentrated in the most recent draws: the first half (draws 1 to 1477, from 1996 to March 2013) has p ≈ 0.41, and the second (1478 to 2955, from March 2013 to 2026) has p ≈ 0.0006. In blocks of 1,000 draws the picture is the same: p ≈ 0.15 and 0.31 in the first two and p ≈ 0.002 in draws 2001 to 2955 (from 2018 on).
 
@@ -911,7 +1147,7 @@ Three cautions when reading these numbers:
 - **The test does not give the cause.** Tiny physical differences between the balls, changes of equipment or procedure over 30 years, and plain chance are all consistent with the same $$X^2$$. Nothing in the data points to tampering, and telling these explanations apart requires information that frequencies do not have, such as audits and records of the procedure.
 - **The right way to confirm is with new data.** A hypothesis drawn from these data (for example, "the most frequent numbers since 2013 will stay more frequent") has to be tested on draws after 2955, not on the same draws that suggested it.
 
-And even if there is a real bias, it is too small to exploit. If number 10 really had an 11.7% chance per draw (its observed frequency, $$345/2955$$), a bet containing it would hit the jackpot something like 17% more often than others. Since only 43.79% of Mega-Sena ticket sales go to prizes, the expected return would still be far below the amount bet.
+And even if there is a real bias, it is too small to exploit. If number 10 really had an 11.7% chance per draw (its observed frequency, $$345/2955$$), a bet containing it would hit the jackpot something like 17% more often than others ($$0.1168/0.1\approx 1.17$$). Only 43.79% of Mega-Sena ticket sales go to prizes. Even applying that 17% gain to every prize tier, not just the jackpot, the expected return would rise to about $$43.79\%\times 1.17\approx 51\%$$ of the amount bet: still far below what is wagered.
 
 ### Limitations
 
@@ -926,7 +1162,41 @@ Truly strong signals would be large deviations that recur in different periods, 
 
 ## 5. What is a 20-number bet worth?
 
-The Mega-Sena accepts bets of 6 to 20 numbers. There are $$\binom{60}{6}$$ possible results, and a 20-number bet covers all $$\binom{20}{6}$$ combinations of 6 inside it. Its chance of hitting the jackpot is
+The Mega-Sena accepts bets of 6 to 20 numbers. Before the calculations, it is worth seeing why they are **counting** calculations, and where probability comes in.
+
+### Counting outcomes: where probability comes in
+
+A Mega-Sena draw has a finite number of possible outcomes. If they are all equally likely, the probability of an event is the fraction of outcomes in which it happens:
+
+$$
+P(\text{event})=\frac{\text{number of favorable outcomes}}{\text{number of possible outcomes}}.
+$$
+
+This is the classical definition of probability, and it splits the work in two. The **counting** is combinatorics: how many outcomes there are and how many are favorable. **Probability** comes in through the assumption that all outcomes have the same chance. That assumption does not come from mathematics but from the draw itself: identical balls, a well-mixed drum, an honest procedure. It is exactly what the chi-square test in section 4 puts to the test with the data. If it failed, the counts in this section would still be right, but they would no longer be probabilities.
+
+**Why combinations, not sequences.** The balls come out one at a time. Counting the order, the first can be any of the 60, the second any of the 59 left, and so on:
+
+$$
+\begin{aligned}
+60\cdot 59&=3{,}540\\
+3{,}540\cdot 58&=205{,}320\\
+205{,}320\cdot 57&=11{,}703{,}240\\
+11{,}703{,}240\cdot 56&=655{,}381{,}440\\
+655{,}381{,}440\cdot 55&=36{,}045{,}979{,}200.
+\end{aligned}
+$$
+
+That is 36,045,979,200 sequences. But the prize depends only on **which** numbers came up, not on their order. Each set of 6 numbers shows up in $$6!=6\cdot5\cdot4\cdot3\cdot2\cdot1=720$$ sequences: 6 choices for the number that comes out first, 5 for the second, and so on. So the number of outcomes that matter is
+
+$$
+\frac{36{,}045{,}979{,}200}{720}=50{,}063{,}860=\binom{60}{6},
+$$
+
+the number of combinations of 6 numbers out of 60. If all sequences have the same chance, so do all combinations, because each one corresponds to the same number of sequences, 720. The chance of each combination is $$1/50{,}063{,}860$$.
+
+### The jackpot with 20 numbers
+
+A 20-number bet covers all $$\binom{20}{6}$$ combinations of 6 inside it. Its chance of hitting the jackpot is
 
 $$
 p_{20}=\frac{\binom{20}{6}}{\binom{60}{6}}.
@@ -938,7 +1208,7 @@ $$
 \begin{aligned}
 \binom{20}{6}
 &=\frac{20\cdot19\cdot18\cdot17\cdot16\cdot15}{6\cdot5\cdot4\cdot3\cdot2\cdot1} \\
-&=\frac{(20/5)\cdot19\cdot(18/6)\cdot17\cdot(16/4)\cdot(15/3)}{2\cdot1} \\
+&=\frac{20}{5}\cdot19\cdot\frac{18}{6}\cdot17\cdot\frac{16}{4}\cdot\frac{15}{3}\cdot\frac{1}{2\cdot1} \\
 &=\frac{4\cdot19\cdot3\cdot17\cdot4\cdot5}{2}=\frac{77{,}520}{2}=38{,}760.
 \end{aligned}
 $$
@@ -963,12 +1233,53 @@ $$
 
 That is **1 chance in about 1,292**. The price follows the number of combinations: the basic 6-number bet costs R\\$ 6.00, and the 20-number bet costs $$38{,}760\times 6=$$ R\\$ 232,560.00.
 
+**Another way: the multiplication rule.** To hit the jackpot with 20 numbers, all 6 balls drawn must fall among the 20 marked. The first falls among them with chance $$20/60$$. Given that, the second has to fall among the 19 marked numbers left, out of 59 balls, with chance $$19/59$$, and so on. By the multiplication rule,
+
+$$
+p_{20}=\frac{20}{60}\cdot\frac{19}{59}\cdot\frac{18}{58}\cdot\frac{17}{57}\cdot\frac{16}{56}\cdot\frac{15}{55}
+=\frac{20\cdot19\cdot18\cdot17\cdot16\cdot15}{60\cdot59\cdot58\cdot57\cdot56\cdot55}.
+$$
+
+The denominator is the number of sequences, 36,045,979,200, and the numerator comes out the same way:
+
+$$
+\begin{aligned}
+20\cdot 19&=380\\
+380\cdot 18&=6{,}840\\
+6{,}840\cdot 17&=116{,}280\\
+116{,}280\cdot 16&=1{,}860{,}480\\
+1{,}860{,}480\cdot 15&=27{,}907{,}200.
+\end{aligned}
+$$
+
+Dividing top and bottom by $$6!=720$$,
+
+$$
+p_{20}=\frac{27{,}907{,}200}{36{,}045{,}979{,}200}=\frac{38{,}760}{50{,}063{,}860},
+$$
+
+the same fraction as the count: the numerator counts the favorable sequences, and the denominator all of them. For a basic 6-number bet, the same reasoning gives
+
+$$
+p_6=\frac{6}{60}\cdot\frac{5}{59}\cdot\frac{4}{58}\cdot\frac{3}{57}\cdot\frac{2}{56}\cdot\frac{1}{55}=\frac{720}{36{,}045{,}979{,}200}=\frac{1}{50{,}063{,}860}.
+$$
+
+### Five and four hits
+
 For five and four matches, the calculation uses the hypergeometric distribution. Let $$X$$ be the number of drawn numbers that fall among the $$n$$ marked. Then
 
 $$
 X\sim\text{Hypergeometric}(60,\ 6,\ n),\qquad
 P(X=j)=\frac{\binom{6}{j}\binom{54}{n-j}}{\binom{60}{n}}.
 $$
+
+The formula is, again, one count divided by another. Seen from the bet's side: among the $$\binom{60}{n}$$ ways to mark $$n$$ numbers, those with exactly $$j$$ of the 6 drawn choose those $$j$$ among the 6, in $$\binom{6}{j}$$ ways, and the other $$n-j$$ among the 54 not drawn, in $$\binom{54}{n-j}$$ ways; each choice on one side goes with each choice on the other, which is why the two numbers multiply. Seen from the draw's side, with the bet fixed: among the $$\binom{60}{6}$$ outcomes, those that hit $$j$$ have $$j$$ numbers among the $$n$$ marked and $$6-j$$ among the $$60-n$$ unmarked:
+
+$$
+P(X=j)=\frac{\binom{n}{j}\binom{60-n}{6-j}}{\binom{60}{6}}.
+$$
+
+Both forms always give the same number, for every number of hits $$j$$ from 0 up to the smaller of 6 and $$n$$, and the second keeps the hand calculations smaller.
 
 The block below computes, for each bet size, the price and the chances of 6 hits ($$X=6$$), 5 hits ($$X=5$$) and 4 hits ($$X=4$$). The table matches the one CAIXA publishes on its Mega-Sena page.
 
@@ -1102,7 +1413,52 @@ X   6 hits   5 hits   4 hits
   </div>
 </div>
 
-With 20 numbers, $$P(X=5)=1632/131{,}747\approx 1.24\%$$ and $$P(X=6)=102/131{,}747\approx 0.077\%$$. A 20-number bet that hits 5 contains 15 five-hit combinations (the 5 drawn numbers plus one of the other 15) and 525 four-hit combinations; one that hits all 6 contains 1 jackpot, 84 five-hit and 1,365 four-hit combinations.
+The calculations by hand, with the draw's-side form. For a basic 6-number bet, using $$\binom{54}{2}=\frac{54\cdot53}{2}=1431$$ and $$\binom{6}{4}=\binom{6}{2}=\frac{6\cdot5}{2}=15$$:
+
+$$
+\begin{aligned}
+P(\text{five hits})&=\frac{\binom{6}{5}\binom{54}{1}}{\binom{60}{6}}=\frac{6\cdot 54}{50{,}063{,}860}=\frac{324}{50{,}063{,}860}\approx\frac{1}{154{,}518},\\
+P(\text{four hits})&=\frac{\binom{6}{4}\binom{54}{2}}{\binom{60}{6}}=\frac{15\cdot 1431}{50{,}063{,}860}=\frac{21{,}465}{50{,}063{,}860}\approx\frac{1}{2332}.
+\end{aligned}
+$$
+
+With 20 numbers, the 40 unmarked numbers play the role of the 54:
+
+$$
+\begin{aligned}
+\binom{20}{5}&=\frac{20\cdot19\cdot18\cdot17\cdot16}{5\cdot4\cdot3\cdot2\cdot1}=\frac{1{,}860{,}480}{120}=15{,}504,\\
+\binom{20}{4}&=\frac{20\cdot19\cdot18\cdot17}{4\cdot3\cdot2\cdot1}=\frac{116{,}280}{24}=4845,\\
+\binom{40}{2}&=\frac{40\cdot39}{2}=780,
+\end{aligned}
+$$
+
+and so
+
+$$
+\begin{aligned}
+P(X=5)&=\frac{15{,}504\cdot 40}{50{,}063{,}860}=\frac{620{,}160}{50{,}063{,}860}=\frac{1632}{131{,}747}\approx 0.0124\ (1.24\%),\\
+P(X=4)&=\frac{4845\cdot 780}{50{,}063{,}860}=\frac{3{,}779{,}100}{50{,}063{,}860}=\frac{9945}{131{,}747}\approx 0.0755\ (7.55\%).
+\end{aligned}
+$$
+
+The fractions were reduced by dividing top and bottom by 380, and they are the same as in the code output, which used the bet's-side form. They give 1 in $$131{,}747/1632\approx 80.7$$ for five hits and 1 in $$131{,}747/9945\approx 13.2$$ for four hits; the table rounds to 81 and 13. For the jackpot, $$P(X=6)=102/131{,}747\approx 0.077\%$$.
+
+How many prizes a 20-number bet contains is also a count. If it hits 5 numbers, a combination of 6 inside it is a five-hit when it has the 5 drawn numbers plus one of the 15 marked numbers that did not come up, and a four-hit when it has 4 of the 5 drawn and 2 of the 15:
+
+$$
+\text{five-hits}=\binom{5}{5}\binom{15}{1}=1\cdot 15=15,\qquad
+\text{four-hits}=\binom{5}{4}\binom{15}{2}=5\cdot 105=525.
+$$
+
+If it hits all 6, the marked numbers that did not come up are 14:
+
+$$
+\text{jackpot}=\binom{6}{6}=1,\qquad
+\text{five-hits}=\binom{6}{5}\binom{14}{1}=6\cdot 14=84,\qquad
+\text{four-hits}=\binom{6}{4}\binom{14}{2}=15\cdot 91=1365.
+$$
+
+If it hits 4, there are $$\binom{4}{4}\binom{16}{2}=1\cdot 120=120$$ four-hits.
 
 ### "1 in 1,292" is not a guarantee
 
@@ -1112,13 +1468,27 @@ $$
 1-(1-p_{20})^{x}.
 $$
 
-With $$x=1/p_{20}\approx 1292$$ draws,
+With $$x=1/p_{20}\approx 1292$$ draws, the calculation goes through the natural logarithm:
 
 $$
-1-(1-p_{20})^{1/p_{20}}\approx 1-e^{-1}\approx 0.632.
+\begin{aligned}
+\ln(1-p_{20})=\ln(1-0.00077421)&=-0.00077451\\
+1292\times(-0.00077451)&=-1.0007\\
+(1-p_{20})^{1292}=e^{-1.0007}&=0.3676\\
+1-0.3676&=0.6324.
+\end{aligned}
 $$
 
-About **63%**, not 100%.
+About **63%**, not 100%. The result lands close to $$1-e^{-1}\approx 0.632$$ for a general reason: for small $$p$$, $$\ln(1-p)\approx -p$$, so $$(1-p)^{1/p}=e^{\ln(1-p)/p}\approx e^{-1}\approx 0.368$$.
+
+### Where counting alone is not enough
+
+Counting solves one draw at a time, when all outcomes have the same chance. The rest of this post needs other probability tools:
+
+- **Several draws.** The binomial in sections 1 to 3 assumes the draws are independent of each other. That is a separate assumption, which does not follow from counting the outcomes of one draw.
+- **Two bets in the same draw** (section 6). The chance that either wins comes from the inclusion–exclusion principle: the chance of one, plus that of the other, minus that of both together. Counting enters only in that last term.
+- **Expected five-hit prizes in the lottery pool** (section 7). The mean of 14.3 five-hit prizes comes from linearity of expectation, which adds the bets' means without needing to know how they overlap.
+- **At least one five-hit prize among 57 overlapping bets** (section 7). Inclusion–exclusion would need one term for each group of bets, $$2^{57}-1\approx 1.4\times 10^{17}$$ terms. That is why the post uses a Monte Carlo simulation.
 
 ---
 
@@ -1126,21 +1496,31 @@ About **63%**, not 100%.
 
 It depends on whether the bets are in the **same draw** or in **different draws**.
 
-**In the same draw**, there is a single drawing, and the two bets $$A$$ and $$B$$ both win only if the 6 numbers drawn are in the intersection $$A\cap B$$. So
+**In the same draw**, there is a single drawing, and the two bets $$A$$ and $$B$$ both win only if the 6 numbers drawn are in the intersection $$A\cap B$$. So, by the inclusion–exclusion principle,
 
 $$
 P(\text{either wins})=2p_{20}-P(\text{both win})=2p_{20}-\frac{\binom{\lvert A\cap B\rvert }{6}}{\binom{60}{6}}.
 $$
 
-If the two bets share at most 5 numbers, $$\binom{\lvert A\cap B\rvert }{6}=0$$ and the sum is **exact**: $$2p_{20}\approx 0.0015484$$, or 1 in 645.8. If the two bets are identical, the chance is that of a single bet, $$p_{20}$$. Repeating a bet does not raise the chance; it only splits the prize with yourself if it comes up.
+If the two bets share at most 5 numbers, $$\binom{\lvert A\cap B\rvert }{6}=0$$ and the sum is **exact**:
+
+$$
+2p_{20}=2\cdot\frac{102}{131{,}747}=\frac{204}{131{,}747}\approx 0.0015484,\qquad \frac{131{,}747}{204}\approx 645.8,
+$$
+
+or 1 in 645.8. If the two bets are identical, the chance is that of a single bet, $$p_{20}$$. Repeating a bet does not raise the chance of winning. If it comes up, you get two shares of the prize, like anyone who placed two identical bets: you take more when there are other winners, and the five- and four-hit prizes come in double. But all of that happens on the same outcome, whose chance is still $$p_{20}$$.
 
 **In different draws**, the draws are independent, and the right tool is the complement:
 
 $$
-1-(1-p_{20})^2=2p_{20}-p_{20}^2\approx 0.0015478,
+\begin{aligned}
+1-(1-p_{20})^2&=1-(1-2p_{20}+p_{20}^2)=2p_{20}-p_{20}^2,\\
+p_{20}^2&=0.00077421^2\approx 0.0000005994,\\
+2p_{20}-p_{20}^2&=0.0015484-0.0000006=0.0015478,
+\end{aligned}
 $$
 
-or 1 in 646.1. Since $$p_{20}^2$$ is tiny, adding gives almost the same result, but here the sum is only an approximation.
+or 1 in $$1/0.0015478\approx 646.1$$. Since $$p_{20}^2$$ is tiny, adding gives almost the same result, but here the sum is only an approximation.
 
 ---
 
@@ -1153,18 +1533,49 @@ The 57 bets were in the **same** draw. So the reasoning of the previous section 
 **The jackpot.** By the same reasoning as in section 6, the chance that some bet hits the jackpot is at most the sum of the 57 chances:
 
 $$
-P(\text{jackpot})\le 57\,p_{20}=57\cdot\frac{102}{131{,}747}\approx 0.0441\ (4.41\%).
+P(\text{jackpot})\le 57\,p_{20}=57\cdot\frac{102}{131{,}747}=\frac{5814}{131{,}747}\approx 0.0441\ (4.41\%).
 $$
 
-Equality would hold only if no pair of bets shared 6 numbers, and that is impossible with 57 bets of 20 numbers. To see why, count the numbers in common over all pairs of bets. If each pair shared at most 5, the total would be at most $$5\binom{57}{2}=7980$$. But the same total can be counted number by number: a number marked in $$r$$ bets appears in $$\binom{r}{2}$$ pairs. The 57 bets add up to $$57\cdot 20=1140$$ marks, an average of 19 per number, and the total is smallest when every number is in 19 bets: $$60\binom{19}{2}=10{,}260$$, more than 7980.
+Equality would hold only if no pair of bets shared 6 numbers, and that is impossible with 57 bets of 20 numbers. To see why, count the numbers in common over all pairs of bets. If each pair shared at most 5, the total would be at most $$5\binom{57}{2}=5\cdot\frac{57\cdot 56}{2}=5\cdot 1596=7980$$. But the same total can be counted number by number: a number marked in $$r$$ bets appears in $$\binom{r}{2}$$ pairs. The 57 bets add up to $$57\cdot 20=1140$$ marks, an average of 19 per number, and the total is smallest when every number is in 19 bets: $$60\binom{19}{2}=60\cdot\frac{19\cdot 18}{2}=60\cdot 171=10{,}260$$, more than 7980.
 
-The calculation $$1-(1-p_{20})^{57}\approx 4.32\%$$ is something else: the chance for someone who plays one 20-number bet in each of 57 **different** draws.
+Why is that the minimum? If one number is in $$r$$ bets and another in $$s$$, with $$s\le r-2$$, moving one mark from the first to the second changes the total by
+
+$$
+\binom{r-1}{2}+\binom{s+1}{2}-\binom{r}{2}-\binom{s}{2}=-(r-1)+s<0,
+$$
+
+because $$\binom{r}{2}-\binom{r-1}{2}=r-1$$ and $$\binom{s+1}{2}-\binom{s}{2}=s$$. As long as two numbers differ by 2 bets or more, the total can be lowered. It stops falling only when all differ by at most 1, and since the average is exactly 19, that means all in 19.
+
+The calculation $$1-(1-p_{20})^{57}\approx 4.32\%$$ is something else: the chance for someone who plays one 20-number bet in each of 57 **different** draws. It comes out as in section 5:
+
+$$
+\begin{aligned}
+57\times\ln(1-p_{20})&=57\times(-0.00077451)=-0.04415\\
+(1-p_{20})^{57}=e^{-0.04415}&=0.9568\\
+1-0.9568&=0.0432\ (4.32\%).
+\end{aligned}
+$$
 
 **Five hits.** The expected number of five-hit prizes does not depend on how the bets were chosen. The 57 bets cover $$57\times 38{,}760$$ combinations of 6 numbers, and each combination hits exactly 5 with chance $$6\cdot 54/\binom{60}{6}$$, because there are 6 ways to choose the 5 drawn numbers and 54 for the sixth, undrawn number. So
 
 $$
-\mathbb{E}[\text{five-hit prizes}]=57\cdot 38{,}760\cdot\frac{6\cdot 54}{50{,}063{,}860}\approx 14.30.
+\begin{aligned}
+\mathbb{E}[\text{five-hit prizes}]&=57\cdot 38{,}760\cdot\frac{6\cdot 54}{50{,}063{,}860}\\
+&=2{,}209{,}320\cdot\frac{324}{50{,}063{,}860}\\
+&=\frac{715{,}819{,}680}{50{,}063{,}860}\approx 14.30.
+\end{aligned}
 $$
+
+Another way, bet by bet: a 20-number bet contains 15 five-hit combinations when it hits 5 and 84 when it hits 6. With the probabilities from section 5,
+
+$$
+\begin{aligned}
+\mathbb{E}[\text{five-hit prizes of one bet}]&=15\cdot\frac{1632}{131{,}747}+84\cdot\frac{102}{131{,}747}\\
+&=\frac{24{,}480+8568}{131{,}747}=\frac{33{,}048}{131{,}747}\approx 0.2508,
+\end{aligned}
+$$
+
+and, by linearity of expectation, the 57 bets add up to $$57\times 33{,}048/131{,}747\approx 14.30$$ five-hit prizes, however they overlap.
 
 The chance of getting **at least one**, though, depends a lot on the choice. Bets that share many numbers win together or lose together. The block below runs a Monte Carlo simulation of 200,000 draws against two sets of 57 bets: one chosen at random and one with 14 numbers shared by every bet:
 
@@ -1277,7 +1688,17 @@ at random                     0.0434                  0.5314                   1
   </div>
 </div>
 
-With bets chosen at random, the jackpot chance is about 4.3%, a little below the ceiling, and the chance of at least one five-hit prize is about 53%, close to what the calculation with 57 independent tries would give, $$1-(1-1734/131{,}747)^{57}\approx 53.0\%$$. With 14 numbers in common, the chance of at least one five-hit prize drops to about 21%, and the jackpot chance to just over 2%. In both cases the mean stays at about 14.3 five-hit prizes per draw. Clustering the numbers does not change the average number of prizes; it only bunches them into fewer draws.
+With bets chosen at random, the jackpot chance is about 4.3%, a little below the ceiling, and the chance of at least one five-hit prize is about 53%, close to what the calculation with 57 independent tries would give, 53.0%. In that calculation, the chance that one bet hits 5 or 6 numbers is $$(1632+102)/131{,}747=1734/131{,}747\approx 0.013162$$, and
+
+$$
+\begin{aligned}
+57\times\ln(1-0.013162)&=57\times(-0.013249)=-0.7552\\
+e^{-0.7552}&=0.4699\\
+1-0.4699&=0.5301\approx 53.0\%.
+\end{aligned}
+$$
+
+With 14 numbers in common, the chance of at least one five-hit prize drops to about 21%, and the jackpot chance to just over 2%. In both cases the mean stays at about 14.3 five-hit prizes per draw. Clustering the numbers does not change the average number of prizes; it only bunches them into fewer draws.
 
 ### What happened
 
@@ -1285,12 +1706,15 @@ The draw took place on the morning of January 1, 2026, with the numbers 09, 13, 
 
 The same report says that, of the 57 bets of 20 numbers, "45 matched five of the six numbers" (our translation). That does not add up with the calculations in section 5: a 20-number bet with 5 hits contains 15 five-hit combinations, and 45 such bets would give $$45\times 15=675$$ five-hit prizes, more than R\\$ 8 million in that tier alone. The "45 games" in the headline are 6-number combinations, not bets. If every bet had 20 numbers, 45 five-hit prizes correspond to 3 bets with 5 hits each.
 
-That is 45 five-hit prizes against 14.3 expected, above the average. But since each bet that hits 5 numbers brings 15 five-hit prizes at once, the number of prizes varies a lot from one draw to another. Even so, the group received close to R\\$ 970 thousand in prizes, against about R\\$ 13.26 million bet.
+The four-hit amount does not add up as exactly. The 3 bets with 5 hits contain $$3\times 525=1575$$ four-hit combinations, and each bet with 4 hits adds 120 more. The total must be 1,575 plus a multiple of 120: 1,935 four-hit prizes would give R\\$ 419,430.60, and 2,055 would give R\\$ 445,441.80. The report's R\\$ 433 thousand corresponds to about 2,000 four-hit prizes of R\\$ 216.76 ($$2000\times 216.76=433{,}520$$), which suggests a figure rounded by the newspaper.
+
+That is 45 five-hit prizes against 14.3 expected, above the average. But since each bet that hits 5 numbers brings 15 five-hit prizes at once, the number of prizes varies a lot from one draw to another. Even with this above-average result, the group received about R\\$ 970 thousand in prizes (using the newspaper's four-hit figure), against about R\\$ 13.26 million bet.
 
 ---
 
 ## Summary
 
+- Counting combinations gives the probability only because all outcomes of a draw are equally likely; that is the assumption the chi-square test puts to the test.
 - Chance that a specific number comes up in a draw: $$6/60=1/10$$.
 - Appearances of a number in $$N$$ draws: $$X_k\sim\text{Binomial}(N,\ 0.1)$$, with mean $$N/10$$ and standard deviation $$\sqrt{0.09N}$$.
 - Among 60 numbers, extremes of 2 to 3 standard deviations are expected; the right question is the chance of **some** case that extreme.

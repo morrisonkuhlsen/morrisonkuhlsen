@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 image: /assets/images/sorteio.avif
 title: "Mega-Sena: o que dá para concluir (e o que não dá) só com frequências"
@@ -91,22 +91,47 @@ $$
 z=\frac{289{,}5-250}{15}=\frac{39{,}5}{15}\approx 2{,}633,\qquad P(Z\ge 2{,}633)\approx 0{,}0042.
 $$
 
-A conta exata com a binomial dá $$P(X_k\ge 290)\approx 0{,}0049$$, um pouco mais. A diferença vem da cauda: a binomial com $$p=0{,}1$$ é levemente assimétrica à direita, e a normal subestima a cauda superior. Para **uma dezena escolhida antes**, 290 aparições seriam raras, cerca de 1 chance em 200.
+A tabela Z, de centésimo em centésimo, dá $$P(Z\ge 2{,}63)=0{,}0043$$; com $$z=2{,}633$$, o software dá $$0{,}0042$$. A conta exata com a binomial soma as probabilidades de 290, 291, …, 2.500 aparições, mais de 2.200 parcelas, e por isso fica para o computador: dá $$P(X_k\ge 290)\approx 0{,}0049$$, um pouco mais. A diferença vem da cauda: a binomial com $$p=0{,}1$$ é levemente assimétrica à direita, e a normal subestima a cauda superior. Para **uma dezena escolhida antes**, 290 aparições seriam raras, cerca de 1 chance em 200.
 
 ### Mas são 60 dezenas
 
-Ninguém escolhe a dezena antes: a lista mostra a mais frequente de todas. Tratando as 60 dezenas como independentes (uma aproximação), a chance de **pelo menos uma** chegar a 290 é
+Ninguém escolhe a dezena antes: a lista mostra a mais frequente de todas. Pela regra do complemento, a chance de **pelo menos uma** das 60 chegar a 290 é 1 menos a chance de nenhuma chegar. Cada dezena fica abaixo de 290 com chance $$1-0{,}0049=0{,}9951$$. Tratando as 60 dezenas como independentes (uma aproximação, conferida por simulação logo abaixo), a chance de todas ficarem abaixo é o produto das 60 chances, e
 
 $$
-P\Big(\max_k X_k\ge 290\Big)\approx 1-(1-0{,}0049)^{60}\approx 0{,}25.
+P\Big(\max_k X_k\ge 290\Big)\approx 1-(1-0{,}0049)^{60}=1-0{,}9951^{60}.
 $$
 
-Uma em cada quatro histórias justas de 2.500 sorteios teria alguma dezena com 290 aparições ou mais. É por isso que sempre existe um "top 10 das mais sorteadas".
-
-No outro extremo, $$P(X_k\le 220)\approx 0{,}023$$ pela binomial ($$0{,}025$$ pela normal), e a chance de pelo menos uma das 60 ficar em 220 ou menos é
+Para calcular $$0{,}9951^{60}$$ com uma calculadora científica, passe pelo logaritmo natural:
 
 $$
-1-(1-0{,}023)^{60}\approx 0{,}75.
+\begin{aligned}
+\ln 0{,}9951&=-0{,}004912\\
+60\times(-0{,}004912)&=-0{,}2947\\
+0{,}9951^{60}=e^{-0{,}2947}&=0{,}7447\\
+1-0{,}7447&=0{,}2553\approx 0{,}25.
+\end{aligned}
+$$
+
+Com o valor sem arredondar, $$0{,}00488$$, o resultado é $$0{,}254$$, o da saída do código abaixo.
+
+Um em cada quatro históricos justos de 2.500 sorteios teria alguma dezena com 290 aparições ou mais. É por isso que sempre existe um "top 10 das mais sorteadas".
+
+No outro extremo, $$P(X_k\le 220)\approx 0{,}023$$ pela binomial. Pela normal, com a correção de continuidade,
+
+$$
+z=\frac{220{,}5-250}{15}=\frac{-29{,}5}{15}\approx -1{,}967,\qquad P(Z\le -1{,}967)\approx 0{,}0246,
+$$
+
+ou $$0{,}025$$ (a tabela Z dá $$0{,}0244$$ para $$-1{,}97$$). A chance de pelo menos uma das 60 ficar em 220 ou menos sai pelo mesmo caminho:
+
+$$
+\begin{aligned}
+1-(1-0{,}023)^{60}&=1-0{,}977^{60}\\
+\ln 0{,}977&=-0{,}023269\\
+60\times(-0{,}023269)&=-1{,}3961\\
+0{,}977^{60}=e^{-1{,}3961}&=0{,}2476\\
+1-0{,}2476&=0{,}7524\approx 0{,}75.
+\end{aligned}
 $$
 
 Três em cada quatro históricos justos teriam uma dezena "fria" assim.
@@ -290,16 +315,44 @@ Mediana do mais frequente: 285   do menos frequente: 216</pre>
 Muita gente estranha quando uma dezena do sorteio anterior volta a sair. Mas isso acontece em quase metade das vezes. Fixado um sorteio, o seguinte não repete nenhuma dezena só se as 6 dezenas novas vierem das 54 que ficaram de fora:
 
 $$
-P(\text{nenhuma repetida})=\frac{\binom{54}{6}}{\binom{60}{6}}=\frac{25.827.165}{50.063.860}\approx 0{,}516,
+P(\text{nenhuma repetida})=\frac{\binom{54}{6}}{\binom{60}{6}}.
 $$
 
-logo
+O denominador, $$\binom{60}{6}=50.063.860$$, está calculado passo a passo na seção 5, que também explica por que contar combinações dá uma probabilidade. O numerador sai do mesmo jeito, cancelando cada fator de baixo com um de cima:
+
+$$
+\begin{aligned}
+\binom{54}{6}
+&=\frac{54\cdot53\cdot52\cdot51\cdot50\cdot49}{6\cdot5\cdot4\cdot3\cdot2\cdot1} \\
+&=\frac{54}{6}\cdot53\cdot\frac{52}{4}\cdot\frac{51}{3}\cdot\frac{50}{5\cdot2}\cdot49 \\
+&=9\cdot53\cdot13\cdot17\cdot5\cdot49=25.827.165.
+\end{aligned}
+$$
+
+Então
+
+$$
+P(\text{nenhuma repetida})=\frac{25.827.165}{50.063.860}\approx 0{,}516.
+$$
+
+A mesma probabilidade sai por outro caminho, sorteando as 6 dezenas novas uma a uma. Pela regra da multiplicação, a primeira tem de vir das 54 dezenas de fora, entre 60; a segunda, das 53 que sobraram, entre 59; e assim por diante:
+
+| Bola | Chance de vir de fora | Produto acumulado |
+|---|---|---|
+| 1ª | $$\dfrac{54}{60}=0{,}900000$$ | 0,900000 |
+| 2ª | $$\dfrac{53}{59}=0{,}898305$$ | 0,808475 |
+| 3ª | $$\dfrac{52}{58}=0{,}896552$$ | 0,724839 |
+| 4ª | $$\dfrac{51}{57}=0{,}894737$$ | 0,648540 |
+| 5ª | $$\dfrac{50}{56}=0{,}892857$$ | 0,579054 |
+| 6ª | $$\dfrac{49}{55}=0{,}890909$$ | 0,515884 |
+
+Os dois caminhos dão 0,516. Logo
 
 $$
 P(\text{ao menos uma repetida})\approx 1-0{,}516=0{,}484.
 $$
 
-Em 2.500 sorteios há 2.499 pares de sorteios seguidos, e o número esperado de pares com repetição é $$2499\cdot 0{,}484\approx 1210$$.
+Em 2.500 sorteios há 2.499 pares de sorteios seguidos, e o número esperado de pares com repetição é $$2499\times 0{,}48412\approx 1209{,}8$$, ou cerca de 1.210.
 
 ---
 
@@ -474,11 +527,71 @@ Pares seguidos com repetição: 1414 de 2954 (esperado 1430, desvio padrão 27.2
 
 Com $$N=2955$$, o esperado é $$295{,}5$$ aparições por dezena, com desvio padrão $$16{,}31$$. O que os dados mostram:
 
-- **As extremas.** A dezena 10 saiu 345 vezes ($$z=+3{,}04$$) e a 26 saiu 243 ($$z=-3{,}22$$). Pela mesma conta da seção anterior, a chance de alguma das 60 chegar a 345 é de cerca de 9%, e a de alguma ficar em 243 ou menos, de cerca de 3%. Isoladamente, nenhuma das duas é alarmante.
-- **As que saem da faixa.** Cinco dezenas ficaram a mais de 2 desvios padrão do esperado (10, 53, 55, 21 e 26). Com 60 dezenas, o esperado seria cerca de 2,7. É um pouco mais do que o esperado, e o teste conjunto da seção 4 diz se esse excesso é grande demais.
+- **As extremas.** A dezena 10 saiu 345 vezes ($$z=+3{,}04$$) e a 26 saiu 243 ($$z=-3{,}22$$). Pela mesma conta da seção anterior, a chance de alguma das 60 chegar a 345 é de cerca de 9%, e a de alguma ficar em 243 ou menos, de cerca de 3%. Para uma dezena escolhida antes, desvios assim seriam raros. Mas a lista olha as 60 dezenas e as duas pontas ao mesmo tempo, e a chance de aparecer pelo menos um desses dois extremos chega a cerca de $$9\%+3\%=12\%$$ (a soma é um teto). Levando isso em conta, nenhuma das duas é alarmante.
+- **As que saem da faixa.** Cinco dezenas ficaram a mais de 2 desvios padrão do esperado (10, 53, 55, 21 e 26). Com 60 dezenas, o esperado seria cerca de 2,7 pela aproximação normal (2,6 pela binomial exata). É um pouco mais do que o esperado, e o teste conjunto da seção 4 diz se esse excesso é grande demais.
 - **As repetições.** Houve 1.414 pares de sorteios seguidos com ao menos uma dezena repetida, contra 1.430 esperados, com desvio padrão de 27. A diferença é de 0,6 desvio padrão: nada indica memória de um sorteio para o seguinte.
 
 A contagem de pares com repetição segue mesmo uma binomial: dado o sorteio do meio, a repetição em relação ao anterior e a repetição em relação ao seguinte são independentes, e cada uma tem chance de 0,484 qualquer que seja o sorteio do meio.
+
+### As contas da lista, passo a passo
+
+**Esperado e desvio padrão.** Com $$N=2955$$ e $$p=0{,}1$$:
+
+$$
+\begin{aligned}
+E&=2955\times 0{,}1=295{,}5,\\
+\sigma^2&=2955\times 0{,}1\times 0{,}9=265{,}95,\\
+\sigma&=\sqrt{265{,}95}\approx 16{,}308.
+\end{aligned}
+$$
+
+**Os escores Z das pontas.**
+
+$$
+z_{10}=\frac{345-295{,}5}{16{,}308}=\frac{49{,}5}{16{,}308}\approx +3{,}04,\qquad
+z_{26}=\frac{243-295{,}5}{16{,}308}=\frac{-52{,}5}{16{,}308}\approx -3{,}22.
+$$
+
+**A chance de alguma dezena chegar a 345.** Pela normal, com a correção de continuidade,
+
+$$
+z=\frac{344{,}5-295{,}5}{16{,}308}=\frac{49}{16{,}308}\approx 3{,}005,\qquad P(Z\ge 3{,}005)\approx 0{,}001329
+$$
+
+para uma dezena. Para as 60, pela mesma conta da seção 1:
+
+$$
+\begin{aligned}
+60\times\ln(1-0{,}001329)&=60\times(-0{,}0013303)=-0{,}0798\\
+e^{-0{,}0798}&=0{,}9233\\
+1-0{,}9233&=0{,}0767.
+\end{aligned}
+$$
+
+A binomial exata, calculada pelo software, dá $$0{,}001622$$ por dezena, e a mesma conta dá
+
+$$
+\begin{aligned}
+60\times\ln(1-0{,}001622)&=60\times(-0{,}0016233)=-0{,}0974\\
+e^{-0{,}0974}&=0{,}9072\\
+1-0{,}9072&=0{,}0928,
+\end{aligned}
+$$
+
+os 9% da lista. A diferença entre 7,7% e 9,3% vem da cauda direita da binomial, mais pesada que a da normal, como na seção 1.
+
+**Quantas dezenas fora da faixa de 2 desvios padrão.** Pela tabela Z, $$P(Z>2)=0{,}02275$$; somando as duas pontas, $$2\times 0{,}02275=0{,}0455$$. Entre 60 dezenas, o esperado é $$60\times 0{,}0455=2{,}73$$.
+
+**As repetições.** São 2.954 pares de sorteios seguidos, cada um com chance $$q=0{,}48412$$ de repetição:
+
+$$
+\begin{aligned}
+\text{esperado}&=2954\times 0{,}48412=1430{,}1,\\
+\text{variância}&=2954\times 0{,}48412\times 0{,}51588=737{,}8,\\
+\text{desvio padrão}&=\sqrt{737{,}8}=27{,}16,\\
+z&=\frac{1414-1430{,}1}{27{,}16}=\frac{-16{,}1}{27{,}16}\approx -0{,}59.
+\end{aligned}
+$$
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">
@@ -626,7 +739,39 @@ As 10 mais frequentes da 1ª metade saíram, em média, 146.5 vezes na 2ª (méd
   </div>
 </div>
 
-A correlação entre as frequências das duas metades é de 0,07 (p = 0,58), compatível com zero. As 10 dezenas mais frequentes dos concursos 1 a 1477 saíram, em média, 146,5 vezes nos concursos 1478 a 2955, abaixo da média de todas as dezenas, 147,8. Ser "quente" numa metade não trouxe vantagem na outra.
+A correlação entre as frequências das duas metades é de 0,07 (p = 0,58), compatível com zero. As 10 dezenas mais frequentes dos concursos 1 a 1477 saíram, em média, 146,5 vezes nos concursos 1478 a 2955, abaixo da média de todas as dezenas, 147,8. (Há um empate no 10º lugar da primeira metade: as dezenas 13, 29 e 50 saíram 159 vezes cada. O código fica com a de menor número, a 13; com a 29 ou a 50, a média seria 145,4 ou 145,0, e a conclusão não muda.) Ser "quente" numa metade não trouxe vantagem na outra.
+
+As contas, passo a passo. As 10 dezenas mais frequentes da primeira metade e as aparições de cada uma na segunda:
+
+| Dezena | Concursos 1 a 1477 | Concursos 1478 a 2955 |
+|---|---|---|
+| 05 | 178 | 144 |
+| 33 | 167 | 150 |
+| 04 | 165 | 149 |
+| 51 | 165 | 136 |
+| 54 | 165 | 145 |
+| 53 | 162 | 174 |
+| 43 | 161 | 147 |
+| 24 | 160 | 136 |
+| 52 | 160 | 138 |
+| 13 | 159 | 146 |
+| **Soma** | | **1.465** |
+
+A média das 10 é $$1465/10=146{,}5$$. A média das 60 dezenas na segunda metade é o total de dezenas sorteadas dividido por 60: $$1478\times 6=8868$$, e $$8868/60=147{,}8$$.
+
+Para o p-valor da correlação, usa-se a estatística t com $$60-2=58$$ graus de liberdade, com $$r=0{,}07246$$:
+
+$$
+\begin{aligned}
+r^2&=0{,}07246^2=0{,}00525,\\
+1-r^2&=0{,}99475,\\
+\frac{58}{1-r^2}&=\frac{58}{0{,}99475}=58{,}306,\\
+\sqrt{58{,}306}&=7{,}636,\\
+t=r\sqrt{\frac{58}{1-r^2}}&=0{,}07246\times 7{,}636=0{,}553.
+\end{aligned}
+$$
+
+Na tabela t com 58 graus de liberdade, o valor que deixa 25% em cada cauda é 0,679. Como $$0{,}553<0{,}679$$, o p-valor bilateral passa de 0,50; o software dá 0,58.
 
 ### A falácia do jogador
 
@@ -642,13 +787,34 @@ $$
 \mathbb{E}[\text{retorno}]=p\cdot J\cdot\mathbb{E}\!\left[\frac{1}{W}\right].
 $$
 
-Atenção: $$\mathbb{E}[1/W]$$ não é igual a $$1/\mathbb{E}[W]$$. Por exemplo, se o número de outros ganhadores $$O$$ segue uma distribuição de Poisson de média $$\lambda$$ e $$W=1+O$$, então
+Atenção: $$\mathbb{E}[1/W]$$ não é igual a $$1/\mathbb{E}[W]$$. Por exemplo, se o número de outros ganhadores $$O$$ segue uma distribuição de Poisson de média $$\lambda>0$$ e $$W=1+O$$, então
 
 $$
-\mathbb{E}\!\left[\frac{1}{1+O}\right]=\sum_{j=0}^{\infty}\frac{e^{-\lambda}\lambda^j}{(j+1)!}=\frac{1-e^{-\lambda}}{\lambda},
+\begin{aligned}
+\mathbb{E}\!\left[\frac{1}{1+O}\right]
+&=\sum_{j=0}^{\infty}\frac{1}{j+1}\cdot\frac{e^{-\lambda}\lambda^j}{j!}
+=\sum_{j=0}^{\infty}\frac{e^{-\lambda}\lambda^j}{(j+1)!}\\
+&=\frac{e^{-\lambda}}{\lambda}\sum_{j=0}^{\infty}\frac{\lambda^{j+1}}{(j+1)!}
+=\frac{e^{-\lambda}}{\lambda}\left(e^{\lambda}-1\right)
+=\frac{1-e^{-\lambda}}{\lambda}.
+\end{aligned}
 $$
 
-que é sempre maior que $$1/(1+\lambda)$$:
+No primeiro passo, $$(j+1)\cdot j!=(j+1)!$$. No segundo, multiplica-se e divide-se por $$\lambda$$. No terceiro, a soma é a série $$e^{\lambda}=\sum_{m=0}^{\infty}\lambda^m/m!$$ sem o primeiro termo ($$m=0$$, que vale 1).
+
+Esse valor é sempre maior que $$1/(1+\lambda)$$ quando $$\lambda>0$$. Como $$\lambda>0$$ e $$1+\lambda>0$$, dá para multiplicar os dois lados por $$\lambda(1+\lambda)$$ sem mudar o sentido da desigualdade, e no último passo, multiplicar por $$e^{\lambda}>0$$:
+
+$$
+\begin{aligned}
+\frac{1-e^{-\lambda}}{\lambda}>\frac{1}{1+\lambda}
+&\iff (1+\lambda)(1-e^{-\lambda})>\lambda\\
+&\iff 1+\lambda-(1+\lambda)e^{-\lambda}>\lambda\\
+&\iff 1>(1+\lambda)e^{-\lambda}\\
+&\iff e^{\lambda}>1+\lambda.
+\end{aligned}
+$$
+
+A última desigualdade vale para todo $$\lambda>0$$, porque $$e^{\lambda}=1+\lambda+\lambda^2/2!+\lambda^3/3!+\dots$$ e os termos a partir de $$\lambda^2/2!$$ são positivos. O código compara os dois valores para alguns $$\lambda$$:
 
 <div class="code-tabs">
   <div class="code-tab" data-lang="julia">
@@ -716,9 +882,19 @@ Com E[W] = 2 contra E[W] = 5: a razão das partes esperadas é 2.58 (não 2,5)</
   </div>
 </div>
 
-Se as combinações populares costumam ter $$\mathbb{E}[W]=5$$ e as pouco escolhidas $$\mathbb{E}[W]=2$$, a parte esperada de quem acerta uma combinação pouco escolhida é cerca de 2,6 vezes maior, e não exatamente 2,5. A probabilidade de ganhar continua a mesma. Só muda quanto se leva quando se ganha.
+Se as combinações populares costumam ter $$\mathbb{E}[W]=5$$ e as pouco escolhidas $$\mathbb{E}[W]=2$$ (números ilustrativos), a parte esperada de quem acerta uma combinação pouco escolhida é cerca de 2,6 vezes maior, e não exatamente 2,5. Com $$\mathbb{E}[W]=2$$, $$\lambda=1$$, e com $$\mathbb{E}[W]=5$$, $$\lambda=4$$:
 
-Na Mega da Virada de 2025 (concurso 2955), o prêmio principal foi dividido entre 6 apostas, com R\\$ 181.892.881,09 para cada uma, R\\$ 1.091.357.286,54 no total. As dezenas sorteadas foram 09, 13, 21, 32, 33 e 59.
+$$
+\begin{aligned}
+\frac{1-e^{-1}}{1}&=1-0{,}3679=0{,}6321,\\
+\frac{1-e^{-4}}{4}&=\frac{1-0{,}0183}{4}=\frac{0{,}9817}{4}=0{,}2454,\\
+\frac{0{,}6321}{0{,}2454}&\approx 2{,}58.
+\end{aligned}
+$$
+
+A probabilidade de ganhar continua a mesma. Só muda quanto se leva quando se ganha.
+
+Na Mega da Virada de 2025 (concurso 2955), o prêmio principal foi dividido entre 6 apostas, com R\\$ 181.892.881,09 para cada uma, R\\$ 1.091.357.286,54 no total ($$6\times 181.892.881{,}09=1.091.357.286{,}54$$). As dezenas sorteadas foram 09, 13, 21, 32, 33 e 59.
 
 Daí vêm as recomendações comuns para quem quer reduzir a chance de dividir: evitar combinações que muita gente marca, como datas de aniversário (dezenas até 31) e desenhos no volante (sequências, colunas, diagonais). Os dados usados aqui trazem os resultados, não as apostas feitas, então não permitem medir quais combinações são populares; essas recomendações valem só na medida em que esses hábitos dos apostadores sejam reais.
 
@@ -761,7 +937,13 @@ N(0{,}11-0{,}10)=3\sqrt{0{,}09N}
 \ \Rightarrow\ N=8100.
 $$
 
-Mais que o dobro do histórico inteiro da Mega-Sena.
+Mais que o dobro do histórico inteiro da Mega-Sena. E 8.100 sorteios ainda não garantiriam a detecção. Sob $$H_0$$, com $$N=8100$$,
+
+$$
+\mu_0=8100\times 0{,}1=810,\qquad \sigma=\sqrt{8100\times 0{,}1\times 0{,}9}=\sqrt{729}=27,
+$$
+
+e o limite de 3 desvios padrão fica em $$810+3\times 27=891$$. Com o viés, a média passa a $$\mu_1=8100\times 0{,}11=891$$, exatamente o limite: o desvio **esperado** é de 3 desvios padrão, e a contagem da dezena viciada fica acima ou abaixo do limite quase com a mesma chance. A binomial, calculada pelo software, dá $$P(X_k\ge 891)\approx 0{,}505$$ com $$p=0{,}11$$: o viés apareceria em só cerca de metade dos históricos. Olhando as 60 dezenas ao mesmo tempo, o limite teria de ser mais alto (por causa das comparações múltiplas), e o número de sorteios, maior ainda.
 
 ### O teste qui-quadrado, e um ajuste necessário
 
@@ -778,9 +960,57 @@ X^2=\frac{100^2}{2500}+\frac{50^2}{2500}+\frac{20^2}{2500}+\frac{100^2}{2500}+\f
 =4+1+0{,}16+4+0{,}16+0{,}04=9{,}36.
 $$
 
-Aqui entra um detalhe que costuma passar despercebido. A tabela usual do qui-quadrado, com $$k-1$$ graus de liberdade, supõe que cada dezena sorteada é independente das outras, como se as bolas voltassem ao globo. Na Mega-Sena, as 6 dezenas de um sorteio são distintas, e isso deixa as contagens um pouco menos variáveis: quando uma dezena sai, as outras perdem uma vaga. Com 60 dezenas, cada contagem tem variância $$Np(1-p)$$, e duas contagens diferentes têm covariância $$-Np(1-p)/59$$. Fazendo as contas, a estatística $$X^2$$ fica com média $$60(1-p)=54$$, e não 59, e sua distribuição é a de $$\tfrac{54}{59}\chi^2_{59}$$. O mesmo fator $$54/59$$ vale para as 6 classes. O teste correto divide $$X^2$$ por $$54/59$$ antes de consultar a tabela.
+Aqui entra um detalhe que costuma passar despercebido. A tabela usual do qui-quadrado, com $$k-1$$ graus de liberdade, supõe que cada dezena sorteada é independente das outras, como se as bolas voltassem ao globo. Na Mega-Sena, as 6 dezenas de um sorteio são distintas, e isso deixa as contagens um pouco menos variáveis: quando uma dezena sai, as outras perdem uma vaga. As contas, passo a passo:
 
-No exemplo, $$9{,}36/(54/59)\approx 10{,}23$$, com 5 graus de liberdade, dá p ≈ 0,069. Sem o ajuste, o p seria 0,096. Em nenhum dos dois casos há evidência forte contra $$H_0$$, mas o ajuste conta.
+**1. A covariância entre duas dezenas num sorteio.** Sejam $$j$$ e $$k$$ duas dezenas diferentes. Pela regra da multiplicação, a chance de as duas saírem no mesmo sorteio é a chance de $$j$$ sair, $$6/60$$, vezes a chance de $$k$$ estar entre as outras 5 dezenas sorteadas, escolhidas entre as 59 que sobraram, $$5/59$$:
+
+$$
+P(j\text{ e }k)=\frac{6}{60}\cdot\frac{5}{59}=\frac{30}{3.540}=\frac{1}{118}.
+$$
+
+A covariância das variáveis indicadoras é
+
+$$
+\begin{aligned}
+\mathrm{Cov}(I_{n,j},I_{n,k})&=P(j\text{ e }k)-P(j)\,P(k)=\frac{1}{118}-\frac{1}{100}\\
+&=\frac{100-118}{11.800}=\frac{-18}{11.800}=-\frac{9}{5.900}\approx-0{,}001525,
+\end{aligned}
+$$
+
+que é o mesmo que $$-p(1-p)/59=-0{,}09/59$$. Em $$N$$ sorteios independentes, as covariâncias se somam, e duas contagens diferentes têm covariância $$-Np(1-p)/59$$.
+
+**2. A média de $$X^2$$.** Cada parcela de $$X^2$$ tem esperança
+
+$$
+\mathbb{E}\!\left[\frac{(X_k-Np)^2}{Np}\right]=\frac{\mathrm{Var}(X_k)}{Np}=\frac{Np(1-p)}{Np}=1-p=0{,}9.
+$$
+
+Pela linearidade da esperança, as 60 parcelas somam $$\mathbb{E}[X^2]=60\times 0{,}9=54$$. A distribuição $$\chi^2_{59}$$ da tabela tem média 59.
+
+**3. O fator 54/59.** Se as bolas voltassem ao globo, as $$6N$$ dezenas sairiam uma a uma, independentes, e as contagens seguiriam uma distribuição multinomial. Por sorteio, a variância de uma contagem e a covariância entre duas seriam
+
+$$
+6\cdot\frac{1}{60}\cdot\frac{59}{60}=\frac{59}{600}
+\qquad\text{e}\qquad
+-6\cdot\frac{1}{60}\cdot\frac{1}{60}=-\frac{1}{600}.
+$$
+
+Sem reposição, como na Mega-Sena, elas são $$0{,}09=\tfrac{54}{600}$$ e $$-\tfrac{9}{5.900}$$. As duas razões são iguais:
+
+$$
+\frac{54}{600}\div\frac{59}{600}=\frac{54}{59},\qquad
+\frac{9}{5.900}\div\frac{1}{600}=\frac{9\cdot 600}{5.900}=\frac{5.400}{5.900}=\frac{54}{59}.
+$$
+
+Toda a matriz de covariâncias é a da multinomial multiplicada por $$54/59$$. Por isso $$X^2$$ se comporta como $$\tfrac{54}{59}\chi^2_{59}$$, cuja média é $$\tfrac{54}{59}\times 59=54$$, de acordo com o passo 2. O fator é a correção de população finita de uma amostra de 6 bolas tiradas de 60, $$(60-6)/(60-1)=54/59$$, e por isso vale também para as 6 classes: com reposição, a contagem de uma classe num sorteio teria variância $$6\cdot\tfrac{1}{6}\cdot\tfrac{5}{6}=\tfrac{5}{6}$$; sem reposição, tem $$\tfrac{5}{6}\cdot\tfrac{54}{59}$$.
+
+O teste correto divide $$X^2$$ por $$54/59$$, isto é, multiplica por $$59/54$$, antes de consultar a tabela. No exemplo,
+
+$$
+9{,}36\times\frac{59}{54}=\frac{552{,}24}{54}\approx 10{,}23.
+$$
+
+Na tabela do qui-quadrado com 5 graus de liberdade, os valores críticos são 9,236 (p = 0,10) e 11,070 (p = 0,05). Como 10,23 fica entre eles, o p-valor fica entre 0,05 e 0,10; o software dá p ≈ 0,069. Sem o ajuste, 9,36 também fica entre os dois valores críticos, e o software dá p ≈ 0,096. Em nenhum dos dois casos há evidência forte contra $$H_0$$, mas o ajuste conta.
 
 ### O teste com os dados reais
 
@@ -900,9 +1130,15 @@ Exemplo com 6 classes: X² = 9.36   corrigido = 10.23   p = 0.069</pre>
   </div>
 </div>
 
-Com as 60 dezenas e os 2.955 concursos, $$X^2=79{,}06$$. Dividido por $$54/59$$, dá $$86{,}38$$, com 59 graus de liberdade: **p ≈ 0,012**. A simulação de 2.000 históricos justos, que não depende do ajuste, concorda: só cerca de 1% deles chega a um $$X^2$$ tão alto.
+Com as 60 dezenas e os 2.955 concursos, a soma dos 60 quadrados $$(X_k-295{,}5)^2$$ dá 23.363, e
 
-Esse é o teste natural para a pergunta do post, e ele diz que o histórico é **pouco compatível** com 60 dezenas exatamente equiprováveis e sorteios independentes. Um p de 0,012 acontece por acaso em cerca de 1 a cada 86 históricos justos. É raro, mas não impossível.
+$$
+X^2=\frac{23.363}{295{,}5}=79{,}06,\qquad 79{,}06\times\frac{59}{54}=\frac{4.664{,}5}{54}=86{,}38.
+$$
+
+Com 59 graus de liberdade, os valores críticos são 77,93 (p = 0,05) e 87,17 (p = 0,01). Como 86,38 fica entre eles, o p-valor fica entre 0,01 e 0,05; o software dá **p ≈ 0,012**. A simulação de 2.000 históricos justos, que não depende do ajuste, concorda: só cerca de 1% deles chega a um $$X^2$$ tão alto.
+
+Esse é o teste natural para a pergunta do post, e ele diz que o histórico é **pouco compatível** com 60 dezenas exatamente equiprováveis e sorteios independentes. Um p de 0,012 acontece por acaso em cerca de 1 a cada 86 históricos justos ($$1/0{,}0116\approx 86$$). É raro, mas não impossível.
 
 Dividindo o histórico, o desvio aparece concentrado nos concursos mais recentes: a primeira metade (concursos 1 a 1477, de 1996 a março de 2013) tem p ≈ 0,41, e a segunda (1478 a 2955, de março de 2013 a 2026) tem p ≈ 0,0006. Em blocos de 1.000 concursos, o quadro é o mesmo: p ≈ 0,15 e 0,31 nos dois primeiros e p ≈ 0,002 nos concursos 2001 a 2955 (de 2018 em diante).
 
@@ -912,7 +1148,7 @@ Três cuidados ao ler esses números:
 - **O teste não diz a causa.** Diferenças físicas mínimas entre as bolas, mudanças de equipamento ou de procedimento ao longo de 30 anos e o puro acaso são todas compatíveis com o mesmo $$X^2$$. Nada nos dados aponta para manipulação, e distinguir entre essas explicações exige informação que as frequências não têm, como auditorias e registros do procedimento.
 - **O jeito certo de confirmar é com dados novos.** Uma hipótese tirada destes dados (por exemplo, "as dezenas mais frequentes desde 2013 continuarão mais frequentes") precisa ser testada em concursos posteriores ao 2955, e não nos mesmos que a sugeriram.
 
-E mesmo que exista um viés real, ele é pequeno demais para ser aproveitado. Se a dezena 10 tivesse de fato chance de 11,7% por sorteio (a frequência observada, $$345/2955$$), uma aposta com ela acertaria a sena algo como 17% mais vezes que as outras. Como só 43,79% da arrecadação da Mega-Sena vira prêmio, o retorno esperado continuaria bem abaixo do valor apostado.
+E mesmo que exista um viés real, ele é pequeno demais para ser aproveitado. Se a dezena 10 tivesse de fato chance de 11,7% por sorteio (a frequência observada, $$345/2955$$), uma aposta com ela acertaria a sena algo como 17% mais vezes que as outras ($$0{,}1168/0{,}1\approx 1{,}17$$). Só 43,79% da arrecadação da Mega-Sena vira prêmio. Mesmo aplicando esse ganho de 17% a todas as faixas, e não só à sena, o retorno esperado passaria a cerca de $$43{,}79\%\times 1{,}17\approx 51\%$$ do valor apostado: continuaria bem abaixo do que se aposta.
 
 ### Limitações
 
@@ -927,7 +1163,41 @@ Sinais realmente fortes seriam desvios grandes que se repetem em períodos difer
 
 ## 5. Quanto vale uma aposta de 20 dezenas?
 
-A Mega-Sena aceita apostas de 6 a 20 dezenas. Há $$\binom{60}{6}$$ resultados possíveis, e uma aposta de 20 dezenas cobre todas as $$\binom{20}{6}$$ combinações de 6 dentro delas. A chance de acertar a sena com ela é
+A Mega-Sena aceita apostas de 6 a 20 dezenas. Antes das contas, vale entender por que elas são contas de **contagem**, e onde a probabilidade entra.
+
+### Contar resultados: onde entra a probabilidade
+
+Um sorteio da Mega-Sena tem um número finito de resultados possíveis. Se todos são igualmente prováveis, a probabilidade de um evento é a fração dos resultados em que ele acontece:
+
+$$
+P(\text{evento})=\frac{\text{número de resultados favoráveis}}{\text{número de resultados possíveis}}.
+$$
+
+Essa é a definição clássica de probabilidade, e ela divide o trabalho em duas partes. A **contagem** é combinatória: quantos resultados existem e quantos são favoráveis. A **probabilidade** entra pela hipótese de que todos os resultados têm a mesma chance. Essa hipótese não vem da matemática, e sim do sorteio: bolas iguais, globo bem misturado, procedimento honesto. É justamente o que o teste qui-quadrado da seção 4 põe à prova com os dados. Se ela falhasse, as contagens desta seção continuariam certas, mas deixariam de ser probabilidades.
+
+**Por que combinações, e não sequências.** As bolas saem uma de cada vez. Contando a ordem, a primeira pode ser qualquer uma das 60, a segunda qualquer uma das 59 restantes, e assim por diante:
+
+$$
+\begin{aligned}
+60\cdot 59&=3.540\\
+3.540\cdot 58&=205.320\\
+205.320\cdot 57&=11.703.240\\
+11.703.240\cdot 56&=655.381.440\\
+655.381.440\cdot 55&=36.045.979.200.
+\end{aligned}
+$$
+
+São 36.045.979.200 sequências. Mas o prêmio depende só de **quais** dezenas saíram, e não da ordem. Cada conjunto de 6 dezenas aparece em $$6!=6\cdot5\cdot4\cdot3\cdot2\cdot1=720$$ sequências: 6 escolhas para a dezena que sai primeiro, 5 para a segunda, e assim por diante. Então o número de resultados que importam é
+
+$$
+\frac{36.045.979.200}{720}=50.063.860=\binom{60}{6},
+$$
+
+o número de combinações de 6 dezenas entre 60. Se todas as sequências têm a mesma chance, todas as combinações também têm, porque cada uma corresponde ao mesmo número de sequências, 720. A chance de cada combinação é $$1/50.063.860$$.
+
+### A sena com 20 dezenas
+
+Uma aposta de 20 dezenas cobre todas as $$\binom{20}{6}$$ combinações de 6 dentro delas. A chance de acertar a sena com ela é
 
 $$
 p_{20}=\frac{\binom{20}{6}}{\binom{60}{6}}.
@@ -939,7 +1209,7 @@ $$
 \begin{aligned}
 \binom{20}{6}
 &=\frac{20\cdot19\cdot18\cdot17\cdot16\cdot15}{6\cdot5\cdot4\cdot3\cdot2\cdot1} \\
-&=\frac{(20/5)\cdot19\cdot(18/6)\cdot17\cdot(16/4)\cdot(15/3)}{2\cdot1} \\
+&=\frac{20}{5}\cdot19\cdot\frac{18}{6}\cdot17\cdot\frac{16}{4}\cdot\frac{15}{3}\cdot\frac{1}{2\cdot1} \\
 &=\frac{4\cdot19\cdot3\cdot17\cdot4\cdot5}{2}=\frac{77.520}{2}=38.760.
 \end{aligned}
 $$
@@ -964,12 +1234,53 @@ $$
 
 É **1 chance em cerca de 1.292**. O preço acompanha o número de combinações: a aposta simples, de 6 dezenas, custa R\\$ 6,00, e a de 20 dezenas custa $$38.760\times 6=$$ R\\$ 232.560,00.
 
+**Outro caminho: a regra da multiplicação.** Para acertar a sena com 20 dezenas, as 6 bolas sorteadas têm de cair todas entre as 20 marcadas. A primeira cai entre elas com chance $$20/60$$. Dado isso, a segunda tem de cair entre as 19 marcadas que sobraram, entre 59 bolas, com chance $$19/59$$, e assim por diante. Pela regra da multiplicação,
+
+$$
+p_{20}=\frac{20}{60}\cdot\frac{19}{59}\cdot\frac{18}{58}\cdot\frac{17}{57}\cdot\frac{16}{56}\cdot\frac{15}{55}
+=\frac{20\cdot19\cdot18\cdot17\cdot16\cdot15}{60\cdot59\cdot58\cdot57\cdot56\cdot55}.
+$$
+
+O denominador é o número de sequências, 36.045.979.200, e o numerador sai do mesmo jeito:
+
+$$
+\begin{aligned}
+20\cdot 19&=380\\
+380\cdot 18&=6.840\\
+6.840\cdot 17&=116.280\\
+116.280\cdot 16&=1.860.480\\
+1.860.480\cdot 15&=27.907.200.
+\end{aligned}
+$$
+
+Dividindo em cima e embaixo por $$6!=720$$,
+
+$$
+p_{20}=\frac{27.907.200}{36.045.979.200}=\frac{38.760}{50.063.860},
+$$
+
+a mesma fração da contagem: o numerador conta as sequências favoráveis, e o denominador, todas. Com uma aposta simples, de 6 dezenas, o mesmo raciocínio dá
+
+$$
+p_6=\frac{6}{60}\cdot\frac{5}{59}\cdot\frac{4}{58}\cdot\frac{3}{57}\cdot\frac{2}{56}\cdot\frac{1}{55}=\frac{720}{36.045.979.200}=\frac{1}{50.063.860}.
+$$
+
+### Quina e quadra
+
 Para a quina e a quadra, a conta usa a distribuição hipergeométrica. Seja $$X$$ o número de dezenas sorteadas que caem entre as $$n$$ marcadas. Então
 
 $$
 X\sim\text{Hipergeométrica}(60,\ 6,\ n),\qquad
 P(X=j)=\frac{\binom{6}{j}\binom{54}{n-j}}{\binom{60}{n}}.
 $$
+
+A fórmula é, de novo, uma contagem dividida por outra. Olhando do lado da aposta: entre as $$\binom{60}{n}$$ maneiras de marcar $$n$$ dezenas, as que têm exatamente $$j$$ das 6 sorteadas escolhem essas $$j$$ entre as 6, de $$\binom{6}{j}$$ maneiras, e as outras $$n-j$$ entre as 54 não sorteadas, de $$\binom{54}{n-j}$$ maneiras; cada escolha de um lado combina com cada escolha do outro, e por isso os dois números se multiplicam. Olhando do lado do sorteio, com a aposta fixa: entre os $$\binom{60}{6}$$ resultados, os que acertam $$j$$ têm $$j$$ dezenas entre as $$n$$ marcadas e $$6-j$$ entre as $$60-n$$ não marcadas:
+
+$$
+P(X=j)=\frac{\binom{n}{j}\binom{60-n}{6-j}}{\binom{60}{6}}.
+$$
+
+As duas formas dão sempre o mesmo número, para todo número de acertos $$j$$ de 0 até o menor entre 6 e $$n$$, e a segunda deixa as contas à mão menores.
 
 O bloco abaixo calcula, para cada tamanho de aposta, o preço e as chances de sena ($$X=6$$), quina ($$X=5$$) e quadra ($$X=4$$). A tabela coincide com a que a Caixa publica na página da Mega-Sena.
 
@@ -1103,7 +1414,52 @@ X   senas   quinas   quadras
   </div>
 </div>
 
-Com 20 dezenas, $$P(X=5)=1632/131.747\approx 1{,}24\%$$ e $$P(X=6)=102/131.747\approx 0{,}077\%$$. Uma aposta de 20 dezenas que acerta 5 contém 15 quinas (as 5 dezenas sorteadas mais uma das outras 15) e 525 quadras; uma que acerta as 6 contém 1 sena, 84 quinas e 1.365 quadras.
+As contas à mão, pela forma do lado do sorteio. Com uma aposta simples, de 6 dezenas, usando $$\binom{54}{2}=\frac{54\cdot53}{2}=1431$$ e $$\binom{6}{4}=\binom{6}{2}=\frac{6\cdot5}{2}=15$$:
+
+$$
+\begin{aligned}
+P(\text{quina})&=\frac{\binom{6}{5}\binom{54}{1}}{\binom{60}{6}}=\frac{6\cdot 54}{50.063.860}=\frac{324}{50.063.860}\approx\frac{1}{154.518},\\
+P(\text{quadra})&=\frac{\binom{6}{4}\binom{54}{2}}{\binom{60}{6}}=\frac{15\cdot 1431}{50.063.860}=\frac{21.465}{50.063.860}\approx\frac{1}{2332}.
+\end{aligned}
+$$
+
+Com 20 dezenas, as 40 não marcadas fazem o papel das 54:
+
+$$
+\begin{aligned}
+\binom{20}{5}&=\frac{20\cdot19\cdot18\cdot17\cdot16}{5\cdot4\cdot3\cdot2\cdot1}=\frac{1.860.480}{120}=15.504,\\
+\binom{20}{4}&=\frac{20\cdot19\cdot18\cdot17}{4\cdot3\cdot2\cdot1}=\frac{116.280}{24}=4845,\\
+\binom{40}{2}&=\frac{40\cdot39}{2}=780,
+\end{aligned}
+$$
+
+e então
+
+$$
+\begin{aligned}
+P(X=5)&=\frac{15.504\cdot 40}{50.063.860}=\frac{620.160}{50.063.860}=\frac{1632}{131.747}\approx 0{,}0124\ (1{,}24\%),\\
+P(X=4)&=\frac{4845\cdot 780}{50.063.860}=\frac{3.779.100}{50.063.860}=\frac{9945}{131.747}\approx 0{,}0755\ (7{,}55\%).
+\end{aligned}
+$$
+
+As frações foram simplificadas dividindo em cima e embaixo por 380, e são as mesmas da saída do código, que usou a forma do lado da aposta. Elas dão 1 em $$131.747/1632\approx 80{,}7$$ para a quina e 1 em $$131.747/9945\approx 13{,}2$$ para a quadra; a tabela arredonda para 81 e 13. Para a sena, $$P(X=6)=102/131.747\approx 0{,}077\%$$.
+
+Quantos prêmios uma aposta de 20 dezenas contém também é uma contagem. Se ela acerta 5 dezenas, uma combinação de 6 dentro dela é quina quando tem as 5 sorteadas e mais uma das 15 marcadas que não saíram, e é quadra quando tem 4 das 5 sorteadas e 2 das 15:
+
+$$
+\text{quinas}=\binom{5}{5}\binom{15}{1}=1\cdot 15=15,\qquad
+\text{quadras}=\binom{5}{4}\binom{15}{2}=5\cdot 105=525.
+$$
+
+Se acerta as 6, as marcadas que não saíram são 14:
+
+$$
+\text{sena}=\binom{6}{6}=1,\qquad
+\text{quinas}=\binom{6}{5}\binom{14}{1}=6\cdot 14=84,\qquad
+\text{quadras}=\binom{6}{4}\binom{14}{2}=15\cdot 91=1365.
+$$
+
+Se acerta 4, são $$\binom{4}{4}\binom{16}{2}=1\cdot 120=120$$ quadras.
 
 ### "1 em 1.292" não é garantia
 
@@ -1113,13 +1469,27 @@ $$
 1-(1-p_{20})^{x}.
 $$
 
-Com $$x=1/p_{20}\approx 1292$$ concursos,
+Com $$x=1/p_{20}\approx 1292$$ concursos, o cálculo passa pelo logaritmo natural:
 
 $$
-1-(1-p_{20})^{1/p_{20}}\approx 1-e^{-1}\approx 0{,}632.
+\begin{aligned}
+\ln(1-p_{20})=\ln(1-0{,}00077421)&=-0{,}00077451\\
+1292\times(-0{,}00077451)&=-1{,}0007\\
+(1-p_{20})^{1292}=e^{-1{,}0007}&=0{,}3676\\
+1-0{,}3676&=0{,}6324.
+\end{aligned}
 $$
 
-Cerca de **63%**, não 100%.
+Cerca de **63%**, não 100%. O resultado fica perto de $$1-e^{-1}\approx 0{,}632$$ por um motivo geral: para $$p$$ pequeno, $$\ln(1-p)\approx -p$$, e então $$(1-p)^{1/p}=e^{\ln(1-p)/p}\approx e^{-1}\approx 0{,}368$$.
+
+### Onde só contar não basta
+
+A contagem resolve um sorteio de cada vez, quando todos os resultados têm a mesma chance. O resto do post precisa de outras ferramentas da probabilidade:
+
+- **Vários concursos.** A binomial das seções 1 a 3 supõe que os sorteios são independentes entre si. Essa é outra hipótese, que não sai de contar os resultados de um sorteio.
+- **Duas apostas no mesmo concurso** (seção 6). A chance de alguma ganhar vem do princípio da inclusão-exclusão: a chance de uma, mais a da outra, menos a das duas juntas. A contagem entra só nesse último termo.
+- **Quinas esperadas no bolão** (seção 7). A média de 14,3 quinas sai da linearidade da esperança, que soma as médias das apostas sem precisar saber como elas se sobrepõem.
+- **Pelo menos uma quina entre 57 apostas sobrepostas** (seção 7). A inclusão-exclusão teria um termo para cada grupo de apostas, $$2^{57}-1\approx 1{,}4\times 10^{17}$$ termos. Por isso o post usa uma simulação de Monte Carlo.
 
 ---
 
@@ -1127,21 +1497,31 @@ Cerca de **63%**, não 100%.
 
 Depende de as apostas estarem no **mesmo concurso** ou em **concursos diferentes**.
 
-**No mesmo concurso**, há um único sorteio, e as duas apostas $$A$$ e $$B$$ ganham juntas só se as 6 dezenas sorteadas estiverem na interseção $$A\cap B$$. Então
+**No mesmo concurso**, há um único sorteio, e as duas apostas $$A$$ e $$B$$ ganham juntas só se as 6 dezenas sorteadas estiverem na interseção $$A\cap B$$. Então, pelo princípio da inclusão-exclusão,
 
 $$
 P(\text{alguma ganha})=2p_{20}-P(\text{as duas ganham})=2p_{20}-\frac{\binom{\lvert A\cap B\rvert }{6}}{\binom{60}{6}}.
 $$
 
-Se as duas apostas têm no máximo 5 dezenas em comum, $$\binom{\lvert A\cap B\rvert }{6}=0$$ e a soma é **exata**: $$2p_{20}\approx 0{,}0015484$$, ou 1 em 645,8. Se as duas apostas são iguais, a chance é a de uma só, $$p_{20}$$. Repetir a aposta não aumenta a chance; só divide o prêmio com você mesmo, se ela sair.
+Se as duas apostas têm no máximo 5 dezenas em comum, $$\binom{\lvert A\cap B\rvert }{6}=0$$ e a soma é **exata**:
+
+$$
+2p_{20}=2\cdot\frac{102}{131.747}=\frac{204}{131.747}\approx 0{,}0015484,\qquad \frac{131.747}{204}\approx 645{,}8,
+$$
+
+ou 1 em 645,8. Se as duas apostas são iguais, a chance é a de uma só, $$p_{20}$$. Repetir a aposta não aumenta a chance de acertar. Se ela sair, você recebe duas partes do prêmio, como quem fez duas apostas iguais: leva mais quando há outros ganhadores, e as quinas e quadras vêm em dobro. Mas tudo isso acontece no mesmo resultado, que continua com chance $$p_{20}$$.
 
 **Em concursos diferentes**, os sorteios são independentes, e o certo é o complemento:
 
 $$
-1-(1-p_{20})^2=2p_{20}-p_{20}^2\approx 0{,}0015478,
+\begin{aligned}
+1-(1-p_{20})^2&=1-(1-2p_{20}+p_{20}^2)=2p_{20}-p_{20}^2,\\
+p_{20}^2&=0{,}00077421^2\approx 0{,}0000005994,\\
+2p_{20}-p_{20}^2&=0{,}0015484-0{,}0000006=0{,}0015478,
+\end{aligned}
 $$
 
-ou 1 em 646,1. Como $$p_{20}^2$$ é minúsculo, somar dá quase o mesmo resultado, mas aqui a soma é só uma aproximação.
+ou 1 em $$1/0{,}0015478\approx 646{,}1$$. Como $$p_{20}^2$$ é minúsculo, somar dá quase o mesmo resultado, mas aqui a soma é só uma aproximação.
 
 ---
 
@@ -1154,18 +1534,49 @@ As 57 apostas estavam no **mesmo** concurso. Então as contas da seção anterio
 **A sena.** Pela mesma conta da seção 6, a chance de alguma aposta acertar a sena é, no máximo, a soma das 57 chances:
 
 $$
-P(\text{sena})\le 57\,p_{20}=57\cdot\frac{102}{131.747}\approx 0{,}0441\ (4{,}41\%).
+P(\text{sena})\le 57\,p_{20}=57\cdot\frac{102}{131.747}=\frac{5814}{131.747}\approx 0{,}0441\ (4{,}41\%).
 $$
 
-A igualdade só valeria se nenhum par de apostas tivesse 6 dezenas em comum, e isso é impossível com 57 apostas de 20 dezenas. Para ver por quê, conte as dezenas em comum de todos os pares de apostas. Se cada par tivesse no máximo 5, o total seria no máximo $$5\binom{57}{2}=7980$$. Mas o mesmo total pode ser contado dezena por dezena: uma dezena marcada em $$r$$ apostas aparece em $$\binom{r}{2}$$ pares. As 57 apostas somam $$57\cdot 20=1140$$ marcações, uma média de 19 por dezena, e o total fica no mínimo quando todas as dezenas estão em 19 apostas: $$60\binom{19}{2}=10.260$$, mais que 7980.
+A igualdade só valeria se nenhum par de apostas tivesse 6 dezenas em comum, e isso é impossível com 57 apostas de 20 dezenas. Para ver por quê, conte as dezenas em comum de todos os pares de apostas. Se cada par tivesse no máximo 5, o total seria no máximo $$5\binom{57}{2}=5\cdot\frac{57\cdot 56}{2}=5\cdot 1596=7980$$. Mas o mesmo total pode ser contado dezena por dezena: uma dezena marcada em $$r$$ apostas aparece em $$\binom{r}{2}$$ pares. As 57 apostas somam $$57\cdot 20=1140$$ marcações, uma média de 19 por dezena, e o total fica no mínimo quando todas as dezenas estão em 19 apostas: $$60\binom{19}{2}=60\cdot\frac{19\cdot 18}{2}=60\cdot 171=10.260$$, mais que 7980.
 
-A conta $$1-(1-p_{20})^{57}\approx 4{,}32\%$$ é outra coisa: a chance de quem joga uma aposta de 20 dezenas em cada um de 57 concursos **diferentes**.
+Por que esse é o mínimo? Se uma dezena está em $$r$$ apostas e outra em $$s$$, com $$s\le r-2$$, passar uma marcação da primeira para a segunda muda o total em
+
+$$
+\binom{r-1}{2}+\binom{s+1}{2}-\binom{r}{2}-\binom{s}{2}=-(r-1)+s<0,
+$$
+
+porque $$\binom{r}{2}-\binom{r-1}{2}=r-1$$ e $$\binom{s+1}{2}-\binom{s}{2}=s$$. Enquanto duas dezenas diferirem em 2 apostas ou mais, dá para baixar o total. Ele só para de cair quando todas diferem em no máximo 1, e como a média é exatamente 19, isso quer dizer todas em 19.
+
+A conta $$1-(1-p_{20})^{57}\approx 4{,}32\%$$ é outra coisa: a chance de quem joga uma aposta de 20 dezenas em cada um de 57 concursos **diferentes**. Ela sai como na seção 5:
+
+$$
+\begin{aligned}
+57\times\ln(1-p_{20})&=57\times(-0{,}00077451)=-0{,}04415\\
+(1-p_{20})^{57}=e^{-0{,}04415}&=0{,}9568\\
+1-0{,}9568&=0{,}0432\ (4{,}32\%).
+\end{aligned}
+$$
 
 **A quina.** O número esperado de quinas não depende de como as apostas foram escolhidas. As 57 apostas cobrem $$57\times 38.760$$ combinações de 6 dezenas, e cada combinação é uma quina com chance $$6\cdot 54/\binom{60}{6}$$, porque há 6 maneiras de escolher as 5 dezenas sorteadas e 54 para a sexta dezena, não sorteada. Logo
 
 $$
-\mathbb{E}[\text{quinas}]=57\cdot 38.760\cdot\frac{6\cdot 54}{50.063.860}\approx 14{,}30.
+\begin{aligned}
+\mathbb{E}[\text{quinas}]&=57\cdot 38.760\cdot\frac{6\cdot 54}{50.063.860}\\
+&=2.209.320\cdot\frac{324}{50.063.860}\\
+&=\frac{715.819.680}{50.063.860}\approx 14{,}30.
+\end{aligned}
 $$
+
+Por outro caminho, aposta por aposta: uma aposta de 20 dezenas contém 15 quinas quando acerta 5 e 84 quando acerta 6. Com as probabilidades da seção 5,
+
+$$
+\begin{aligned}
+\mathbb{E}[\text{quinas de uma aposta}]&=15\cdot\frac{1632}{131.747}+84\cdot\frac{102}{131.747}\\
+&=\frac{24.480+8568}{131.747}=\frac{33.048}{131.747}\approx 0{,}2508,
+\end{aligned}
+$$
+
+e, pela linearidade da esperança, as 57 apostas somam $$57\times 33.048/131.747\approx 14{,}30$$ quinas, qualquer que seja a sobreposição entre elas.
 
 Já a chance de sair **pelo menos uma** quina depende muito da escolha. Apostas que repetem muitas dezenas entre si ganham juntas ou perdem juntas. O bloco abaixo faz uma simulação de Monte Carlo com 200 mil sorteios contra dois conjuntos de 57 apostas: um escolhido ao acaso e outro com 14 dezenas comuns a todas as apostas:
 
@@ -1278,7 +1689,17 @@ ao acaso                    0.0434                  0.5314                14.30
   </div>
 </div>
 
-Com as apostas escolhidas ao acaso, a chance da sena fica em cerca de 4,3%, um pouco abaixo do teto, e a de pelo menos uma quina, em cerca de 53%, perto do que daria a conta com 57 tentativas independentes, $$1-(1-1734/131.747)^{57}\approx 53{,}0\%$$. Com 14 dezenas em comum, a chance de pelo menos uma quina cai para cerca de 21%, e a da sena, para pouco mais de 2%. Nos dois casos, a média continua em cerca de 14,3 quinas por sorteio. Concentrar as dezenas não muda o número médio de prêmios, só os junta em menos sorteios.
+Com as apostas escolhidas ao acaso, a chance da sena fica em cerca de 4,3%, um pouco abaixo do teto, e a de pelo menos uma quina, em cerca de 53%, perto do que daria a conta com 57 tentativas independentes, 53,0%. Nessa conta, a chance de uma aposta acertar 5 ou 6 dezenas é $$(1632+102)/131.747=1734/131.747\approx 0{,}013162$$, e
+
+$$
+\begin{aligned}
+57\times\ln(1-0{,}013162)&=57\times(-0{,}013249)=-0{,}7552\\
+e^{-0{,}7552}&=0{,}4699\\
+1-0{,}4699&=0{,}5301\approx 53{,}0\%.
+\end{aligned}
+$$
+
+Com 14 dezenas em comum, a chance de pelo menos uma quina cai para cerca de 21%, e a da sena, para pouco mais de 2%. Nos dois casos, a média continua em cerca de 14,3 quinas por sorteio. Concentrar as dezenas não muda o número médio de prêmios, só os junta em menos sorteios.
 
 ### O que aconteceu
 
@@ -1286,12 +1707,15 @@ O sorteio foi na manhã de 1º de janeiro de 2026, com as dezenas 09, 13, 21, 32
 
 A mesma reportagem diz que, dos 57 jogos de 20 números, "45 acertaram cinco das seis dezenas". Isso não fecha com as contas da seção 5: uma aposta de 20 dezenas com 5 acertos contém 15 quinas, e 45 apostas assim dariam $$45\times 15=675$$ quinas, mais de R\\$ 8 milhões só nessa faixa. Os "45 jogos" do título são combinações de 6 dezenas, e não apostas. Se todas as apostas eram de 20 dezenas, 45 quinas correspondem a 3 apostas com 5 acertos cada.
 
-São 45 quinas contra 14,3 esperadas, acima da média. Mas, como cada aposta que acerta 5 dezenas traz 15 quinas de uma vez, o número de quinas varia muito de um sorteio para outro. Mesmo assim, o grupo recebeu perto de R\\$ 970 mil em prêmios, contra cerca de R\\$ 13,26 milhões apostados.
+O valor das quadras não fecha com a mesma exatidão. As 3 apostas com 5 acertos contêm $$3\times 525=1575$$ quadras, e cada aposta com 4 acertos contém mais 120. O total de quadras tem de ser 1.575 mais um múltiplo de 120: 1.935 quadras dariam R\\$ 419.430,60, e 2.055 dariam R\\$ 445.441,80. Os R\\$ 433 mil da reportagem correspondem a cerca de 2.000 quadras de R\\$ 216,76 ($$2000\times 216{,}76=433.520$$), o que sugere um valor arredondado pelo jornal.
+
+São 45 quinas contra 14,3 esperadas, acima da média. Mas, como cada aposta que acerta 5 dezenas traz 15 quinas de uma vez, o número de quinas varia muito de um sorteio para outro. Mesmo com esse resultado acima da média, o grupo recebeu cerca de R\\$ 970 mil em prêmios (usando o valor das quadras dado pelo jornal), contra cerca de R\\$ 13,26 milhões apostados.
 
 ---
 
 ## Resumo
 
+- Contar combinações dá a probabilidade só porque todos os resultados de um sorteio são igualmente prováveis; é essa hipótese que o qui-quadrado põe à prova.
 - Chance de uma dezena específica sair num sorteio: $$6/60=1/10$$.
 - Aparições de uma dezena em $$N$$ sorteios: $$X_k\sim\text{Binomial}(N;\ 0{,}1)$$, com média $$N/10$$ e desvio padrão $$\sqrt{0{,}09N}$$.
 - Entre 60 dezenas, extremos de 2 a 3 desvios padrão são esperados; a pergunta certa é a chance de **algum** caso tão extremo.

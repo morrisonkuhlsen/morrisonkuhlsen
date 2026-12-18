@@ -908,6 +908,40 @@ pt:
     veja:
       - { t: "Lotofácil: 16 apostas de 15 números ou 1 de 16", u: "/lotofacil-probabilidade/" }
 
+  - termo: "Definição clássica de probabilidade"
+    slug: definicao-classica-de-probabilidade
+    ordem: "definicao classica de probabilidade"
+    tambem: ["probabilidade clássica"]
+    def: "Quando todos os resultados de um experimento são igualmente prováveis, a probabilidade de um evento é o número de resultados favoráveis dividido pelo número de resultados possíveis. Só vale se os resultados forem de fato igualmente prováveis."
+    veja:
+      - { t: "Probabilidade", u: "/pt/probabilidade/#definição-clássica-de-probabilidade" }
+      - { t: "Mega-Sena: o que dá para concluir só com frequências", u: "/mega-sena-frequencias/" }
+
+  - termo: "Regra da multiplicação"
+    slug: regra-da-multiplicacao
+    ordem: "regra da multiplicacao"
+    def: "A probabilidade de dois eventos acontecerem juntos é a do primeiro vezes a do segundo dado que o primeiro aconteceu: P(A ∩ B) = P(A) · P(B | A). Com eventos independentes, vira P(A) · P(B)."
+    veja:
+      - { t: "Probabilidade condicional", u: "/pt/probabilidade/probabilidade-condicional" }
+      - { t: "Mega-Sena: o que dá para concluir só com frequências", u: "/mega-sena-frequencias/" }
+
+  - termo: "Regra do complemento"
+    slug: regra-do-complemento
+    ordem: "regra do complemento"
+    def: "A probabilidade de um evento não acontecer é 1 menos a probabilidade de ele acontecer: P(não A) = 1 − P(A). Ajuda a calcular \"pelo menos um\", que é o complemento de \"nenhum\"."
+    veja:
+      - { t: "Probabilidade", u: "/pt/probabilidade/#evento-complementar" }
+      - { t: "Mega-Sena: o que dá para concluir só com frequências", u: "/mega-sena-frequencias/" }
+
+  - termo: "Princípio da inclusão-exclusão"
+    slug: principio-da-inclusao-exclusao
+    ordem: "principio da inclusao-exclusao"
+    tambem: ["inclusão-exclusão"]
+    def: "Dá a probabilidade de pelo menos um de vários eventos acontecer: somam-se as chances de cada um, subtraem-se as dos pares, somam-se as dos trios, e assim por diante. Para dois eventos, P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+    veja:
+      - { t: "Probabilidade", u: "/pt/probabilidade/#regra-da-adição" }
+      - { t: "Mega-Sena: o que dá para concluir só com frequências", u: "/mega-sena-frequencias/" }
+
   - termo: "Sobreajuste"
     slug: sobreajuste
     ordem: "sobreajuste"
@@ -3183,6 +3217,40 @@ en:
     def: "The expectation of a sum of random variables is the sum of their expectations, even when the variables are dependent. That is why the average number of prizes from several games does not depend on how they overlap."
     veja:
       - { t: "Lotofácil: 16 bets of 15 numbers or 1 of 16", u: "/lotofacil-probability/" }
+
+  - termo: "Classical definition of probability"
+    slug: classical-definition-of-probability
+    ordem: "classical definition of probability"
+    tambem: ["classical probability"]
+    def: "When all outcomes of an experiment are equally likely, the probability of an event is the number of favorable outcomes divided by the number of possible outcomes. It holds only if the outcomes really are equally likely."
+    veja:
+      - { t: "Probability", u: "/en/probability/#the-classical-definition-of-probability" }
+      - { t: "Mega-Sena: what frequencies can tell you", u: "/mega-sena-frequencies/" }
+
+  - termo: "Multiplication rule"
+    slug: multiplication-rule
+    ordem: "multiplication rule"
+    def: "The probability that two events both happen is that of the first times that of the second given that the first happened: P(A ∩ B) = P(A) · P(B | A). For independent events, it becomes P(A) · P(B)."
+    veja:
+      - { t: "Conditional probability", u: "/en/probability/conditional-probability" }
+      - { t: "Mega-Sena: what frequencies can tell you", u: "/mega-sena-frequencies/" }
+
+  - termo: "Complement rule"
+    slug: complement-rule
+    ordem: "complement rule"
+    def: "The probability that an event does not happen is 1 minus the probability that it happens: P(not A) = 1 − P(A). It helps with \"at least one\", which is the complement of \"none\"."
+    veja:
+      - { t: "Probability", u: "/en/probability/#the-complement-of-an-event" }
+      - { t: "Mega-Sena: what frequencies can tell you", u: "/mega-sena-frequencies/" }
+
+  - termo: "Inclusion–exclusion principle"
+    slug: inclusion-exclusion-principle
+    ordem: "inclusion-exclusion principle"
+    tambem: ["inclusion-exclusion principle", "inclusion–exclusion"]
+    def: "Gives the probability that at least one of several events happens: add the chances of each, subtract those of the pairs, add those of the triples, and so on. For two events, P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+    veja:
+      - { t: "Probability", u: "/en/probability/#the-addition-rule" }
+      - { t: "Mega-Sena: what frequencies can tell you", u: "/mega-sena-frequencies/" }
 
   - termo: "Overfitting"
     slug: overfitting
