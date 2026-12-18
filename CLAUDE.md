@@ -786,6 +786,10 @@ mesmo commit, sem esperar pedido:
 | leis de De Morgan | De Morgan's laws |
 | tabela-verdade | truth table |
 | porta lógica (E, OU, NÃO) | logic gate (AND, OR, NOT) |
+| tensor | tensor |
+| posto de uma matriz / posto do corte | rank of a matrix / cut rank |
+| distribuição conjunta | joint distribution |
+| tamanho p-ádico (valor absoluto p-ádico) | p-adic size (p-adic absolute value) |
 | distribuição beta | beta distribution |
 | distribuição a priori / a posteriori | prior / posterior distribution |
 | intervalo de credibilidade | credible interval |

@@ -2,10 +2,10 @@
 {
  "lean": "leanprover/lean4:v4.37.0-rc1",
  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
- "arquivos": 60,
- "teoremas": 1132,
- "teoremas_pt": "1.132",
- "teoremas_en": "1,132",
+ "arquivos": 61,
+ "teoremas": 1145,
+ "teoremas_pt": "1.145",
+ "teoremas_en": "1,145",
  "itens": [
   {
    "arquivo": "provas/Provas/Drake.lean",
@@ -3648,6 +3648,78 @@
     {
      "nome": "dias_desiguais_duas_pessoas",
      "doc": "Duas pessoas: se o dia i tem probabilidade pᵢ (pᵢ ≥ 0, soma 1), a chance de as duas nascerem no mesmo dia é Σ pᵢ², que nunca é menor que 1/d, o valor com dias igualmente prováveis (seção \"E se os dias não forem igualmente prováveis?\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Tensores.lean",
+   "titulo": "O que é um tensor",
+   "grupo": "posts",
+   "n": 13,
+   "pt": [
+    {
+     "url": "/o-que-e-um-tensor/",
+     "titulo": "O que é um tensor: três pessoas, um bit e o perímetro de um triângulo"
+    }
+   ],
+   "en": [
+    {
+     "url": "/what-is-a-tensor/",
+     "titulo": "What is a tensor: three people, one bit and the perimeter of a triangle"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "independencia_sse_det_zero",
+     "doc": "Numa tabela 2 × 2 de probabilidades com soma 1, o determinante é zero se, e somente se, cada casa é o produto dos totais da linha e da coluna, isto é, se as duas variáveis são independentes (seção 2)."
+    },
+    {
+     "nome": "posto_nao_aumenta",
+     "doc": "Se cada lado do corte transforma só a sua parte (L de um lado, R do outro), o posto não aumenta (seção 2)."
+    },
+    {
+     "nome": "custo_equilatero",
+     "doc": "Triângulo equilátero de lado 1: se cada pessoa recebe pelo menos n bits, o total de fio é pelo menos 3n/2 (seção 3)."
+    },
+    {
+     "nome": "custo_triangulo",
+     "doc": "Triângulo qualquer de lados c = AB, a = BC e b = CA: o custo é pelo menos n vezes metade do perímetro (seção 3). As três hipóteses `h₁ h₂ h₃` são a desigualdade triangular."
+    },
+    {
+     "nome": "desvio",
+     "doc": "A terceira pessoa nunca diminui a cota, e o acréscimo é zero exatamente quando ela está no segmento, isto é, quando a + b = c (seção 3)."
+    },
+    {
+     "nome": "sombra_metade_dos_lados",
+     "doc": "A sombra de três pontos numa direção (maior projeção menos a menor) é metade da soma das sombras dos três lados (seção 4)."
+    },
+    {
+     "nome": "integral_abs_cos",
+     "doc": "A integral de |cos θ| de 0 a π é 2 (seção 4)."
+    },
+    {
+     "nome": "integral_abs_cos_girado",
+     "doc": "A integral não depende da inclinação γ do lado (seção 4)."
+    },
+    {
+     "nome": "sombra_media",
+     "doc": "A sombra média de um triângulo de lados com comprimentos a, b, c e inclinações α, β, γ é o perímetro dividido por π (seção 4)."
+    },
+    {
+     "nome": "soma_padica",
+     "doc": "O tamanho p-ádico de uma soma nunca passa do maior dos dois tamanhos (seção 5)."
+    },
+    {
+     "nome": "produto_72",
+     "doc": "72 = 2³ · 3²: tamanhos 1/8 e 1/9, e o produto com o tamanho comum dá 1 (seção 5)."
+    },
+    {
+     "nome": "imitacao",
+     "doc": "Para todo M ≠ 0, a matriz com linhas (1, 1/M) e (M, 1) é uma coluna vezes uma linha, e o determinante é zero (seção 6)."
+    },
+    {
+     "nome": "sem_fracoes_nao_da",
+     "doc": "Com números inteiros a imitação é impossível: se a diagonal é 1 e o canto de cima tem tamanho menor que 1, ele é zero, e o determinante é 1 (seção 6)."
     }
    ]
   },

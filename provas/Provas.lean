@@ -56,5 +56,6 @@ import Provas.Sistemas
 import Provas.Aniversario
 import Provas.Dados
 import Provas.DeMorgan
+import Provas.Tensores
 import Provas.Pitagoras
 import Provas.Secretaria

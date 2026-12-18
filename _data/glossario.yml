@@ -2331,9 +2331,39 @@ pt:
     veja:
       - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ideia" }
 
+  - termo: "Tensor"
+    slug: tensor
+    ordem: "tensor"
+    tambem: ["tensores"]
+    def: "Tabela de números com uma quantidade qualquer de entradas: uma lista tem uma, uma matriz tem duas, um cubo de números tem três. Em física e em álgebra, a palavra traz também uma regra de mudança de coordenadas."
+    veja:
+      - { t: "O que é um tensor", u: "/o-que-e-um-tensor/" }
 
+  - termo: "Posto de uma matriz"
+    slug: posto-de-uma-matriz
+    ordem: "posto de uma matriz"
+    tambem: ["posto da matriz"]
+    def: "Quantidade máxima de linhas de uma matriz tais que nenhuma se obtém somando múltiplos das outras. Contar pelas colunas dá o mesmo número."
+    veja:
+      - { t: "O que é um tensor", u: "/o-que-e-um-tensor/#2-cortar-a-tabela-para-medir-o-que-é-compartilhado" }
+      - { t: "Matrizes", u: "/matematica-basica/matrizes.html" }
 
+  - termo: "Distribuição conjunta"
+    slug: distribuicao-conjunta
+    ordem: "distribuicao conjunta"
+    def: "Distribuição que dá a probabilidade de cada combinação de valores de duas ou mais variáveis ao mesmo tempo. As variáveis são independentes quando cada probabilidade conjunta é o produto das individuais."
+    veja:
+      - { t: "O que é um tensor", u: "/o-que-e-um-tensor/#1-um-tensor-é-uma-tabela-com-mais-entradas" }
+      - { t: "Variáveis aleatórias", u: "/pt/probabilidade/variaveis-aleatorias" }
 
+  - termo: "Tamanho p-ádico"
+    slug: tamanho-p-adico
+    ordem: "tamanho p-adico"
+    tambem: ["valor absoluto p-ádico", "tamanho 2-ádico", "régua 2-ádica"]
+    def: "Medida em que um número é pequeno quando pode ser dividido muitas vezes pelo primo p. Na régua 2-ádica, 64 = 2⁶ tem tamanho 1/64."
+    veja:
+      - { t: "O que é um tensor", u: "/o-que-e-um-tensor/#5-outra-régua-quando-64-é-menor-que-3" }
+      - { t: "Números primos", u: "/matematica-basica/primos.html" }
 
   - termo: "Distribuição beta"
     slug: distribuicao-beta
@@ -4687,9 +4717,39 @@ en:
     veja:
       - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
 
+  - termo: "Tensor"
+    slug: tensor
+    ordem: "tensor"
+    tambem: ["tensors"]
+    def: "A table of numbers with any number of indices: a list has one, a matrix has two, a cube of numbers has three. In physics and algebra, the word also carries a rule for changing coordinates."
+    veja:
+      - { t: "What is a tensor", u: "/what-is-a-tensor/" }
 
+  - termo: "Rank of a matrix"
+    slug: rank-of-a-matrix
+    ordem: "rank of a matrix"
+    tambem: ["matrix rank"]
+    def: "The largest number of rows of a matrix such that none of them can be obtained by adding multiples of the others. Counting by columns gives the same number."
+    veja:
+      - { t: "What is a tensor", u: "/what-is-a-tensor/#2-cutting-the-table-to-measure-what-is-shared" }
+      - { t: "Matrices", u: "/en/elementary-math/matrices.html" }
 
+  - termo: "Joint distribution"
+    slug: joint-distribution
+    ordem: "joint distribution"
+    def: "A distribution that gives the probability of each combination of values of two or more variables at once. The variables are independent when each joint probability is the product of the individual ones."
+    veja:
+      - { t: "What is a tensor", u: "/what-is-a-tensor/#1-a-tensor-is-a-table-with-more-indices" }
+      - { t: "Random variables", u: "/en/probability/random-variables" }
 
+  - termo: "p-adic size"
+    slug: p-adic-size
+    ordem: "p-adic size"
+    tambem: ["p-adic absolute value", "2-adic size", "2-adic ruler"]
+    def: "A measure in which a number is small when it can be divided many times by the prime p. On the 2-adic ruler, 64 = 2⁶ has size 1/64."
+    veja:
+      - { t: "What is a tensor", u: "/what-is-a-tensor/#5-another-ruler-when-64-is-smaller-than-3" }
+      - { t: "Prime numbers", u: "/en/elementary-math/primes.html" }
 
   - termo: "Beta distribution"
     slug: beta-distribution
