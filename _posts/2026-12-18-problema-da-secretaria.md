@@ -1,5 +1,6 @@
 ---
 layout: post
+image: /assets/images/capa-secretaria.avif
 title: "O problema da secretária: quando parar de procurar e a regra dos 37%"
 categories: [PROBABILIDADE, JULIA]
 tags: [Probabilidade, Simulação, Julia, R, Python]

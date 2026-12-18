@@ -1,5 +1,6 @@
 ---
 layout: post
+image: /assets/images/capa-secretaria.avif
 title: "The secretary problem: when to stop searching and the 37% rule"
 categories: [PROBABILITY, JULIA]
 tags: [Probability, Simulation, Julia, R, Python]
