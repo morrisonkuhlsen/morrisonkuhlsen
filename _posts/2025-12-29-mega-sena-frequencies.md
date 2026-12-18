@@ -1578,14 +1578,88 @@ $$
 1-(1-p_{20})^{x}.
 $$
 
-With $$x=1/p_{20}\approx 1292$$ draws, the calculation goes through the natural logarithm:
+Take $$x=1292$$ draws: that is $$1/p_{20}=131{,}747/102\approx 1291.6$$ (section 5), rounded. A power with a large exponent is computed through the natural logarithm, because $$a^{x}=e^{x\ln a}$$:
+
+$$
+(1-p_{20})^{1292}=e^{1292\,\ln(1-p_{20})}.
+$$
+
+The calculation has three steps.
+
+**Step 1: the logarithm.** For $$0\le p<1$$, the natural logarithm of $$1-p$$ is the sum of the series
+
+$$
+\ln(1-p)=-p-\frac{p^{2}}{2}-\frac{p^{3}}{3}-\cdots
+$$
+
+With $$p_{20}=102/131{,}747\approx 0.000774211$$ (section 5), each term is thousands of times smaller than the one before, and two are enough:
 
 $$
 \begin{aligned}
-\ln(1-p_{20})=\ln(1-0.00077421)&=-0.00077451\\
-1292\times(-0.00077451)&=-1.0007\\
-(1-p_{20})^{1292}=e^{-1.0007}&=0.3676\\
-1-0.3676&=0.6324.
+p_{20}^{2}&=0.000774211^{2}=0.0000005994\\
+\frac{p_{20}^{2}}{2}&=\frac{0.0000005994}{2}=0.0000002997\\
+\ln(1-p_{20})&=-(0.000774211+0.0000002997)\\
+&=-0.0007745107\approx -0.000774511.
+\end{aligned}
+$$
+
+The next term, $$p_{20}^{3}/3\approx 0.00000000015$$, does not change the 9th decimal place.
+
+**Step 2: multiply by 1292.** Splitting $$1292=1000+292$$:
+
+$$
+\begin{aligned}
+1000\times 0.000774511&=0.774511\\
+292\times 0.000774511&=0.226157212\\
+1292\times 0.000774511&=0.774511+0.226157212=1.000668212\\
+1292\times\ln(1-p_{20})&\approx -1.000668.
+\end{aligned}
+$$
+
+**Step 3: the exponential.** Since $$e^{a+b}=e^{a}\cdot e^{b}$$, the exponent splits into $$-1$$ and $$-0.000668$$:
+
+$$
+(1-p_{20})^{1292}=e^{-1.000668}=e^{-1}\cdot e^{-0.000668}.
+$$
+
+Both factors come from the exponential series, which holds for every $$y$$:
+
+$$
+e^{y}=1+y+\frac{y^{2}}{2!}+\frac{y^{3}}{3!}+\frac{y^{4}}{4!}+\cdots
+$$
+
+With $$y=-1$$, the terms alternate in sign; the first two cancel ($$1-1=0$$), and adding up to $$1/11!$$, with 8 decimal places:
+
+$$
+\begin{aligned}
+e^{-1}&=\frac{1}{2!}-\frac{1}{3!}+\frac{1}{4!}-\frac{1}{5!}+\frac{1}{6!}-\frac{1}{7!}+\frac{1}{8!}-\frac{1}{9!}+\frac{1}{10!}-\frac{1}{11!}+\cdots\\
+&=\frac{1}{2}-\frac{1}{6}+\frac{1}{24}-\frac{1}{120}+\frac{1}{720}\\
+&\quad-\frac{1}{5040}+\frac{1}{40{,}320}-\frac{1}{362{,}880}+\frac{1}{3{,}628{,}800}-\frac{1}{39{,}916{,}800}+\cdots\\
+&=0.5-0.16666667+0.04166667-0.00833333+0.00138889\\
+&\quad-0.00019841+0.00002480-0.00000276+0.00000028-0.00000003\\
+&=0.36787944\approx 0.3678794.
+\end{aligned}
+$$
+
+With $$y=-0.000668$$, the term $$y^{2}/2$$ is already tiny, and the next one, $$y^{3}/6$$, does not even reach the 9th decimal place:
+
+$$
+\begin{aligned}
+0.000668^{2}&=0.000000446\\
+\frac{0.000000446}{2}&=0.000000223\\
+e^{-0.000668}&=1-0.000668+0.000000223=0.999332223.
+\end{aligned}
+$$
+
+Multiplying by $$0.999332223=1-0.000667777$$ is the same as subtracting $$0.000667777$$ times the number:
+
+$$
+\begin{aligned}
+(1-p_{20})^{1292}&=0.3678794\times 0.999332223\\
+&=0.3678794-0.3678794\times 0.000667777\\
+&=0.3678794-0.0002457\\
+&=0.3676337\\
+1-(1-p_{20})^{1292}&=1-0.3676337=0.6323663\approx 0.6324.
 \end{aligned}
 $$
 
@@ -1612,11 +1686,46 @@ after dividing top and bottom by 385. That is 1 in $$130{,}036/13\approx 10{,}00
 **10,003 draws do not give 100%.** The draws are independent, and the chance of missing in one of them is $$1-p$$. By the multiplication rule, the chance of missing in all 10,003 draws is $$(1-p)^{10{,}003}$$. By the complement rule, the chance of winning at least once is $$1-(1-p)^{10{,}003}$$:
 
 $$
+1-(1-p)^{10{,}003}=1-e^{10{,}003\,\ln(1-p)}.
+$$
+
+The calculation follows the same three steps as the 20-number example. Since $$p$$ is very small, the values carry 13 decimal places.
+
+**Step 1: the logarithm**, from the series $$\ln(1-p)=-p-p^{2}/2-p^{3}/3-\cdots$$, with $$p\approx 0.0000999723154$$:
+
+$$
 \begin{aligned}
-\ln(1-p)=\ln(0.99990002768)&=-0.00009997731\\
-10{,}003\times(-0.00009997731)&=-1.00007\\
-(1-p)^{10{,}003}=e^{-1.00007}&=0.36785\\
-1-0.36785&=0.63215.
+p^{2}&=0.0000999723154^{2}=0.0000000099945\\
+\frac{p^{2}}{2}&=\frac{0.0000000099945}{2}=0.0000000049972\\
+\frac{p^{3}}{3}&=0.0000000000003\\
+\ln(1-p)=\ln(0.99990002768)&=-(0.0000999723154+0.0000000049972+0.0000000000003)\\
+&=-0.0000999773129\approx -0.00009997731.
+\end{aligned}
+$$
+
+**Step 2: multiply by 10,003**, splitting $$10{,}003=10{,}000+3$$:
+
+$$
+\begin{aligned}
+10{,}000\times 0.0000999773129&=0.999773129\\
+3\times 0.0000999773129&=0.0002999319387\\
+10{,}003\times 0.0000999773129&=0.999773129+0.0002999319387=1.0000730609387\\
+10{,}003\times\ln(1-p)&\approx -1.000073061.
+\end{aligned}
+$$
+
+**Step 3: the exponential.** The exponent splits into $$-1$$ and $$-0.000073061$$. The factor $$e^{-1}=0.3678794$$ is the one from the previous example, and the other comes from the series $$e^{y}=1+y+y^{2}/2!+\cdots$$:
+
+$$
+\begin{aligned}
+0.000073061^{2}&=0.0000000053379\\
+\frac{0.0000000053379}{2}&=0.0000000026690\\
+e^{-0.000073061}&=1-0.000073061+0.0000000027=0.9999269417\\
+(1-p)^{10{,}003}=e^{-1}\cdot e^{-0.000073061}&=0.3678794\times 0.9999269417\\
+&=0.3678794-0.3678794\times 0.0000730583\\
+&=0.3678794-0.0000268766\\
+&=0.3678525\approx 0.36785\\
+1-(1-p)^{10{,}003}&=1-0.36785=0.63215.
 \end{aligned}
 $$
 
@@ -1724,15 +1833,34 @@ $$
 
 because $$\binom{r}{2}-\binom{r-1}{2}=r-1$$ and $$\binom{s+1}{2}-\binom{s}{2}=s$$. As long as two numbers differ by 2 bets or more, the total can be lowered. It stops falling only when all differ by at most 1, and since the average is exactly 19, that means all in 19.
 
-The calculation $$1-(1-p_{20})^{57}\approx 4.32\%$$ is something else: the chance for someone who plays one 20-number bet in each of 57 **different** draws. It comes out as in section 5:
+The calculation $$1-(1-p_{20})^{57}\approx 4.32\%$$ is something else: the chance for someone who plays one 20-number bet in each of 57 **different** draws. It comes out as in section 5, with $$(1-p_{20})^{57}=e^{57\,\ln(1-p_{20})}$$ and $$\ln(1-p_{20})\approx -0.000774511$$ (step 1 there). First the exponent, splitting $$57=50+7$$:
 
 $$
 \begin{aligned}
-57\times\ln(1-p_{20})&=57\times(-0.00077451)=-0.04415\\
-(1-p_{20})^{57}=e^{-0.04415}&=0.9568\\
-1-0.9568&=0.0432\ (4.32\%).
+50\times 0.000774511&=0.03872555\\
+7\times 0.000774511&=0.005421577\\
+57\times 0.000774511&=0.03872555+0.005421577=0.044147127\\
+57\times\ln(1-p_{20})&\approx -0.044147127.
 \end{aligned}
 $$
+
+Now the exponential. With $$y=-0.044147127$$, I add four terms of the series $$e^{y}=1+y+y^{2}/2!+y^{3}/3!+y^{4}/4!+\cdots$$ after the 1, with 10 decimal places:
+
+$$
+\begin{aligned}
+0.044147127^{2}&=0.0019489688\\
+\frac{0.0019489688}{2}&=0.0009744844\\
+0.044147127^{3}&=0.0000860414\\
+\frac{0.0000860414}{6}&=0.0000143402\\
+0.044147127^{4}&=0.0000037985\\
+\frac{0.0000037985}{24}&=0.0000001583\\
+(1-p_{20})^{57}=e^{-0.044147127}&=1-0.044147127+0.0009744844-0.0000143402+0.0000001583\\
+&=0.9568131755\approx 0.9568\\
+1-(1-p_{20})^{57}&=1-0.9568=0.0432\ (4.32\%).
+\end{aligned}
+$$
+
+The signs alternate because $$y$$ is negative: odd powers of $$y$$ are negative and even powers are positive. The next term, $$y^{5}/5!\approx 0.0000000014$$, only touches the 9th decimal place.
 
 **Five hits.** The expected number of five-hit prizes does not depend on how the bets were chosen. The 57 bets cover $$57\times 38{,}760$$ combinations of 6 numbers, and each combination hits exactly 5 with chance $$6\cdot 54/\binom{60}{6}$$, because there are 6 ways to choose the 5 drawn numbers and 54 for the sixth, undrawn number. So
 

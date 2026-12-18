@@ -1579,14 +1579,88 @@ $$
 1-(1-p_{20})^{x}.
 $$
 
-Com $$x=1/p_{20}\approx 1292$$ concursos, o cálculo passa pelo logaritmo natural:
+Tomemos $$x=1292$$ concursos: é o valor de $$1/p_{20}=131.747/102\approx 1291{,}6$$ (seção 5), arredondado. Uma potência com expoente grande se calcula pelo logaritmo natural, porque $$a^{x}=e^{x\ln a}$$:
+
+$$
+(1-p_{20})^{1292}=e^{1292\,\ln(1-p_{20})}.
+$$
+
+A conta tem três passos.
+
+**Passo 1: o logaritmo.** Para $$0\le p<1$$, o logaritmo natural de $$1-p$$ é a soma da série
+
+$$
+\ln(1-p)=-p-\frac{p^{2}}{2}-\frac{p^{3}}{3}-\cdots
+$$
+
+Com $$p_{20}=102/131.747\approx 0{,}000774211$$ (seção 5), cada termo é milhares de vezes menor que o anterior, e dois bastam:
 
 $$
 \begin{aligned}
-\ln(1-p_{20})=\ln(1-0{,}00077421)&=-0{,}00077451\\
-1292\times(-0{,}00077451)&=-1{,}0007\\
-(1-p_{20})^{1292}=e^{-1{,}0007}&=0{,}3676\\
-1-0{,}3676&=0{,}6324.
+p_{20}^{2}&=0{,}000774211^{2}=0{,}0000005994\\
+\frac{p_{20}^{2}}{2}&=\frac{0{,}0000005994}{2}=0{,}0000002997\\
+\ln(1-p_{20})&=-(0{,}000774211+0{,}0000002997)\\
+&=-0{,}0007745107\approx -0{,}000774511.
+\end{aligned}
+$$
+
+O termo seguinte, $$p_{20}^{3}/3\approx 0{,}00000000015$$, não muda a 9ª casa.
+
+**Passo 2: multiplicar por 1292.** Separando $$1292=1000+292$$:
+
+$$
+\begin{aligned}
+1000\times 0{,}000774511&=0{,}774511\\
+292\times 0{,}000774511&=0{,}226157212\\
+1292\times 0{,}000774511&=0{,}774511+0{,}226157212=1{,}000668212\\
+1292\times\ln(1-p_{20})&\approx -1{,}000668.
+\end{aligned}
+$$
+
+**Passo 3: a exponencial.** Como $$e^{a+b}=e^{a}\cdot e^{b}$$, o expoente se divide em $$-1$$ e $$-0{,}000668$$:
+
+$$
+(1-p_{20})^{1292}=e^{-1{,}000668}=e^{-1}\cdot e^{-0{,}000668}.
+$$
+
+Os dois fatores saem da série da exponencial, que vale para todo $$y$$:
+
+$$
+e^{y}=1+y+\frac{y^{2}}{2!}+\frac{y^{3}}{3!}+\frac{y^{4}}{4!}+\cdots
+$$
+
+Com $$y=-1$$, os termos alternam de sinal; os dois primeiros se cancelam ($$1-1=0$$), e somando até $$1/11!$$, com 8 casas:
+
+$$
+\begin{aligned}
+e^{-1}&=\frac{1}{2!}-\frac{1}{3!}+\frac{1}{4!}-\frac{1}{5!}+\frac{1}{6!}-\frac{1}{7!}+\frac{1}{8!}-\frac{1}{9!}+\frac{1}{10!}-\frac{1}{11!}+\cdots\\
+&=\frac{1}{2}-\frac{1}{6}+\frac{1}{24}-\frac{1}{120}+\frac{1}{720}\\
+&\quad-\frac{1}{5040}+\frac{1}{40.320}-\frac{1}{362.880}+\frac{1}{3.628.800}-\frac{1}{39.916.800}+\cdots\\
+&=0{,}5-0{,}16666667+0{,}04166667-0{,}00833333+0{,}00138889\\
+&\quad-0{,}00019841+0{,}00002480-0{,}00000276+0{,}00000028-0{,}00000003\\
+&=0{,}36787944\approx 0{,}3678794.
+\end{aligned}
+$$
+
+Com $$y=-0{,}000668$$, o termo $$y^{2}/2$$ já é minúsculo, e o seguinte, $$y^{3}/6$$, nem aparece na 9ª casa:
+
+$$
+\begin{aligned}
+0{,}000668^{2}&=0{,}000000446\\
+\frac{0{,}000000446}{2}&=0{,}000000223\\
+e^{-0{,}000668}&=1-0{,}000668+0{,}000000223=0{,}999332223.
+\end{aligned}
+$$
+
+Multiplicar por $$0{,}999332223=1-0{,}000667777$$ é o mesmo que tirar $$0{,}000667777$$ vezes o número:
+
+$$
+\begin{aligned}
+(1-p_{20})^{1292}&=0{,}3678794\times 0{,}999332223\\
+&=0{,}3678794-0{,}3678794\times 0{,}000667777\\
+&=0{,}3678794-0{,}0002457\\
+&=0{,}3676337\\
+1-(1-p_{20})^{1292}&=1-0{,}3676337=0{,}6323663\approx 0{,}6324.
 \end{aligned}
 $$
 
@@ -1613,11 +1687,46 @@ depois de dividir em cima e embaixo por 385. Isso dá 1 em $$130.036/13\approx 1
 **10.003 concursos não dão 100%.** Os concursos são independentes, e a chance de não acertar em um deles é $$1-p$$. Pela regra da multiplicação, a chance de não acertar em nenhum de 10.003 concursos é $$(1-p)^{10.003}$$. Pela regra do complemento, a de acertar pelo menos uma vez é $$1-(1-p)^{10.003}$$:
 
 $$
+1-(1-p)^{10.003}=1-e^{10.003\,\ln(1-p)}.
+$$
+
+A conta segue os mesmos três passos do exemplo de 20 dezenas. Como $$p$$ é muito pequeno, os valores levam 13 casas decimais.
+
+**Passo 1: o logaritmo**, pela série $$\ln(1-p)=-p-p^{2}/2-p^{3}/3-\cdots$$, com $$p\approx 0{,}0000999723154$$:
+
+$$
 \begin{aligned}
-\ln(1-p)=\ln(0{,}99990002768)&=-0{,}00009997731\\
-10.003\times(-0{,}00009997731)&=-1{,}00007\\
-(1-p)^{10.003}=e^{-1{,}00007}&=0{,}36785\\
-1-0{,}36785&=0{,}63215.
+p^{2}&=0{,}0000999723154^{2}=0{,}0000000099945\\
+\frac{p^{2}}{2}&=\frac{0{,}0000000099945}{2}=0{,}0000000049972\\
+\frac{p^{3}}{3}&=0{,}0000000000003\\
+\ln(1-p)=\ln(0{,}99990002768)&=-(0{,}0000999723154+0{,}0000000049972+0{,}0000000000003)\\
+&=-0{,}0000999773129\approx -0{,}00009997731.
+\end{aligned}
+$$
+
+**Passo 2: multiplicar por 10.003**, separando $$10.003=10.000+3$$:
+
+$$
+\begin{aligned}
+10.000\times 0{,}0000999773129&=0{,}999773129\\
+3\times 0{,}0000999773129&=0{,}0002999319387\\
+10.003\times 0{,}0000999773129&=0{,}999773129+0{,}0002999319387=1{,}0000730609387\\
+10.003\times\ln(1-p)&\approx -1{,}000073061.
+\end{aligned}
+$$
+
+**Passo 3: a exponencial.** O expoente se divide em $$-1$$ e $$-0{,}000073061$$. O fator $$e^{-1}=0{,}3678794$$ é o do exemplo anterior, e o outro sai da série $$e^{y}=1+y+y^{2}/2!+\cdots$$:
+
+$$
+\begin{aligned}
+0{,}000073061^{2}&=0{,}0000000053379\\
+\frac{0{,}0000000053379}{2}&=0{,}0000000026690\\
+e^{-0{,}000073061}&=1-0{,}000073061+0{,}0000000027=0{,}9999269417\\
+(1-p)^{10.003}=e^{-1}\cdot e^{-0{,}000073061}&=0{,}3678794\times 0{,}9999269417\\
+&=0{,}3678794-0{,}3678794\times 0{,}0000730583\\
+&=0{,}3678794-0{,}0000268766\\
+&=0{,}3678525\approx 0{,}36785\\
+1-(1-p)^{10.003}&=1-0{,}36785=0{,}63215.
 \end{aligned}
 $$
 
@@ -1725,15 +1834,34 @@ $$
 
 porque $$\binom{r}{2}-\binom{r-1}{2}=r-1$$ e $$\binom{s+1}{2}-\binom{s}{2}=s$$. Enquanto duas dezenas diferirem em 2 apostas ou mais, dá para baixar o total. Ele só para de cair quando todas diferem em no máximo 1, e como a média é exatamente 19, isso quer dizer todas em 19.
 
-A conta $$1-(1-p_{20})^{57}\approx 4{,}32\%$$ é outra coisa: a chance de quem joga uma aposta de 20 dezenas em cada um de 57 concursos **diferentes**. Ela sai como na seção 5:
+A conta $$1-(1-p_{20})^{57}\approx 4{,}32\%$$ é outra coisa: a chance de quem joga uma aposta de 20 dezenas em cada um de 57 concursos **diferentes**. Ela sai como na seção 5, com $$(1-p_{20})^{57}=e^{57\,\ln(1-p_{20})}$$ e $$\ln(1-p_{20})\approx -0{,}000774511$$ (passo 1 de lá). Primeiro o expoente, separando $$57=50+7$$:
 
 $$
 \begin{aligned}
-57\times\ln(1-p_{20})&=57\times(-0{,}00077451)=-0{,}04415\\
-(1-p_{20})^{57}=e^{-0{,}04415}&=0{,}9568\\
-1-0{,}9568&=0{,}0432\ (4{,}32\%).
+50\times 0{,}000774511&=0{,}03872555\\
+7\times 0{,}000774511&=0{,}005421577\\
+57\times 0{,}000774511&=0{,}03872555+0{,}005421577=0{,}044147127\\
+57\times\ln(1-p_{20})&\approx -0{,}044147127.
 \end{aligned}
 $$
+
+Agora a exponencial. Com $$y=-0{,}044147127$$, somo quatro termos da série $$e^{y}=1+y+y^{2}/2!+y^{3}/3!+y^{4}/4!+\cdots$$ depois do 1, com 10 casas:
+
+$$
+\begin{aligned}
+0{,}044147127^{2}&=0{,}0019489688\\
+\frac{0{,}0019489688}{2}&=0{,}0009744844\\
+0{,}044147127^{3}&=0{,}0000860414\\
+\frac{0{,}0000860414}{6}&=0{,}0000143402\\
+0{,}044147127^{4}&=0{,}0000037985\\
+\frac{0{,}0000037985}{24}&=0{,}0000001583\\
+(1-p_{20})^{57}=e^{-0{,}044147127}&=1-0{,}044147127+0{,}0009744844-0{,}0000143402+0{,}0000001583\\
+&=0{,}9568131755\approx 0{,}9568\\
+1-(1-p_{20})^{57}&=1-0{,}9568=0{,}0432\ (4{,}32\%).
+\end{aligned}
+$$
+
+Os sinais alternam porque $$y$$ é negativo: as potências ímpares de $$y$$ são negativas e as pares, positivas. O termo seguinte, $$y^{5}/5!\approx 0{,}0000000014$$, só mexe na 9ª casa.
 
 **A quina.** O número esperado de quinas não depende de como as apostas foram escolhidas. As 57 apostas cobrem $$57\times 38.760$$ combinações de 6 dezenas, e cada combinação é uma quina com chance $$6\cdot 54/\binom{60}{6}$$, porque há 6 maneiras de escolher as 5 dezenas sorteadas e 54 para a sexta dezena, não sorteada. Logo
 
