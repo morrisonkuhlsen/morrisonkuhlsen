@@ -29,10 +29,10 @@ A mistake on a teaching page teaches the mistake. So, before anything is publish
 *   **Every calculation is redone in code**, including the intermediate steps.
 *   **Code runs as shown**, and the output on the page is copied from a real run. Examples are in Julia and, on pages already reviewed, in R and Python too.
 *   **Calculators are tested** against brute force or another implementation, including edge cases.
-*   **Properties a page says always hold** are proved in the Lean proof assistant; the proofs are [in the site's repository](https://github.com/morrisonkuhlsen/morrisonkuhlsen/tree/master/provas).
+*   **Properties a page says always hold** are proved in the Lean proof assistant. The list, page by page, is on [Verified proofs](/en/verified-proofs), and the proofs are [in the site's repository](https://github.com/morrisonkuhlsen/morrisonkuhlsen/tree/master/provas).
 *   **References are checked** at the source. Anything that cannot be confirmed is not cited.
 
-Mistakes can still slip through. If you find one, write to us: the fix goes into both languages.
+Mistakes can still slip through. If you find one, write to us: the fix goes into both languages and is recorded in the [errata](/en/errata).
 
 ### Contact
 

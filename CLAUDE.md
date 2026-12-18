@@ -71,6 +71,10 @@ distribuições (quantis, p-valores, tabelas) e, claro, referências (§5).
   Mathlib citados pelo nome.
 - Ao terminar: `cd provas && lake build` sem erros nem `sorry`, e o resultado
   citado na resposta ao usuário.
+- A página [Provas verificadas](/pt/provas-verificadas) lê `_data/provas.yml`.
+  Depois de criar ou mudar uma prova: `bundle exec jekyll build`,
+  `python3 scripts/gera-provas.py` e um novo build. O arquivo citado no
+  comentário `/-! -/` do topo precisa ser a URL da página, para o script achá-la.
 
 ### 1.4 Arredondamento
 
@@ -868,6 +872,9 @@ mesmo commit, sem esperar pedido:
 5. Mensagem de commit em português listando **cada correção de conteúdo**
    (o que estava, o que ficou e por quê). Correção de erro que o leitor pode
    ter aprendido errado (conta, fórmula, fato) é dita com clareza.
+   Essa correção entra também em `_data/erratas.yml` (a página
+   [Errata](/pt/erratas)), no mesmo commit, com "Estava / Ficou" nas duas
+   línguas; erro de digitação, layout ou link não entra.
 6. Resposta ao usuário com a mesma lista e com o que ficou pendente.
 
 ---

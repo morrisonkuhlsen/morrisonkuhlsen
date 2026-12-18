@@ -1,0 +1,5691 @@
+# Gerado por scripts/gera-provas.py a partir de provas/Provas/*.lean. Não editar à mão.
+{
+ "lean": "leanprover/lean4:v4.37.0-rc1",
+ "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+ "arquivos": 59,
+ "teoremas": 1122,
+ "teoremas_pt": "1.122",
+ "teoremas_en": "1,122",
+ "itens": [
+  {
+   "arquivo": "provas/Provas/Drake.lean",
+   "titulo": "A equação de Drake",
+   "grupo": "posts",
+   "n": 8,
+   "pt": [
+    {
+     "url": "/equacao-de-drake-quantas-civilizacoes/",
+     "titulo": "A equação de Drake: quantas civilizações existem na galáxia, e por que a média engana"
+    }
+   ],
+   "en": [
+    {
+     "url": "/drake-equation-how-many-civilizations/",
+     "titulo": "The Drake equation: how many civilizations are in the galaxy, and why the mean misleads"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "estado_estacionario",
+     "doc": "Estado estacionário: se nascem r civilizações por ano e cada uma dura L anos, as que existem hoje são as nascidas nos últimos L anos, e a soma dá L · r (seção \"Por que multiplicar por L\")."
+    },
+    {
+     "nome": "log_do_produto",
+     "doc": "O logaritmo natural de um produto de fatores positivos é a soma dos logaritmos (seção \"Por que a escala logarítmica\")."
+    },
+    {
+     "nome": "log10_do_produto",
+     "doc": "O logaritmo de base 10 de um produto de fatores positivos é a soma dos logaritmos de base 10 (seção \"Por que a escala logarítmica\")."
+    },
+    {
+     "nome": "limites_do_produto",
+     "doc": "Se cada fator está entre um mínimo e um máximo não negativos, o produto está entre o produto dos mínimos e o produto dos máximos (seção \"Faixas, não números\")."
+    },
+    {
+     "nome": "menor_que_um_iff_log_negativo",
+     "doc": "N < 1 é o mesmo que log₁₀ N < 0, para N > 0 (seção \"Por que a escala logarítmica\")."
+    },
+    {
+     "nome": "media_do_produto",
+     "doc": "A média de um produto de fatores independentes é o produto das médias (seção \"A média de N\")."
+    },
+    {
+     "nome": "media_log_uniforme",
+     "doc": "Média da log-uniforme: se o logaritmo natural de X é uniforme entre ln a e ln b (0 < a < b), a média de X é (b − a)/ln(b/a) (seção \"A média de N\")."
+    },
+    {
+     "nome": "fl_entre_zero_e_um_e_ate_x",
+     "doc": "No modelo de Sandberg, Drexler e Ord, f_l = 1 − e^(−x), com x ≥ 0 o número esperado de origens da vida no planeta. Então f_l fica entre 0 e 1 e nunca passa de x (seção \"O fator mais incerto\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Euler.lean",
+   "titulo": "A fórmula de Euler",
+   "grupo": "posts",
+   "n": 20,
+   "pt": [
+    {
+     "url": "/formula-de-euler-e-elevado-a-i-pi/",
+     "titulo": "A fórmula de Euler: por que e elevado a iπ dá −1"
+    }
+   ],
+   "en": [
+    {
+     "url": "/euler-formula-identity/",
+     "titulo": "Euler's formula: why e to the iπ equals −1"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "potencias_de_i",
+     "doc": "i² = −1, i³ = −i e i⁴ = 1: as potências de i se repetem de 4 em 4 (seção \"Cinco minutos de números complexos\")."
+    },
+    {
+     "nome": "ciclo_de_quatro",
+     "doc": "Para todo inteiro k ≥ 0, i^(k + 4) = i^k: o ciclo de 4."
+    },
+    {
+     "nome": "multiplicar_por_i",
+     "doc": "Multiplicar por i gira 90° no sentido anti-horário: i · (a + bi) = −b + ai."
+    },
+    {
+     "nome": "serie_exponencial",
+     "doc": "e^z = 1 + z + z²/2! + z³/3! + ⋯, para todo número complexo z (seção \"De onde vem a fórmula\")."
+    },
+    {
+     "nome": "serie_cosseno",
+     "doc": "cos x = 1 − x²/2! + x⁴/4! − ⋯, para todo x real."
+    },
+    {
+     "nome": "serie_seno",
+     "doc": "sen x = x − x³/3! + x⁵/5! − ⋯, para todo x real."
+    },
+    {
+     "nome": "formula_de_euler",
+     "doc": "Fórmula de Euler: para todo x real, e^{ix} = cos x + i sen x (seção \"A fórmula\")."
+    },
+    {
+     "nome": "partes_real_e_imaginaria",
+     "doc": "A parte real de e^{ix} é cos x e a parte imaginária é sen x."
+    },
+    {
+     "nome": "modulo_um",
+     "doc": "Para todo x real, |e^{ix}| = 1: o ponto está sempre no círculo de raio 1 (seção \"A fórmula\")."
+    },
+    {
+     "nome": "cos_quadrado_mais_sen_quadrado",
+     "doc": "A conta do módulo pelo caminho do texto: cos² x + sen² x = 1."
+    },
+    {
+     "nome": "multiplicar_soma_angulos",
+     "doc": "Multiplicar soma os ângulos: e^{ia} · e^{ib} = e^{i(a+b)} (seção \"Multiplicar é girar\")."
+    },
+    {
+     "nome": "cosseno_da_soma",
+     "doc": "Fórmula do cosseno da soma, que sai da fórmula de Euler: cos(a + b) = cos a cos b − sen a sen b, para todos a e b reais."
+    },
+    {
+     "nome": "seno_da_soma",
+     "doc": "Fórmula do seno da soma: sen(a + b) = sen a cos b + cos a sen b."
+    },
+    {
+     "nome": "volta_inteira",
+     "doc": "Dar uma volta inteira não muda o ponto: e^{i(x + 2π)} = e^{ix}, para todo x real."
+    },
+    {
+     "nome": "identidade_de_euler",
+     "doc": "Identidade de Euler: e^{iπ} + 1 = 0 (seção \"Meia volta: e elevado a iπ\")."
+    },
+    {
+     "nome": "quarto_de_volta",
+     "doc": "e^{iπ/2} = i: um quarto de volta."
+    },
+    {
+     "nome": "volta_completa",
+     "doc": "e^{2πi} = 1: uma volta inteira."
+    },
+    {
+     "nome": "sessenta_graus",
+     "doc": "e^{iπ/3} = 1/2 + (√3/2) i: seção \"Exemplo resolvido: 60 graus\"."
+    },
+    {
+     "nome": "limite_de_euler",
+     "doc": "(1 + iπ/n)^n → −1 quando n → ∞ (seção \"O caminho de Euler\")."
+    },
+    {
+     "nome": "funcao_caracteristica_existe",
+     "doc": "Para toda variável aleatória real X (função mensurável) e todo t real, a média de e^{itX} existe, porque |e^{itX}| = 1: é a função característica φ(t) = E[e^{itX}] (seção \"Onde a fórmula aparece\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Riemann.lean",
+   "titulo": "A hipótese de Riemann, contada nos primos",
+   "grupo": "posts",
+   "n": 10,
+   "pt": [
+    {
+     "url": "/hipotese-de-riemann-zeros-primos-julia/",
+     "titulo": "A hipótese de Riemann, contada nos primos: zeros, ondas e uma escada refeita em Julia"
+    }
+   ],
+   "en": [
+    {
+     "url": "/riemann-hypothesis-zeros-primes-julia/",
+     "titulo": "The Riemann hypothesis, told through the primes: zeros, waves and a staircase rebuilt in Julia"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "produto_de_euler",
+     "doc": "Produto de Euler: para Re(s) > 1, ζ(s) = ∏ₚ 1/(1 − p⁻ˢ). Seção \"A ponte de Euler\". (Resultado da Mathlib, reenunciado aqui.)"
+    },
+    {
+     "nome": "fator_geometrico",
+     "doc": "Cada fator do produto é uma série geométrica: 1/(1 − q) = Σ qᵏ quando |q| < 1."
+    },
+    {
+     "nome": "par_conjugado",
+     "doc": "Um zero e o seu conjugado juntos: para x > 0, x^ρ/ρ + x^ρ̄/ρ̄ = 2·Re(x^ρ/ρ), um número real. Seção \"A escada refeita com ondas\"."
+    },
+    {
+     "nome": "peso_volchkov",
+     "doc": "O peso (1 − 12t²)/(1 + 4t²)³ é a parte real de 1/(1 + 2it)³. Seção \"A hipótese numa integral só\"."
+    },
+    {
+     "nome": "peso_zero",
+     "doc": "O peso troca de sinal em t = 1/√12: lá, 1 − 12t² = 0."
+    },
+    {
+     "nome": "distancia_par",
+     "doc": "Dois primos ímpares estão sempre a uma distância par. Seção \"Um histograma que veio da física\" (legenda da Figura 4)."
+    },
+    {
+     "nome": "gemeos_resto",
+     "doc": "Se p > 3 e p + 2 são primos, então p deixa resto 2 na divisão por 3."
+    },
+    {
+     "nome": "distancia_quatro_resto",
+     "doc": "Se p > 3 e p + 4 são primos, então p deixa resto 1 na divisão por 3."
+    },
+    {
+     "nome": "distancia_seis_resto",
+     "doc": "… e p + 6 deixa o mesmo resto que p, então nunca é barrado pelo 3."
+    },
+    {
+     "nome": "desvio_moedas",
+     "doc": "Em n lançamentos de uma moeda honesta, a variância do número de caras é n·(1/2)·(1/2) = n/4, então o desvio padrão é √n/2. Seção \"A ideia, antes de qualquer fórmula\"."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/AdicaoMental.lean",
+   "titulo": "Adição de cabeça — técnicas de cálculo mental",
+   "grupo": "matematica",
+   "n": 26,
+   "pt": [
+    {
+     "url": "/matematica-basica/adicao-mental.html",
+     "titulo": "Adição de Cabeça — Técnicas de Cálculo Mental"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/mental-addition.html",
+     "titulo": "Mental Addition — Techniques for Adding in Your Head"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "por_partes",
+     "doc": "A ponte pelo 10 e somar por partes: somar b + c é somar b e depois c. 8 + 5 = (8 + 2) + 3 e 47 + 38 = (47 + 30) + 8."
+    },
+    {
+     "nome": "casa_com_casa",
+     "doc": "Casa com casa: dezenas com dezenas, unidades com unidades. 47 + 38 = (40 + 30) + (7 + 8)."
+    },
+    {
+     "nome": "compensar",
+     "doc": "Arredondar e compensar: somar o redondo b + c e tirar os c somados a mais. 64 + 29 = (64 + 30) − 1."
+    },
+    {
+     "nome": "passar",
+     "doc": "Passar de um para o outro: o que sai de um entra no outro, e a soma não muda. 47 + 38 = 45 + 40."
+    },
+    {
+     "nome": "tirar_de_um_so",
+     "doc": "Tirar de um só muda a soma pelo mesmo tanto (armadilha 47 + 38 ≠ 45 + 38)."
+    },
+    {
+     "nome": "quase_dobro",
+     "doc": "Quase dobros: o dobro do menor mais a diferença..."
+    },
+    {
+     "nome": "quase_dobro'",
+     "doc": "... ou o dobro do maior menos a diferença. 6 + 7 = 14 − 1."
+    },
+    {
+     "nome": "ordem",
+     "doc": "A ordem das parcelas não muda a soma."
+    },
+    {
+     "nome": "agrupar",
+     "doc": "O jeito de agrupar também não."
+    },
+    {
+     "nome": "lista_reordenada",
+     "doc": "Numa lista, qualquer reordenação dá a mesma soma (juntar o que fecha 10)."
+    },
+    {
+     "nome": "em_torno_de",
+     "doc": "Somar em torno de um valor de referência r: cada número é r + dᵢ, e a soma é n·r mais a soma das diferenças."
+    },
+    {
+     "nome": "em_torno_de_q",
+     "doc": "A mesma conta em ℚ, para falar de média."
+    },
+    {
+     "nome": "media_em_torno_de",
+     "doc": "E a média: a referência mais a média das diferenças (n ≥ 1 números). 48, 51, 49, 52: 50 + 0 ÷ 4 = 50."
+    },
+    {
+     "nome": "zeros_em_comum",
+     "doc": "Zeros em comum: 4.700 + 3.800 = (47 + 38) centenas."
+    },
+    {
+     "nome": "prova_real",
+     "doc": "Prova real: a + b = s exatamente quando s − b = a."
+    },
+    {
+     "nome": "ultimo_algarismo",
+     "doc": "O último algarismo da soma depende só dos últimos algarismos das parcelas."
+    },
+    {
+     "nome": "resto_nove",
+     "doc": "Um número e a soma dos seus algarismos deixam o mesmo resto na divisão por 9 (resultado do Mathlib)."
+    },
+    {
+     "nome": "noves_fora",
+     "doc": "Noves fora: se a + b = s, as somas dos algarismos batem no resto por 9."
+    },
+    {
+     "nome": "noves_fora_erro_de_nove",
+     "doc": "O teste não pega tudo: um erro de 9 (ou múltiplo de 9) passa."
+    },
+    {
+     "nome": "noves_fora_troca",
+     "doc": "Nem algarismos trocados de lugar: 85 e 58 têm a mesma soma de algarismos."
+    },
+    {
+     "nome": "exercicio_noves",
+     "doc": "O exercício 9: 356 + 478 = 824 não passa nos noves fora (5 + 1 = 6, mas 824 dá 5), e 834 passa."
+    },
+    {
+     "nome": "exemplo_noves",
+     "doc": "O exemplo dos noves fora: 47 → 2, 38 → 2, 85 → 4."
+    },
+    {
+     "nome": "contas_das_tecnicas",
+     "doc": ""
+    },
+    {
+     "nome": "contas_dos_numeros_grandes",
+     "doc": ""
+    },
+    {
+     "nome": "mercado",
+     "doc": "A conta do mercado, em centavos: 12,90 + 7,50 + 4,10 + 2,50 = 27,00."
+    },
+    {
+     "nome": "exercicios",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Amostragem.lean",
+   "titulo": "Amostragem",
+   "grupo": "areas",
+   "n": 4,
+   "pt": [
+    {
+     "url": "/pt/inferencia-estatistica/amostragem",
+     "titulo": "Amostragem"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/statistical-inference/sampling",
+     "titulo": "Sampling"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "cochran_formas",
+     "doc": "Correção para população finita: as duas formas da página são iguais, n₀ / (1 + (n₀ − 1)/N) = N·a / (E²(N − 1) + a), com n₀ = a/E² e a = z²p(1 − p), para N > 0, E ≠ 0 e a + E²(N − 1) ≠ 0. Página: seção 5.3."
+    },
+    {
+     "nome": "proporcional_soma",
+     "doc": "Alocação proporcional: os nₕ = n·Nₕ/N somam n (com N = ΣNₕ ≠ 0). Página: seção 6."
+    },
+    {
+     "nome": "neyman_soma",
+     "doc": "Alocação de Neyman: os nₕ = n·Nₕσₕ/Σ Nᵢσᵢ somam n (com Σ Nᵢσᵢ ≠ 0). Página: seção 6."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página, em frações exatas: tamanhos de amostra com z = 1,96 (exemplos das peças e da eleição), correção finita (4802 / 13,4579), alocações (240/160 e 171,43/228,57) e o fator (3/2)² = 2,25."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Anova.lean",
+   "titulo": "Análise de Variância",
+   "grupo": "areas",
+   "n": 6,
+   "pt": [
+    {
+     "url": "/pt/inferencia-estatistica/analise-variancia",
+     "titulo": "Análise de Variância (ANOVA)"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/statistical-inference/analysis-of-variance",
+     "titulo": "Analysis of Variance (ANOVA)"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "decomposicao_sq",
+     "doc": "Decomposição da soma de quadrados (seção 4): para observações `x i`, cada uma num grupo `grupo i`, com média do grupo m_g = (Σ_{i no grupo g} xᵢ)/n_g e média geral x̄ = Σxᵢ/N, SQ_total = SQ_entre + SQ_dentro: Σᵢ (xᵢ − x̄)² = Σ_g n_g (m_g − x̄)² + Σᵢ (xᵢ − m_{grupo i})²."
+    },
+    {
+     "nome": "eta_quadrado_entre_0_e_1",
+     "doc": "Coeficiente η² = SQ_entre/SQ_total fica entre 0 e 1 (seção 6), porque SQ_total = SQ_entre + SQ_dentro com as duas parcelas ≥ 0 (e SQ_total > 0, isto é, nem todos os valores iguais)."
+    },
+    {
+     "nome": "graus_liberdade",
+     "doc": "Graus de liberdade (seção 4): com k grupos e N observações (1 ≤ k ≤ N), (k − 1) + (N − k) = N − 1."
+    },
+    {
+     "nome": "f_igual_t_quadrado",
+     "doc": "Com dois grupos (seção 10), a ANOVA e o teste t de duas amostras com variâncias iguais são o mesmo teste: F = t². Com tamanhos n₁, n₂ > 0, médias m₁, m₂, média geral x̄ = (n₁m₁ + n₂m₂)/(n₁ + n₂), SQ_entre = n₁(m₁ − x̄)² + n₂(m₂ − x̄)², gl entre = 1, QM_dentro = s²_p (variância combinada) > 0 e t = (m₁ − m₂)/√(s²_p(1/n₁ + 1/n₂))."
+    },
+    {
+     "nome": "uniao_tres",
+     "doc": "Comparações múltiplas (seção 2): a chance de pelo menos um falso positivo em três testes não passa da soma das chances de cada um: P(A ∪ B ∪ C) ≤ P(A) + P(B) + P(C). Com três testes a 5%, isso dá no máximo 15%."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas do exemplo dos fertilizantes (seções 5 a 8), em aritmética exata."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Boxplot.lean",
+   "titulo": "Boxplot",
+   "grupo": "posts",
+   "n": 10,
+   "pt": [
+    {
+     "url": "/boxplot-o-que-e-cada-elemento-como-se-calcula-e-como-interpretar/",
+     "titulo": "Boxplot: o que é cada elemento, como se calcula e como interpretar"
+    }
+   ],
+   "en": [
+    {
+     "url": "/boxplot-anatomy-elements-calculation-reading/",
+     "titulo": "Boxplot: what each element means, how to calculate it and how to read it"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "tipo7_entre",
+     "doc": "O quantil do tipo 7 fica sempre entre as duas observações vizinhas que ele interpola (seção 4: \"interpola-se linearmente entre os dois valores vizinhos\")."
+    },
+    {
+     "nome": "tipo7_ignora_outros",
+     "doc": "O quartil só depende das duas observações vizinhas: trocar o valor de qualquer outra estatística de ordem (por exemplo, tornar o máximo ainda maior) não o altera (seção 3.2: a mediana \"não se move quando um valor extremo fica ainda mais extremo\")."
+    },
+    {
+     "nome": "aumentar_maximo_mantem_ordem",
+     "doc": "Aumentar o maior valor mantém a amostra ordenada: o novo valor continua sendo a estatística de ordem n."
+    },
+    {
+     "nome": "hinge_perto_tipo7",
+     "doc": "Hinge de Tukey e quartil do tipo 7 ficam a no máximo 1/4 de posição um do outro, para qualquer tamanho de amostra (seção 4 e comentário do código)."
+    },
+    {
+     "nome": "hinge_igual_tipo7_impar",
+     "doc": "Para n ímpar, hinge e quartil do tipo 7 ocupam a mesma posição: os dois métodos dão o mesmo valor."
+    },
+    {
+     "nome": "cerca_interna_superior",
+     "doc": ""
+    },
+    {
+     "nome": "cerca_interna_inferior",
+     "doc": ""
+    },
+    {
+     "nome": "cerca_externa",
+     "doc": ""
+    },
+    {
+     "nome": "cerca_interna_numerica",
+     "doc": "Com z entre 0,6744 e 0,6745, a cerca interna fica entre 2,6976σ e 2,698σ."
+    },
+    {
+     "nome": "metades_somam_iqr",
+     "doc": "As duas metades da caixa somam o IQR: (Q2 − Q1) + (Q3 − Q2) = Q3 − Q1 (seção 3.4)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/CicloVida.lean",
+   "titulo": "Ciclo de vida da análise de dados",
+   "grupo": "posts",
+   "n": 1,
+   "pt": [
+    {
+     "url": "/ciclo-de-vida-da-analise-de-dados/",
+     "titulo": "O ciclo de vida da análise de dados: da pergunta de negócio ao monitoramento em produção"
+    }
+   ],
+   "en": [
+    {
+     "url": "/data-analysis-life-cycle/",
+     "titulo": "The data analysis life cycle: from the business question to monitoring in production"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "mcar_media_dos_completos",
+     "doc": "Sob MCAR (a ausência não depende da variável: `X` e `R` independentes), a média dos casos completos é igual à média de todos: descartar os incompletos não cria viés (seção \"MCAR, MAR, MNAR\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Dados.lean",
+   "titulo": "Contas com 100 dados",
+   "grupo": "posts",
+   "n": 53,
+   "pt": [
+    {
+     "url": "/contas-com-100-dados/",
+     "titulo": "100 dados, 31 contas: probabilidade à mão, do primeiro 6 ao Teorema do Limite Central"
+    }
+   ],
+   "en": [
+    {
+     "url": "/math-with-100-dice/",
+     "titulo": "100 dice, 31 calculations: probability by hand, from the first 6 to the Central Limit Theorem"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "casos_por_soma",
+     "doc": "As 36 combinações de dois dados, separadas pela soma de 2 a 12, dão 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 casos (seção 2). As faces vão de 0 a 5 em `Fin 6`, por isso a soma das faces é `a + b + 2`."
+    },
+    {
+     "nome": "media_dois_dados",
+     "doc": "A soma de dois dados tem média 7 (seção 2)."
+    },
+    {
+     "nome": "variancia_dois_dados",
+     "doc": "A soma de dois dados tem variância 35/6, o dobro de 35/12 (seção 2)."
+    },
+    {
+     "nome": "um_seis_em_quatro",
+     "doc": "Pelo menos um 6 em 4 lançamentos: 1 − (5/6)⁴ = 671/1296, que passa de 1/2 (seção 3)."
+    },
+    {
+     "nome": "duplo_seis_em_vinte_e_quatro",
+     "doc": "Pelo menos um duplo 6 em 24 jogadas de dois dados: 1 − (35/36)²⁴ fica abaixo de 1/2 (seção 4)."
+    },
+    {
+     "nome": "proporcao_engana",
+     "doc": "As duas \"regras de proporção\" dão o mesmo número, 2/3, e mesmo assim as chances verdadeiras são diferentes (seção 4)."
+    },
+    {
+     "nome": "seis_faces_diferentes",
+     "doc": "Das 6⁶ jogadas de seis dados, 6! = 720 têm as seis faces diferentes, e a fração é 720/46.656 = 5/324 (seção 5)."
+    },
+    {
+     "nome": "cauda_geometrica",
+     "doc": "A chance de o primeiro 6 demorar mais de k lançamentos é (5/6)ᵏ: é a soma das chances de ele sair no lançamento k + 1, k + 2, … (seção 7)."
+    },
+    {
+     "nome": "media_geometrica",
+     "doc": "O número médio de lançamentos até o primeiro 6 é Σ k · (5/6)^(k−1) · (1/6) = 6 (seção 7). Aqui o índice começa em 0: n = k − 1."
+    },
+    {
+     "nome": "media_geometrica_geral",
+     "doc": "Em geral, se cada tentativa dá certo com chance p (0 < p ≤ 1), o número médio de tentativas até o primeiro sucesso é 1/p (seções 7 e 8). Aqui o índice começa em 0: n = k − 1."
+    },
+    {
+     "nome": "colecionar_seis_faces",
+     "doc": "Esperar as seis faces: 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 14,7 lançamentos em média (seção 8)."
+    },
+    {
+     "nome": "variancia_soma",
+     "doc": "A variância de uma soma de variáveis independentes é a soma das variâncias (seção 9)."
+    },
+    {
+     "nome": "soma_cem_dados",
+     "doc": "Com 100 dados: média 100 · 7/2 = 350 e variância 100 · 35/12 = 875/3 (seção 9)."
+    },
+    {
+     "nome": "atalho_soma_quadrados",
+     "doc": "Atalho da soma dos quadrados: Σ(xᵢ − x̄)² = Σxᵢ² − (Σxᵢ)²/n (seção 10)."
+    },
+    {
+     "nome": "atalho_qui_quadrado",
+     "doc": "Atalho do qui-quadrado com esperado igual nas seis faces: se as contagens Oᵢ somam n, então Σ(Oᵢ − n/6)²/(n/6) = (6/n)·ΣOᵢ² − n (seção 11)."
+    },
+    {
+     "nome": "meia_vida",
+     "doc": "Tirando os 6 a cada rodada, o número esperado de dados cai pela metade quando (5/6)ᵏ = 1/2, isto é, quando k = ln 2 / ln(6/5) (seção 12)."
+    },
+    {
+     "nome": "semDuploSeis_cons",
+     "doc": ""
+    },
+    {
+     "nome": "total_sequencias",
+     "doc": "São 6ⁿ sequências de n lançamentos (seção 13)."
+    },
+    {
+     "nome": "countP_seis",
+     "doc": ""
+    },
+    {
+     "nome": "recorrencia_casos",
+     "doc": "A recorrência das contagens: separando pelo primeiro lançamento (não 6, ou 6 seguido de não 6), N(n + 2) = 5·N(n + 1) + 5·N(n) (seção 13)."
+    },
+    {
+     "nome": "recorrencia_chance",
+     "doc": "a₀ = a₁ = 1 e aₙ₊₂ = (5/6)·aₙ₊₁ + (5/36)·aₙ (seção 13)."
+    },
+    {
+     "nome": "formula_fechada",
+     "doc": "Fórmula fechada, com r₁ = (5 + 3√5)/12 e r₂ = (5 − 3√5)/12: aₙ = (15 + 7√5)/30 · r₁ⁿ + (15 − 7√5)/30 · r₂ⁿ (seção 13)."
+    },
+    {
+     "nome": "espera_dois_seis",
+     "doc": "Em média são 42 lançamentos até o primeiro par de 6 seguidos: a espera média é a soma das chances de ele ainda não ter saído depois de n = 0, 1, 2, … lançamentos (seção 13)."
+    },
+    {
+     "nome": "trinta_lancamentos",
+     "doc": "O 30º lançamento é o primeiro em que a chance de dois 6 seguidos passa de 1/2 (seção 13)."
+    },
+    {
+     "nome": "bayes_viciado",
+     "doc": "Com 1 viciado (6 com chance 1/2) entre 100 dados, a chance de o dado ser o viciado depois de k lançamentos, todos 6, é 3ᵏ/(3ᵏ + 99) (seção 14). O Teorema de Bayes em si está em `Provas.Condicional`."
+    },
+    {
+     "nome": "viciado_mais_provavel",
+     "doc": "O dado só é mais provavelmente o viciado a partir de cinco 6 seguidos (seção 14)."
+    },
+    {
+     "nome": "viciado_tres_seis",
+     "doc": "Três 6 dão 3/14; um quarto lançamento sem 6 baixa a chance para 9/64 (seção 14)."
+    },
+    {
+     "nome": "casos_condicional",
+     "doc": "Soma ≥ 10 com dois dados: 6 de 36 casos; sabendo que o 1º deu 6, 3 de 6; sabendo que saiu pelo menos um 6, 5 de 11 (seção 15). As faces vão de 0 a 5, e a face 6 é o `5`."
+    },
+    {
+     "nome": "maior_de_tres",
+     "doc": "O maior de três dados vale 1, …, 6 em 1, 7, 19, 37, 61 e 91 dos 216 casos, isto é, m³ − (m − 1)³, e a média do maior é 1071/216 = 119/24 (seção 16)."
+    },
+    {
+     "nome": "terceiro_seis",
+     "doc": "A chance de o 3º seis sair até o 18º lançamento, 1 − P(0) − P(1) − P(2) com a binomial de 18 lançamentos, está entre 0,59734 e 0,59735 (seção 17)."
+    },
+    {
+     "nome": "cinco_de_cem",
+     "doc": "Tirando 5 de 100 dados, 10 deles viciados: a conta pelas combinações e a conta dado a dado dão a mesma chance de nenhum viciado, e o complemento é 79137/190120 (seção 18)."
+    },
+    {
+     "nome": "doze_dados",
+     "doc": "Doze dados com cada face exatamente 2 vezes: 12!/(2!)⁶ = 7.484.400 ordens, entre 6¹² = 2.176.782.336 (seção 19)."
+    },
+    {
+     "nome": "binomial_tende_poisson",
+     "doc": "A binomial tende à Poisson: se n·pₙ → r, então C(n,k)·pₙᵏ·(1 − pₙ)ⁿ⁻ᵏ → e⁻ʳ·rᵏ/k! (seção 20)."
+    },
+    {
+     "nome": "lei_grandes_numeros",
+     "doc": "Lei dos grandes números: se os lançamentos são independentes e têm todos a mesma distribuição, com média finita, a média dos n primeiros tende à média de um lançamento, com probabilidade 1 (seção 21)."
+    },
+    {
+     "nome": "quatro_passos",
+     "doc": "Começando no estado 0, depois de 4 lançamentos as chances dos estados são 1025/1296, 175/1296 e 96/1296; a última é a mesma da seção 13 (seção 22)."
+    },
+    {
+     "nome": "espera_seguidos",
+     "doc": "E₁ = 6, E₂ = 42, E₃ = 258 e, em geral, Eₖ = (6ᵏ⁺¹ − 6)/5 (seção 22)."
+    },
+    {
+     "nome": "ruina_jogador",
+     "doc": "Ruína do jogador: se s(0) = 0, s(N) = 1 e s(i) = p·s(i+1) + (1−p)·s(i−1) no meio, com 0 < p < 1 e p ≠ 1/2, então s(i) = (1 − rⁱ)/(1 − rᴺ), com r = (1−p)/p (seção 23)."
+    },
+    {
+     "nome": "dobrar_fichas",
+     "doc": "Com a meta no dobro das fichas, a fórmula vira 1/(1 + rᵃ) (seção 23)."
+    },
+    {
+     "nome": "ruina_justa",
+     "doc": "No jogo justo, s(i) = i/N também cumpre a condição do meio (seção 23)."
+    },
+    {
+     "nome": "faces_iguais",
+     "doc": "Em dois dados de n faces, há n pares com as duas faces iguais entre os n² pares, e a chance é n/n² = 1/n; com 6 faces, 6/36 = 1/6 (seção 24)."
+    },
+    {
+     "nome": "dois_seis",
+     "doc": "Dois 6: 1/6 · 1/6 = 1/36; pelo complemento, 5/6 + 5/6 − 25/36 = 35/36; e as seis faces iguais somam 6 · 1/36 = 1/6 (seção 25)."
+    },
+    {
+     "nome": "quatro_dados_casos",
+     "doc": "Quatro dados: entre os 6⁴ = 1.296 resultados, 625, 500, 150, 20 e 1 têm 0, 1, 2, 3 e 4 faces 6 (seção 26). A face 6 é `5` em `Fin 6`."
+    },
+    {
+     "nome": "dois_seis_em_quatro",
+     "doc": "Exatamente dois 6 em quatro dados: C(4, 2) = 6 posições, cada uma com (1/6)²(5/6)² = 25/1296, total 150/1296 = 25/216; pelo menos dois 6: 171/1296 = 19/144 (seção 26)."
+    },
+    {
+     "nome": "espera_dois_seis_em_quatro",
+     "doc": "Espera até sair exatamente dois 6 nos quatro dados: média 216/25 = 8,64, e o primeiro número de rodadas que garante 50%, 90%, 95% e 99% de chance é 6, 19, 25 e 38 (seção 27)."
+    },
+    {
+     "nome": "newton_pepys",
+     "doc": "Pelo menos um 6 em 6 dados, dois em 12 e três em 18: 31031/46656 > 1346704211/2176782336 > 15166600495229/25389989167104 (seção 28)."
+    },
+    {
+     "nome": "espera_seis_cinco",
+     "doc": "Espera por 6-5: se E₀ = 1 + E₁/6 + 5E₀/6 e E₁ = 1 + E₁/6 + 4E₀/6 (o 5 encerra), então E₀ = 36 (seção 29)."
+    },
+    {
+     "nome": "espera_seis_seis",
+     "doc": "Espera por 6-6: se E₀ = 1 + E₁/6 + 5E₀/6 e E₁ = 1 + 5E₀/6 (o 6 encerra), então E₀ = 42 (seção 29)."
+    },
+    {
+     "nome": "corrida_seis_cinco",
+     "doc": "Corrida entre 6-5 e 6-6: se x = y/6 + 5x/6 e y = 1/6 + 4x/6, então x = y = 1/2 (seção 29)."
+    },
+    {
+     "nome": "parada_otima",
+     "doc": "V₁ = 7/2, V₂ = 17/4 e V₃ = 14/3 (seção 31)."
+    },
+    {
+     "nome": "beta_recorrencia",
+     "doc": "Integração por partes: (a + b + 2)·∫₀¹ xᵃ⁺¹(1 − x)ᵇ dx = (a + 1)·∫₀¹ xᵃ(1 − x)ᵇ dx (seção 30)."
+    },
+    {
+     "nome": "integral_beta_pos",
+     "doc": "A integral ∫₀¹ xᵃ(1 − x)ᵇ dx é positiva."
+    },
+    {
+     "nome": "media_posteriori",
+     "doc": "Com priori uniforme e k sucessos em k + m ensaios, a média a posteriori de p é (k + 1)/(k + m + 2) (seção 30)."
+    },
+    {
+     "nome": "media_posteriori_dezoito",
+     "doc": "18 seis em 100 lançamentos: média a posteriori 19/102 (seção 30)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Exponencial.lean",
+   "titulo": "Crescimento exponencial",
+   "grupo": "matematica",
+   "n": 17,
+   "pt": [
+    {
+     "url": "/matematica-basica/exponencial.html",
+     "titulo": "Crescimento Exponencial — Somar ou Multiplicar"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/exponential-growth.html",
+     "titulo": "Exponential Growth — Add or Multiply"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "simples",
+     "doc": "Juros simples: somar n vezes a taxa r sobre V₀ é V₀·(1 + n·r)."
+    },
+    {
+     "nome": "compostos",
+     "doc": "Juros compostos: multiplicar n vezes por (1 + r) é V₀·(1 + r)ⁿ."
+    },
+    {
+     "nome": "compostos_ganham",
+     "doc": "Com taxa positiva, os compostos nunca ficam abaixo dos simples (desigualdade de Bernoulli), e no 1º período os dois são iguais."
+    },
+    {
+     "nome": "primeiro_periodo",
+     "doc": ""
+    },
+    {
+     "nome": "valor_inicial",
+     "doc": "Em x = 0, y = a (porque b⁰ = 1)."
+    },
+    {
+     "nome": "passo",
+     "doc": "Cada passo de 1 em x multiplica y por b."
+    },
+    {
+     "nome": "nunca_zero",
+     "doc": "Com a > 0 e b > 0, a·bˣ é positivo para todo x: nunca toca o zero."
+    },
+    {
+     "nome": "cresce",
+     "doc": "Cresce com b > 1, decai com 0 < b < 1 (a > 0)."
+    },
+    {
+     "nome": "decai",
+     "doc": ""
+    },
+    {
+     "nome": "vira_reta",
+     "doc": "Na escala logarítmica vira reta: log(a·bˣ) = log a + x·log b."
+    },
+    {
+     "nome": "meia_vida",
+     "doc": "Meia-vida: se b^h = 1/2, então em h passos qualquer valor inicial cai à metade — o tempo não depende de a."
+    },
+    {
+     "nome": "numero_e",
+     "doc": "O número e: (1 + 1/n)ⁿ tende a e quando n cresce."
+    },
+    {
+     "nome": "exponencial_vence",
+     "doc": "2ˣ passa qualquer potência fixa xᵏ: para x grande, xᵏ < 2ˣ."
+    },
+    {
+     "nome": "armadilhas",
+     "doc": "1,1² = 1,21; 0,5·1,5 = 0,75; 2¹⁰ = 1024."
+    },
+    {
+     "nome": "ex_resolvido",
+     "doc": "Exemplo resolvido: R$ 2.000 a 1% ao mês por 12 meses. Compostos 2000·1,01¹² ≈ 2253,65 (entre 2253,645 e 2253,655); simples 2000·(1 + 12·0,01) = 2240."
+    },
+    {
+     "nome": "ex_exercicios",
+     "doc": "Exercícios: 50·2⁶ = 3200; 1000·(1 + 3·0,1) = 1300 e 1000·1,1³ = 1331; 100 + 10·15 = 250 e 100·1,15¹⁰ ≈ 404,56 (mais de 1,5·250 = 375); 50000·0,8³ = 25600; 80·0,5³ = 10; 3·0,5ˣ para x = 0…3."
+    },
+    {
+     "nome": "ex_numeros",
+     "doc": "Contas do exemplo e do quadro do número e: 2000·1,1268 = 2253,6 (com o fator cortado); 2253,65 − 2000 = 253,65 e 253,65 − 240 = 13,65; 1,01¹² dá mais de 12,68%; (1 + 1/12)¹² ≈ 2,613 e (1 + 1/365)³⁶⁵ ≈ 2,7146."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/LimiteFormal.lean",
+   "titulo": "Definição formal de limite (ε-δ)",
+   "grupo": "calculo",
+   "n": 31,
+   "pt": [
+    {
+     "url": "/calculo/limite-formal.html",
+     "titulo": "Definição Formal de Limite — o Jogo do ε e do δ"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/calculus/formal-limit.html",
+     "titulo": "Formal Definition of a Limit — the ε-δ Game"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "lim_iff_tendsto",
+     "doc": "A definição da página é a do Mathlib: limite de f quando x → a com x ≠ a."
+    },
+    {
+     "nome": "serve_menor",
+     "doc": "Um δ menor que um δ válido também é válido."
+    },
+    {
+     "nome": "lim_ignora_a",
+     "doc": "O valor em a não conta: funções iguais fora de a têm os mesmos limites em a."
+    },
+    {
+     "nome": "passo_algebra",
+     "doc": "Passo 2: |(3x − 1) − 5| = 3|x − 2|."
+    },
+    {
+     "nome": "linear_serve",
+     "doc": "Passos 3 e 4: δ = ε/3 serve."
+    },
+    {
+     "nome": "lim_linear",
+     "doc": "lim (3x − 1) = 5 quando x → 2."
+    },
+    {
+     "nome": "linear_criterio",
+     "doc": "Critério do simulador para 3x − 1: δ > 0 serve para ε ⇔ 3δ ≤ ε (e então ε/3 é o maior δ)."
+    },
+    {
+     "nome": "quad_criterio",
+     "doc": "Critério do simulador para x²: δ > 0 serve para ε ⇔ δ² + 4δ ≤ ε."
+    },
+    {
+     "nome": "quad_ideal",
+     "doc": "δ² + 4δ ≤ ε ⇔ δ ≤ √(4 + ε) − 2 (o δ ideal do simulador), para δ > 0."
+    },
+    {
+     "nome": "lim_quad",
+     "doc": "lim x² = 4 quando x → 2."
+    },
+    {
+     "nome": "quad_min",
+     "doc": "O δ mais simples: min(1, ε/5) também serve para x² em 2."
+    },
+    {
+     "nome": "ex2_ideal",
+     "doc": "Exercício 2: com ε = 0,41, o δ ideal é √4,41 − 2 = 0,1."
+    },
+    {
+     "nome": "buraco_simplifica",
+     "doc": "Fora de 2, (x² − 4)/(x − 2) = x + 2."
+    },
+    {
+     "nome": "buraco_criterio",
+     "doc": "Critério do simulador para o buraco: δ > 0 serve para ε ⇔ δ ≤ ε."
+    },
+    {
+     "nome": "lim_buraco",
+     "doc": "lim (x² − 4)/(x − 2) = 4 quando x → 2, embora a fórmula não dê 4 em 2."
+    },
+    {
+     "nome": "degrau_criterio",
+     "doc": "Critério do simulador para o degrau: para δ > 0, δ serve para ε com alvo L ⇔ |0 − L| < ε e |1 − L| < ε (não depende de δ)."
+    },
+    {
+     "nome": "degrau_sem_limite",
+     "doc": "O degrau não tem limite em 0, para nenhum L."
+    },
+    {
+     "nome": "degrau_meio",
+     "doc": "Para qualquer L, a maior das distâncias |L| e |1 − L| é pelo menos 1/2."
+    },
+    {
+     "nome": "trocada_constante",
+     "doc": "A versão trocada (∃δ ∀ε) obriga f(x) = L em toda a faixa."
+    },
+    {
+     "nome": "trocada_falha_quad",
+     "doc": "x² tem limite 4 em 2, mas a versão trocada falha para x²."
+    },
+    {
+     "nome": "raiz_direita",
+     "doc": "Limite lateral à direita: lim √x = 0 quando x → 0⁺, com δ = ε²."
+    },
+    {
+     "nome": "degrau_esquerda",
+     "doc": "Limite lateral à esquerda: o degrau vale 0 à esquerda de 0 (qualquer δ serve)."
+    },
+    {
+     "nome": "degrau_direita",
+     "doc": "Limite lateral à direita do degrau: 1."
+    },
+    {
+     "nome": "bilateral_iff",
+     "doc": "O limite bilateral vale L ⇔ os dois laterais valem L."
+    },
+    {
+     "nome": "inverso_infinito",
+     "doc": "Limite no infinito: lim 1/x = 0 quando x → +∞, com N = 1/ε."
+    },
+    {
+     "nome": "inverso_quadrado",
+     "doc": "Limite infinito: lim 1/x² = +∞ quando x → 0, com δ = 1/√M."
+    },
+    {
+     "nome": "numeros_anatomia",
+     "doc": "Anatomia e prova: f(2,05) = 5,15, f(2,09) = 5,27, e as distâncias a 5."
+    },
+    {
+     "nome": "quiz1",
+     "doc": "Quiz 1: f(x) = 5x + 2, a = 1, L = 7: |f(x) − 7| = 5|x − 1|, e δ serve para ε = 0,1 ⇔ δ ≤ 0,02."
+    },
+    {
+     "nome": "ex1",
+     "doc": "Exercício 1: lim (5 − 2x) = 3 quando x → 1, com δ = ε/2."
+    },
+    {
+     "nome": "ex3",
+     "doc": "Exercício 3: com ε = 0,001, N = 1.000; e x = 2.000 dá 1/x = 0,0005."
+    },
+    {
+     "nome": "numeros_cards",
+     "doc": "Cards: ε = 0,1 → δ = ε² = 0,01; ε = 0,01 → N = 100; M = 10.000 → δ = 1/√M = 0,01."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Distribuicoes.lean",
+   "titulo": "Distribuições de probabilidade",
+   "grupo": "areas",
+   "n": 25,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/distribuicoes",
+     "titulo": "Distribuições de Probabilidade"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/distributions",
+     "titulo": "Probability Distributions"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "bernoulli_media",
+     "doc": "Bernoulli: com P(X = x) = pˣ(1 − p)¹⁻ˣ, x ∈ {0, 1}, a média é p. Página: /pt/probabilidade/distribuicoes, seção 1.1."
+    },
+    {
+     "nome": "bernoulli_variancia",
+     "doc": "Bernoulli: a variância é p(1 − p). Página: /pt/probabilidade/distribuicoes, seção 1.1."
+    },
+    {
+     "nome": "binomial_soma",
+     "doc": "As probabilidades da binomial somam 1 (binômio de Newton)."
+    },
+    {
+     "nome": "choose_succ_mul",
+     "doc": "k·C(n + 1, k + 1) = (n + 1)·C(n, k), escrito sobre ℝ."
+    },
+    {
+     "nome": "binomial_media",
+     "doc": "E[X] para a binomial, escrito como soma: Σ k·C(n,k)·pᵏ(1 − p)ⁿ⁻ᵏ = n·p."
+    },
+    {
+     "nome": "binomial_fatorial2",
+     "doc": "E[X(X − 1)] para a binomial: Σ k(k − 1)·C(n,k)·pᵏ(1 − p)ⁿ⁻ᵏ = n(n − 1)·p²."
+    },
+    {
+     "nome": "binomial_variancia",
+     "doc": "Binomial: Var(X) = Σ (k − np)²·C(n,k)·pᵏ(1 − p)ⁿ⁻ᵏ = n·p·(1 − p). Página: /pt/probabilidade/distribuicoes, seção 1.2."
+    },
+    {
+     "nome": "uniforme_media",
+     "doc": "Uniforme em [a, b], a < b: E[X] = ∫ₐᵇ x/(b − a) dx = (a + b)/2. Página: /pt/probabilidade/distribuicoes, seção 2.3."
+    },
+    {
+     "nome": "uniforme_variancia",
+     "doc": "Uniforme em [a, b], a < b: Var(X) = ∫ₐᵇ (x − (a+b)/2)²/(b − a) dx = (b − a)²/12. Página: /pt/probabilidade/distribuicoes, seção 2.3."
+    },
+    {
+     "nome": "poisson_soma",
+     "doc": "As probabilidades da Poisson somam 1: Σ e^(−λ)·λᵏ/k! = 1."
+    },
+    {
+     "nome": "poisson_media",
+     "doc": "E[X] para a Poisson: Σ k·e^(−λ)·λᵏ/k! = λ. Página: /pt/probabilidade/distribuicoes, seção 1.3."
+    },
+    {
+     "nome": "poisson_fatorial2",
+     "doc": "E[X(X − 1)] para a Poisson: Σ k(k − 1)·e^(−λ)·λᵏ/k! = λ²."
+    },
+    {
+     "nome": "poisson_variancia",
+     "doc": "Poisson: Var(X) = Σ (k − λ)²·e^(−λ)·λᵏ/k! = λ. Página: /pt/probabilidade/distribuicoes, seção 1.3."
+    },
+    {
+     "nome": "exp_I0",
+     "doc": ""
+    },
+    {
+     "nome": "exp_I1",
+     "doc": ""
+    },
+    {
+     "nome": "exp_I2",
+     "doc": ""
+    },
+    {
+     "nome": "exponencial_media",
+     "doc": "Exponencial com taxa λ > 0: E[X] = ∫₀^∞ x·λe^(−λx) dx = 1/λ. Página: /pt/probabilidade/distribuicoes, seção 2.2."
+    },
+    {
+     "nome": "exponencial_variancia",
+     "doc": "Exponencial com taxa λ > 0: Var(X) = ∫₀^∞ (x − 1/λ)²·λe^(−λx) dx = 1/λ². Página: /pt/probabilidade/distribuicoes, seção 2.2."
+    },
+    {
+     "nome": "normal_media",
+     "doc": "Normal: a média de N(μ, σ²) é μ. No Mathlib, `gaussianReal μ v` é a normal com média μ e variância v = σ², definida pela densidade da página. Página: /pt/probabilidade/distribuicoes, seção 2.1."
+    },
+    {
+     "nome": "normal_variancia",
+     "doc": "Normal: a variância de N(μ, σ²) é σ² (o parâmetro v). Página: /pt/probabilidade/distribuicoes, seção 2.1."
+    },
+    {
+     "nome": "exponencial_acumulada",
+     "doc": "Exponencial: F(x) = P(X ≤ x) = ∫₀ˣ λe^(−λt) dt = 1 − e^(−λx). Página: /pt/probabilidade/distribuicoes, seção 2.2 (exemplo P(X ≤ 2))."
+    },
+    {
+     "nome": "uniforme_intervalo",
+     "doc": "Uniforme em [a, b], a < b: para a ≤ c ≤ d ≤ b, P(c ≤ X ≤ d) = ∫_c^d 1/(b − a) dx = (d − c)/(b − a). Página: /pt/probabilidade/distribuicoes, seção 2.3."
+    },
+    {
+     "nome": "normal_simetrica",
+     "doc": "Normal: a densidade é simétrica em relação a μ: f(μ + t) = f(μ − t). Página: /pt/probabilidade/distribuicoes, seção 2.1."
+    },
+    {
+     "nome": "normal_moda",
+     "doc": "Normal: o pico da densidade (a moda) fica em μ: f(x) ≤ f(μ) para todo x. Página: /pt/probabilidade/distribuicoes, seção 2.1."
+    },
+    {
+     "nome": "normal_mediana",
+     "doc": "Normal com σ² > 0: a mediana é μ, isto é, P(X ≤ μ) = 1/2. Página: /pt/probabilidade/distribuicoes, seção 2.1."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/DivisaoMental.lean",
+   "titulo": "Divisão de cabeça — técnicas de cálculo mental",
+   "grupo": "matematica",
+   "n": 32,
+   "pt": [
+    {
+     "url": "/matematica-basica/divisao-mental.html",
+     "titulo": "Divisão de Cabeça — Técnicas de Cálculo Mental"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/mental-division.html",
+     "titulo": "Mental Division — Techniques for Dividing in Your Head"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "por_partes_soma",
+     "doc": "A fórmula do topo da página: dividir uma soma é dividir cada parcela."
+    },
+    {
+     "nome": "por_partes_dif",
+     "doc": "E com subtração."
+    },
+    {
+     "nome": "por_partes_nat",
+     "doc": "Em ℕ, com resto: se o divisor divide o primeiro pedaço, o quociente é a soma dos quocientes e o resto é o do segundo pedaço. 92 = 80 + 12."
+    },
+    {
+     "nome": "so_no_dividendo",
+     "doc": "Só o dividendo se divide por partes: 120 ÷ (4 + 2) = 20, e não 30 + 60."
+    },
+    {
+     "nome": "compensar",
+     "doc": "196 ÷ 4 = (200 − 4) ÷ 4 = 50 − 1: a correção também é dividida."
+    },
+    {
+     "nome": "metades",
+     "doc": "÷4 é tirar a metade duas vezes; ÷8, três; ÷16, quatro. Vale para o quociente de qualquer número, com resto ou sem."
+    },
+    {
+     "nome": "etapas",
+     "doc": "Em etapas, pelos fatores do divisor."
+    },
+    {
+     "nome": "etapas_exemplos",
+     "doc": "÷12 é metade, metade e ÷3; ÷45 é ÷9 e ÷5."
+    },
+    {
+     "nome": "mesmo_quociente",
+     "doc": "Multiplicar os dois números pelo mesmo k ≠ 0 não muda o quociente, e o resto sai multiplicado por k."
+    },
+    {
+     "nome": "pelo_redondo",
+     "doc": "÷5, ÷25, ÷50 e ÷125 pelo 10, pelo 100 e pelo 1.000."
+    },
+    {
+     "nome": "ordem_inversa",
+     "doc": "Na ordem do livro: ÷25 é ÷100 e ×4; ÷50 é ÷100 e ×2. 460 ÷ 25 = 4,6 × 4."
+    },
+    {
+     "nome": "zeros_dos_dois",
+     "doc": "Os zeros do divisor cancelam os do dividendo (o quociente), e o resto volta com eles. 2.100 ÷ 300 = 21 ÷ 3; 710 ÷ 300 tem resto 11 × 10 = 110."
+    },
+    {
+     "nome": "zeros_do_dividendo",
+     "doc": "Zeros só no dividendo voltam no quociente: 7.200 ÷ 9 = (72 ÷ 9) × 100."
+    },
+    {
+     "nome": "dividir_por_dez",
+     "doc": "÷10 faz os algarismos andarem uma casa para a direita: a lista de algarismos (das unidades para cima) perde o primeiro."
+    },
+    {
+     "nome": "dez_cem",
+     "doc": "Tirar zeros e a vírgula que anda: 4.600 ÷ 100 = 46; 25 ÷ 10 = 2,5."
+    },
+    {
+     "nome": "prova_real",
+     "doc": "Prova real: divisor × quociente + resto = dividendo, e o resto é menor que o divisor."
+    },
+    {
+     "nome": "unicidade",
+     "doc": "Só existe um par (quociente, resto) com as duas propriedades: se a prova real passa e o resto é menor que o divisor, quociente e resto estão certos."
+    },
+    {
+     "nome": "divisao_por_zero",
+     "doc": "Não se divide 7 por zero: nenhum número vezes 0 dá 7. Já 0 ÷ 7 = 0."
+    },
+    {
+     "nome": "criterio_2",
+     "doc": ""
+    },
+    {
+     "nome": "criterio_5",
+     "doc": ""
+    },
+    {
+     "nome": "criterio_10",
+     "doc": ""
+    },
+    {
+     "nome": "criterio_4",
+     "doc": ""
+    },
+    {
+     "nome": "criterio_3",
+     "doc": ""
+    },
+    {
+     "nome": "criterio_9",
+     "doc": ""
+    },
+    {
+     "nome": "seiscentos_e_dezoito",
+     "doc": "618: soma 15, divisível por 3, e par: divisível por 6."
+    },
+    {
+     "nome": "noves_fora",
+     "doc": "Noves fora para a divisão: com a = b·q + r, a soma dos algarismos de a deixa o mesmo resto por 9 que (soma de b)·(soma de q) + (soma de r)."
+    },
+    {
+     "nome": "noves_fora_troca",
+     "doc": "O limite: trocar os algarismos do quociente (14 por 41) não muda a soma."
+    },
+    {
+     "nome": "noves_exemplo",
+     "doc": "O exemplo: 100 ÷ 7 = 14 resto 2."
+    },
+    {
+     "nome": "contas_das_tecnicas",
+     "doc": ""
+    },
+    {
+     "nome": "contas_zeros_e_resto",
+     "doc": ""
+    },
+    {
+     "nome": "conta_por_quatro",
+     "doc": "A conta dividida por quatro, em centavos."
+    },
+    {
+     "nome": "exercicios",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Dizimas.lean",
+   "titulo": "Dízimas periódicas — a fração geratriz",
+   "grupo": "matematica",
+   "n": 20,
+   "pt": [
+    {
+     "url": "/matematica-basica/dizimas.html",
+     "titulo": "Dízimas Periódicas — A Fração Geratriz"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/repeating-decimals.html",
+     "titulo": "Repeating Decimals — Back to a Fraction"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "periodo_soma",
+     "doc": "O bloco P repetido para sempre depois de a + p casas soma P/(10^a·(10^p − 1))."
+    },
+    {
+     "nome": "geratriz",
+     "doc": "O mesmo valor que a página obtém pela subtração: com x = I + A/10^a + P/(10^a·(10^p − 1)), vale (10^(a+p) − 10^a)·x = (I·10^(a+p) + A·10^p + P) − (I·10^a + A)."
+    },
+    {
+     "nome": "noves",
+     "doc": "0,999… = 9/10 + 9/100 + 9/1000 + … = 1."
+    },
+    {
+     "nome": "quatro_noves",
+     "doc": "0,4999… = 1/2: o decimal exato 0,5 tem uma segunda escrita."
+    },
+    {
+     "nome": "distancia",
+     "doc": "A distância: para todo n, 1 − 0,99…9 (n noves) = 1/10^n, e 1/10^n fica menor que qualquer número positivo quando n cresce."
+    },
+    {
+     "nome": "distancia_pequena",
+     "doc": ""
+    },
+    {
+     "nome": "arredondar_nao_e_igual",
+     "doc": "0,33 = 33/100 é menor que 1/3."
+    },
+    {
+     "nome": "anteperiodo_muda",
+     "doc": "16/99 = 0,1616…, e não 0,1666… = 15/90 = 1/6."
+    },
+    {
+     "nome": "pi_irracional",
+     "doc": "π e √2 não são frações."
+    },
+    {
+     "nome": "raiz2_irracional",
+     "doc": ""
+    },
+    {
+     "nome": "resto_menor",
+     "doc": "Na divisão por d, o resto r de cada passo satisfaz r < d: só há d valores (0 a d − 1), e, se o resto 0 não aparece, só d − 1. Por isso o período tem no máximo d − 1 algarismos."
+    },
+    {
+     "nome": "ex_geratrizes",
+     "doc": "Geratrizes: 0,(3) = 1/3; 0,1(6) = 1/6; 0,(142857) = 1/7; 2,1(45) = 118/55; 0,58(3) = 7/12; 0,(7) = 7/9; 0,2(36) = 13/55. Cada uma pela fórmula (tudo − antes)/(9…90…)."
+    },
+    {
+     "nome": "ex_2_1_45",
+     "doc": "Exemplo resolvido 2,1(45): 1000x − 10x = 2145,45… − 21,45… = 2124; x = 2124/990 = 118/55 (MDC 18), e 118/55 = 2 + 8/55."
+    },
+    {
+     "nome": "ex_2_1_45_serie",
+     "doc": "O valor da série bate: 2 + 1/10 + 45/(10·99) = 118/55."
+    },
+    {
+     "nome": "ex_exercicio3",
+     "doc": "Exercício 3: 7/40 = 0,175; 5/12 = 0,41666…; 9/14 = 0,6428571…; 40 = 2³·5, 12 = 2²·3, 14 = 2·7."
+    },
+    {
+     "nome": "ex_exercicio4",
+     "doc": "Exercício 4: 1/7 = 0,(142857) e 1/13 = 0,(076923): 6 algarismos; 10⁶ ≡ 1 nos dois casos, e nenhuma potência menor de 10 deixa resto 1."
+    },
+    {
+     "nome": "ex_exercicio5",
+     "doc": "Exercício 5: 1/3 + 2/3 = 1."
+    },
+    {
+     "nome": "ex_conferencia",
+     "doc": "Conferência do exemplo: 118/55 = 2 + 8/55 e 8/55 = 0,1(45) = (145 − 1)/990; na divisão de 8 por 55 os restos são 8, 25, 30, 25, 30…"
+    },
+    {
+     "nome": "ex_nomes_ex2",
+     "doc": "Os exemplos dos nomes: 1/6 = 0,1(6); 1/3 = 0,(3); 3/8 = 0,375; e o exercício 2: 1000x − 10x = 236 − 2 = 234, MDC(234, 990) = 18."
+    },
+    {
+     "nome": "ex_noves_pg",
+     "doc": "A série de 0,999…: (9/10)/(1 − 1/10) = 1; e 1 − 0,999 = 0,001."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Equacao1Grau.lean",
+   "titulo": "Equação do 1º grau",
+   "grupo": "matematica",
+   "n": 34,
+   "pt": [
+    {
+     "url": "/matematica-basica/equacao-1grau.html",
+     "titulo": "Equação do 1º Grau — A Balança"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/linear-equations.html",
+     "titulo": "Linear Equations — The Balance Scale"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "soma_dois_lados",
+     "doc": "Somar o mesmo número aos dois lados não muda as soluções."
+    },
+    {
+     "nome": "subtrai_dois_lados",
+     "doc": "Subtrair o mesmo número dos dois lados não muda as soluções."
+    },
+    {
+     "nome": "multiplica_dois_lados",
+     "doc": "Multiplicar os dois lados pelo mesmo número diferente de zero não muda as soluções."
+    },
+    {
+     "nome": "divide_dois_lados",
+     "doc": "Dividir os dois lados pelo mesmo número diferente de zero não muda as soluções."
+    },
+    {
+     "nome": "multiplica_zero",
+     "doc": "Multiplicar por zero apaga a equação: 0·u = 0·v vale sempre."
+    },
+    {
+     "nome": "formula",
+     "doc": "ax + b = c tem a solução x = (c − b)/a, e só ela, quando a ≠ 0."
+    },
+    {
+     "nome": "dois_lados",
+     "doc": "Com x dos dois lados: ax + b = cx + d ⇔ x = (d − b)/(a − c), se a ≠ c."
+    },
+    {
+     "nome": "sem_solucao",
+     "doc": "Quando os x se cancelam e sobra b = d com b ≠ d: nenhuma solução."
+    },
+    {
+     "nome": "infinitas",
+     "doc": "Quando os x se cancelam e sobra b = b: qualquer x é solução."
+    },
+    {
+     "nome": "zero_x",
+     "doc": "0·x = 5 não tem solução."
+    },
+    {
+     "nome": "balanca",
+     "doc": ""
+    },
+    {
+     "nome": "taxi",
+     "doc": "Táxi: 3x + 5 = 41 ⇔ x = 12, e a conferência 5 + 3·12 = 41."
+    },
+    {
+     "nome": "taxi_conta",
+     "doc": ""
+    },
+    {
+     "nome": "passar",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_padrao",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_parenteses",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_fracao",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_menos",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_terco",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_sem",
+     "doc": ""
+    },
+    {
+     "nome": "ex_calc_infinitas",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_divide",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_menos_x",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_distributiva",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_parenteses",
+     "doc": ""
+    },
+    {
+     "nome": "escore_z",
+     "doc": "z = (x − μ)/σ ⇔ x = μ + zσ, com σ ≠ 0."
+    },
+    {
+     "nome": "regressao",
+     "doc": "Reta de regressão ao contrário: y = a + bx ⇔ x = (y − a)/b, com b ≠ 0."
+    },
+    {
+     "nome": "ex1",
+     "doc": ""
+    },
+    {
+     "nome": "ex2",
+     "doc": ""
+    },
+    {
+     "nome": "ex3",
+     "doc": ""
+    },
+    {
+     "nome": "ex4",
+     "doc": ""
+    },
+    {
+     "nome": "ex5",
+     "doc": ""
+    },
+    {
+     "nome": "ex6",
+     "doc": ""
+    },
+    {
+     "nome": "provas_exercicios",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/EquacaoSegundoGrau.lean",
+   "titulo": "Equação do 2º grau — fórmula quadrática, discriminante, soma e produto, vértice",
+   "grupo": "matematica",
+   "n": 40,
+   "pt": [
+    {
+     "url": "/matematica-basica/equacao-2grau.html",
+     "titulo": "Equação do 2º Grau — Fórmula Quadrática e Parábola"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/quadratic-equations.html",
+     "titulo": "Quadratic Equations — Quadratic Formula and Parabola"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "exemplo_abertura",
+     "doc": "Exemplo de abertura: (x + 2)² = 9 ⇔ x = 1 ou x = −5."
+    },
+    {
+     "nome": "passo3",
+     "doc": "Passo 3: (b/2a)² − c/a = (b² − 4ac)/(4a²), com a ≠ 0."
+    },
+    {
+     "nome": "completar_quadrado",
+     "doc": "Completar o quadrado: com a ≠ 0, ax² + bx + c = 0 ⇔ (x + b/2a)² = Δ/(4a²)."
+    },
+    {
+     "nome": "raiz_quatro_a2",
+     "doc": "Passo 4: a raiz de 4a² é 2|a| (o ± cobre os dois sinais)."
+    },
+    {
+     "nome": "formula_quadratica",
+     "doc": "Fórmula quadrática: com a ≠ 0 e Δ ≥ 0, ax² + bx + c = 0 ⇔ x = (−b ± √Δ)/(2a)."
+    },
+    {
+     "nome": "duas_raizes",
+     "doc": "Δ > 0: as duas raízes são diferentes (duas raízes reais)."
+    },
+    {
+     "nome": "raiz_dupla",
+     "doc": "Δ = 0: raiz dupla, x = −b/(2a)."
+    },
+    {
+     "nome": "sem_raiz_real",
+     "doc": "Δ < 0: nenhuma raiz real."
+    },
+    {
+     "nome": "simplifica_raiz",
+     "doc": "√(k²·r) = k·√r, com k ≥ 0 (√48 = √(16·3) = 4√3)."
+    },
+    {
+     "nome": "corta_fator",
+     "doc": "Cortar o fator comum g ≠ 0 de −b, k e 2a não muda as raízes."
+    },
+    {
+     "nome": "sinal_denominador",
+     "doc": "Passar o sinal do denominador para cima: (p ± q)/(−d) = (−p ∓ q)/d."
+    },
+    {
+     "nome": "raiz_quadrada",
+     "doc": "Propriedade da raiz quadrada: com k ≥ 0, x² = k ⇔ x = √k ou x = −√k."
+    },
+    {
+     "nome": "quadrado_negativo",
+     "doc": "Com k < 0, x² = k não tem solução real."
+    },
+    {
+     "nome": "atalho_b_zero",
+     "doc": "b = 0: ax² + c = 0 ⇔ x² = −c/a."
+    },
+    {
+     "nome": "atalho_c_zero",
+     "doc": "c = 0: ax² + bx = 0 ⇔ x = 0 ou x = −b/a (uma raiz é sempre 0)."
+    },
+    {
+     "nome": "exemplo_b_zero",
+     "doc": "Exemplo: 2x² − 18 = 0 ⇔ x = 3 ou x = −3."
+    },
+    {
+     "nome": "exemplo_c_zero",
+     "doc": "Exemplo: 3x² + 12x = 0 ⇔ x = 0 ou x = −4."
+    },
+    {
+     "nome": "forma_fatorada",
+     "doc": "Forma fatorada: se s² = Δ e x₁, x₂ = (−b ∓ s)/(2a), então ax² + bx + c = a(x − x₁)(x − x₂)."
+    },
+    {
+     "nome": "soma_raizes",
+     "doc": "Soma das raízes: x₁ + x₂ = −b/a."
+    },
+    {
+     "nome": "produto_raizes",
+     "doc": "Produto das raízes: x₁ · x₂ = c/a."
+    },
+    {
+     "nome": "sao_raizes",
+     "doc": "As duas são raízes de fato."
+    },
+    {
+     "nome": "complexas",
+     "doc": "Δ < 0: com s = i·√(−Δ), s² = Δ; então as raízes complexas (−b ∓ i√(−Δ))/(2a) têm soma −b/a e produto c/a (a, b, c reais)."
+    },
+    {
+     "nome": "forma_vertice",
+     "doc": "Forma do vértice: ax² + bx + c = a(x + b/2a)² − Δ/(4a)."
+    },
+    {
+     "nome": "valor_vertice",
+     "doc": "O valor no vértice é −Δ/(4a)."
+    },
+    {
+     "nome": "minimo",
+     "doc": "a > 0: o vértice é o ponto mais baixo (mínimo)."
+    },
+    {
+     "nome": "maximo",
+     "doc": "a < 0: o vértice é o ponto mais alto (máximo)."
+    },
+    {
+     "nome": "simetria",
+     "doc": "Simetria: a parábola é simétrica em torno da reta x = −b/(2a)."
+    },
+    {
+     "nome": "vertice_no_meio",
+     "doc": "Com Δ ≥ 0, o x do vértice fica no meio das duas raízes."
+    },
+    {
+     "nome": "vertice_sem_raiz",
+     "doc": "Δ < 0 e a > 0: o vértice fica acima do eixo x; com a < 0, abaixo."
+    },
+    {
+     "nome": "exemplo_fatorada",
+     "doc": "Forma fatorada do exemplo: 2x² − 5x + 2 = 2(x − 2)(x − 1/2)."
+    },
+    {
+     "nome": "cabeca",
+     "doc": "Raízes de cabeça: 2 + 3 = 5 e 2 · 3 = 6."
+    },
+    {
+     "nome": "terreno",
+     "doc": "Exemplo do terreno: lados x, y > 0, 2x + 2y = 16 e xy = 15 ⇒ 3 m por 5 m."
+    },
+    {
+     "nome": "terreno_delta",
+     "doc": "No terreno, Δ = (−8)² − 4·1·15 = 4."
+    },
+    {
+     "nome": "ex1",
+     "doc": "Exercício 1: x² − 5x + 6 = 0 ⇔ x = 2 ou x = 3."
+    },
+    {
+     "nome": "ex2",
+     "doc": "Exercício 2: x² − 9 = 0 ⇔ x = 3 ou x = −3."
+    },
+    {
+     "nome": "ex3",
+     "doc": "Exercício 3: 2x² + 6x = 0 ⇔ x = 0 ou x = −3."
+    },
+    {
+     "nome": "ex4",
+     "doc": "Exercício 4: x² + 2x + 5 = 0 não tem raiz real; vértice em (−1; 4)."
+    },
+    {
+     "nome": "ex5",
+     "doc": "Exercício 5: x² − 6x + 9 = 0 ⇔ x = 3."
+    },
+    {
+     "nome": "ex6",
+     "doc": "Exercício 6: (x − 3)(x − 4) = x² − 7x + 12, e 2x² − 14x + 24 = 2(x² − 7x + 12)."
+    },
+    {
+     "nome": "ex7",
+     "doc": "Exercício 7: x² + kx + 9 tem Δ = 0 ⇔ k = 6 ou k = −6."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Estimadores.lean",
+   "titulo": "Estimadores",
+   "grupo": "areas",
+   "n": 7,
+   "pt": [
+    {
+     "url": "/pt/inferencia-estatistica/estimadores",
+     "titulo": "Estimadores"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/statistical-inference/estimators",
+     "titulo": "Estimators"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "expansao",
+     "doc": "Expansão usada na log-verossimilhança e na fatorização: Σ(xᵢ − μ)² = Σxᵢ² − 2μΣxᵢ + nμ². Página: seções 3.3 e 4.3."
+    },
+    {
+     "nome": "decomposicao",
+     "doc": "Decomposição: com x̄ = Σxᵢ/n, Σ(xᵢ − μ)² = Σ(xᵢ − x̄)² + n(x̄ − μ)²."
+    },
+    {
+     "nome": "emv_media",
+     "doc": "EMV da média da normal: a log-verossimilhança é −n·ln(σ√(2π)) − Σ(xᵢ − μ)²/(2σ²), então maximizá-la é minimizar Σ(xᵢ − μ)²; o mínimo é atingido em μ = x̄, e só nele. Página: seção 5."
+    },
+    {
+     "nome": "eqm_decomposicao",
+     "doc": "Erro quadrático médio = variância + viés², para um estimador com distribuição finita (valores tₖ com probabilidades pₖ somando 1): Σ pₖ(tₖ − θ)² = Σ pₖ(tₖ − m)² + (m − θ)², onde m = Σ pₖtₖ é a esperança do estimador. Página: seção 0."
+    },
+    {
+     "nome": "media_nao_viesada",
+     "doc": "A média amostral é não viesada: se cada Xᵢ tem esperança μ (e é integrável), E[(1/n)ΣXᵢ] = μ. Não precisa de independência. Página: seção 6.1."
+    },
+    {
+     "nome": "fisher_normal",
+     "doc": "Informação de Fisher para a normal com σ² conhecido: a segunda derivada de ln f(x; μ) = −ln(σ√(2π)) − (x − μ)²/(2σ²) em relação a μ é −1/σ², para todo x. Página: seção 6.3."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas do exemplo: T = 5050, x̄ = 505, s² = 34/9, I₁₀ = 10/25, LCR = 25/10, e z = (505 − 500)/(5/√10) = √10. Página: seção 10."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Eventos.lean",
+   "titulo": "Eventos e espaço amostral",
+   "grupo": "areas",
+   "n": 13,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/eventos-espaco-amostral",
+     "titulo": "Eventos e Espaço Amostral"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/sample-space-events",
+     "titulo": "Sample Space and Events"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "card_uniao",
+     "doc": "Cardinalidade da união de dois eventos finitos: card(A ∪ B) = card(A) + card(B) − card(A ∩ B). Página: seção 3.2, item 1. (Escrita com soma dos dois lados para evitar a subtração de naturais.)"
+    },
+    {
+     "nome": "card_uniao_sub",
+     "doc": "A mesma fórmula, com subtração, em ℤ."
+    },
+    {
+     "nome": "card_uniao_tres",
+     "doc": "Cardinalidade da união de três eventos finitos (inclusão-exclusão). Página: seção 3.2, item 1."
+    },
+    {
+     "nome": "card_complemento",
+     "doc": "Complemento: se A ⊆ Ω, card(Ω \\ A) = card(Ω) − card(A). Página: seção 3.2, item 2."
+    },
+    {
+     "nome": "card_mono",
+     "doc": "Se A ⊆ B, então card(A) ≤ card(B). Página: seção 3.2, item 3."
+    },
+    {
+     "nome": "card_inter_le_min",
+     "doc": "card(A ∩ B) ≤ min(card(A), card(B)). Página: seção 3.2, item 3."
+    },
+    {
+     "nome": "card_uniao_le",
+     "doc": "card(A ∪ B) ≤ card(A) + card(B). Página: seção 3.2, item 3."
+    },
+    {
+     "nome": "prob_uniao_equiprovavel",
+     "doc": "Espaço equiprovável finito: P(A ∪ B) = [card(A) + card(B) − card(A ∩ B)] / card(Ω), com P(E) = card(E)/card(Ω). Página: seção 3.4."
+    },
+    {
+     "nome": "comutativa",
+     "doc": "Comutativa."
+    },
+    {
+     "nome": "associativa",
+     "doc": "Associativa."
+    },
+    {
+     "nome": "distributiva",
+     "doc": "Distributiva."
+    },
+    {
+     "nome": "de_morgan",
+     "doc": "Leis de De Morgan (o complemento é tomado no espaço amostral, o tipo `β`)."
+    },
+    {
+     "nome": "dois_dados",
+     "doc": "Dois dados: Ω tem 36 pares; A = {soma 7} tem 6; B = {primeiro dado > 4} tem 12; A ∩ B tem 2; A ∪ B tem 16. Página: seção 3.4."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Independencia.lean",
+   "titulo": "Eventos independentes e a regra do produto",
+   "grupo": "areas",
+   "n": 6,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/eventos-independentes",
+     "titulo": "Eventos Independentes e a Regra do Produto"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/independent-events",
+     "titulo": "Independent Events and the Product Rule"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "exclusivos_nao_independentes",
+     "doc": "Mutuamente exclusivos não são independentes: se A ∩ B = ∅ e P(A), P(B) > 0, então P(A ∩ B) ≠ P(A)·P(B). Página: seção \"Independência\"."
+    },
+    {
+     "nome": "produto_simetrico",
+     "doc": "A definição pelo produto é simétrica: P(A ∩ B) = P(A)P(B) ↔ P(B ∩ A) = P(B)P(A). Página: seção \"Independência\"."
+    },
+    {
+     "nome": "produto_condicional",
+     "doc": "Regra do produto com condicional: P(A ∩ B) = P(A)·P(B | A), para A mensurável. Página: seção \"Quando não dá para multiplicar\"."
+    },
+    {
+     "nome": "pelo_menos_uma",
+     "doc": "\"Pelo menos uma vez em N tentativas\": se A₀, A₁, … são mutuamente independentes e cada uma tem probabilidade p, então P(A₀ ∪ … ∪ A_{N−1}) = 1 − (1 − p)^N. Página: seção \"O que quer dizer 1 em N\"."
+    },
+    {
+     "nome": "dois_a_dois_nao_mutua",
+     "doc": "Exemplo de independência dois a dois sem independência mútua: duas moedas (4 resultados igualmente prováveis), A = \"1ª cara\", B = \"2ª cara\", C = \"iguais\". Cada par tem P = 1/4 = (1/2)(1/2), mas P(A ∩ B ∩ C) = 1/4 ≠ 1/8. Página: seção \"A regra do produto\"."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página, em frações exatas."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Expressoes.lean",
+   "titulo": "Expressões algébricas",
+   "grupo": "matematica",
+   "n": 33,
+   "pt": [
+    {
+     "url": "/matematica-basica/expressoes-algebricas.html",
+     "titulo": "Expressões Algébricas — Parênteses, Colchetes e Chaves"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/algebraic-expressions.html",
+     "titulo": "Algebraic Expressions — Parentheses, Brackets and Braces"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "mais",
+     "doc": "\"+(a − b)\": somar o grupo a um zero na frente."
+    },
+    {
+     "nome": "menos",
+     "doc": ""
+    },
+    {
+     "nome": "distribui",
+     "doc": ""
+    },
+    {
+     "nome": "junta",
+     "doc": ""
+    },
+    {
+     "nome": "soma_nao_multiplica",
+     "doc": ""
+    },
+    {
+     "nome": "erro_menos",
+     "doc": "Trocar só o primeiro sinal não vale: −(a − b) = −a − b só quando b = 0."
+    },
+    {
+     "nome": "erro_junta",
+     "doc": "Juntar termos não semelhantes não vale: com a = 1 e b = 2, 3a + 2b = 7 e 5ab = 10. (Com a = b = 1 os dois lados coincidem por acaso.)"
+    },
+    {
+     "nome": "erro_junta_acaso",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_menos",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_distributiva",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_um",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_some",
+     "doc": ""
+    },
+    {
+     "nome": "colchete",
+     "doc": ""
+    },
+    {
+     "nome": "chaves",
+     "doc": ""
+    },
+    {
+     "nome": "chaves_passos",
+     "doc": ""
+    },
+    {
+     "nome": "numero",
+     "doc": ""
+    },
+    {
+     "nome": "numero_passos",
+     "doc": ""
+    },
+    {
+     "nome": "some",
+     "doc": ""
+    },
+    {
+     "nome": "some_passos",
+     "doc": ""
+    },
+    {
+     "nome": "resolvido",
+     "doc": ""
+    },
+    {
+     "nome": "resolvido_passos",
+     "doc": ""
+    },
+    {
+     "nome": "resolvido_confere",
+     "doc": ""
+    },
+    {
+     "nome": "ex4_original",
+     "doc": "Exercício 4 pela expressão original: 35 − [10 + 16 − (−3)] = 35 − 29 = 6."
+    },
+    {
+     "nome": "ex1",
+     "doc": ""
+    },
+    {
+     "nome": "ex2",
+     "doc": ""
+    },
+    {
+     "nome": "ex3",
+     "doc": ""
+    },
+    {
+     "nome": "ex4",
+     "doc": ""
+    },
+    {
+     "nome": "ex5",
+     "doc": ""
+    },
+    {
+     "nome": "ex5_teste",
+     "doc": ""
+    },
+    {
+     "nome": "ex6",
+     "doc": ""
+    },
+    {
+     "nome": "ex6_valor",
+     "doc": ""
+    },
+    {
+     "nome": "desvios_tres",
+     "doc": "Com três valores e x̄ = (x₁ + x₂ + x₃)/3, a soma dos desvios é zero."
+    },
+    {
+     "nome": "desvios",
+     "doc": "O mesmo para n ≥ 1 valores."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Fracoes.lean",
+   "titulo": "Frações — simplificar, somar e converter",
+   "grupo": "matematica",
+   "n": 17,
+   "pt": [
+    {
+     "url": "/matematica-basica/fracoes.html",
+     "titulo": "Frações — Simplificar, Somar e Converter"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/fractions.html",
+     "titulo": "Fractions — Simplify, Add and Convert"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "equivalente",
+     "doc": "Frações equivalentes: a/b = (a·k)/(b·k), para b ≠ 0 e k ≠ 0."
+    },
+    {
+     "nome": "multiplicacao",
+     "doc": "Multiplicação: a/b · c/d = (a·c)/(b·d), para b, d ≠ 0."
+    },
+    {
+     "nome": "divisao",
+     "doc": "Divisão: a/b ÷ c/d = a/b · d/c, para b, c, d ≠ 0."
+    },
+    {
+     "nome": "soma_denominador_comum",
+     "doc": "Soma com denominador comum m (como o MMC): se b·p = m e d·q = m, então a/b + c/d = (a·p + c·q)/m."
+    },
+    {
+     "nome": "soma_errada",
+     "doc": "Somar em cima e embaixo: com a, b, c, d > 0, (a+c)/(b+d) é sempre menor que a/b + c/d, então nunca são iguais."
+    },
+    {
+     "nome": "soma_errada_coincide",
+     "doc": "Com negativos pode coincidir: 1/1 + (−4)/2 = (1 − 4)/(1 + 2) = −1."
+    },
+    {
+     "nome": "cortar_soma",
+     "doc": "Cortar uma parcela: (a+k)/(b+k) = a/b só quando a = b (b ≠ 0, b + k ≠ 0, k ≠ 0)."
+    },
+    {
+     "nome": "termina_se_2_e_5",
+     "doc": "Se o denominador só tem fatores 2 e 5 (d = 2^i · 5^j), multiplicar a fração por uma potência de 10 dá um inteiro: o decimal termina."
+    },
+    {
+     "nome": "termina_so_se_2_e_5",
+     "doc": "E só nesse caso: se n/d é irredutível (mdc 1) e n/d · 10^m é inteiro, todo primo que divide d é 2 ou 5."
+    },
+    {
+     "nome": "exemplo_turma",
+     "doc": "1 − (2/5 + 1/3) = 4/15, e 4/15 de 30 são 8 alunos; 12 + 10 + 8 = 30."
+    },
+    {
+     "nome": "exercicio1",
+     "doc": "1. 80/115 = 16/23, com MDC(80, 115) = 5 e MDC(16, 23) = 1."
+    },
+    {
+     "nome": "exercicio2",
+     "doc": "2. 1/4 + 1/6 = 5/12, com MMC(4, 6) = 12."
+    },
+    {
+     "nome": "exercicio3",
+     "doc": "3. 2/3 de 3/4 = 1/2."
+    },
+    {
+     "nome": "exercicio4",
+     "doc": "4. 6 ÷ 3/4 = 8."
+    },
+    {
+     "nome": "exercicio5",
+     "doc": "5. 1/2 > 2/5, então 1/2 + 1/3 ≠ 2/5; a soma certa é 5/6."
+    },
+    {
+     "nome": "exercicio6",
+     "doc": "6. 0,15 = 15/100 = 3/20, que é 15%."
+    },
+    {
+     "nome": "exercicio7",
+     "doc": "7. 1/4 = 25/100 = 0,25; 3 não divide nenhuma potência de 10; 6/12 = 1/2."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Funcoes.lean",
+   "titulo": "Funções no Cálculo",
+   "grupo": "posts",
+   "n": 25,
+   "pt": [
+    {
+     "url": "/funcoes/",
+     "titulo": "Funções no Cálculo: definição, domínio, composição e exemplos resolvidos (passo a passo)"
+    }
+   ],
+   "en": [
+    {
+     "url": "/functions/",
+     "titulo": "Functions in Calculus: definition, domain, composition and worked examples (step by step)"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "dominio_ln_quadrado",
+     "doc": "No exemplo f(x) = ln(x² - 4), o argumento é positivo se e somente se x < -2 ou x > 2 (seção \"Domínio natural de uma função\", Exemplo 4)."
+    },
+    {
+     "nome": "dominio_raiz_denominador",
+     "doc": "No exemplo f(x) = 1 / √(9 - x²), o radicando é estritamente positivo se e somente se -3 < x < 3 (seção \"Domínio natural de uma função\", Exemplo 5)."
+    },
+    {
+     "nome": "quociente_diferencial_quadrado",
+     "doc": "Quociente diferencial de f(x) = x²: para todo h ≠ 0, ((x + h)² - x²) / h = 2x + h (seção \"Avaliação e operações básicas\", Exemplo 3)."
+    },
+    {
+     "nome": "produto_fatorado",
+     "doc": "Produto de f(x) = x + 1 e g(x) = x² - 1 nas formas fatorada e expandida (seção \"Avaliação e operações básicas\", Exemplo 4)."
+    },
+    {
+     "nome": "quociente_diferenca_quadrados",
+     "doc": "Quociente (x² - 4) / (x - 2) simplifica para x + 2 para todo x ≠ 2 (seção \"Avaliação e operações básicas\", Exemplo 5)."
+    },
+    {
+     "nome": "composicao_ex1",
+     "doc": "Composição de f(x) = x² + 1 com g(x) = 3x - 2 nas duas ordens (seção \"Composição de funções\", Exemplo 1)."
+    },
+    {
+     "nome": "composicao_nao_comutativa",
+     "doc": "A composição de funções em geral não é comutativa: f(x) = x² + 1 e g(x) = 3x - 2 satisfazem f ∘ g ≠ g ∘ f (seção \"Composição de funções\", Exemplo 1)."
+    },
+    {
+     "nome": "tripla_composicao",
+     "doc": "Tripla composição com f(x) = 2x, g(x) = x + 1 e h(x) = x² (seção \"Composição de funções\", Exemplo 5)."
+    },
+    {
+     "nome": "inversa_afim",
+     "doc": "Inversa da função afim f(x) = 2x + 3 nos dois sentidos (seção \"Função inversa\", Exemplo 1)."
+    },
+    {
+     "nome": "inversa_cubica_bijetora",
+     "doc": "A função cúbica f(x) = x³ - 1 é bijetora de ℝ em ℝ, portanto admite inversa global (seção \"Função inversa\", Exemplo 2)."
+    },
+    {
+     "nome": "involucao_fracao",
+     "doc": "Involução f(x) = (x + 2)/(x - 1): para todo x ≠ 1, f(x) ≠ 1 e f(f(x)) = x (seção \"Função inversa\", Exemplo 3)."
+    },
+    {
+     "nome": "inversa_exponencial",
+     "doc": "Inversa de f(x) = e^(x - 2): f⁻¹(x) = ln x + 2 para x > 0, nos dois sentidos (seção \"Função inversa\", Exemplo 4)."
+    },
+    {
+     "nome": "inversa_exponencial_dir",
+     "doc": "Segundo sentido da inversa exponencial: para x > 0, e^((ln x + 2) - 2) = x (seção \"Função inversa\", Exemplo 4)."
+    },
+    {
+     "nome": "inversa_raiz_esq",
+     "doc": "Inversa de f(x) = √(x - 1) (x ≥ 1): f⁻¹(x) = x² + 1 (x ≥ 0), nos dois sentidos (seção \"Função inversa\", Exemplo 5)."
+    },
+    {
+     "nome": "inversa_raiz_dir",
+     "doc": "Segundo sentido da inversa da raiz: exige x ≥ 0 (seção \"Função inversa\", Exemplo 5)."
+    },
+    {
+     "nome": "par_quadratica",
+     "doc": "f(x) = x² + 4 é par (seção \"Funções pares e ímpares\", Exemplo 1)."
+    },
+    {
+     "nome": "impar_cubica",
+     "doc": "f(x) = x³ - 2x é ímpar (seção \"Funções pares e ímpares\", Exemplo 2)."
+    },
+    {
+     "nome": "nem_par_nem_impar",
+     "doc": "f(x) = x² + x não é par nem ímpar (seção \"Funções pares e ímpares\", Exemplo 3)."
+    },
+    {
+     "nome": "paridade_trig",
+     "doc": "cos x é par e sin x é ímpar (seção \"Funções pares e ímpares\", Exemplos 4 e 5)."
+    },
+    {
+     "nome": "modulo_simplificacao_maior",
+     "doc": "Para x > 1, |x² - 1| / (x + 1) = x - 1 (seção \"Funções por partes\", Exemplo 5)."
+    },
+    {
+     "nome": "modulo_simplificacao_meio",
+     "doc": "Para -1 < x < 1, |x² - 1| / (x + 1) = 1 - x (seção \"Funções por partes\", Exemplo 5)."
+    },
+    {
+     "nome": "modulo_simplificacao_menor",
+     "doc": "Para x < -1, |x² - 1| / (x + 1) = x - 1 (seção \"Funções por partes\", Exemplo 5)."
+    },
+    {
+     "nome": "quadratica_forma_canonica",
+     "doc": "Forma canônica da função quadrática ax² + bx + c (a ≠ 0), mostrando o vértice em x_v = -b / (2a) (seção \"Famílias fundamentais de funções no Cálculo\")."
+    },
+    {
+     "nome": "quadratica_minimo_vertice",
+     "doc": "Se a > 0, a função quadrática atinge mínimo global no vértice x_v = -b / (2a) (seção \"Famílias fundamentais de funções no Cálculo\")."
+    },
+    {
+     "nome": "log_exp_inversas",
+     "doc": "Exponencial e logaritmo na base a > 0, a ≠ 1 são inversas entre si (seção \"Famílias fundamentais de funções no Cálculo\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Inequacoes.lean",
+   "titulo": "Inequação do 1º grau",
+   "grupo": "matematica",
+   "n": 35,
+   "pt": [
+    {
+     "url": "/matematica-basica/inequacoes.html",
+     "titulo": "Inequação do 1º Grau — Quando o Sinal Vira"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/linear-inequalities.html",
+     "titulo": "Linear Inequalities — When the Sign Flips"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "soma",
+     "doc": "Somar o mesmo número aos dois lados mantém o sinal (e não muda as soluções)."
+    },
+    {
+     "nome": "mul_pos'",
+     "doc": "Multiplicar por positivo mantém o sinal."
+    },
+    {
+     "nome": "mul_neg'",
+     "doc": "Multiplicar por negativo vira o sinal."
+    },
+    {
+     "nome": "div_pos'",
+     "doc": "Dividir por positivo mantém; por negativo, vira."
+    },
+    {
+     "nome": "div_neg'",
+     "doc": ""
+    },
+    {
+     "nome": "mul_zero'",
+     "doc": "Multiplicar por zero apaga a desigualdade: 0·a < 0·b nunca vale."
+    },
+    {
+     "nome": "troca",
+     "doc": "Trocar os lados: 3 < x é o mesmo que x > 3."
+    },
+    {
+     "nome": "solucao_pos",
+     "doc": ""
+    },
+    {
+     "nome": "solucao_neg",
+     "doc": ""
+    },
+    {
+     "nome": "solucao_pos_le",
+     "doc": ""
+    },
+    {
+     "nome": "solucao_neg_le",
+     "doc": ""
+    },
+    {
+     "nome": "sempre",
+     "doc": "Os x se cancelam: vale para todo x se b < d, para nenhum se b ≥ d."
+    },
+    {
+     "nome": "nunca",
+     "doc": ""
+    },
+    {
+     "nome": "topo",
+     "doc": ""
+    },
+    {
+     "nome": "desenho",
+     "doc": "O desenho padrão: 2 < 5, e multiplicando por −2, −4 > −10."
+    },
+    {
+     "nome": "calc_padrao",
+     "doc": ""
+    },
+    {
+     "nome": "calc_1",
+     "doc": ""
+    },
+    {
+     "nome": "calc_2",
+     "doc": ""
+    },
+    {
+     "nome": "calc_3",
+     "doc": ""
+    },
+    {
+     "nome": "calc_sempre",
+     "doc": ""
+    },
+    {
+     "nome": "calc_nunca",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_menos_x",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_esquecer",
+     "doc": "Esquecer de virar: x = 0 satisfaz −2x < 6, mas não x < −3."
+    },
+    {
+     "nome": "armadilha_negativa",
+     "doc": ""
+    },
+    {
+     "nome": "armadilha_ponta",
+     "doc": ""
+    },
+    {
+     "nome": "academia",
+     "doc": ""
+    },
+    {
+     "nome": "academia_conta",
+     "doc": ""
+    },
+    {
+     "nome": "academia_inteiro",
+     "doc": "Em meses inteiros: a A é mais barata exatamente a partir do 7º."
+    },
+    {
+     "nome": "intervalo",
+     "doc": "|x̄ − μ| < 2 ⇔ x̄ − 2 < μ < x̄ + 2."
+    },
+    {
+     "nome": "ex1",
+     "doc": ""
+    },
+    {
+     "nome": "ex2",
+     "doc": ""
+    },
+    {
+     "nome": "ex3",
+     "doc": ""
+    },
+    {
+     "nome": "ex4",
+     "doc": ""
+    },
+    {
+     "nome": "ex5",
+     "doc": ""
+    },
+    {
+     "nome": "provas_exercicios",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Inferencia.lean",
+   "titulo": "Inferência Estatística (página principal da área)",
+   "grupo": "areas",
+   "n": 1,
+   "pt": [
+    {
+     "url": "/pt/inferencia-estatistica/",
+     "titulo": "Inferência Estatística"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/statistical-inference/",
+     "titulo": "Statistical Inference"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "contas",
+     "doc": "Contas do exemplo do teste t (n = 36, x̄ = 12, s = 6, μ₀ = 10): √36 = 6, erro padrão 1, t = 2, 35 graus de liberdade, d de Cohen = 1/3."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Intervalos.lean",
+   "titulo": "Intervalos de confiança",
+   "grupo": "areas",
+   "n": 4,
+   "pt": [
+    {
+     "url": "/pt/inferencia-estatistica/intervalos-confianca",
+     "titulo": "Intervalos de Confiança"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/statistical-inference/confidence-intervals",
+     "titulo": "Confidence Intervals"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "tamanho_amostra",
+     "doc": "Tamanho da amostra para a média: se n ≥ (z·σ/E)², então a margem z·σ/√n é no máximo E (com z, σ, E > 0 e n > 0). Página: seção 4."
+    },
+    {
+     "nome": "quadruplicar",
+     "doc": "Quadruplicar a amostra corta a margem de erro pela metade: c/√(4n) = (c/√n)/2. Página: seção 5."
+    },
+    {
+     "nome": "p_meio_maximo",
+     "doc": "p(1 − p) ≤ 1/4 para todo p, com igualdade em p = 1/2: por isso p* = 0,5 dá o maior tamanho de amostra. Página: seção 4."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página, em frações exatas: média 1507/12, soma dos quadrados dos desvios 1187/12 (pela fórmula Σx² − (Σx)²/n), EP da proporção e tamanhos de amostra."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/DeMorgan.lean",
+   "titulo": "Leis de De Morgan",
+   "grupo": "matematica",
+   "n": 12,
+   "pt": [
+    {
+     "url": "/matematica-basica/leis-de-morgan.html",
+     "titulo": "Leis de De Morgan — O “Não” que Troca “Ou” por “E”"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/de-morgans-laws.html",
+     "titulo": "De Morgan's Laws — The “Not” That Swaps “Or” and “And”"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "conjuntos",
+     "doc": "Primeira e segunda leis para conjuntos quaisquer. Página: laboratório e \"Por que vale sempre\"."
+    },
+    {
+     "nome": "logica",
+     "doc": "As leis na lógica. Página: \"A mesma lei em três linguagens\"."
+    },
+    {
+     "nome": "circuitos",
+     "doc": "As leis nos circuitos, para as quatro entradas (tabela-verdade)."
+    },
+    {
+     "nome": "folhas",
+     "doc": "As folhas: cada conjunto de que o elemento está fora põe uma folha sobre ele. Duas folhas = 1ª lei; pelo menos uma = 2ª lei. Página: laboratório."
+    },
+    {
+     "nome": "varios",
+     "doc": "A lei vale para qualquer quantidade de conjuntos. Página: exercício 4."
+    },
+    {
+     "nome": "exemplo",
+     "doc": "Exemplo resolvido: U = {1, …, 10}, A = pares, B = múltiplos de 3. Inclui a armadilha: A′ ∪ B′ não é (A ∪ B)′."
+    },
+    {
+     "nome": "exercicio1",
+     "doc": "Exercício 1."
+    },
+    {
+     "nome": "parenteses",
+     "doc": "Armadilha dos parênteses: com p = q = 1, ¬p ∨ q vale 1 e ¬(p ∨ q) vale 0."
+    },
+    {
+     "nome": "probabilidade",
+     "doc": "\"Nenhum dos dois\" e \"não os dois\" em probabilidade, para eventos mensuráveis."
+    },
+    {
+     "nome": "turma",
+     "doc": "Turma de 40: 25 café, 18 chá, 8 os dois; e o produto que exigiria independência."
+    },
+    {
+     "nome": "filtro",
+     "doc": "Exercício 3: a negação do filtro, sem valores faltantes."
+    },
+    {
+     "nome": "quatro_dados",
+     "doc": "Exercício 4: pelo menos um 6 em 4 lançamentos, contado nos 6⁴ resultados e pela fórmula."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Limite.lean",
+   "titulo": "Limite — chegar perto sem chegar",
+   "grupo": "calculo",
+   "n": 33,
+   "pt": [
+    {
+     "url": "/calculo/limite.html",
+     "titulo": "Limite — Chegar Perto Sem Chegar"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/calculus/limit.html",
+     "titulo": "Limit — Getting Close Without Arriving"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "lim_buraco",
+     "doc": "/calculo/limite.html#aproximar — (x² − 1)/(x − 1) → 2 quando x → 1."
+    },
+    {
+     "nome": "buraco_simplifica",
+     "doc": "/calculo/limite.html#aproximar — para x ≠ 1, (x² − 1)/(x − 1) = x + 1."
+    },
+    {
+     "nome": "lim_sinc",
+     "doc": "/calculo/limite.html#aproximar — sen x / x → 1 quando x → 0."
+    },
+    {
+     "nome": "salto_esquerda",
+     "doc": "/calculo/limite.html#quando — x/|x| → −1 pela esquerda."
+    },
+    {
+     "nome": "salto_direita",
+     "doc": "/calculo/limite.html#quando — x/|x| → 1 pela direita."
+    },
+    {
+     "nome": "esq_sub",
+     "doc": ""
+    },
+    {
+     "nome": "dir_sub",
+     "doc": ""
+    },
+    {
+     "nome": "salto_sem_limite",
+     "doc": "/calculo/limite.html#quando — o limite de x/|x| em 0 não existe."
+    },
+    {
+     "nome": "sq_tende_zero_pos",
+     "doc": "x² vai a 0 por valores positivos quando x → 0 com x ≠ 0."
+    },
+    {
+     "nome": "lim_explosao",
+     "doc": "/calculo/limite.html#quando — 1/x² → ∞ quando x → 0."
+    },
+    {
+     "nome": "explosao_numeros",
+     "doc": "/calculo/limite.html#aproximar — os números do texto de 1/x²: com h = 0,01, f = 1/0,0001 = 10.000; com h = 0,0001, 100 milhões."
+    },
+    {
+     "nome": "seq_tende",
+     "doc": "Uma sequência que vai a 0 por valores positivos, com sen(1/uₙ) fixo: uₙ = 1/(c + n·2π), com c > 0."
+    },
+    {
+     "nome": "oscila_sem_limite",
+     "doc": "/calculo/limite.html#quando — o limite de sen(1/x) em 0 não existe: perto de 0 há pontos onde ela vale 1 e pontos onde vale −1."
+    },
+    {
+     "nome": "buraco_maior_delta",
+     "doc": "/calculo/limite.html#epsilon — no buraco, δ = ε serve e é o maior δ: qualquer δ maior que ε falha (em x = 1 + ε)."
+    },
+    {
+     "nome": "sinc_entre",
+     "doc": "Entre 0 e π, sen y / y fica entre 0 e 1."
+    },
+    {
+     "nome": "sinc_eps_um",
+     "doc": "/calculo/limite.html#epsilon — sen x / x com ε = 1: δ = π serve, e nenhum δ maior serve (logo depois de π a função fica negativa)."
+    },
+    {
+     "nome": "salto_nenhum_delta",
+     "doc": "/calculo/limite.html#epsilon — no salto, com ε ≤ 1, nenhum δ serve, qualquer que seja o candidato L: −1 e 1 ficam a 2 de distância."
+    },
+    {
+     "nome": "continua_iff",
+     "doc": "/calculo/limite.html#continuidade — f é contínua em a exatamente quando o limite de f(x) quando x → a é f(a) (é a definição do Mathlib)."
+    },
+    {
+     "nome": "lim_inverso_infinito",
+     "doc": "/calculo/limite.html#infinito — 1/x → 0 quando x → ∞."
+    },
+    {
+     "nome": "lim_numero_e",
+     "doc": "/calculo/limite.html#infinito — (1 + 1/n)ⁿ → e."
+    },
+    {
+     "nome": "soma_pg",
+     "doc": "/calculo/limite.html#infinito — 1/2 + 1/4 + 1/8 + … = 1."
+    },
+    {
+     "nome": "ex1",
+     "doc": "Exercício 1 — (x² − 9)/(x − 3) → 6 quando x → 3."
+    },
+    {
+     "nome": "ex2",
+     "doc": "Exercício 2 — 2x + 1 é contínua, e o limite em 4 é f(4) = 9."
+    },
+    {
+     "nome": "ex3",
+     "doc": "Exercício 3 — 1/x em 0: vai a +∞ pela direita, a −∞ pela esquerda, e o limite não existe."
+    },
+    {
+     "nome": "ex4",
+     "doc": "Exercício 4 — com n = 10, (1 + 1/n)ⁿ = 2,5937424601 (≈ 2,594)."
+    },
+    {
+     "nome": "triplo_tende",
+     "doc": "3x vai a 0 sem passar por 0 quando x → 0 com x ≠ 0."
+    },
+    {
+     "nome": "ex5",
+     "doc": "Exercício 5 — sen(3x)/x → 3 quando x → 0."
+    },
+    {
+     "nome": "continuas",
+     "doc": "/calculo/limite.html#continuidade — polinômios, exponencial, seno e cosseno são contínuos em todo ponto (o exemplo de polinômio é 2x³ − x + 5)."
+    },
+    {
+     "nome": "tabela_engana",
+     "doc": "/calculo/limite.html#cuidados — a tabela engana: sen(π/x) vale 0 em x = 1/10, 1/100, 1/1000, … (sen(10ᵏ·π) = 0)."
+    },
+    {
+     "nome": "seq_pi_tende",
+     "doc": "Uma sequência que vai a 0 por valores positivos, com sen(π/xₙ) fixo: xₙ = π/(c + n·2π), com c > 0."
+    },
+    {
+     "nome": "oscila_pi_sem_limite",
+     "doc": "/calculo/limite.html#cuidados — mesmo assim, o limite de sen(π/x) em 0 não existe: perto de 0 ela também vale 1 e −1."
+    },
+    {
+     "nome": "metade_tende",
+     "doc": "x/2 vai a 0 sem passar por 0 quando x → 0 com x ≠ 0."
+    },
+    {
+     "nome": "lim_um_menos_cos",
+     "doc": "/calculo/limite.html#cuidados — (1 − cos x)/x² → 1/2 quando x → 0 (o computador, com x = 10⁻⁸, dá 0: a conta perde todos os algarismos)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Logaritmos.lean",
+   "titulo": "Logaritmos — o expoente que falta",
+   "grupo": "matematica",
+   "n": 30,
+   "pt": [
+    {
+     "url": "/matematica-basica/logaritmos.html",
+     "titulo": "Logaritmos — O Expoente que Falta"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/logarithms.html",
+     "titulo": "Logarithms — The Missing Exponent"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "definicao",
+     "doc": "log_b x = y ⇔ b^y = x, para b > 0, b ≠ 1 e x > 0."
+    },
+    {
+     "nome": "log2_de_8",
+     "doc": "Exemplo do início: log₂ 8 = 3, porque 2³ = 8."
+    },
+    {
+     "nome": "produto",
+     "doc": "Logaritmo do produto, para x, y > 0."
+    },
+    {
+     "nome": "quociente",
+     "doc": "Logaritmo do quociente, para x, y > 0."
+    },
+    {
+     "nome": "potencia",
+     "doc": "Logaritmo da potência, para x > 0 e qualquer expoente real k."
+    },
+    {
+     "nome": "mudanca_ln",
+     "doc": "Mudança de base pelo ln: log_b x = ln x / ln b."
+    },
+    {
+     "nome": "mudanca_geral",
+     "doc": "Mudança de base para qualquer base c > 0, c ≠ 1 (a página cita c = 10)."
+    },
+    {
+     "nome": "inverso_potencia",
+     "doc": "Potência e logaritmo se desfazem: b^(log_b x) = x para x > 0."
+    },
+    {
+     "nome": "inverso_log",
+     "doc": "… e log_b(b^k) = k para todo k real."
+    },
+    {
+     "nome": "log_de_um",
+     "doc": "log_b 1 = 0."
+    },
+    {
+     "nome": "log_da_base",
+     "doc": "log_b b = 1, para b > 0, b ≠ 1."
+    },
+    {
+     "nome": "potencia_positiva",
+     "doc": "Nenhuma potência de base positiva dá zero ou negativo: b^y > 0."
+    },
+    {
+     "nome": "base_um_nao_serve",
+     "doc": "Base 1 não serve: 1^y = 1 para todo y, então 1^y = 5 não tem solução."
+    },
+    {
+     "nome": "log10_de_500",
+     "doc": "Parte inteira do log₁₀ e número de algarismos: 10² ≤ 500 < 10³, logo 2 ≤ log₁₀ 500 < 3, e 500 tem 3 algarismos."
+    },
+    {
+     "nome": "bits_para_1000",
+     "doc": "Bits: 2⁹ < 1000 ≤ 2¹⁰, logo 9 < log₂ 1000 ≤ 10 (são precisos 10 bits)."
+    },
+    {
+     "nome": "soma_so_se",
+     "doc": "Logaritmo da soma: log_b(x + y) = log_b x + log_b y só quando x + y = x · y (b > 0, b ≠ 1, x, y > 0)."
+    },
+    {
+     "nome": "soma_inteiros",
+     "doc": "Com os inteiros dos controles (x ≥ 1, y ≥ 2), x + y = x · y só com x = y = 2."
+    },
+    {
+     "nome": "soma_contraexemplo",
+     "doc": "Contraexemplo da soma: log₂(2 + 6) = 3, mas log₂ 2 + log₂ 6 = log₂ 12 ≠ 3."
+    },
+    {
+     "nome": "divisao_e_mudanca",
+     "doc": "Dividir logaritmos é mudar de base: log_b x / log_b y = log_y x."
+    },
+    {
+     "nome": "divisao_contraexemplo",
+     "doc": "… e não é o logaritmo da divisão: log₂ 8 / log₂ 2 = 3, mas log₂(8/2) = 2."
+    },
+    {
+     "nome": "divisao_coincidencias",
+     "doc": "As duas coincidências dos controles: log₂ 16 / log₂ 4 = log₂(16/4) = 2 e log₃ 81 / log₃ 9 = log₃(81/9) = 2."
+    },
+    {
+     "nome": "tempo_resolve",
+     "doc": "Com fator g > 0, g ≠ 1 por período e meta M > 0, t = ln M / ln g resolve g^t = M."
+    },
+    {
+     "nome": "populacao",
+     "doc": "t = ln 1,6 / ln 1,02 resolve a equação, e fica entre 23 e 24 anos."
+    },
+    {
+     "nome": "exercicio1",
+     "doc": "1. log₂ 32 = 5 e log₃ 81 = 4."
+    },
+    {
+     "nome": "exercicio2",
+     "doc": "2. log₁₀ 0,001 = −3."
+    },
+    {
+     "nome": "exercicio3",
+     "doc": "3. log 2 + log 5 = 1 (base 10)."
+    },
+    {
+     "nome": "exercicio4",
+     "doc": "4. 2^x = 50 tem x = log 50 / log 2 (em qualquer base: aqui, ln), entre 5 e 6."
+    },
+    {
+     "nome": "exercicio5",
+     "doc": "5. A 6% ao ano, t = ln 2 / ln 1,06 fica entre 11 e 12: dobra no fim do 12º ano."
+    },
+    {
+     "nome": "exercicio6",
+     "doc": "6. 2¹⁰⁰ tem 31 algarismos."
+    },
+    {
+     "nome": "exercicio6_log",
+     "doc": "6, pelo logaritmo: 30 ≤ log₁₀ 2¹⁰⁰ < 31."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Matrizes.lean",
+   "titulo": "Matrizes",
+   "grupo": "matematica",
+   "n": 25,
+   "pt": [
+    {
+     "url": "/matematica-basica/matrizes.html",
+     "titulo": "Matrizes — Tabelas que se Multiplicam"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/matrices.html",
+     "titulo": "Matrices — Tables That Multiply"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "identidade",
+     "doc": "A identidade não muda nada: A · I = I · A = A (A quadrada)."
+    },
+    {
+     "nome": "ab",
+     "doc": "Exercício 3 e o exemplo \"AB ≠ BA\": B = (0 1 / 1 0) troca as colunas de A (em AB) e as linhas de A (em BA)."
+    },
+    {
+     "nome": "ba",
+     "doc": ""
+    },
+    {
+     "nome": "ab_ne_ba",
+     "doc": ""
+    },
+    {
+     "nome": "quadrado_soma",
+     "doc": "Sempre: (A + B)² = A² + AB + BA + B²."
+    },
+    {
+     "nome": "quadrado_soma_iff",
+     "doc": "A fórmula dos números, A² + 2AB + B², vale exatamente quando AB = BA."
+    },
+    {
+     "nome": "quadrado_falha",
+     "doc": "Contraexemplo com as matrizes do exercício 3."
+    },
+    {
+     "nome": "inversa",
+     "doc": "Com ad − bc ≠ 0, a matriz (1/(ad − bc))·(d −b / −c a) é inversa dos dois lados."
+    },
+    {
+     "nome": "sem_inversa",
+     "doc": "Com ad − bc = 0 não há inversa: nenhuma B dá A · B = I."
+    },
+    {
+     "nome": "linhas_proporcionais",
+     "doc": "Determinante zero: uma linha é a outra multiplicada por um número."
+    },
+    {
+     "nome": "pedidos",
+     "doc": "Pedidos × preços: (2 1 0 / 1 3 2) · (4, 5, 7) = (13, 33); o terceiro pedido (0 2 1) dá 17."
+    },
+    {
+     "nome": "exemplo_det",
+     "doc": "Exemplo resolvido: o sistema 2x + y = 5, 5x + 3y = 13 pela inversa."
+    },
+    {
+     "nome": "exemplo_inversa",
+     "doc": ""
+    },
+    {
+     "nome": "exemplo_solucao",
+     "doc": ""
+    },
+    {
+     "nome": "exemplo_outro_lado",
+     "doc": "Com o lado direito (6, 16), a mesma inversa dá (2, 2)."
+    },
+    {
+     "nome": "exemplo_sistema",
+     "doc": ""
+    },
+    {
+     "nome": "normais",
+     "doc": "Regressão: com X = (1 1 / 1 2 / 1 3) e y = (2, 3, 5), XᵀX = (3 6 / 6 14) e Xᵀy = (10, 23)."
+    },
+    {
+     "nome": "normais_inversa",
+     "doc": ""
+    },
+    {
+     "nome": "normais_solucao",
+     "doc": ""
+    },
+    {
+     "nome": "ex2",
+     "doc": ""
+    },
+    {
+     "nome": "ex4",
+     "doc": ""
+    },
+    {
+     "nome": "ex5",
+     "doc": ""
+    },
+    {
+     "nome": "inversa_2x2",
+     "doc": "A inversa 2 × 2: se ad − bc ≠ 0, a matriz (1/(ad − bc)) · [[d, −b], [−c, a]] desfaz A pelos dois lados. A hipótese ad − bc ≠ 0 é a que a página chama de \"quando existe\"."
+    },
+    {
+     "nome": "det_2x2",
+     "doc": "O determinante 2 × 2 é ad − bc."
+    },
+    {
+     "nome": "produto_nao_comuta",
+     "doc": "A ordem importa: existem matrizes 2 × 2 com AB ≠ BA."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/MdcMmc.lean",
+   "titulo": "MDC e MMC",
+   "grupo": "matematica",
+   "n": 34,
+   "pt": [
+    {
+     "url": "/matematica-basica/mdc.html",
+     "titulo": "MDC — Máximo Divisor Comum"
+    },
+    {
+     "url": "/matematica-basica/mmc.html",
+     "titulo": "MMC — Mínimo Múltiplo Comum"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/gcd.html",
+     "titulo": "GCD — Greatest Common Divisor"
+    },
+    {
+     "url": "/en/elementary-math/lcm.html",
+     "titulo": "LCM — Least Common Multiple"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "mdc_divide",
+     "doc": "O MDC divide cada número, e todo divisor comum divide o MDC (por isso ele é o maior divisor comum)."
+    },
+    {
+     "nome": "divisor_comum_divide_mdc",
+     "doc": ""
+    },
+    {
+     "nome": "mdc_le",
+     "doc": "Com a e b positivos, o MDC não passa do menor deles."
+    },
+    {
+     "nome": "mdc_fatoracao",
+     "doc": "Pela fatoração: o MDC leva cada primo com o menor expoente (a, b ≠ 0)."
+    },
+    {
+     "nome": "euclides_passo",
+     "doc": "Algoritmo de Euclides, um passo: trocar (a, b) por (b, resto de a ÷ b) não muda o MDC."
+    },
+    {
+     "nome": "divide_resto",
+     "doc": "Por que funciona: quem divide a e b divide o resto de a ÷ b …"
+    },
+    {
+     "nome": "divide_dividendo",
+     "doc": "… e quem divide b e o resto divide a, porque a = q·b + resto."
+    },
+    {
+     "nome": "euclides_fim",
+     "doc": "Quando o resto é zero, o divisor é o MDC: MDC(b, 0) = b."
+    },
+    {
+     "nome": "mdc_tres",
+     "doc": "Com três ou mais números, de dois em dois: os divisores comuns de a, b e c são exatamente os divisores de MDC(MDC(a, b), c)."
+    },
+    {
+     "nome": "divide_pelo_mdc",
+     "doc": "Dividir numerador e denominador pelo MDC deixa a fração irredutível."
+    },
+    {
+     "nome": "mmc_multiplo",
+     "doc": "O MMC é múltiplo de cada número, e divide todo múltiplo comum (por isso ele é o menor múltiplo comum positivo)."
+    },
+    {
+     "nome": "mmc_divide_multiplo_comum",
+     "doc": ""
+    },
+    {
+     "nome": "mmc_ge",
+     "doc": "Com a e b positivos, o MMC é pelo menos o maior deles."
+    },
+    {
+     "nome": "mmc_fatoracao",
+     "doc": "Pela fatoração: o MMC leva cada primo com o maior expoente (a, b ≠ 0)."
+    },
+    {
+     "nome": "tabela_passo",
+     "doc": "Tabela de divisões, um passo: se o primo p divide a, divide b ou divide os dois, o MMC é p vezes o MMC da linha de baixo, em que só desce dividido quem é divisível por p."
+    },
+    {
+     "nome": "mdc_vezes_mmc",
+     "doc": "Com dois números: MDC × MMC = produto."
+    },
+    {
+     "nome": "mmc_primos_entre_si",
+     "doc": "Primos entre si (MDC = 1): o MMC é o produto."
+    },
+    {
+     "nome": "atalho_falha_tres",
+     "doc": "O atalho não vale com três números: para 2, 4 e 8, MDC × MMC = 2 · 8 = 16, mas o produto é 64."
+    },
+    {
+     "nome": "ex_mdc",
+     "doc": ""
+    },
+    {
+     "nome": "ex_euclides",
+     "doc": "Euclides para 120 e 84: 120 = 1·84 + 36; 84 = 2·36 + 12; 36 = 3·12 + 0."
+    },
+    {
+     "nome": "ex_problemas_mdc",
+     "doc": "Grupos e tábuas: 12/6 = 2, 18/6 = 3; 120/12 + 84/12 = 10 + 7 = 17."
+    },
+    {
+     "nome": "ex_fracao_irredutivel",
+     "doc": ""
+    },
+    {
+     "nome": "ex_mmc",
+     "doc": ""
+    },
+    {
+     "nome": "ex_atalho",
+     "doc": ""
+    },
+    {
+     "nome": "ex_fracoes_mmc",
+     "doc": ""
+    },
+    {
+     "nome": "ex_maquinas",
+     "doc": "Máquinas: 36/12 = 3 e 36/18 = 2 manutenções."
+    },
+    {
+     "nome": "mmc_tres",
+     "doc": "MMC de três números, de dois em dois: os múltiplos comuns de a, b e c são exatamente os múltiplos de MMC(MMC(a, b), c)."
+    },
+    {
+     "nome": "produto_nao_e_mmc",
+     "doc": "O produto é múltiplo comum, mas não o menor: 4 · 6 = 24 e MMC(4, 6) = 12."
+    },
+    {
+     "nome": "primos_entre_si_nao_primos",
+     "doc": "Primos entre si sem serem primos: 8 = 2³, 9 = 3² e MDC(8, 9) = 1."
+    },
+    {
+     "nome": "ex_kits",
+     "doc": "Kits: 48 = 2⁴·3, 84 = 2²·3·7, MDC = 12; Euclides 84 = 1·48 + 36, 48 = 1·36 + 12, 36 = 3·12; 4 lápis e 7 borrachas por kit; 13 não divide 48; os divisores comuns são 1, 2, 3, 4, 6 e 12; MDC(4, 7) = 1."
+    },
+    {
+     "nome": "ex_kits_divisoes",
+     "doc": "As divisões da fatoração no texto do exemplo."
+    },
+    {
+     "nome": "ex_kits_divisores_comuns",
+     "doc": ""
+    },
+    {
+     "nome": "ex_sensores",
+     "doc": "Sensores: 2³·3·5 = 120 = 8·15 = 6·20 = 5·24; 120 min = 2 h."
+    },
+    {
+     "nome": "ex_exercicios_mmc",
+     "doc": "1/4 = 15/60, 1/6 = 10/60, 1/10 = 6/60; 31 é primo e MDC(31, 60) = 1; 72 = 12·6 = 9·8 = 8·9."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/CaraOuCoroa.lean",
+   "titulo": "Mistérios do cara ou coroa",
+   "grupo": "posts",
+   "n": 14,
+   "pt": [
+    {
+     "url": "/cara-ou-coroa/",
+     "titulo": "Mistérios do cara ou coroa"
+    }
+   ],
+   "en": [
+    {
+     "url": "/coin-toss-mysteries/",
+     "titulo": "Mysteries of the coin toss"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "esperanca_bernoulli",
+     "doc": "Esperança de uma variável de Bernoulli(p): (1 − p)·0 + p·1 = p. Post: /cara-ou-coroa/ (seção \"Formalizando o cara ou coroa como variável de Bernoulli\")."
+    },
+    {
+     "nome": "variancia_bernoulli",
+     "doc": "Variância de uma variável de Bernoulli(p): (1 − p)·(0 − p)² + p·(1 − p)² = p(1 − p). Post: /cara-ou-coroa/ (seção \"Formalizando o cara ou coroa como variável de Bernoulli\")."
+    },
+    {
+     "nome": "bernoulli_moeda_justa",
+     "doc": "Na moeda justa (p = 1/2), a Bernoulli tem esperança 1/2 e variância 1/4. Post: /cara-ou-coroa/ (seção 2)."
+    },
+    {
+     "nome": "binomial_moeda_justa",
+     "doc": "Simplificação da Binomial para moeda justa (p = 1/2): para 0 ≤ k ≤ n, C(n, k)·(1/2)^k·(1 − 1/2)^(n − k) = C(n, k) / 2^n. Post: /cara-ou-coroa/ (seção \"Vários lançamentos: contagem de caras e distribuição Binomial\")."
+    },
+    {
+     "nome": "soma_binomial_moeda_justa",
+     "doc": "As probabilidades da Binomial(n, 1/2) somam 1: Σ_{k=0}^n C(n, k) / 2^n = 1. Post: /cara-ou-coroa/ (seção 3)."
+    },
+    {
+     "nome": "variancia_proporcao",
+     "doc": "Variância da proporção amostral p̂ₙ = X/n para moeda justa, com n ≥ 1: (1/n²)·(n/4) = 1/(4n). Post: /cara-ou-coroa/ (seção 5)."
+    },
+    {
+     "nome": "desvio_padrao_proporcao",
+     "doc": "Desvio padrão da proporção amostral p̂ₙ para moeda justa, com n ≥ 1: √(1/(4n)) = 1/(2√n). Post: /cara-ou-coroa/ (seção 5)."
+    },
+    {
+     "nome": "cota_chebyshev_tende_zero",
+     "doc": "A cota de Chebyshev 1/(4nε²) tende a 0 quando n → ∞, para todo ε > 0. Post: /cara-ou-coroa/ (seção \"Uma demonstração curta de lousa via Chebyshev\")."
+    },
+    {
+     "nome": "chebyshev_moeda_justa",
+     "doc": "Lei Fraca dos Grandes Números via Chebyshev para lançamentos i.i.d. com média 1/2 e variância 1/4: para todo n ≥ 1 e ε > 0, P(|p̂ₙ − 1/2| ≥ ε) ≤ 1/(4nε²). Post: /cara-ou-coroa/ (seção \"Uma demonstração curta de lousa via Chebyshev\")."
+    },
+    {
+     "nome": "tempo_espera_moeda_justa",
+     "doc": "Tempo de espera esperado até k caras consecutivas em moeda justa: se μ(0) = 0 e μ(k + 1) = μ(k) + 1 + (1/2)·μ(k + 1) (chegar a k caras, lançar mais uma vez: com prob. 1/2 acaba, com prob. 1/2 volta à estaca zero), então μ(k) = 2^(k + 1) − 2 para todo k ∈ ℕ. Post: /cara-ou-coroa/ (seção \"Tentando sem parar: tempo esperado até aparecer uma sequência\")."
+    },
+    {
+     "nome": "tempo_espera_geral",
+     "doc": "Fórmula geral de Feller (Vol. 1, Cap. XIII, §7) para o tempo de espera até k sucessos consecutivos com probabilidade p ∈ (0, 1): se μ(0) = 0 e μ(k + 1) = μ(k) + 1 + (1 − p)·μ(k + 1), então μ(k) = (1 − p^k) / ((1 − p)·p^k). Post: /cara-ou-coroa/ (seção 13)."
+    },
+    {
+     "nome": "tempo_espera_geral_em_meio",
+     "doc": "Especialização de Feller para moeda justa (p = 1/2): (1 − (1/2)^k) / ((1 − 1/2)·(1/2)^k) = 2^(k + 1) − 2. Post: /cara-ou-coroa/ (seção 13)."
+    },
+    {
+     "nome": "esperanca_janelas_sobrepostas",
+     "doc": "Número esperado de janelas (possivelmente sobrepostas) de k caras consecutivas em n lançamentos justos (com k ≤ n): há n − k + 1 janelas, cada uma com probabilidade 1/2^k, logo a esperança da soma é (n − k + 1) / 2^k. Post: /cara-ou-coroa/ (seção 11)."
+    },
+    {
+     "nome": "contas_exatas",
+     "doc": "Contas exatas dos exemplos do post: Exemplo A (C(5,3)/2^5 = 5/16 = 0,3125), Exemplo B (1 − (1/2)^3 = 7/8 = 0,875), Exemplo C ((1/2)^10 = 1/1024), tempo de espera para k = 10 (2^11 − 2 = 2046), 2^100 e E[T] = 2^101 − 2 para k = 100, e segundos em um ano juliano (365,25 dias)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Preditivos.lean",
+   "titulo": "Modelos Preditivos",
+   "grupo": "areas",
+   "n": 11,
+   "pt": [
+    {
+     "url": "/pt/analise-de-dados/modelos-preditivos",
+     "titulo": "Modelos Preditivos"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/data-analysis/predictive-models",
+     "titulo": "Predictive Models"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "soma_abs_sq_le",
+     "doc": "(Σ|eᵢ|)² ≤ n·Σeᵢ² (desigualdade de Cauchy–Schwarz com o vetor de uns). Seção 3."
+    },
+    {
+     "nome": "eam_le_reqm",
+     "doc": "O EAM nunca passa da REQM: Σ|eᵢ|/n ≤ √(Σeᵢ²/n). Seção 3."
+    },
+    {
+     "nome": "media_minimiza",
+     "doc": "A linha de base \"prever sempre a média\" é a constante de menor erro quadrático: Σ(yᵢ − c)² = Σ(yᵢ − ȳ)² + n(ȳ − c)² ≥ Σ(yᵢ − ȳ)². Seção 3."
+    },
+    {
+     "nome": "contas_sorvete",
+     "doc": "Contas do exemplo do sorvete: Sxx = 70, Sxy = 350, b = 5, a = −50; no teste, erros 3, −3 e 4, EAM = 10/3 e REQM² = 34/3; a média do treino (75) tem REQM² = 874/3. Seção 2."
+    },
+    {
+     "nome": "f1_formula",
+     "doc": "F1, a média harmônica da precisão e da sensibilidade, é igual a 2VP/(2VP + FP + FN). Seção 5.3."
+    },
+    {
+     "nome": "acuracia_ponderada",
+     "doc": "A acurácia é a média da sensibilidade e da especificidade, ponderada pelo número de positivos P = VP + FN e de negativos N = VN + FP. Seção 5.3."
+    },
+    {
+     "nome": "contas_matriz",
+     "doc": "Contas do exemplo: acurácia 29/32, precisão 11/12, sensibilidade 11/13, especificidade 18/19 e F1 = 22/25. Seção 5.3."
+    },
+    {
+     "nome": "limiar_vp",
+     "doc": "Baixar o limiar (t' ≤ t) nunca diminui o número de verdadeiros positivos (logo a sensibilidade sobe ou fica igual) e nunca aumenta o de verdadeiros negativos (a especificidade cai ou fica igual). `p i` é a probabilidade prevista e `y i` diz se o caso é positivo. Seção 5.4."
+    },
+    {
+     "nome": "limiar_vn",
+     "doc": ""
+    },
+    {
+     "nome": "logistica_entre",
+     "doc": "A função logística p = 1/(1 + e^(−η)) fica sempre entre 0 e 1, para qualquer η."
+    },
+    {
+     "nome": "logito_da_logistica",
+     "doc": "… e o logaritmo da chance, log(p/(1 − p)), volta a ser η: o modelo é linear na escala do log da chance. Seção 5.1."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Modulo.lean",
+   "titulo": "Módulo e valor absoluto",
+   "grupo": "matematica",
+   "n": 48,
+   "pt": [
+    {
+     "url": "/matematica-basica/modulo.html",
+     "titulo": "Módulo e Valor Absoluto — A Distância na Reta"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/absolute-value.html",
+     "titulo": "Absolute Value — Distance on the Number Line"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "def_pos",
+     "doc": "|x| = x se x ≥ 0, e |x| = −x se x < 0."
+    },
+    {
+     "nome": "def_neg",
+     "doc": ""
+    },
+    {
+     "nome": "nao_negativo",
+     "doc": "O módulo nunca é negativo e só dá zero para o zero."
+    },
+    {
+     "nome": "zero_sse",
+     "doc": ""
+    },
+    {
+     "nome": "raiz_quadrado",
+     "doc": "Para todo x real, |x| = √(x²)."
+    },
+    {
+     "nome": "distancia",
+     "doc": "|x − a| é o comprimento do trecho entre x e a: max − min."
+    },
+    {
+     "nome": "igual",
+     "doc": ""
+    },
+    {
+     "nome": "menor",
+     "doc": ""
+    },
+    {
+     "nome": "menor_igual",
+     "doc": ""
+    },
+    {
+     "nome": "maior",
+     "doc": ""
+    },
+    {
+     "nome": "maior_igual",
+     "doc": ""
+    },
+    {
+     "nome": "igual_neg",
+     "doc": ""
+    },
+    {
+     "nome": "menor_neg",
+     "doc": ""
+    },
+    {
+     "nome": "menor_igual_neg",
+     "doc": ""
+    },
+    {
+     "nome": "maior_neg",
+     "doc": ""
+    },
+    {
+     "nome": "maior_igual_zero",
+     "doc": ""
+    },
+    {
+     "nome": "igual_zero",
+     "doc": "Distância zero: só o próprio a."
+    },
+    {
+     "nome": "menor_igual_zero",
+     "doc": ""
+    },
+    {
+     "nome": "maior_zero",
+     "doc": "Distância maior que zero: todo x, menos o próprio a."
+    },
+    {
+     "nome": "oposto",
+     "doc": ""
+    },
+    {
+     "nome": "produto",
+     "doc": ""
+    },
+    {
+     "nome": "quociente",
+     "doc": "O quociente: com b = 0 a fração nem existe na página, que exige b ≠ 0."
+    },
+    {
+     "nome": "ordem",
+     "doc": ""
+    },
+    {
+     "nome": "raiz",
+     "doc": ""
+    },
+    {
+     "nome": "triangular",
+     "doc": "A desigualdade triangular, que sempre vale."
+    },
+    {
+     "nome": "soma_mesmo_sinal",
+     "doc": "Com sinais iguais (ou um deles zero), vale a igualdade."
+    },
+    {
+     "nome": "soma_ambos_neg",
+     "doc": ""
+    },
+    {
+     "nome": "soma_falha",
+     "doc": "Contraexemplo do card, com os valores iniciais a = −4, b = 3."
+    },
+    {
+     "nome": "raiz_falha",
+     "doc": "√(a²) = a só com a ≥ 0; com a = −4 dá 4."
+    },
+    {
+     "nome": "raiz_nao_neg",
+     "doc": ""
+    },
+    {
+     "nome": "sinal_fora",
+     "doc": ""
+    },
+    {
+     "nome": "igual_negativo",
+     "doc": ""
+    },
+    {
+     "nome": "menor_tres",
+     "doc": ""
+    },
+    {
+     "nome": "menor_tres_falha",
+     "doc": "Escrever só x < 3 deixa entrar o −10, que está a 10 do zero."
+    },
+    {
+     "nome": "centro",
+     "doc": ""
+    },
+    {
+     "nome": "peca",
+     "doc": ""
+    },
+    {
+     "nome": "peca_provas",
+     "doc": ""
+    },
+    {
+     "nome": "margem",
+     "doc": ""
+    },
+    {
+     "nome": "erro_absoluto",
+     "doc": ""
+    },
+    {
+     "nome": "desvios_somam_zero",
+     "doc": "Os desvios em torno da média somam zero (dois valores, para ilustrar)."
+    },
+    {
+     "nome": "ex1",
+     "doc": ""
+    },
+    {
+     "nome": "ex2",
+     "doc": ""
+    },
+    {
+     "nome": "ex3",
+     "doc": ""
+    },
+    {
+     "nome": "ex4",
+     "doc": ""
+    },
+    {
+     "nome": "ex5",
+     "doc": ""
+    },
+    {
+     "nome": "ex6",
+     "doc": ""
+    },
+    {
+     "nome": "ex6_maioria",
+     "doc": "E o intervalo inteiro fica acima de 50."
+    },
+    {
+     "nome": "provas_exercicios",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/MultiplicacaoMental.lean",
+   "titulo": "Multiplicação de cabeça — técnicas de cálculo mental",
+   "grupo": "matematica",
+   "n": 26,
+   "pt": [
+    {
+     "url": "/matematica-basica/multiplicacao-mental.html",
+     "titulo": "Multiplicação de Cabeça — Técnicas de Cálculo Mental"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/mental-multiplication.html",
+     "titulo": "Mental Multiplication — Techniques for Multiplying in Your Head"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "por_partes",
+     "doc": "Por partes: 7 × 48 = 7 × 40 + 7 × 8."
+    },
+    {
+     "nome": "por_partes_sub",
+     "doc": "E com subtração."
+    },
+    {
+     "nome": "quatro_pedacos",
+     "doc": "Os quatro pedaços do retângulo de 2 × 2 algarismos: 23 × 14 = 20 × 10 + 20 × 4 + 3 × 10 + 3 × 4."
+    },
+    {
+     "nome": "compensar",
+     "doc": "Arredondar e compensar: multiplicar pelo redondo x + c e tirar as c vezes a mais de y. 7 × 49 = 7 × 50 − 7 × 1."
+    },
+    {
+     "nome": "dobra_metade",
+     "doc": "Dobrar um e dividir o outro pela metade não muda o produto: 25 × 16 = 50 × 8."
+    },
+    {
+     "nome": "dobrar_os_dois",
+     "doc": "Dobrar os dois multiplica por 4 (armadilha 25 × 16 ≠ 50 × 32)."
+    },
+    {
+     "nome": "fatores",
+     "doc": "Fatores: ×4 é dobrar duas vezes, ×8 três vezes, ×12 é ×3 e dobrar duas vezes."
+    },
+    {
+     "nome": "pelo_redondo",
+     "doc": "×5 é ×10 e metade; ×50, ×100 e metade; ×25, ×100 e um quarto; ×125, ×1.000 e um oitavo. Em ℕ, as divisões são exatas."
+    },
+    {
+     "nome": "metades",
+     "doc": "Dividir por 4 é tirar a metade duas vezes; por 8, três."
+    },
+    {
+     "nome": "vezes_dez",
+     "doc": "Vezes 10, os algarismos andam uma casa: a lista de algarismos (das unidades para cima) ganha um 0 na frente."
+    },
+    {
+     "nome": "vizinhos_valor",
+     "doc": "O valor da lista dos vizinhos é p + 11 vezes o número."
+    },
+    {
+     "nome": "vezes_onze",
+     "doc": "Vezes 11: o número com os vizinhos somados (o vai um é só escrever esses valores na base 10), para qualquer quantidade de algarismos."
+    },
+    {
+     "nome": "onze_exemplos",
+     "doc": "43 × 11: 4, 4 + 3, 3. E 87 × 11: 8, 15, 7, que com o vai um dá 957."
+    },
+    {
+     "nome": "onze_dez_mais_um",
+     "doc": "×11 é ×10 mais uma vez."
+    },
+    {
+     "nome": "quadrado_cinco",
+     "doc": "Quadrado de um número terminado em 5."
+    },
+    {
+     "nome": "soma_pela_diferenca",
+     "doc": "Soma pela diferença."
+    },
+    {
+     "nome": "zeros_do_fim",
+     "doc": "Os zeros dos dois fatores voltam todos: 300 × 4.000 = 12 com 5 zeros."
+    },
+    {
+     "nome": "ultimo_algarismo",
+     "doc": "O último algarismo do produto depende só dos últimos algarismos."
+    },
+    {
+     "nome": "par",
+     "doc": "Um fator par deixa o produto par."
+    },
+    {
+     "nome": "noves_fora",
+     "doc": "Noves fora para o produto: os restos por 9 das somas de algarismos se multiplicam."
+    },
+    {
+     "nome": "noves_fora_troca",
+     "doc": "O limite: 322 e 232 têm a mesma soma de algarismos."
+    },
+    {
+     "nome": "exemplos_noves",
+     "doc": "Os exemplos dos noves fora: 23 × 14 = 322 passa; 7 × 48 = 326 não passa."
+    },
+    {
+     "nome": "contas_das_tecnicas",
+     "doc": ""
+    },
+    {
+     "nome": "contas_dos_casos_especiais",
+     "doc": ""
+    },
+    {
+     "nome": "cadernos",
+     "doc": "Os seis cadernos, em centavos: 6 × 14,90 = 89,40."
+    },
+    {
+     "nome": "exercicios",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Aniversario.lean",
+   "titulo": "O problema do aniversário",
+   "grupo": "posts",
+   "n": 8,
+   "pt": [
+    {
+     "url": "/paradoxo-do-aniversario/",
+     "titulo": "Paradoxo do aniversário: por que 23 pessoas bastam para passar de 50%"
+    }
+   ],
+   "en": [
+    {
+     "url": "/birthday-paradox/",
+     "titulo": "The birthday paradox: why 23 people are enough to pass 50%"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "numero_de_pares",
+     "doc": "Num grupo de n pessoas há n(n − 1)/2 pares (seção \"Por que a intuição falha\")."
+    },
+    {
+     "nome": "total_de_casos",
+     "doc": "Com d dias possíveis, as n pessoas têm dⁿ listas de aniversários (seção \"A conta exata\")."
+    },
+    {
+     "nome": "casos_todos_diferentes",
+     "doc": "As listas em que todos os aniversários são diferentes são d · (d − 1) ⋯ (d − n + 1) = d!/(d − n)! (seção \"A conta exata\")."
+    },
+    {
+     "nome": "complemento",
+     "doc": "Regra do complemento na contagem: as listas com alguma repetição são as que não têm todos os aniversários diferentes, e a fração delas é 1 menos a fração das listas sem repetição (seção \"A conta exata\")."
+    },
+    {
+     "nome": "casa_dos_pombos",
+     "doc": "Com mais pessoas que dias, dois aniversários iguais são certos (seção \"A conta exata\")."
+    },
+    {
+     "nome": "fracao_como_produto",
+     "doc": "A fração de listas sem repetição é o produto (d/d)·((d − 1)/d)⋯((d − n + 1)/d), quando n ≤ d (seção \"A conta exata\")."
+    },
+    {
+     "nome": "cota_exponencial",
+     "doc": "Para n ≤ d, a chance de todos diferentes nunca passa de e^(−n(n−1)/(2d)); logo a chance de coincidência é sempre pelo menos 1 − e^(−n(n−1)/(2d)) (seção \"Uma conta de cabeça\")."
+    },
+    {
+     "nome": "dias_desiguais_duas_pessoas",
+     "doc": "Duas pessoas: se o dia i tem probabilidade pᵢ (pᵢ ≥ 0, soma 1), a chance de as duas nascerem no mesmo dia é Σ pᵢ², que nunca é menor que 1/d, o valor com dias igualmente prováveis (seção \"E se os dias não forem igualmente prováveis?\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/FuncaoElementar.lean",
+   "titulo": "O que é uma função — domínio, imagem e gráfico",
+   "grupo": "matematica",
+   "n": 19,
+   "pt": [
+    {
+     "url": "/matematica-basica/funcao.html",
+     "titulo": "O que é uma Função — Domínio, Imagem e Gráfico"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/function.html",
+     "titulo": "What Is a Function — Domain, Range and Graph"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "circulo_nao_e_funcao",
+     "doc": "O círculo x² + y² = 16 não é o gráfico de nenhuma função y = f(x): a reta x = 0 o corta em y = 4 e em y = −4."
+    },
+    {
+     "nome": "parabola_deitada_nao_e_funcao",
+     "doc": "A \"parábola deitada\" x = y² − 2 também não: a reta x = −1 a corta em y = 1 e em y = −1."
+    },
+    {
+     "nome": "circulo_dois_cortes",
+     "doc": "Quantas vezes a reta vertical x = c corta o círculo de raio 4: duas quando |c| < 4 (os pontos (c, ±√(16 − c²)) são distintos)."
+    },
+    {
+     "nome": "circulo_sem_cortes",
+     "doc": "E nenhuma quando |c| > 4."
+    },
+    {
+     "nome": "quadrado_soma",
+     "doc": "f(a + b) = f(a) + f(b), com f(x) = x², só quando a·b = 0."
+    },
+    {
+     "nome": "quadrado_dobro",
+     "doc": "f(2x) = 2f(x), com f(x) = x², só quando x = 0."
+    },
+    {
+     "nome": "linear_soma",
+     "doc": "Com f(x) = 3x a soma passa para fora sempre."
+    },
+    {
+     "nome": "afim_imagem",
+     "doc": "Com a ≠ 0, todo y real é atingido, em x = (y − b)/a: a imagem é ℝ."
+    },
+    {
+     "nome": "afim_constante",
+     "doc": "Com a = 0, a função é constante: a imagem é só {b}."
+    },
+    {
+     "nome": "quadratica_vertice",
+     "doc": "Forma do vértice: ax² + bx + c = a(x + b/(2a))² + (4ac − b²)/(4a)."
+    },
+    {
+     "nome": "quadratica_imagem_pos",
+     "doc": "Com a > 0, o menor valor é y_v = (4ac − b²)/(4a), atingido em x = −b/(2a): a imagem é [y_v, +∞)."
+    },
+    {
+     "nome": "quadratica_imagem_neg",
+     "doc": "Com a < 0, o maior valor é y_v: a imagem é (−∞, y_v]."
+    },
+    {
+     "nome": "raiz_dominio_pos",
+     "doc": "Domínio com a > 0: ax + b ≥ 0 ⟺ x ≥ −b/a."
+    },
+    {
+     "nome": "raiz_dominio_neg",
+     "doc": "Domínio com a < 0: ax + b ≥ 0 ⟺ x ≤ −b/a (dividir por negativo inverte)."
+    },
+    {
+     "nome": "raiz_imagem",
+     "doc": "Imagem: a raiz nunca é negativa, e todo y ≥ 0 é atingido, em x = (y² − b)/a, que está no domínio. A imagem é [0, +∞)."
+    },
+    {
+     "nome": "racional_imagem",
+     "doc": "Fora de x = b (onde o denominador zera), a função nunca vale 0, e todo y ≠ 0 é atingido, em x = b + a/y ≠ b. Domínio ℝ ∖ {b}, imagem ℝ ∖ {0}."
+    },
+    {
+     "nome": "taxi_12km",
+     "doc": ""
+    },
+    {
+     "nome": "taxi_50reais",
+     "doc": ""
+    },
+    {
+     "nome": "taxi_imagem",
+     "doc": "Com d ≥ 0, o preço nunca fica abaixo da bandeirada, e todo preço p ≥ 5 é atingido: a imagem é [5, +∞)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Porcentagem.lean",
+   "titulo": "Porcentagem — aumento, desconto e pontos percentuais",
+   "grupo": "matematica",
+   "n": 26,
+   "pt": [
+    {
+     "url": "/matematica-basica/porcentagem.html",
+     "titulo": "Porcentagem — Aumento, Desconto e Pontos Percentuais"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/percentages.html",
+     "titulo": "Percentages — Increase, Discount and Percentage Points"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "troca",
+     "doc": "p% de V = V% de p (\"8% de 50 é o mesmo que 50% de 8\")."
+    },
+    {
+     "nome": "fator_aumento",
+     "doc": "Aumento de p%: somar p% de V a V é multiplicar V pelo fator 1 + p/100."
+    },
+    {
+     "nome": "fator_desconto",
+     "doc": "Desconto de p%: tirar p% de V é multiplicar V pelo fator 1 − p/100."
+    },
+    {
+     "nome": "desconto_entre",
+     "doc": "O desconto de 0% a 100% deixa um preço não negativo entre 0 e o preço."
+    },
+    {
+     "nome": "volta",
+     "doc": "O caminho de volta: se o valor antigo, com aumento de p% (p > −100), dá W, o antigo é W dividido pelo fator."
+    },
+    {
+     "nome": "sucessivos_expande",
+     "doc": "Duas variações seguidas: o fator total é 1 + (a + b)% + a%·b%."
+    },
+    {
+     "nome": "sucessivos_iff",
+     "doc": "As porcentagens só se somam quando uma das variações é zero."
+    },
+    {
+     "nome": "sucessivos",
+     "doc": "Duas variações seguidas, com a, b ≠ 0: não é a soma das porcentagens."
+    },
+    {
+     "nome": "vai_volta",
+     "doc": "Subir e descer p%: (1 + p%)(1 − p%) = 1 − (p%)²."
+    },
+    {
+     "nome": "vai_volta_menor",
+     "doc": "… e, com p ≠ 0, o resultado fica abaixo do ponto de partida."
+    },
+    {
+     "nome": "card_sucessivos",
+     "doc": "Os cards: partindo de 100, os dois lados são (100 + a)(100 + b)/100 e 100 + a + b, e a diferença é a·b/100 pontos."
+    },
+    {
+     "nome": "card_vai_volta",
+     "doc": "O card do sobe-e-desce: sobra 100 − p²/100."
+    },
+    {
+     "nome": "queda_maxima",
+     "doc": "Uma grandeza que não fica negativa (valor novo ≥ 0), a partir de uma base positiva, cai no máximo 100%."
+    },
+    {
+     "nome": "queda_lucro",
+     "doc": "Sem a hipótese B ≥ 0, a queda passa de 100%: um lucro de 100 que vira prejuízo de 50 cai 150%."
+    },
+    {
+     "nome": "numeros_fator",
+     "doc": "O fator: 15% de 80 = 12; 8% de 50 = 50% de 8 = 4; 115 ÷ 1,15 = 100; tirar 15% de 115 dá 97,75."
+    },
+    {
+     "nome": "acao",
+     "doc": "Sobe 50% e cai 50%: 100 → 150 → 75."
+    },
+    {
+     "nome": "pontos",
+     "doc": "Pontos percentuais: de 10% para 12% são 2 pontos e 20%; a margem de 2 pontos sobre 30% dá [28; 32], e 2% de 30 seria 0,6."
+    },
+    {
+     "nome": "armadilhas",
+     "doc": "Armadilhas: 100 → 80 é −20%, 80 → 100 é +25%; +10% e +10% dão +21%."
+    },
+    {
+     "nome": "exemplo",
+     "doc": "Exemplo resolvido: 1.500 × 1,08 = 1.620; 1.620 × 1,05 = 1.701; aumento de 201, que é 13,4%; 1,08 × 1,05 = 1,134; os 0,4 ponto a mais são 8% de 5%; e a ordem não importa."
+    },
+    {
+     "nome": "exercicio1",
+     "doc": "1. 35% de 240 = 84, e de cabeça 24 · 3 + 12 = 84."
+    },
+    {
+     "nome": "exercicio2",
+     "doc": "2. R$ 120 com 25% de desconto: R$ 90."
+    },
+    {
+     "nome": "exercicio3",
+     "doc": "3. 12 de 32 é 37,5%."
+    },
+    {
+     "nome": "exercicio4",
+     "doc": "4. De 40 para 46 é +15%."
+    },
+    {
+     "nome": "exercicio5",
+     "doc": "5. +10% e +5%: 1,10 × 1,05 = 1,155, aumento de 15,5%."
+    },
+    {
+     "nome": "exercicio6",
+     "doc": "6. Depois de +20%, R$ 360: antes era R$ 300; tirar 20% daria 288."
+    },
+    {
+     "nome": "exercicio7",
+     "doc": "7. De 8% para 6%: 2 pontos percentuais e queda de 25%."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/PostLean.lean",
+   "titulo": "Post sobre o Lean",
+   "grupo": "posts",
+   "n": 6,
+   "pt": [
+    {
+     "url": "/lean-linguagem-computador-confere-prova/",
+     "titulo": "Lean: a linguagem em que o computador confere a sua prova"
+    }
+   ],
+   "en": [
+    {
+     "url": "/lean-language-computer-checks-your-proof/",
+     "titulo": "Lean: the language in which the computer checks your proof"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "binomio",
+     "doc": "(a + b)² = a² + 2ab + b² para quaisquer reais a e b (seção \"A primeira prova\")."
+    },
+    {
+     "nome": "um_sobre_zero",
+     "doc": "No Lean, 1/0 = 0 (seção \"A hipótese que ninguém escreve\")."
+    },
+    {
+     "nome": "divide_por_si",
+     "doc": "x/x = 1 desde que x ≠ 0 (mesma seção)."
+    },
+    {
+     "nome": "primos_ate_39",
+     "doc": "n² + n + 41 é primo para todo n < 40 (seção \"Provando o que o teste só sugeria\")."
+    },
+    {
+     "nome": "falha_em_40",
+     "doc": "40² + 40 + 41 = 1681 = 41 · 41 não é primo (mesma seção)."
+    },
+    {
+     "nome": "soma_impares",
+     "doc": "1 + 3 + 5 + ⋯ + (2n − 1) = n² para todo n natural (seção \"Uma prova por indução\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Potencias.lean",
+   "titulo": "Potências — regras de potenciação",
+   "grupo": "matematica",
+   "n": 33,
+   "pt": [
+    {
+     "url": "/matematica-basica/potencias.html",
+     "titulo": "Potências — Regras de Potenciação"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/exponents.html",
+     "titulo": "Exponents — Rules of Powers"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "produto_mesma_base",
+     "doc": "Produto de mesma base: a^m · a^n = a^(m+n), com a ≠ 0 e m, n inteiros."
+    },
+    {
+     "nome": "produto_mesma_base_nat",
+     "doc": "Com expoentes naturais (0, 1, 2, …), a regra do produto vale para qualquer base, inclusive 0."
+    },
+    {
+     "nome": "potencia_de_potencia_nat",
+     "doc": "Com expoentes naturais, a potência de potência vale para qualquer base."
+    },
+    {
+     "nome": "potencia_do_produto_nat",
+     "doc": "Com expoente natural, a potência de um produto vale para quaisquer a e b."
+    },
+    {
+     "nome": "quociente_mesma_base",
+     "doc": "Quociente de mesma base: a^m / a^n = a^(m−n), com a ≠ 0."
+    },
+    {
+     "nome": "expoente_zero",
+     "doc": "Expoente zero: a^0 = 1, com a ≠ 0."
+    },
+    {
+     "nome": "expoente_zero_pelo_quociente",
+     "doc": "O argumento da página para a^0 = 1: a^m / a^m é 1 (número dividido por ele mesmo) e, pela regra do quociente, é a^(m−m) = a^0."
+    },
+    {
+     "nome": "exercicio_sete_zero",
+     "doc": "Exercício 6: 7³ ÷ 7³ = 1 = 7⁰."
+    },
+    {
+     "nome": "expoente_negativo",
+     "doc": "Expoente negativo: a^(−n) = 1/a^n, com a ≠ 0."
+    },
+    {
+     "nome": "expoente_negativo_positivo",
+     "doc": "Expoente negativo não deixa o número negativo: se a > 0, a^(−n) > 0."
+    },
+    {
+     "nome": "potencia_de_potencia",
+     "doc": "Potência de potência: (a^m)^n = a^(m·n), com a ≠ 0."
+    },
+    {
+     "nome": "potencia_do_produto",
+     "doc": "Potência de um produto: (a·b)^n = a^n · b^n, com a, b ≠ 0."
+    },
+    {
+     "nome": "potencia_da_fracao",
+     "doc": "Potência de uma fração: (a/b)^n = a^n / b^n, com a, b ≠ 0."
+    },
+    {
+     "nome": "fracao_expoente_negativo",
+     "doc": "Fração com expoente negativo: (a/b)^(−n) = (b/a)^n, com a, b ≠ 0."
+    },
+    {
+     "nome": "exemplos_da_pagina",
+     "doc": "Os exemplos numéricos da página."
+    },
+    {
+     "nome": "base_negativa_par",
+     "doc": "Expoente par: (−a)^n = a^n. Vale para qualquer a e n natural par."
+    },
+    {
+     "nome": "base_negativa_impar",
+     "doc": "Expoente ímpar: (−a)^n = −a^n."
+    },
+    {
+     "nome": "base_negativa_par_int",
+     "doc": "A mesma regra com expoente inteiro (inclusive negativo), base ≠ 0."
+    },
+    {
+     "nome": "base_negativa_impar_int",
+     "doc": ""
+    },
+    {
+     "nome": "menos_a_quadrado",
+     "doc": "−a² é −(a²), e (−a)² = a². Para a ≠ 0, os dois são diferentes."
+    },
+    {
+     "nome": "exemplos_sinal",
+     "doc": "Os números da página: −3² = −9, (−3)² = 9, (−2)⁴ = 16, −2⁴ = −16."
+    },
+    {
+     "nome": "potencia_da_soma_falha",
+     "doc": "(a + b)^n ≠ a^n + b^n em geral: (2 + 3)² = 25, mas 2² + 3² = 13."
+    },
+    {
+     "nome": "quadrado_da_soma",
+     "doc": "O termo que falta: (a + b)² = a² + 2ab + b²."
+    },
+    {
+     "nome": "soma_de_potencias_falha",
+     "doc": "a^m + a^n ≠ a^(m+n) em geral: 2³ + 2² = 12, mas 2⁵ = 32."
+    },
+    {
+     "nome": "multiplicar_expoentes_falha",
+     "doc": "a^m · a^n ≠ a^(m·n) em geral: 2³ · 2² = 32, mas 2⁶ = 64."
+    },
+    {
+     "nome": "zero_elevado",
+     "doc": "0^n = 0 para n > 0."
+    },
+    {
+     "nome": "um_elevado",
+     "doc": "1^n = 1 para todo n inteiro, inclusive negativo."
+    },
+    {
+     "nome": "menos_um_elevado",
+     "doc": "(−1)^n vale +1 com n par e −1 com n ímpar."
+    },
+    {
+     "nome": "notacao_cientifica_existe",
+     "doc": "Todo número diferente de zero se escreve como m · 10^k, com 1 ≤ |m| < 10 e k inteiro."
+    },
+    {
+     "nome": "notacao_cientifica_unica",
+     "doc": "E a escrita é única: se m · 10^k = m' · 10^k' com 1 ≤ |m|, |m'| < 10, então k = k' (e, portanto, m = m')."
+    },
+    {
+     "nome": "exercicio_cientifica",
+     "doc": "Exercício 7: 0,00052 = 5,2 × 10⁻⁴."
+    },
+    {
+     "nome": "custo_do_nivel",
+     "doc": "No nível n, capacidade 2^(n−1) e preço 1024 · 2^(1−n): o custo do nível é sempre 1024, qualquer que seja o inteiro n."
+    },
+    {
+     "nome": "custo_cinco_niveis",
+     "doc": "Nos 5 primeiros níveis: 5 × 1024 = 5120."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Primos.lean",
+   "titulo": "Primos e divisibilidade",
+   "grupo": "matematica",
+   "n": 31,
+   "pt": [
+    {
+     "url": "/matematica-basica/primos.html",
+     "titulo": "Primos e Divisibilidade"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/primes.html",
+     "titulo": "Primes and Divisibility"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "crit_2",
+     "doc": "2, 5 e 10: só o último algarismo decide."
+    },
+    {
+     "nome": "crit_5",
+     "doc": ""
+    },
+    {
+     "nome": "crit_10",
+     "doc": ""
+    },
+    {
+     "nome": "crit_4",
+     "doc": "4: decidem os dois últimos algarismos; 8: os três últimos."
+    },
+    {
+     "nome": "crit_8",
+     "doc": ""
+    },
+    {
+     "nome": "crit_3",
+     "doc": "3 e 9: o número e a soma dos algarismos deixam o mesmo resto."
+    },
+    {
+     "nome": "crit_9",
+     "doc": ""
+    },
+    {
+     "nome": "crit_6",
+     "doc": "6: divisível por 2 e por 3 (2 e 3 não têm fator comum)."
+    },
+    {
+     "nome": "crit_11",
+     "doc": "11: decide a soma alternada dos algarismos, começando pelas unidades com +."
+    },
+    {
+     "nome": "cuidado_4_e_6",
+     "doc": "Cuidado: divisível por 4 e por 6 não quer dizer divisível por 24 (12)."
+    },
+    {
+     "nome": "fator_ate_raiz",
+     "doc": "Um número n ≥ 2 que não é primo tem um fator primo p com p · p ≤ n. Por isso, para mostrar que n é primo, basta testar os primos até √n, inclusive."
+    },
+    {
+     "nome": "cuidado_raiz_inclusive",
+     "doc": "O \"inclusive\" importa: 49 = 7 · 7, e 7 = √49."
+    },
+    {
+     "nome": "um_nao_e_primo",
+     "doc": ""
+    },
+    {
+     "nome": "zero_nao_e_primo",
+     "doc": ""
+    },
+    {
+     "nome": "unico_primo_par",
+     "doc": "2 é o único primo par."
+    },
+    {
+     "nome": "nenhum_divide_produto_mais_um",
+     "doc": "O argumento dos infinitos primos: nenhum primo de uma lista divide o produto da lista mais 1."
+    },
+    {
+     "nome": "infinitos_primos",
+     "doc": "Os primos não acabam: acima de qualquer n há um primo."
+    },
+    {
+     "nome": "produto_mais_um_nao_primo",
+     "doc": "Produto + 1 não precisa ser primo: 2·3·5·7·11·13 + 1 = 30 031 = 59 · 509."
+    },
+    {
+     "nome": "fatoracao_unica",
+     "doc": "Teorema fundamental da aritmética (unicidade): duas listas de primos com o mesmo produto são a mesma lista, a menos da ordem."
+    },
+    {
+     "nome": "numero_de_divisores",
+     "doc": "Quantos divisores: o produto de (expoente + 1) sobre os primos."
+    },
+    {
+     "nome": "ex_fatoracoes",
+     "doc": ""
+    },
+    {
+     "nome": "ex_primos",
+     "doc": ""
+    },
+    {
+     "nome": "ex_1452",
+     "doc": "1452: soma alternada 2 − 5 + 4 − 1 = 0."
+    },
+    {
+     "nome": "ex_97",
+     "doc": "97: √97 está entre 9 e 10, e nenhum de 2, 3, 5, 7 divide 97."
+    },
+    {
+     "nome": "ex_221",
+     "doc": "Exemplo resolvido: 221. 14² = 196 ≤ 221 < 225 = 15²; os restos por 2, 3, 5, 7 e 11 não são zero, e 221 = 13 · 17."
+    },
+    {
+     "nome": "ex_221_criterios",
+     "doc": "Os critérios no 221: soma dos algarismos 2 + 2 + 1 = 5, que não é múltiplo de 3."
+    },
+    {
+     "nome": "ex_raiz_97",
+     "doc": "√97 ≈ 9,85: 9,845² < 97 < 9,855², então √97 arredonda para 9,85."
+    },
+    {
+     "nome": "ex_221_divisoes",
+     "doc": "Os quocientes e restos do exemplo resolvido, linha a linha."
+    },
+    {
+     "nome": "ex_exercicios",
+     "doc": "Exercícios: 91 (soma 10 não é múltiplo de 3); 504 por divisões; 7326 por 3, 6 e 9; 72 tem 12 divisores; 52?4 divisível por 9 só com ? = 7."
+    },
+    {
+     "nome": "ex_algarismo_9",
+     "doc": ""
+    },
+    {
+     "nome": "ex_crivo",
+     "doc": "O crivo até 100: há 25 primos, e 11² = 121 > 100."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Probabilidade.lean",
+   "titulo": "Probabilidade",
+   "grupo": "areas",
+   "n": 8,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/",
+     "titulo": "Probabilidade"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/",
+     "titulo": "Probability"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "regra_complemento",
+     "doc": "Regra do complemento: P(Aᶜ) = 1 − P(A), para A mensurável. Página: /pt/probabilidade/ (\"Evento complementar\")."
+    },
+    {
+     "nome": "regra_adicao",
+     "doc": "Regra da adição: P(A ∪ B) = P(A) + P(B) − P(A ∩ B), para A e B mensuráveis. Página: /pt/probabilidade/ (\"Regra da adição\"). A prova só usa que B é mensurável; a hipótese sobre A fica no enunciado porque A é um evento."
+    },
+    {
+     "nome": "atalho_variancia",
+     "doc": "Atalho da variância para uma distribuição finita: se as probabilidades pᵢ somam 1 e μ = Σ pᵢ xᵢ, então Σ pᵢ (xᵢ − μ)² = Σ pᵢ xᵢ² − μ². É o Var(X) = E[X²] − (E[X])² da página /pt/probabilidade/ (\"Variância de uma variável aleatória\"), no caso discreto finito."
+    },
+    {
+     "nome": "exemplo_fabricas",
+     "doc": "Exemplo das três fábricas (/pt/probabilidade/probabilidade-condicional): P(B) = 0,02·0,5 + 0,03·0,3 + 0,04·0,2 = 0,027 e P(A₂ | B) = 0,03·0,3 / 0,027 = 1/3. (A versão antiga da página dizia 0,029 e 31,03%.)"
+    },
+    {
+     "nome": "exemplo_carrapatos",
+     "doc": "Exemplo dos carrapatos (/pt/probabilidade/probabilidade-condicional): x = 0,10·(0,26 − x) tem a solução única x = 0,026/1,1 = 13/550 ≈ 0,02364, e P(H | L) = x / 0,16 = 13/88 ≈ 0,1477."
+    },
+    {
+     "nome": "entre_zero_e_um",
+     "doc": "Toda probabilidade está entre 0 e 1. Página: /pt/probabilidade/ (\"Valores possíveis\")."
+    },
+    {
+     "nome": "zero_nao_e_impossivel",
+     "doc": "Probabilidade 0 não quer dizer impossível: no sorteio uniforme em [0, 1], o evento {1/2} não é vazio, mas tem probabilidade 0. Página: /pt/probabilidade/ (nota \"Cuidado com o caso contínuo\")."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página principal: dado (par: 3/6 = 1/2; maior que 4: 2/6 = 1/3), duas moedas (cara e cara: 1/4), três moedas (exatamente 2 caras: 3·(1/2)²·(1/2) = 3/8) e o número X de caras em duas moedas (E(X) = 1, E(X²) = 3/2, Var(X) = 1/2 pelas duas fórmulas)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Condicional.lean",
+   "titulo": "Probabilidade condicional, probabilidade total e Teorema de Bayes",
+   "grupo": "areas",
+   "n": 16,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/probabilidade-condicional",
+     "titulo": "Probabilidade Condicional"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/conditional-probability",
+     "titulo": "Conditional Probability"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "definicao",
+     "doc": "Definição: P(A | B) = P(A ∩ B) / P(B). Página: seção 2."
+    },
+    {
+     "nome": "eh_probabilidade",
+     "doc": "Com P(B) > 0, P(· | B) é uma probabilidade. Página: seção 3."
+    },
+    {
+     "nome": "menor_que_um",
+     "doc": "Propriedade 1: 0 ≤ P(A | B) ≤ 1 (o 0 ≤ é automático em `ℝ≥0∞`; o ≤ 1 vale até com P(B) = 0, pela convenção do Mathlib). Página: seção 3."
+    },
+    {
+     "nome": "evento_certo",
+     "doc": "Propriedade 2: P(Ω | B) = 1 e P(B | B) = 1. Página: seção 3."
+    },
+    {
+     "nome": "aditividade",
+     "doc": "Propriedade 3 (aditividade): se A₁ ∩ A₂ = ∅, então P(A₁ ∪ A₂ | B) = P(A₁ | B) + P(A₂ | B). Página: seção 3."
+    },
+    {
+     "nome": "complemento",
+     "doc": "Propriedade 4 (complemento): P(Aᶜ | B) = 1 − P(A | B). Página: seção 3."
+    },
+    {
+     "nome": "multiplicacao",
+     "doc": "Regra da multiplicação: P(A ∩ B) = P(B)·P(A | B) = P(A)·P(B | A). Página: seção 4."
+    },
+    {
+     "nome": "independencia_iff",
+     "doc": "Independência: com P(B) > 0, P(A ∩ B) = P(A)·P(B) se e só se P(A | B) = P(A). Página: seção 5."
+    },
+    {
+     "nome": "exclusivos_condicional_zero",
+     "doc": "Mutuamente exclusivos: se A ∩ B = ∅, então P(A | B) = 0. Com P(A) > 0, isso muda a chance de A, logo eles são dependentes. Página: seção 5."
+    },
+    {
+     "nome": "probabilidade_total",
+     "doc": "Lei da probabilidade total: se A₁, …, Aₙ formam uma partição de Ω (mensuráveis, disjuntos dois a dois e com união Ω), então P(B) = Σ P(B | Aᵢ)·P(Aᵢ). (A página pede também P(Aᵢ) > 0 para que cada P(B | Aᵢ) esteja definida; a igualdade vale mesmo sem isso.) Página: seção 6."
+    },
+    {
+     "nome": "bayes",
+     "doc": "Teorema de Bayes: P(A | B) = P(B | A)·P(A) / P(B). Página: seção 7.1."
+    },
+    {
+     "nome": "bayes_particao",
+     "doc": "Teorema de Bayes com partição: P(Aᵢ | B) = P(B | Aᵢ)·P(Aᵢ) / Σⱼ P(B | Aⱼ)·P(Aⱼ). Página: seção 7.1."
+    },
+    {
+     "nome": "carrapatos_formula",
+     "doc": "Exercício dos carrapatos: de x = r·(P(L) + P(H) − x) vem x = r·(P(L) + P(H)) / (1 + r). Página: seção 8.1."
+    },
+    {
+     "nome": "contagens",
+     "doc": "Exemplos por contagem, com resultados igualmente prováveis. Página: seções 1, 2.1, 3 e 5."
+    },
+    {
+     "nome": "urna",
+     "doc": "Urna com 3 bolas vermelhas (0, 1, 2) e 2 azuis (3, 4), duas retiradas sem reposição (pares ordenados de bolas diferentes): P(V₁ ∩ V₂) = 3/10, P(V₂) = 3/5, P(V₁ | V₂) = 1/2. Página: seção 9, exercício 2."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página, em frações exatas."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/ProdutosNotaveis.lean",
+   "titulo": "Produtos notáveis",
+   "grupo": "posts",
+   "n": 12,
+   "pt": [
+    {
+     "url": "/binomio-quadrado/",
+     "titulo": "Binômio ao Quadrado: a prova geométrica de (a+b)² = a² + 2ab + b²"
+    },
+    {
+     "url": "/matematica-basica/produtos-notaveis.html",
+     "titulo": "Produtos Notáveis e Fatoração"
+    }
+   ],
+   "en": [
+    {
+     "url": "/binomial-squared/",
+     "titulo": "Binomial Squared: the geometric proof of (a+b)² = a² + 2ab + b²"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "binomio_quadrado",
+     "doc": "Binômio ao quadrado: (a + b)² = a² + 2ab + b². Página: /binomio-quadrado/ (e matematica-basica/produtos-notaveis.html)."
+    },
+    {
+     "nome": "quadrado_diferenca",
+     "doc": "Quadrado da diferença: (a − b)² = a² − 2ab + b². Página: /binomio-quadrado/ (e matematica-basica/produtos-notaveis.html)."
+    },
+    {
+     "nome": "soma_vezes_diferenca",
+     "doc": "Produto da soma pela diferença: (a + b)(a − b) = a² − b². Página: /binomio-quadrado/ (e matematica-basica/produtos-notaveis.html)."
+    },
+    {
+     "nome": "cubo_soma",
+     "doc": "Cubo da soma: (a + b)³ = a³ + 3a²b + 3ab² + b³. Página: /binomio-quadrado/ (Exercício resolvido e Exemplo 4)."
+    },
+    {
+     "nome": "soma_cubos_por_soma_produto",
+     "doc": "Soma de cubos em função da soma e do produto: a³ + b³ = (a + b)³ − 3ab(a + b). Página: /binomio-quadrado/ (Exercício resolvido)."
+    },
+    {
+     "nome": "soma_cubos_fatorada",
+     "doc": "Fatoração da soma de cubos: a³ + b³ = (a + b)(a² − ab + b²). Página: /binomio-quadrado/ (Exemplo 11)."
+    },
+    {
+     "nome": "exercicio_soma_cubos",
+     "doc": "Exercício resolvido: se a + b = 1 e a² + b² = 2 em ℝ, então ab = −1/2 e a³ + b³ = 5/2. Página: /binomio-quadrado/ (Exercício resolvido)."
+    },
+    {
+     "nome": "relacoes_girard_grau2",
+     "doc": "Relações de Girard (Viète) no grau 2: (x − r₁)(x − r₂) = x² − (r₁ + r₂)x + r₁r₂. Página: /binomio-quadrado/ (Relações de Girard)."
+    },
+    {
+     "nome": "completar_quadrado",
+     "doc": "Completar quadrados: x² + bx = (x + b/2)² − (b/2)² para todo x, b ∈ ℝ. Página: /binomio-quadrado/ (Casos de uso no Cálculo)."
+    },
+    {
+     "nome": "diferenca_quadrados_conjugados",
+     "doc": "Diferença entre quadrado da soma e quadrado da diferença: (a + b)² − (a − b)² = 4ab. No Exemplo 5, com a = 3x e b = 1, resulta em 12x. Página: /binomio-quadrado/ (Exemplo 5)."
+    },
+    {
+     "nome": "erro_comum_soma_quadrados",
+     "doc": "Quando vale (a + b)² = a² + b² em ℝ: se e somente se a = 0 ou b = 0. Página: /binomio-quadrado/ (O erro mais comum)."
+    },
+    {
+     "nome": "fatoracoes_exemplos",
+     "doc": "Identidades dos Exemplos 6 a 12 de fatoração algébrica. Página: /binomio-quadrado/ (Fatoração algébrica)."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Questoes.lean",
+   "titulo": "Questões resolvidas de probabilidade",
+   "grupo": "areas",
+   "n": 7,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/questions",
+     "titulo": "Questões"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/questions",
+     "titulo": "Practice Questions"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "exponencial_falta_de_memoria",
+     "doc": "Exponencial, falta de memória: com P(T > t) = e^(−λt), P(T > s + t) / P(T > s) = P(T > t), para quaisquer s e t. Página: Questão 2, item 4."
+    },
+    {
+     "nome": "exponencial_mediana",
+     "doc": "Exponencial com taxa λ > 0: a mediana m = ln 2 / λ satisfaz P(T > m) = e^(−λm) = 1/2. Página: Questão 2, item 3."
+    },
+    {
+     "nome": "geometrica_soma",
+     "doc": "Geométrica (X = número da tentativa do 1º sucesso, k ≥ 1), com 0 < p ≤ 1: as probabilidades P(X = k) = (1 − p)^(k−1)·p somam 1."
+    },
+    {
+     "nome": "geometrica_cauda",
+     "doc": "Geométrica: P(X > k) = Σ_{j ≥ k} (1 − p)^j·p = (1 − p)^k, isto é, as k primeiras tentativas falham. (O índice j aqui é o número de fracassos antes do sucesso, X = j + 1.) Página: Questão 5, item 3."
+    },
+    {
+     "nome": "geometrica_media",
+     "doc": "Geométrica: E[X] = Σ_{k ≥ 1} k·(1 − p)^(k−1)·p = 1/p. Somando r geométricas independentes (linearidade da esperança), a binomial negativa tem E[X] = r/p. Página: Questão 6, item 2."
+    },
+    {
+     "nome": "binomial_negativa_conta",
+     "doc": "Binomial negativa (X = tentativa do r-ésimo sucesso): P(X = 5) com r = 3 e p = 0,4 é C(4, 2)·0,4³·0,6² = 0,13824."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página, em frações exatas."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Raizes.lean",
+   "titulo": "Raízes — regras de radiciação",
+   "grupo": "matematica",
+   "n": 32,
+   "pt": [
+    {
+     "url": "/matematica-basica/raizes.html",
+     "titulo": "Raízes — Regras de Radiciação"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/roots.html",
+     "titulo": "Roots — Rules of Radicals"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "raiz_quadrada_definicao",
+     "doc": "√a é o número **não negativo** cujo quadrado é a, e é o único."
+    },
+    {
+     "nome": "dois_numeros_com_quadrado_nove",
+     "doc": "Sem o \"não negativo\", a definição não escolhe um número só: 3² = (−3)² = 9."
+    },
+    {
+     "nome": "raiz_n_como_potencia",
+     "doc": "Raiz de índice n (n ≥ 1) como potência: a^(1/n) é não negativo, sua n-ésima potência é a, e é o único número não negativo com essa propriedade."
+    },
+    {
+     "nome": "raiz_quadrada_eh_potencia",
+     "doc": "A raiz quadrada é o caso n = 2: √a = a^(1/2)."
+    },
+    {
+     "nome": "raiz_do_produto",
+     "doc": "Produto: √(a·b) = √a · √b, com a ≥ 0 e b ≥ 0."
+    },
+    {
+     "nome": "raiz_do_quociente",
+     "doc": "Quociente: √(a/b) = √a / √b, com a ≥ 0 e b > 0."
+    },
+    {
+     "nome": "tirar_fator",
+     "doc": "Tirar um fator: √(k²·a) = k·√a, com k ≥ 0 e a ≥ 0."
+    },
+    {
+     "nome": "raiz_do_quadrado",
+     "doc": "Raiz do quadrado: √(x²) = |x|, para qualquer x real."
+    },
+    {
+     "nome": "quadrado_da_raiz",
+     "doc": "Quadrado da raiz: (√a)² = a, com a ≥ 0."
+    },
+    {
+     "nome": "potencia_dentro_da_raiz",
+     "doc": "Potência dentro da raiz: (a^m)^(1/n) = a^(m/n), com a ≥ 0."
+    },
+    {
+     "nome": "raiz_n_do_produto",
+     "doc": "Produto com índice n: (a·b)^(1/n) = a^(1/n) · b^(1/n), com a, b ≥ 0."
+    },
+    {
+     "nome": "raiz_n_do_quociente",
+     "doc": "Quociente com índice n: (a/b)^(1/n) = a^(1/n) / b^(1/n), com a ≥ 0 e b > 0."
+    },
+    {
+     "nome": "raiz_impar_do_produto",
+     "doc": "Com índice ímpar, o produto vale também com números negativos: se x^n = a e y^n = b, então (x·y)^n = a·b, e a raiz ímpar de a·b é x·y (raiz ímpar é única, ver `indice_impar`)."
+    },
+    {
+     "nome": "raiz_de_raiz",
+     "doc": "Raiz de raiz: (a^(1/q))^(1/p) = a^(1/(p·q)), com a ≥ 0."
+    },
+    {
+     "nome": "raiz_de_raiz_quadrada",
+     "doc": "O caso da página: √(√a) = a^(1/4)."
+    },
+    {
+     "nome": "indice_par",
+     "doc": "Índice par: |x| é o único número não negativo cuja n-ésima potência é xⁿ."
+    },
+    {
+     "nome": "indice_impar",
+     "doc": "Índice ímpar: x é o único número real cuja n-ésima potência é xⁿ (o sinal volta)."
+    },
+    {
+     "nome": "raiz_cubica_de_menos_oito",
+     "doc": "O exemplo da página: ∛(−8) = −2, isto é, −2 é o único real com cubo −8."
+    },
+    {
+     "nome": "exemplos_indice",
+     "doc": "Os exemplos do texto: ⁴√16 = 2 (índice par, resultado não negativo) e ∛(−8 · 27) = −6 = ∛(−8) · ∛27 (índice ímpar, com negativo)."
+    },
+    {
+     "nome": "exemplo_terreno",
+     "doc": "Exemplo resolvido: √50 = 5√2, e 7,07² < 50 < 7,08²."
+    },
+    {
+     "nome": "raiz_da_soma_menor",
+     "doc": "Raiz da soma: com a, b > 0, √(a + b) < √a + √b (nunca são iguais)."
+    },
+    {
+     "nome": "raiz_da_diferenca",
+     "doc": "Raiz da diferença: com a ≥ b ≥ 0, √(a − b) = √a − √b só quando b = 0 ou a = b. A página usa b ≥ 1, então a única coincidência é a = b."
+    },
+    {
+     "nome": "hipotenusa_menor",
+     "doc": "Pitágoras: com catetos a, b > 0, a hipotenusa √(a² + b²) é menor que a + b."
+    },
+    {
+     "nome": "tres_quatro_cinco",
+     "doc": "3, 4, 5: √(3² + 4²) = 5, mas 3 + 4 = 7."
+    },
+    {
+     "nome": "simplificar",
+     "doc": "A regra da calculadora: se N = kⁿ · r, com k, r ≥ 0, então ⁿ√N = k · ⁿ√r."
+    },
+    {
+     "nome": "exemplos_regras",
+     "doc": "√36 = √4 · √9 = 2 · 3, √(9/4) = 3/2 e √12 = 2√3."
+    },
+    {
+     "nome": "exercicio_1",
+     "doc": "Exercício 1: 7 < √50 < 8."
+    },
+    {
+     "nome": "exercicio_2",
+     "doc": "Exercício 2 e o exemplo da calculadora: √72 = 6√2."
+    },
+    {
+     "nome": "exercicio_3",
+     "doc": "Exercício 3: √((−5)²) = 5 e (√5)² = 5."
+    },
+    {
+     "nome": "exercicio_4",
+     "doc": "Exercício 4: √(9 + 16) = 5, mas √9 + √16 = 7."
+    },
+    {
+     "nome": "exercicio_5",
+     "doc": "Exercício 5 e o exemplo do texto: 8^(2/3) = 4."
+    },
+    {
+     "nome": "exercicio_6",
+     "doc": "Exercício 6: ∛54 = 3∛2."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Razao.lean",
+   "titulo": "Razão e proporção",
+   "grupo": "matematica",
+   "n": 19,
+   "pt": [
+    {
+     "url": "/matematica-basica/razao-proporcao.html",
+     "titulo": "Razão e Proporção"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/ratio-proportion.html",
+     "titulo": "Ratio and Proportion — Direct and Inverse"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "equivalente",
+     "doc": "Multiplicar os dois termos pelo mesmo número diferente de zero dá uma razão equivalente: a/b = (k·a)/(k·b), com b ≠ 0 e k ≠ 0. (No Lean, x/0 = 0, por isso a prova não usa b ≠ 0; a hipótese fica para o enunciado ser o da página.)"
+    },
+    {
+     "nome": "cruzado",
+     "doc": "Produto dos extremos = produto dos meios: com b ≠ 0 e d ≠ 0, a/b = c/d se, e só se, a·d = b·c."
+    },
+    {
+     "nome": "somar",
+     "doc": "Somar o mesmo número positivo aos dois termos de uma razão positiva só a mantém quando a = b."
+    },
+    {
+     "nome": "somar_card",
+     "doc": "O card: 2/3 ≠ (2 + 4)/(3 + 4) = 6/7."
+    },
+    {
+     "nome": "direta_razao",
+     "doc": "Proporção direta (y = k·x): a razão y/x é k para todo x ≠ 0, e o gráfico passa pela origem."
+    },
+    {
+     "nome": "direta_origem",
+     "doc": ""
+    },
+    {
+     "nome": "direta_dobra",
+     "doc": "Se x dobra, y = k·x dobra; se x dobra, y = k/x cai pela metade."
+    },
+    {
+     "nome": "inversa_metade",
+     "doc": ""
+    },
+    {
+     "nome": "inversa_nao_toca",
+     "doc": "Proporção inversa: x·y = k com x > 0 e k > 0 dá y > 0: a curva nunca toca os eixos."
+    },
+    {
+     "nome": "calc_direta",
+     "doc": "A calculadora, direta: a/b = c/x com a, b, c ≠ 0 dá x = b·c/a."
+    },
+    {
+     "nome": "calc_inversa",
+     "doc": "A calculadora, inversa: a·b = c·x com c ≠ 0 dá x = a·b/c."
+    },
+    {
+     "nome": "taxi",
+     "doc": "O táxi não é proporcional: com 5 + 3·km, 2 km custam 11 e 4 km custam 17, e não 22."
+    },
+    {
+     "nome": "dividir_na_razao",
+     "doc": "Dividir T na razão p : q: as partes T·p/(p+q) e T·q/(p+q) somam T e estão na razão p : q."
+    },
+    {
+     "nome": "ex_calculadora",
+     "doc": "Exemplos da calculadora: 3 kg → 12, 5 kg → 20; 4 pintores em 6 dias, 3 pintores em 8; 60 km/h em 5 h, 80 km/h em 3,75 h; 2 xícaras para 350 g, 3,5 xícaras para 612,5 g."
+    },
+    {
+     "nome": "ex_torneiras",
+     "doc": "Exemplo resolvido: 6 torneiras em 8 h; 6·8 = 48 = 4·x, x = 12 h. A direta daria 8·4/6 = 16/3 ≈ 5,33 h."
+    },
+    {
+     "nome": "ex_copos",
+     "doc": "Copos: 2/3 de suco para água; o suco é 2/5 = 40% do total."
+    },
+    {
+     "nome": "ex_estatistica",
+     "doc": "Estatística: 120 de 400 = 0,30; 50 em 20 mil = 250 por 100 mil; 300 em 500 mil = 60 por 100 mil; \"3 para 1\" é a probabilidade 3/4."
+    },
+    {
+     "nome": "ex_exercicios",
+     "doc": "Exercícios: 12 : 18 = 2 : 3 e 12/30 = 2/5 = 40%; 3/27 = 7/x dá x = 63; 6·10 = 15·x dá x = 4; 8 cm na escala 1 : 50.000 = 400.000 cm = 4 km; 600 na razão 2 : 3 dá 240 e 360."
+    },
+    {
+     "nome": "ex_cuidados",
+     "doc": "Cuidados e contas intermediárias: 90 min = 1,5 h; 2 : 3 com 1 a mais em cada termo dá 3 : 4 ≠ 2 : 3; MDC(12, 18) = 6; 27·7 = 189 e 189/3 = 63; 60/15 = 4; 1 km = 100.000 cm."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/RegrasDoisLados.lean",
+   "titulo": "Regras dos dois lados (equações e inequações)",
+   "grupo": "matematica",
+   "n": 63,
+   "pt": [
+    {
+     "url": "/matematica-basica/regras-dois-lados.html",
+     "titulo": "Regras dos Dois Lados — O Que Vale em Equações e Inequações"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/both-sides-rules.html",
+     "titulo": "Both Sides Rules — What Works in Equations and Inequalities"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "reflexiva",
+     "doc": "Reflexiva: todo número é igual a si mesmo."
+    },
+    {
+     "nome": "simetrica",
+     "doc": "Simétrica: se a = b, então b = a."
+    },
+    {
+     "nome": "transitiva",
+     "doc": "Transitiva: se a = b e b = c, então a = c."
+    },
+    {
+     "nome": "substituicao",
+     "doc": "Substituição: se a = b, o que vale para a vale para b (aqui, numa expressão f)."
+    },
+    {
+     "nome": "soma_eq",
+     "doc": "Somar (ou subtrair) o mesmo número dos dois lados não muda as soluções."
+    },
+    {
+     "nome": "sub_eq",
+     "doc": ""
+    },
+    {
+     "nome": "mul_eq",
+     "doc": "Multiplicar os dois lados pelo mesmo número diferente de zero não muda as soluções."
+    },
+    {
+     "nome": "div_eq",
+     "doc": "Dividir os dois lados pelo mesmo número diferente de zero não muda as soluções."
+    },
+    {
+     "nome": "ex_3x_5",
+     "doc": "Exemplo: 3x + 5 = 20 ⇔ x = 5."
+    },
+    {
+     "nome": "mul_zero_apaga",
+     "doc": "Multiplicar por zero apaga a equação: números diferentes viram 0 = 0."
+    },
+    {
+     "nome": "um_igual_dois",
+     "doc": "O \"1 = 2\": com a = b, o fator a − b é zero, e cortá-lo dos dois lados não vale."
+    },
+    {
+     "nome": "produto_nulo",
+     "doc": "Produto nulo: um produto é zero se, e só se, um dos fatores é zero."
+    },
+    {
+     "nome": "ex_3x2",
+     "doc": "3x² + 12x = 0 tem as raízes 0 e −4."
+    },
+    {
+     "nome": "ex_3x2_dividido",
+     "doc": "Dividindo 3x² + 12x = 0 por x, sobra 3x + 12 = 0, que só tem a raiz −4: o 0 se perde."
+    },
+    {
+     "nome": "cruzada",
+     "doc": "Multiplicação cruzada: a/b = c/d ⇔ ad = bc, com b ≠ 0 e d ≠ 0."
+    },
+    {
+     "nome": "ex_mmc",
+     "doc": "Tirar os denominadores pelo MMC: x/2 + x/3 = 5 ⇔ 3x + 2x = 30 ⇔ x = 6."
+    },
+    {
+     "nome": "ex_mmc_sol",
+     "doc": ""
+    },
+    {
+     "nome": "quadrado_ida",
+     "doc": "Elevar ao quadrado vale na ida…"
+    },
+    {
+     "nome": "quadrado_volta_falha",
+     "doc": "…mas não na volta: (−3)² = 3² e −3 ≠ 3."
+    },
+    {
+     "nome": "ex_irracional_quadrado",
+     "doc": "√(x + 2) = x, elevada ao quadrado, vira x + 2 = x², com as raízes 2 e −1."
+    },
+    {
+     "nome": "ex_irracional",
+     "doc": "Só o 2 serve na equação original: o −1 é raiz estranha."
+    },
+    {
+     "nome": "ex_irracional_estranha",
+     "doc": "O −1 não serve: √(−1 + 2) = 1, e não −1."
+    },
+    {
+     "nome": "raiz_dois_lados",
+     "doc": "Tirar a raiz dos dois lados pede o ±: a² = b² ⇔ a = b ou a = −b."
+    },
+    {
+     "nome": "ex_x2_9",
+     "doc": ""
+    },
+    {
+     "nome": "log_eq",
+     "doc": "Log dos dois lados: para a, b > 0, a = b ⇔ log a = log b."
+    },
+    {
+     "nome": "ex_2x_50",
+     "doc": "2ˣ = 50 ⇔ x = log 50 / log 2."
+    },
+    {
+     "nome": "inverte_eq",
+     "doc": "Inverter os dois lados: para a, b ≠ 0, a = b ⇔ 1/a = 1/b."
+    },
+    {
+     "nome": "soma_lt",
+     "doc": ""
+    },
+    {
+     "nome": "mul_pos_lt",
+     "doc": ""
+    },
+    {
+     "nome": "mul_neg_lt",
+     "doc": ""
+    },
+    {
+     "nome": "mul_zero_lt",
+     "doc": "Multiplicar por zero apaga a desigualdade: 2 < 5, mas 2·0 = 5·0."
+    },
+    {
+     "nome": "inverte_pos",
+     "doc": "Inverter dois positivos vira o sinal."
+    },
+    {
+     "nome": "inverte_neg",
+     "doc": "Inverter dois negativos também vira o sinal."
+    },
+    {
+     "nome": "inverte_opostos",
+     "doc": "Com sinais opostos, inverter não vira: a < 0 < b ⇒ 1/a < 1/b."
+    },
+    {
+     "nome": "ex_inverte",
+     "doc": ""
+    },
+    {
+     "nome": "quadrado_lt",
+     "doc": "Elevar ao quadrado mantém o sinal se os dois lados são ≥ 0."
+    },
+    {
+     "nome": "quadrado_lt_falha",
+     "doc": "Com negativos, não: −3 < 2, mas (−3)² = 9 > 4 = 2²."
+    },
+    {
+     "nome": "raiz_lt",
+     "doc": "Raiz quadrada mantém o sinal (a ≥ 0)."
+    },
+    {
+     "nome": "log_lt",
+     "doc": "Log (de base e, maior que 1) mantém o sinal, para a > 0."
+    },
+    {
+     "nome": "exp2_lt",
+     "doc": "Exponencial de base maior que 1 mantém o sinal."
+    },
+    {
+     "nome": "ex_meio",
+     "doc": "Exponencial de base entre 0 e 1 vira o sinal: (1/2)ˣ > 1/8 ⇔ x < 3."
+    },
+    {
+     "nome": "soma_desig",
+     "doc": "Somar duas desigualdades de mesmo sentido vale."
+    },
+    {
+     "nome": "subtrai_desig_falha",
+     "doc": "Subtrair, não: 1 < 5 e 0 < 4, mas 1 − 0 = 5 − 4."
+    },
+    {
+     "nome": "transitiva_lt",
+     "doc": "Transitiva: a < b e b < c ⇒ a < c."
+    },
+    {
+     "nome": "troca_lados",
+     "doc": "Trocar os lados: 3 < x ⇔ x > 3."
+    },
+    {
+     "nome": "ex_1x_2",
+     "doc": "1/x < 2 ⇔ x < 0 ou x > 1/2 (multiplicar por x sem saber o sinal perderia os negativos)."
+    },
+    {
+     "nome": "ex_1x_2_perde",
+     "doc": "Multiplicar 1/x < 2 por x \"como se fosse positivo\" dá x > 1/2, que perde o x = −1."
+    },
+    {
+     "nome": "modulo_lt",
+     "doc": "Módulo: |u| < a ⇔ −a < u < a."
+    },
+    {
+     "nome": "ex_z",
+     "doc": "−2 ≤ (x − 500)/4 ≤ 2 ⇔ 492 ≤ x ≤ 508."
+    },
+    {
+     "nome": "exer1",
+     "doc": ""
+    },
+    {
+     "nome": "exer2_quadrado",
+     "doc": ""
+    },
+    {
+     "nome": "exer2",
+     "doc": ""
+    },
+    {
+     "nome": "exer2_estranha",
+     "doc": ""
+    },
+    {
+     "nome": "exer3",
+     "doc": ""
+    },
+    {
+     "nome": "exer4",
+     "doc": ""
+    },
+    {
+     "nome": "exer5",
+     "doc": ""
+    },
+    {
+     "nome": "exer6",
+     "doc": ""
+    },
+    {
+     "nome": "produto_seis_falha",
+     "doc": "O produto nulo só vale com zero do outro lado: x(x − 1) = 6 com x = 3, e nem x nem x − 1 é 6."
+    },
+    {
+     "nome": "ex_inverte_eq",
+     "doc": "1/x = 4 ⇔ x = 1/4."
+    },
+    {
+     "nome": "quadrado_neg",
+     "doc": "Elevar ao quadrado com os dois lados ≤ 0 vira o sinal."
+    },
+    {
+     "nome": "divide_cada_termo",
+     "doc": "Dividir o lado por 2 divide cada termo: (2x + 6)/2 = x + 3."
+    },
+    {
+     "nome": "ex_raiz",
+     "doc": "A raiz quadrada no exemplo: √4 = 2 < 3 = √9."
+    },
+    {
+     "nome": "ex_z_prova",
+     "doc": "Os escores z da prova do exemplo: 508 → 2, 492 → −2, 510 → 2,5."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/RegressaoMedia.lean",
+   "titulo": "Regressão à média",
+   "grupo": "posts",
+   "n": 8,
+   "pt": [
+    {
+     "url": "/regressao-a-media-castigo-elogio-galton/",
+     "titulo": "Regressão à média: por que o castigo parece funcionar e o elogio não"
+    }
+   ],
+   "en": [
+    {
+     "url": "/regression-to-the-mean-galton/",
+     "titulo": "Regression to the mean: why punishment seems to work and praise doesn't"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "covariancia_provas",
+     "doc": "Covariância entre as duas provas = variância da habilidade, quando as sortes não têm correlação com a habilidade nem entre si (seção \"Habilidade mais sorte\")."
+    },
+    {
+     "nome": "variancia_prova",
+     "doc": "Variância de cada prova = variância da habilidade + variância da sorte (mesma seção)."
+    },
+    {
+     "nome": "correlacao_entre_zero_e_um",
+     "doc": "Com variância da habilidade a ≥ 0 e da sorte b > 0, a correlação a/(a+b) fica em [0, 1): quanto mais sorte, mais perto de 0."
+    },
+    {
+     "nome": "correlacao_exemplo",
+     "doc": "No exemplo do post, variância da habilidade 0,6 e da sorte 0,4 dão correlação 0,6."
+    },
+    {
+     "nome": "previsao_mais_perto",
+     "doc": "Em unidades padronizadas, a previsão é ρ·z. Com |ρ| < 1 e z ≠ 0, ela fica estritamente mais perto da média (zero) do que a nota observada: é a regressão à média."
+    },
+    {
+     "nome": "previsao_nunca_mais_longe",
+     "doc": "Com |ρ| ≤ 1 (como toda correlação), a previsão nunca fica mais longe da média que z."
+    },
+    {
+     "nome": "reta_padronizada",
+     "doc": "A reta de mínimos quadrados ŷ = ȳ + r·(s_y/s_x)·(x − x̄), escrita em desvios padrão, vira (ŷ − ȳ)/s_y = r·(x − x̄)/s_x (seção sobre os dados de Galton)."
+    },
+    {
+     "nome": "variancia_nao_encolhe",
+     "doc": "A variância não encolhe: a parte prevista (ρ²σ²) mais a parte não prevista ((1 − ρ²)σ²) somam de novo σ² (seção \"O que a regressão à média não é\")."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Regressao.lean",
+   "titulo": "Regressão Linear",
+   "grupo": "areas",
+   "n": 7,
+   "pt": [
+    {
+     "url": "/pt/analise-de-dados/regressao-linear",
+     "titulo": "Regressão Linear Simples"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/data-analysis/linear-regression",
+     "titulo": "Simple Linear Regression"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "sxy_forma",
+     "doc": "Forma de cálculo: Sxy = Σxᵢyᵢ − n·x̄·ȳ. Seção 3."
+    },
+    {
+     "nome": "sxx_forma",
+     "doc": "Forma de cálculo: Sxx = Σxᵢ² − n·x̄² (caso y = x da anterior). Seção 3."
+    },
+    {
+     "nome": "equacoes_normais",
+     "doc": "Equações normais: com b = Sxy/Sxx e a = ȳ − b·x̄, os resíduos eᵢ = yᵢ − a − b·xᵢ somam zero e Σ xᵢeᵢ = 0. Seção 3 (\"os resíduos somam zero\")."
+    },
+    {
+     "nome": "minimos_quadrados",
+     "doc": "A reta de mínimos quadrados minimiza a soma dos quadrados dos resíduos: para quaisquer α, β, Σ(yᵢ − a − b·xᵢ)² ≤ Σ(yᵢ − α − β·xᵢ)². Seção 3."
+    },
+    {
+     "nome": "passa_pelas_medias",
+     "doc": "A reta passa pelo ponto das médias: a + b·x̄ = ȳ. Seção 3."
+    },
+    {
+     "nome": "sq_residuos",
+     "doc": "Soma dos quadrados dos resíduos: SQres = Syy − Sxy²/Sxx, isto é, Syy − b·Sxy. Com ela, R² = 1 − SQres/Syy = Sxy²/(Sxx·Syy). Seção 5."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas do exemplo (horas de estudo × nota), em aritmética exata. Seções 4 a 7."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/SeriesTemporais.lean",
+   "titulo": "Séries Temporais",
+   "grupo": "areas",
+   "n": 10,
+   "pt": [
+    {
+     "url": "/pt/analise-de-dados/series-temporais",
+     "titulo": "Séries Temporais"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/data-analysis/time-series",
+     "titulo": "Time Series"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "efeitos_somam_zero",
+     "doc": "Ajuste dos efeitos sazonais (seção 4.4): subtraindo de cada efeito bruto a média dos efeitos, os efeitos ajustados sempre somam zero."
+    },
+    {
+     "nome": "mm24_pesos",
+     "doc": "Média móvel centrada 2×4 (seção 4.2): é uma média ponderada de 5 valores com pesos 1/8, 1/4, 1/4, 1/4, 1/8, que somam 1; logo, numa série constante, ela devolve a constante."
+    },
+    {
+     "nome": "log_multiplicativo",
+     "doc": "Modelo multiplicativo (seção 1): com valores positivos, ln(T·S·R) = ln T + ln S + ln R."
+    },
+    {
+     "nome": "autocorrelacao_limitada",
+     "doc": "A autocorrelação amostral fica entre −1 e 1 (seção 3). Com uₜ = yₜ − ȳ (t = 0, …, n − 1) e k ≤ n: |Σ_{t < n−k} uₜ·u_{t+k}| ≤ Σ_{t < n} uₜ². Vem da desigualdade de Cauchy–Schwarz."
+    },
+    {
+     "nome": "reqm_maior_que_eam",
+     "doc": "Medidas de erro (seção 8.1): a REQM nunca é menor que o EAM, √(Σeₜ²/n) ≥ Σ|eₜ|/n, pela desigualdade de Cauchy–Schwarz."
+    },
+    {
+     "nome": "ar1_media",
+     "doc": "Média de longo prazo do AR(1) (seção 7.4): se a média μ não muda com o tempo, μ = c + φμ, e então μ = c/(1 − φ) (com φ ≠ 1)."
+    },
+    {
+     "nome": "ar1_variancia",
+     "doc": "Variância do erro do AR(1) a h passos (seção 7.4): σ²(1 + φ² + … + φ^(2(h−1))) = σ²(1 − φ^(2h))/(1 − φ²), que cresce com h e tende a σ²/(1 − φ²) quando |φ| < 1."
+    },
+    {
+     "nome": "ar1_variancia_limite",
+     "doc": ""
+    },
+    {
+     "nome": "contas_novas",
+     "doc": "Contas das seções 6 a 8 (suavização simples, passo do Holt-Winters, AR(1) à mão, medidas de erro), em aritmética exata."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas do exemplo das vendas trimestrais (seções 4.2 a 4.7), em aritmética exata."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Sistemas.lean",
+   "titulo": "Sistemas de equações do 1º grau (2 × 2)",
+   "grupo": "matematica",
+   "n": 29,
+   "pt": [
+    {
+     "url": "/matematica-basica/sistemas.html",
+     "titulo": "Sistemas de Equações do 1º Grau — Onde as Retas se Cruzam"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/systems-of-equations.html",
+     "titulo": "Systems of Linear Equations — Where the Lines Cross"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "multiplica",
+     "doc": "Multiplicar uma equação inteira por k ≠ 0 não muda as soluções."
+    },
+    {
+     "nome": "multiplica_zero",
+     "doc": "Multiplicar por zero apaga a equação: sobra 0 = 0 para qualquer (x, y)."
+    },
+    {
+     "nome": "soma",
+     "doc": "Somar as duas equações (mantendo uma delas) não muda as soluções."
+    },
+    {
+     "nome": "uma_solucao",
+     "doc": "D ≠ 0: exatamente uma solução, dada pela fórmula."
+    },
+    {
+     "nome": "sem_solucao",
+     "doc": "Com D = 0, toda solução obriga a1c2 − a2c1 = 0 e b1c2 − b2c1 = 0: se o lado direito não acompanha, não há solução (retas paralelas distintas)."
+    },
+    {
+     "nome": "mesma_reta",
+     "doc": "Com D = 0 e o lado direito acompanhando, a segunda equação é consequência da primeira (quando a primeira tem alguma incógnita): infinitas soluções."
+    },
+    {
+     "nome": "infinitos_pontos",
+     "doc": "E há infinitos pontos: com b1 ≠ 0, cada x dá um y."
+    },
+    {
+     "nome": "razoes",
+     "doc": "A regra das razões a1/a2 ≠ b1/b2 equivale a D ≠ 0 quando a2, b2 ≠ 0."
+    },
+    {
+     "nome": "concorrentes",
+     "doc": ""
+    },
+    {
+     "nome": "concorrentes_sol",
+     "doc": ""
+    },
+    {
+     "nome": "paralelas",
+     "doc": ""
+    },
+    {
+     "nome": "coincidentes",
+     "doc": ""
+    },
+    {
+     "nome": "multiplica_exemplo",
+     "doc": ""
+    },
+    {
+     "nome": "lanchonete",
+     "doc": ""
+    },
+    {
+     "nome": "lanchonete_passos",
+     "doc": ""
+    },
+    {
+     "nome": "uma_so_nao_basta",
+     "doc": "Uma informação só não basta: (5, 3) e (6, 1) também satisfazem 2s + p = 13."
+    },
+    {
+     "nome": "multiplica_lados",
+     "doc": ""
+    },
+    {
+     "nome": "so_esquerdo",
+     "doc": "Multiplicar só o lado esquerdo muda a equação: (1, 4) satisfaz x + y = 5 mas não 2x + 2y = 5."
+    },
+    {
+     "nome": "subtrai",
+     "doc": ""
+    },
+    {
+     "nome": "somas",
+     "doc": ""
+    },
+    {
+     "nome": "normais",
+     "doc": ""
+    },
+    {
+     "nome": "previsao",
+     "doc": ""
+    },
+    {
+     "nome": "ex1",
+     "doc": ""
+    },
+    {
+     "nome": "ex2",
+     "doc": ""
+    },
+    {
+     "nome": "ex3",
+     "doc": ""
+    },
+    {
+     "nome": "ex3_D",
+     "doc": ""
+    },
+    {
+     "nome": "ex4",
+     "doc": ""
+    },
+    {
+     "nome": "ex5",
+     "doc": ""
+    },
+    {
+     "nome": "ex6",
+     "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/SubtracaoMental.lean",
+   "titulo": "Subtração de cabeça — técnicas de cálculo mental",
+   "grupo": "matematica",
+   "n": 20,
+   "pt": [
+    {
+     "url": "/matematica-basica/subtracao-mental.html",
+     "titulo": "Subtração de Cabeça — Técnicas de Cálculo Mental"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/mental-subtraction.html",
+     "titulo": "Mental Subtraction — Techniques for Subtracting in Your Head"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "por_partes",
+     "doc": "Por partes (e a ponte pelo 10): tirar b + c é tirar b e depois tirar c. 83 − 27 = (83 − 20) − 7 e 63 − 7 = (63 − 3) − 4."
+    },
+    {
+     "nome": "compensar",
+     "doc": "Arredondar e compensar: tirar b + c (o redondo) e devolver os c tirados a mais. 83 − 29 = (83 − 30) + 1."
+    },
+    {
+     "nome": "contar_para_cima",
+     "doc": "Contar para cima: se somando d a b se chega a a, a diferença é d."
+    },
+    {
+     "nome": "contar_para_cima_saltos",
+     "doc": "Com vários saltos, a diferença é a soma dos saltos (e não o ponto de chegada)."
+    },
+    {
+     "nome": "mesma_diferenca_soma",
+     "doc": "Mesma diferença: somar o mesmo número aos dois não muda a diferença."
+    },
+    {
+     "nome": "mesma_diferenca_tira",
+     "doc": "E tirar o mesmo número dos dois também não."
+    },
+    {
+     "nome": "so_no_minuendo",
+     "doc": "Mexer só no minuendo muda a diferença pelo mesmo tanto (armadilha 83 − 27 ≠ 86 − 27)."
+    },
+    {
+     "nome": "do_redondo",
+     "doc": "Do número redondo: o minuendo D·10ⁿ termina em n zeros e o subtraendo é B·10ⁿ + r. O complemento de r até 10ⁿ fica nas últimas casas, e na frente sobra D − B − 1, porque um 10ⁿ foi usado no complemento."
+    },
+    {
+     "nome": "zeros_em_comum",
+     "doc": "Zeros em comum: 52.300 − 18.700 = (523 − 187) centenas."
+    },
+    {
+     "nome": "prova_real",
+     "doc": "Prova real: a − b = d exatamente quando d + b = a."
+    },
+    {
+     "nome": "ultimo_algarismo",
+     "doc": "O último algarismo do resultado depende só dos últimos algarismos dos dois números. Em ℤ, `x % 10` é o resto da divisão por 10, sempre de 0 a 9."
+    },
+    {
+     "nome": "todos_do_nove",
+     "doc": "Todos do 9: trocar cada algarismo d por 9 − d dá o que falta para 99…9 (n noves), casa por casa e sem empréstimo, porque nenhum algarismo passa de 9. Somando os dois números e mais 1, sai 10ⁿ."
+    },
+    {
+     "nome": "complemento",
+     "doc": "O complemento até 10ⁿ é o \"todos do 9\" mais 1."
+    },
+    {
+     "nome": "ultimo_do_dez",
+     "doc": "O último do 10: quando o algarismo das unidades d não é zero, o 1 que sobra cai nessa casa, e ela fica 10 − d (sem passar de 9). Os outros algarismos continuam saindo do 9. 1.000 − 368: 9 − 3, 9 − 6 e 10 − 8."
+    },
+    {
+     "nome": "zeros_do_fim",
+     "doc": "Os zeros do fim ficam zero: se o subtraendo é y seguido de z zeros, o complemento até 10^(m + z) é o complemento de y até 10^m, seguido dos mesmos z zeros. 1.000 − 360 = (100 − 36) · 10 = 640."
+    },
+    {
+     "nome": "contas_das_tecnicas",
+     "doc": "Exemplos das técnicas, dos números grandes, da conferência e das armadilhas."
+    },
+    {
+     "nome": "contas_dos_numeros_grandes",
+     "doc": ""
+    },
+    {
+     "nome": "troco",
+     "doc": "O troco do exemplo resolvido, em centavos: 50,00 − 23,75 = 26,25."
+    },
+    {
+     "nome": "exercicios",
+     "doc": "Os exercícios."
+    },
+    {
+     "nome": "contas_da_idade",
+     "doc": "A seção de idade (exemplos no ano de 2026) e os exercícios 9 e 10."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/TendenciaCentral.lean",
+   "titulo": "Tendência central",
+   "grupo": "areas",
+   "n": 7,
+   "pt": [
+    {
+     "url": "/pt/estatistica-descritiva/tendencia-central",
+     "titulo": "Medidas de Tendência Central"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/descriptive-statistics/central-tendency",
+     "titulo": "Measures of Central Tendency"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "soma_quadrados_decomposta",
+     "doc": "Decomposição da soma dos quadrados: para qualquer c, Σ (xᵢ − c)² = Σ (xᵢ − x̄)² + n·(x̄ − c)², com x̄ = (Σ xᵢ)/n."
+    },
+    {
+     "nome": "media_minimiza_quadrados",
+     "doc": "A média minimiza a soma dos quadrados: Σ (xᵢ − x̄)² ≤ Σ (xᵢ − c)² para todo c."
+    },
+    {
+     "nome": "passo_acima",
+     "doc": "Passo de um ponto só, para c ≥ m."
+    },
+    {
+     "nome": "passo_abaixo",
+     "doc": "Passo de um ponto só, para c ≤ m."
+    },
+    {
+     "nome": "soma_sinal",
+     "doc": "Soma ±1 sobre uma condição: dá (nº que satisfaz) − (nº que não satisfaz)."
+    },
+    {
+     "nome": "mediana_minimiza_absolutos",
+     "doc": "A mediana minimiza a soma das distâncias absolutas. \"m é uma mediana\" quer dizer: pelo menos metade dos dados é ≤ m e pelo menos metade é ≥ m. Então, para todo c, Σ |xᵢ − m| ≤ Σ |xᵢ − c|."
+    },
+    {
+     "nome": "exemplo_tabela",
+     "doc": "A tabela da página, com os dados {1, 2, 10}: as somas em m = 1, 2, 3."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Pitagoras.lean",
+   "titulo": "Teorema de Pitágoras",
+   "grupo": "matematica",
+   "n": 19,
+   "pt": [
+    {
+     "url": "/matematica-basica/pitagoras.html",
+     "titulo": "Teorema de Pitágoras — Os Quadrados nos Lados"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/pythagorean-theorem.html",
+     "titulo": "Pythagorean Theorem — The Squares on the Sides"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "pitagoras_e_reciproca",
+     "doc": "O teorema e a recíproca: c² = a² + b² se e só se o ângulo entre a e b é reto. Página: \"A ideia\" e \"A recíproca: conferir um ângulo reto\"."
+    },
+    {
+     "nome": "lei_dos_cossenos",
+     "doc": "O laboratório calcula c² pela lei dos cossenos: c² = a² + b² − 2ab·cos γ."
+    },
+    {
+     "nome": "obtuso",
+     "doc": "Ângulo maior que 90°: c² fica maior que a² + b² (e só nesse caso). Página: laboratório e \"A recíproca\"."
+    },
+    {
+     "nome": "agudo",
+     "doc": "Ângulo menor que 90°: c² fica menor que a² + b² (e só nesse caso)."
+    },
+    {
+     "nome": "agudos_somam_reto",
+     "doc": "O buraco do meio da prova tem cantos retos: num triângulo retângulo, os dois ângulos agudos somam 90°. Página: \"A conta da prova\"."
+    },
+    {
+     "nome": "rearranjo",
+     "doc": "A prova por rearranjo: o quadrado de lado a + b é c² mais quatro triângulos de área ab/2, e também a² + b² mais os mesmos quatro triângulos. Página: \"Por que vale sempre\"."
+    },
+    {
+     "nome": "rearranjo_conta",
+     "doc": "A conta do rearranjo, passo a passo: (a + b)² − 2ab = a² + b²."
+    },
+    {
+     "nome": "euclides",
+     "doc": "Ternos pitagóricos pela fórmula da página: (m² − n², 2mn, m² + n²)."
+    },
+    {
+     "nome": "quinze_nao_sai",
+     "doc": "O terno 9, 12, 15 não sai da receita: a hipotenusa m² + n² nunca é 15."
+    },
+    {
+     "nome": "tabela_ternos",
+     "doc": "A tabela de ternos da página."
+    },
+    {
+     "nome": "laboratorio",
+     "doc": "Laboratório, valor inicial: a = 3, b = 4, ângulo reto: 9 + 16 = 25. Com 120°, cos = −1/2 e c² = 25 + 12 = 37."
+    },
+    {
+     "nome": "exemplo_diagonal",
+     "doc": "Exemplo 1: terreno de 12 m × 16 m; a diagonal mede 20 m."
+    },
+    {
+     "nome": "exemplo_escada",
+     "doc": "Exemplo 2: escada de 5 m com o pé a 1,4 m da parede; o topo fica a 4,8 m do chão."
+    },
+    {
+     "nome": "reciproca_exemplos",
+     "doc": "A recíproca no esquadro do pedreiro (60 cm, 80 cm, 100 cm) e o triângulo 4, 5, 6, que não é retângulo: 36 < 41, então o ângulo oposto ao 6 é agudo."
+    },
+    {
+     "nome": "armadilha_hipotenusa",
+     "doc": "Armadilha: com hipotenusa 13 e cateto 5, o outro cateto é 12 (não √194)."
+    },
+    {
+     "nome": "exercicios",
+     "doc": "Exercícios: 1) catetos 5 e 12 → 13; 2) rampa de 10 m e altura 6 m → 8 m; 3) 6, 8, 11: 100 < 121, ângulo obtuso; 4) caixa 3 × 4 × 12 → 5 e depois 13; 5) desvios padrão 6 e 8 → 10."
+    },
+    {
+     "nome": "diagonal_caixa",
+     "doc": "A caixa do exercício 4: a diagonal é √(a² + b² + c²), Pitágoras usado duas vezes."
+    },
+    {
+     "nome": "desvios_independentes",
+     "doc": "\"Pitágoras dos desvios padrão\": para erros independentes (com variância finita), Var(X + Y) = Var(X) + Var(Y), logo σ(X + Y) = √(σ(X)² + σ(Y)²). Página: \"Pitágoras na estatística\"."
+    },
+    {
+     "nome": "exemplo_desvios",
+     "doc": "O exemplo: erros com desvios padrão 3 mm e 4 mm dão 5 mm na soma, e não 7 mm."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/LimiteCentral.lean",
+   "titulo": "Teorema do Limite Central",
+   "grupo": "areas",
+   "n": 3,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/teorema-limite-central",
+     "titulo": "Teorema do Limite Central"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/central-limit-theorem",
+     "titulo": "Central Limit Theorem"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "tlc",
+     "doc": "**TLC**, na forma da página: se X₁, X₂, … são independentes e identicamente distribuídas, com média μ e variância σ² finita e positiva, então (ΣXᵢ − nμ)/(σ√n) converge em distribuição para N(0, 1). Página: seção 2 (\"Enunciado formal\")."
+    },
+    {
+     "nome": "forma_media",
+     "doc": "A forma \"com a média amostral\" é a mesma conta: para n ≥ 1, (ΣXᵢ − nμ)/(σ√n) = (X̄ − μ)/(σ/√n), onde X̄ = (ΣXᵢ)/n. Página: seção 2 (\"Ou, equivalentemente...\")."
+    },
+    {
+     "nome": "variancia_media",
+     "doc": "Média amostral de variáveis independentes com a mesma variância σ²: Var(X̄) = σ²/n. É daí que vem o erro padrão σ/√n. Página: seções 2 e 5."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Testes.lean",
+   "titulo": "Testes de hipótese",
+   "grupo": "areas",
+   "n": 4,
+   "pt": [
+    {
+     "url": "/pt/inferencia-estatistica/testes-hipotese",
+     "titulo": "Testes de Hipótese"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/statistical-inference/hypothesis-testing",
+     "titulo": "Hypothesis Testing"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "padronizacao",
+     "doc": "Padronização do teste Z: se X̄ ~ N(μ₀, σ²/n) e o erro padrão é ep = σ/√n (ep ≠ 0, com ep² igual à variância de X̄), então Z = (X̄ − μ₀)/ep ~ N(0, 1). Página: seção 2.2, item 1."
+    },
+    {
+     "nome": "bonferroni",
+     "doc": "Bonferroni: se cada um dos m eventos \"falso positivo no teste i\" tem probabilidade no máximo α/m, a probabilidade de pelo menos um falso positivo é no máximo α, sem precisar de independência (desigualdade da união). Página: seção 6."
+    },
+    {
+     "nome": "teste_e_intervalo",
+     "doc": "Teste e intervalo de confiança: com c ≥ 0 o valor crítico e ep > 0 o erro padrão, |x̄ − μ₀| / ep ≤ c (não rejeitar H₀) se e só se μ₀ está em [x̄ − c·ep, x̄ + c·ep]. Página: seção 5."
+    },
+    {
+     "nome": "contas",
+     "doc": "Contas da página, em frações exatas: exercício 4.1 (EP = 0,4 e t = 3); qui-quadrado do exercício 4.2 (esperados e χ² = 693/80 = 8,6625); proporção (p̂ = 0,2, n·p₀ = 30); intervalo 11,2 ± 2,0301·0,4."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/TrianguloPascal.lean",
+   "titulo": "Triângulo de Pascal",
+   "grupo": "posts",
+   "n": 12,
+   "pt": [
+    {
+     "url": "/triangulo-de-pascal/",
+     "titulo": "Triângulo de Pascal: padrões, combinações e identidades algébricas"
+    }
+   ],
+   "en": [
+    {
+     "url": "/pascals-triangle/",
+     "titulo": "Pascal's Triangle: patterns, combinations and algebraic identities"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "bordas",
+     "doc": "As laterais do Triângulo de Pascal valem sempre 1: C(n, 0) = 1 e C(n, n) = 1 (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "regra_pascal",
+     "doc": "Regra de Pascal (relação de Stifel): cada entrada interna é a soma das duas acima dela, C(n + 1, k + 1) = C(n, k) + C(n, k + 1) (seção \"A regra de Pascal\")."
+    },
+    {
+     "nome": "simetria",
+     "doc": "Simetria de cada linha: para 0 ≤ k ≤ n, C(n, k) = C(n, n − k) (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "formula_fatorial",
+     "doc": "Fórmula fatorial: para 0 ≤ k ≤ n, C(n, k) · k! · (n − k)! = n! (seção \"Relação com combinações\")."
+    },
+    {
+     "nome": "teorema_binomial",
+     "doc": "Teorema Binomial (Binômio de Newton): (a + b)ⁿ = ∑_{k=0}^{n} C(n, k) a^{n−k} bᵏ em qualquer anel comutativo (seção \"Relação com o Binômio de Newton\")."
+    },
+    {
+     "nome": "soma_linha",
+     "doc": "Soma de cada linha do Triângulo de Pascal: ∑_{k=0}^{n} C(n, k) = 2ⁿ (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "soma_alternada",
+     "doc": "Soma alternada de cada linha com n ≥ 1 é zero: ∑_{k=0}^{n} (−1)ᵏ C(n, k) = 0 (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "segunda_diagonal",
+     "doc": "Segunda diagonal: C(n, 1) = n (números naturais) (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "terceira_diagonal_triangular",
+     "doc": "Terceira diagonal: C(n, 2) = n(n − 1)/2 (números triangulares) (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "taco_de_hoquei",
+     "doc": "Identidade do taco de hóquei: somando ao longo de uma diagonal fixa r, ∑_{j=0}^{m} C(r + j, r) = C(r + m + 1, r + 1) (seção \"Padrões importantes no Triângulo de Pascal\")."
+    },
+    {
+     "nome": "expansoes_exemplos",
+     "doc": "Expansões de (a + b)⁴, (a + b)⁵ e (2x − 3)³ usadas nos exemplos do post."
+    },
+    {
+     "nome": "valores_exemplos",
+     "doc": "Valores combinatórios citados nos exemplos do post."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/VariaveisAleatorias.lean",
+   "titulo": "Variáveis aleatórias",
+   "grupo": "areas",
+   "n": 7,
+   "pt": [
+    {
+     "url": "/pt/probabilidade/variaveis-aleatorias",
+     "titulo": "Variáveis Aleatórias"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/probability/random-variables",
+     "titulo": "Random Variables"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "dado_esperanca",
+     "doc": "Dado honesto: E[X] = Σ x·(1/6), x = 1, …, 6, vale 7/2 = 3,5. Página: seção 3.1. (A face x + 1 percorre 1, …, 6 quando x percorre 0, …, 5.)"
+    },
+    {
+     "nome": "dado_variancia",
+     "doc": "Dado honesto: Var(X) = Σ (x − 3,5)²·(1/6) = 35/12, pela definição. Página: seção 3.2."
+    },
+    {
+     "nome": "dado_variancia_atalho",
+     "doc": "Dado honesto, pelo atalho: E[X²] − (E[X])² = 91/6 − (7/2)² = 35/12. Página: seção 3.2 (segundo caminho)."
+    },
+    {
+     "nome": "variancia_atalho",
+     "doc": "Atalho da variância: Var(X) = E[X²] − (E[X])², para X com E[X²] finito. Página: seção 3.2."
+    },
+    {
+     "nome": "continua_ponto_zero",
+     "doc": "Variável contínua (distribuição com densidade, isto é, absolutamente contínua em relação ao comprimento): a probabilidade de um valor exato é zero. Página: seção 2.2 (\"Observação importante\")."
+    },
+    {
+     "nome": "transformacao",
+     "doc": "Fórmula da transformação: se X tem densidade f_X, g é uma bijeção mensurável e a inversa g⁻¹ tem derivada (g⁻¹)' em todo ponto, então Y = g(X) satisfaz P(Y ∈ s) = ∫_s f_X(g⁻¹(y))·|(g⁻¹)'(y)| dy, ou seja, f_Y(y) = f_X(g⁻¹(y))·|(g⁻¹)'(y)|. Aqui `ginv` é g⁻¹ e `ginv.symm` é g. Página: seção 4.1."
+    },
+    {
+     "nome": "qui_quadrado_densidade",
+     "doc": "Passos 6 a 9 da seção 4.1: somando os dois ramos ±√y, f_X(√y)/(2√y) + f_X(−√y)/(2√y) = e^(−y/2)/√(2πy), para y > 0, onde f_X(x) = e^(−x²/2)/√(2π) é a densidade da normal padrão."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Sobrevivencia.lean",
+   "titulo": "Viés de sobrevivência",
+   "grupo": "posts",
+   "n": 5,
+   "pt": [
+    {
+     "url": "/vies-de-sobrevivencia-avioes-abraham-wald/",
+     "titulo": "Os aviões que voltaram: o viés de sobrevivência, de Abraham Wald aos fundos que batem o mercado"
+    }
+   ],
+   "en": [
+    {
+     "url": "/survivorship-bias-planes-abraham-wald/",
+     "titulo": "The planes that came back: survivorship bias, from Abraham Wald to funds that beat the market"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "posterior_soma_um",
+     "doc": "Com um tiro por avião, P(região i | voltou) = aᵢ(1 − qᵢ) / Σⱼ aⱼ(1 − qⱼ), e essas probabilidades somam 1 (quando algum avião volta). Seção \"Isso tem nome, e o nome é Bayes\"."
+    },
+    {
+     "nome": "encolhimento",
+     "doc": "Cada região é \"encolhida\" na proporção de 1 − qᵢ: P(i | voltou) / aᵢ = (1 − qᵢ)/P(voltou)."
+    },
+    {
+     "nome": "contas_tabela",
+     "doc": "Contas da tabela dos 1.000 aviões: voltam 70, 15, 291, 336 e 90 (total 802), e P(motor | voltou) = 0,35 × 0,20 / 0,802 = 35/401 ≈ 0,0873."
+    },
+    {
+     "nome": "estimador_um_tiro",
+     "doc": "Estimador de um tiro: se a região i aparece em sᵢ = N·aᵢ·(1 − qᵢ) aviões que voltaram, então 1 − sᵢ/(N·aᵢ) = qᵢ."
+    },
+    {
+     "nome": "estimador_poisson",
+     "doc": "Se as contagens forem exatamente as esperadas — S = N·e^(−λQ) aviões de volta, H = S·λ(1 − Q) furos e hᵢ = S·λ·aᵢ(1 − qᵢ) furos na região i, com Q = Σaⱼqⱼ e Σaⱼ = 1 —, então λ̂ = H/S + ln(N/S) = λ e q̂ᵢ = 1 − hᵢ/(S·λ̂·aᵢ) = qᵢ."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+/* Páginas de registro: Provas verificadas e Errata. Listas longas, então cada
+   item é um bloco discreto com borda, e as provas ficam recolhidas em
+   <details> até o leitor abrir a página que quer. Só tokens: valem nos dois
+   temas. */
+
+.provas-grupo {
+  margin: 2rem 0 0.75rem;
+}
+
+.provas-lista {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.provas-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.9rem;
+    cursor: pointer;
+    list-style-position: inside;
+  }
+
+  &[open] summary { border-bottom: 1px solid var(--line); }
+
+  > p,
+  > ul {
+    margin: 0.75rem 0.9rem;
+    font-size: 0.95em;
+  }
+
+  li { margin: 0.3rem 0; overflow-wrap: anywhere; }
+}
+
+.provas-titulo { font-weight: 600; color: var(--ink); }
+.provas-n { flex-shrink: 0; font-size: 0.88em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.provas-nomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  padding-left: 0;
+  list-style: none;
+
+  li { margin: 0; }
+}
+
+.errata-lista {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.errata-item {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper);
+
+  h3 { margin: 0; font-size: 1.1rem; }
+  ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+}
+
+.errata-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.85em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}

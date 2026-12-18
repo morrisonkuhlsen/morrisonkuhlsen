@@ -1,0 +1,451 @@
+# Errata: correções de conteúdo que um leitor pode ter aprendido errado
+# (contas, fórmulas, valores de tabela, afirmações falsas, fatos e dados).
+# Não entram erros de digitação, layout, tema escuro ou links.
+#
+# Uma entrada por correção, da mais nova para a mais antiga. Cada uma vem de
+# uma mensagem de commit (campo `commit`) e foi conferida na página atual.
+# `url_en` vazio: a página não tem versão em inglês, e a errata em inglês
+# aponta para a portuguesa.
+#
+# Correção nova entra aqui no mesmo commit que corrige a página (CLAUDE.md §18).
+
+- data: 2026-12-06
+  commit: c18d9a4
+  url_pt: /matematica-basica/matrizes.html
+  url_en: /en/elementary-math/matrices.html
+  pt:
+    pagina: "Matrizes"
+    itens:
+      - "Estava: “(A + B)² ≠ A² + 2AB + B²” como regra. Ficou: (A + B)² = A² + AB + BA + B² sempre, e a fórmula dos números (com 2AB) vale só quando AB = BA."
+      - "Estava: inversa “quando existe”, sem dizer quando. Ficou: só matriz quadrada pode ter inversa, e ela existe exatamente quando o determinante não é zero."
+  en:
+    pagina: "Matrices"
+    itens:
+      - "Was: “(A + B)² ≠ A² + 2AB + B²” stated as a rule. Now: (A + B)² = A² + AB + BA + B² always, and the formula for numbers (with 2AB) holds only when AB = BA."
+      - "Was: the inverse “when it exists”, without saying when. Now: only a square matrix can have an inverse, and it exists exactly when the determinant is not zero."
+
+- data: 2026-12-06
+  commit: ef1e39f
+  url_pt: /matematica-basica/exponencial.html
+  url_en: /en/elementary-math/exponential-growth.html
+  pt:
+    pagina: "Crescimento Exponencial"
+    itens:
+      - "Estava: “com b maior que 1, ela cresce”. Ficou: isso vale com a positivo; b precisa ser positivo, e com b = 1 a função é constante."
+      - "Estava: “2ˣ ganha de qualquer potência fixa”. Ficou: para x grande o bastante, 2ˣ passa de qualquer potência fixa."
+  en:
+    pagina: "Exponential Growth"
+    itens:
+      - "Was: “with b greater than 1, it grows”. Now: this holds when a is positive; b must be positive, and with b = 1 the function is constant."
+      - "Was: “2ˣ beats any fixed power”. Now: for x large enough, 2ˣ overtakes any fixed power."
+
+- data: 2026-12-05
+  commit: 8f172c3
+  url_pt: /calculo/limite.html
+  url_en: /en/calculus/limit.html
+  pt:
+    pagina: "Limite"
+    itens:
+      - "Estava: “com h = 0,01, já passam de 10 mil”. Ficou: com h = 0,01, o valor é exatamente 10.000."
+      - "Estava: em sen x / x com ε = 0,001, δ = 0,0714 apresentado como o maior. Ficou: o maior δ é cerca de 0,0775."
+  en:
+    pagina: "Limit"
+    itens:
+      - "Was: “with h = 0.01, it is already above 10 thousand”. Now: with h = 0.01, the value is exactly 10,000."
+      - "Was: for sin x / x with ε = 0.001, δ = 0.0714 shown as the largest. Now: the largest δ is about 0.0775."
+
+- data: 2026-12-01
+  commit: 18f3ee5
+  url_pt: /matematica-basica/expressoes.html
+  url_en:
+  pt:
+    pagina: "Expressões Numéricas"
+    itens:
+      - "Estava: o card “÷ e ×” escrevia “=” antes de decimais arredondados, como 2 ÷ 3 × 4 = 0,6667 × 4 = 2,6667 e 1 ÷ 3 × 3 = 0,3333 × 3 = 1 (mas 0,3333 × 3 é 0,9999). Ficou: a conta usa a fração exata e “≈” só no fim: 2 ÷ 3 × 4 = 2/3 × 4 = 8/3 ≈ 2,6667."
+  en:
+    pagina: "Numerical Expressions"
+    itens:
+      - "Was: the “÷ and ×” card wrote “=” before rounded decimals, as in 2 ÷ 3 × 4 = 0.6667 × 4 = 2.6667 and 1 ÷ 3 × 3 = 0.3333 × 3 = 1 (but 0.3333 × 3 is 0.9999). Now: the calculation uses the exact fraction and “≈” only at the end: 2 ÷ 3 × 4 = 2/3 × 4 = 8/3 ≈ 2.6667."
+
+- data: 2026-11-30
+  commit: 02b15d2
+  url_pt: /matematica-basica/potencias.html
+  url_en: /en/elementary-math/exponents.html
+  pt:
+    pagina: "Potências"
+    itens:
+      - "Estava: “calculadoras e linguagens de programação seguem essa regra” (−3² = −9). Ficou: Julia, R e Python dão −9, mas no Excel a negação vem antes da potência (=-3^2 dá 9, pela tabela de precedência da Microsoft), e o JavaScript recusa -3**2."
+      - "Estava: com expoente negativo, “o resultado continua positivo”. Ficou: só com base positiva; (−2)⁻³ = −1/8."
+  en:
+    pagina: "Exponents"
+    itens:
+      - "Was: “calculators and programming languages follow this rule” (−3² = −9). Now: Julia, R and Python give −9, but in Excel negation comes before the power (=-3^2 gives 9, according to Microsoft's precedence table), and JavaScript rejects -3**2."
+      - "Was: with a negative exponent, “the result stays positive”. Now: only with a positive base; (−2)⁻³ = −1/8."
+
+- data: 2026-11-29
+  commit: 7f05c13
+  url_pt: /binomio-quadrado/
+  url_en: /binomial-squared/
+  pt:
+    pagina: "Binômio ao Quadrado"
+    itens:
+      - "Estava: o gráfico interativo do exemplo (2x − 5)² mostrava “(2x − 5)² = 25” e depois “= 25 + 50 + 25 = 4x² − 20x + 25”, misturando duas contas. Ficou: 4x² − 20x + 25 = 100 − 100 + 25 = 25, com a área (2x)² mostrada à parte."
+      - "Estava: os gráficos arredondavam no meio da conta, e saía “(1,5 + 1,5)² = 3² = 9,2”. Ficou: conta exata (3² = 9)."
+      - "Estava: “(a + b)² ≠ a² + b²” como regra. Ficou: (a + b)² = a² + b² exatamente quando a = 0 ou b = 0."
+  en:
+    pagina: "Binomial Squared"
+    itens:
+      - "Was: the interactive chart for (2x − 5)² showed “(2x − 5)² = 25” and then “= 25 + 50 + 25 = 4x² − 20x + 25”, mixing two calculations. Now: 4x² − 20x + 25 = 100 − 100 + 25 = 25, with the area (2x)² shown separately."
+      - "Was: the charts rounded mid-calculation, showing “(1.5 + 1.5)² = 3² = 9.2”. Now: exact arithmetic (3² = 9)."
+      - "Was: “(a + b)² ≠ a² + b²” as a rule. Now: (a + b)² = a² + b² exactly when a = 0 or b = 0."
+
+- data: 2026-11-29
+  commit: 624b38e
+  url_pt: /triangulo-de-pascal/
+  url_en: /pascals-triangle/
+  pt:
+    pagina: "Triângulo de Pascal"
+    itens:
+      - "Estava: o Traité du triangle arithmétique de Pascal datado de 1654. Ficou: escrito em 1654 e publicado depois da morte de Pascal, em 1665."
+  en:
+    pagina: "Pascal's Triangle"
+    itens:
+      - "Was: Pascal's Traité du triangle arithmétique dated 1654. Now: written in 1654 and published after Pascal's death, in 1665."
+
+- data: 2026-11-26
+  commit: 187ccb5
+  url_pt: /boxplot-o-que-e-cada-elemento-como-se-calcula-e-como-interpretar/
+  url_en: /boxplot-anatomy-elements-calculation-reading/
+  pt:
+    pagina: "Boxplot"
+    itens:
+      - "Estava: a Figura 2 dizia que o boxplot “não distingue nenhuma” das quatro distribuições, mas só as caixas eram iguais (os bigodes e os valores atípicos mudavam). Ficou: quatro amostras com o boxplot inteiro idêntico."
+      - "Estava: na Figura 1, a anotação “o bigode não é o mínimo”, falsa no próprio exemplo (o bigode esquerdo é o mínimo, 8,5). Ficou: anotação corrigida."
+      - "Estava: o letter-value plot com 12 letras para n = 20.000. Ficou: 11, pela regra de Hofmann, Wickham e Kafadar (arredondamento para baixo)."
+  en:
+    pagina: "Boxplot"
+    itens:
+      - "Was: Figure 2 said the boxplot “distinguishes none” of the four distributions, but only the boxes were equal (whiskers and outliers differed). Now: four samples with an identical whole boxplot."
+      - "Was: in Figure 1, the note “the whisker is not the minimum”, false in that very example (the left whisker is the minimum, 8.5). Now: note corrected."
+      - "Was: the letter-value plot with 12 letters for n = 20,000. Now: 11, by the rule of Hofmann, Wickham and Kafadar (rounding down)."
+
+- data: 2026-11-25
+  commit: 9144700
+  url_pt: /pt/analise-de-dados/regressao-linear
+  url_en: /en/data-analysis/linear-regression
+  pt:
+    pagina: "Regressão Linear Simples"
+    itens:
+      - "Estava: na tabela das somas, ΣY = 40 e ΣY² = 330. Ficou: 65,5 e 548,75."
+      - "Estava: n·x̄·ȳ = 777,78125 e Sxy = 49,21875. Ficou: 777,8125 e 49,1875."
+      - "Estava: 0,24245 × 11,875 = 2,8805 e intercepto a = 5,3070. Ficou: 2,8791 e a = 5,30838."
+      - "Estava: a previsão para 14 h aparecia como 8,67 e como 8,70. Ficou: 8,70, com os coeficientes completos e o arredondamento só no fim."
+  en:
+    pagina: "Simple Linear Regression"
+    itens:
+      - "Was: in the table of sums, ΣY = 40 and ΣY² = 330. Now: 65.5 and 548.75."
+      - "Was: n·x̄·ȳ = 777.78125 and Sxy = 49.21875. Now: 777.8125 and 49.1875."
+      - "Was: 0.24245 × 11.875 = 2.8805 and intercept a = 5.3070. Now: 2.8791 and a = 5.30838."
+      - "Was: the prediction for 14 h appeared as both 8.67 and 8.70. Now: 8.70, with the full coefficients and rounding only at the end."
+
+- data: 2026-11-25
+  commit: 01f7d1f
+  url_pt: /mega-sena-frequencias/
+  url_en: /mega-sena-frequencies/
+  pt:
+    pagina: "Mega-Sena: o que dá para concluir só com frequências"
+    itens:
+      - "Estava: o teste qui-quadrado sem o fator 54/59 (as 6 dezenas de um sorteio são distintas), com p = 0,096 no exemplo das 6 classes. Ficou: com o fator, p = 0,069."
+      - "Estava: P(X ≥ 290) = 0,0042, pela aproximação normal, e cerca de 22% de chance de alguma das 60 dezenas chegar a 290. Ficou: 0,0049, pela binomial exata, e cerca de 25%."
+      - "Estava: retorno esperado com prêmio dividido calculado como p·J/E[W]. Ficou: p·J·E[1/W]; no exemplo, a razão é 2,58, não 2,5."
+  en:
+    pagina: "Mega-Sena: what frequencies can tell you"
+    itens:
+      - "Was: the chi-square test without the factor 54/59 (the 6 numbers of a draw are distinct), with p = 0.096 in the 6-class example. Now: with the factor, p = 0.069."
+      - "Was: P(X ≥ 290) = 0.0042, from the normal approximation, and about a 22% chance of one of the 60 numbers reaching 290. Now: 0.0049, from the exact binomial, and about 25%."
+      - "Was: expected return with a shared prize computed as p·J/E[W]. Now: p·J·E[1/W]; in the example, the ratio is 2.58, not 2.5."
+
+- data: 2026-11-25
+  commit: 8fdd937
+  url_pt: /porcentagens/
+  url_en: /percentages/
+  pt:
+    pagina: "Porcentagem — fórmulas e exemplos resolvidos"
+    itens:
+      - "Estava: “(1 + a)(1 − b) ≠ 1” como regra geral, que é falsa: 25% de aumento seguido de 20% de desconto dá exatamente 1. Ficou: aumento e desconto da mesma taxa r dão o fator 1 − r²."
+      - "Estava: o atalho “5% de 0,43: 5 × 0,43 = 0,0215”. Ficou: 5 × 0,43 = 2,15, e dividido por 100 dá 0,0215."
+  en:
+    pagina: "Percentages — formulas and worked examples"
+    itens:
+      - "Was: “(1 + a)(1 − b) ≠ 1” as a general rule, which is false: a 25% increase followed by a 20% discount gives exactly 1. Now: an increase and a discount at the same rate r give the factor 1 − r²."
+      - "Was: the shortcut “5% of 0.43: 5 × 0.43 = 0.0215”. Now: 5 × 0.43 = 2.15, and divided by 100 that is 0.0215."
+
+- data: 2026-11-25
+  commit: 733f2ac
+  url_pt: /mediana/
+  url_en: /median/
+  pt:
+    pagina: "Entendendo a Mediana"
+    itens:
+      - "Estava: o comentário do código dava a mediana dos dados com faltantes como 14,95. Ficou: 14,2 (os valores são 12,5; 13,7; 14,2; 15,8; 16,1)."
+      - "Estava: a mediana é “menos sensível a flutuações amostrais do que a média”. Ficou: isso é falso para dados normais, em que a média varia menos; a mediana só varia menos com caudas pesadas."
+  en:
+    pagina: "Understanding the Median"
+    itens:
+      - "Was: the code comment gave the median of the data with missing values as 14.95. Now: 14.2 (the values are 12.5, 13.7, 14.2, 15.8, 16.1)."
+      - "Was: the median is “less sensitive to sampling fluctuations than the mean”. Now: this is false for normal data, where the mean varies less; the median only varies less with heavy tails."
+
+- data: 2026-11-25
+  commit: e89e136
+  url_pt: /visualizacao-mapa-dengue/
+  url_en: /dengue-map-visualization/
+  pt:
+    pagina: "Internações por Dengue em Pernambuco"
+    itens:
+      - "Estava: o título falava em “Incidência”. Ficou: “Internações”, porque os dados são internações do SIH/SUS (só hospitais do SUS), e não casos de dengue."
+      - "Estava: a junção dos dados pelo nome do município fazia Belém do São Francisco aparecer com zero. Ficou: junção pelo código do IBGE."
+  en:
+    pagina: "Dengue Hospital Admissions in Pernambuco"
+    itens:
+      - "Was: the title spoke of “Incidence”. Now: “Hospital admissions”, because the data are SIH/SUS admissions (public hospitals only), not dengue cases."
+      - "Was: joining the data by municipality name made Belém do São Francisco show zero. Now: joined by the IBGE code."
+
+- data: 2026-11-25
+  commit: d881398
+  url_pt: /pt/inferencia-estatistica/
+  url_en: /en/statistical-inference/
+  pt:
+    pagina: "Inferência Estatística"
+    itens:
+      - "Estava: “a média das médias tende a ser igual a μ”. Ficou: é exatamente μ."
+      - "Estava: ANOVA para “três ou mais grupos”. Ficou: dois ou mais."
+  en:
+    pagina: "Statistical Inference"
+    itens:
+      - "Was: “the mean of the sample means tends to equal μ”. Now: it is exactly μ."
+      - "Was: ANOVA for “three or more groups”. Now: two or more."
+
+- data: 2026-11-24
+  commit: 9a4b21b
+  url_pt: /pt/inferencia-estatistica/testes-hipotese
+  url_en: /en/statistical-inference/hypothesis-testing
+  pt:
+    pagina: "Testes de Hipótese"
+    itens:
+      - "Estava: p-valor de 0,0048 no exercício do tempo de atendimento. Ficou: 0,0049 (2 × 0,002474)."
+      - "Estava: χ² = 8,658 no teste de independência (parcelas com esperados arredondados). Ficou: 693/80 = 8,6625."
+      - "Estava: o critério “5 sigma” da física como α = 0,001. Ficou: cerca de 2,9 × 10⁻⁷."
+      - "Estava: “s tem distribuição χ²/(n − 1)”. Ficou: (n − 1)s²/σ² tem distribuição χ² com n − 1 graus de liberdade, para dados normais."
+  en:
+    pagina: "Hypothesis Testing"
+    itens:
+      - "Was: p-value 0.0048 in the service-time exercise. Now: 0.0049 (2 × 0.002474)."
+      - "Was: χ² = 8.658 in the independence test (terms built from rounded expected counts). Now: 693/80 = 8.6625."
+      - "Was: the physics “5 sigma” criterion as α = 0.001. Now: about 2.9 × 10⁻⁷."
+      - "Was: “s has a χ²/(n − 1) distribution”. Now: (n − 1)s²/σ² has a χ² distribution with n − 1 degrees of freedom, for normal data."
+
+- data: 2026-11-24
+  commit: 1f4ccf3
+  url_pt: /pt/inferencia-estatistica/intervalos-confianca
+  url_en: /en/statistical-inference/confidence-intervals
+  pt:
+    pagina: "Intervalos de Confiança"
+    itens:
+      - "Estava: no exemplo da tinta, três quadrados dos desvios errados (31,195; 19,493; 11,687), soma 98,945 e margem de erro 1,904. Ficou: 31,1736; 19,5069; 11,6736, soma 98,9167 e margem 1,9053. O intervalo final, [123,68; 127,49], não mudou."
+      - "Estava: o nível de confiança como “a probabilidade de que o intervalo calculado contenha o parâmetro”. Ficou: os 95% são do método, e não de um intervalo já calculado."
+      - "Estava: “a t é usada porque n < 30”. Ficou: a t é usada porque σ é desconhecido, qualquer que seja n."
+  en:
+    pagina: "Confidence Intervals"
+    itens:
+      - "Was: in the paint example, three squared deviations were wrong (31.195, 19.493, 11.687), with sum 98.945 and margin of error 1.904. Now: 31.1736, 19.5069, 11.6736, sum 98.9167 and margin 1.9053. The final interval, [123.68, 127.49], did not change."
+      - "Was: the confidence level as “the probability that the computed interval contains the parameter”. Now: the 95% belongs to the method, not to an interval already computed."
+      - "Was: “t is used because n < 30”. Now: t is used because σ is unknown, whatever n is."
+
+- data: 2026-11-24
+  commit: 53230cd
+  url_pt: /pt/inferencia-estatistica/amostragem
+  url_en: /en/statistical-inference/sampling
+  pt:
+    pagina: "Amostragem"
+    itens:
+      - "Estava: tamanho da amostra com σ desconhecido por iteração “até convergir”, com resultado n = 37. Ficou: a iteração não converge (alterna entre 37 e 38), e 37 não basta; o certo é o menor n que satisfaz a condição, n = 38."
+      - "Estava: 0,3457/0,0009 = 384,11 e, na correção para população finita, 356,9. Ficou: 384,16 e 356,82 (as respostas, 385 e 357, não mudaram)."
+      - "Estava: saídas de código que não vinham de nenhuma execução. Ficou: código que roda, com a saída real."
+  en:
+    pagina: "Sampling"
+    itens:
+      - "Was: sample size with unknown σ by iterating “until it converges”, giving n = 37. Now: the iteration does not converge (it alternates between 37 and 38), and 37 is not enough; the right answer is the smallest n that meets the condition, n = 38."
+      - "Was: 0.3457/0.0009 = 384.11 and, with the finite population correction, 356.9. Now: 384.16 and 356.82 (the answers, 385 and 357, did not change)."
+      - "Was: code outputs that did not come from any run. Now: code that runs, with its real output."
+
+- data: 2026-11-24
+  commit: 4f26995
+  url_pt: /pt/probabilidade/questions
+  url_en: /en/probability/questions
+  pt:
+    pagina: "Questões de Probabilidade"
+    itens:
+      - "Estava: “pelo menos 1 acende” com probabilidade 99,99%. Ficou: 99,9936%."
+      - "Estava: mediana da exponencial com passo intermediário de 4,1586 h. Ficou: 4,1589 h (6 · ln 2); o resultado final, 4,16 h, não mudou."
+  en:
+    pagina: "Probability Questions"
+    itens:
+      - "Was: “at least 1 lights up” with probability 99.99%. Now: 99.9936%."
+      - "Was: the median of the exponential with an intermediate step of 4.1586 h. Now: 4.1589 h (6 · ln 2); the final result, 4.16 h, did not change."
+
+- data: 2026-11-24
+  commit: 7a2870e
+  url_pt: /pt/probabilidade/
+  url_en: /en/probability/
+  pt:
+    pagina: "Probabilidade"
+    itens:
+      - "Estava: “P(A) = 0: o evento é impossível” e “P(A) = 1: o evento é certo”. Ficou: o impossível tem probabilidade 0 e o certo tem 1, mas a volta não vale: num sorteio uniforme em [0, 1], sair exatamente 0,5 tem probabilidade 0 e pode acontecer."
+      - "Estava: o λ da Poisson como “taxa média”. Ficou: o número médio de ocorrências no intervalo."
+      - "Estava: P(A | B) = P(A) sem a condição P(B) > 0. Ficou: independência definida pelo produto, e a equivalência exige P(B) > 0."
+  en:
+    pagina: "Probability"
+    itens:
+      - "Was: “P(A) = 0: the event is impossible” and “P(A) = 1: the event is certain”. Now: the impossible event has probability 0 and the certain one has 1, but not the other way round: in a uniform draw on [0, 1], getting exactly 0.5 has probability 0 and can happen."
+      - "Was: the Poisson λ as an “average rate”. Now: the mean number of occurrences in the interval."
+      - "Was: P(A | B) = P(A) without the condition P(B) > 0. Now: independence is defined by the product, and the equivalence requires P(B) > 0."
+
+- data: 2026-11-23
+  commit: a279af9
+  url_pt: /pt/probabilidade/probabilidade-condicional
+  url_en: /en/probability/conditional-probability
+  pt:
+    pagina: "Probabilidade Condicional"
+    itens:
+      - "Estava: no exemplo das três fábricas, P(B) = 0,01 + 0,009 + 0,008 = 0,029. Ficou: 0,027."
+      - "Estava: P(A₂ | B) = 31,03%, calculada com a soma errada. Ficou: 0,009/0,027 = 1/3 ≈ 33,33%."
+  en:
+    pagina: "Conditional Probability"
+    itens:
+      - "Was: in the three-factory example, P(B) = 0.01 + 0.009 + 0.008 = 0.029. Now: 0.027."
+      - "Was: P(A₂ | B) = 31.03%, computed from the wrong sum. Now: 0.009/0.027 = 1/3 ≈ 33.33%."
+
+- data: 2026-11-23
+  commit: a279af9
+  url_pt: /pt/probabilidade/variaveis-aleatorias
+  url_en: /en/probability/random-variables
+  pt:
+    pagina: "Variáveis Aleatórias"
+    itens:
+      - "Estava: as legendas das Figuras 1 e 2 trocadas. Ficou: cada legenda com a sua figura."
+  en:
+    pagina: "Random Variables"
+    itens:
+      - "Was: the captions of Figures 1 and 2 swapped. Now: each caption with its own figure."
+
+- data: 2026-11-23
+  commit: 6016c7f
+  url_pt: /pt/estatistica-descritiva/dispersao
+  url_en: /en/descriptive-statistics/dispersion
+  pt:
+    pagina: "Medidas de Dispersão"
+    itens:
+      - "Estava: “em média, as notas desviam-se 1,14 ponto”, que é uma leitura errada do desvio padrão. Ficou: o afastamento médio é 0,88 ponto; a página mostra as duas contas e explica a diferença."
+      - "Estava: Pearson teria usado “standard deviation” “no início do século XX”. Ficou: em 1894."
+  en:
+    pagina: "Measures of Dispersion"
+    itens:
+      - "Was: “on average, the grades deviate by 1.14 points”, a misreading of the standard deviation. Now: the mean absolute deviation is 0.88 points; the page shows both calculations and explains the difference."
+      - "Was: Pearson supposedly used “standard deviation” “at the start of the 20th century”. Now: in 1894."
+
+- data: 2026-11-23
+  commit: 72415e4
+  url_pt: /pt/estatistica-descritiva/tendencia-central
+  url_en: /en/descriptive-statistics/central-tendency
+  pt:
+    pagina: "Medidas de Tendência Central"
+    itens:
+      - "Estava: a mediana resiste a “até metade” dos dados alterados e “não é afetada” por extremos. Ficou: resiste a menos da metade, e é pouco afetada."
+      - "Estava: Huygens teria usado a mediana para “observações ruidosas”. Ficou: em 1669, ele e o irmão discutiram por carta a tábua de Graunt, um com a média e o outro com a mediana do tempo de vida restante."
+  en:
+    pagina: "Measures of Central Tendency"
+    itens:
+      - "Was: the median withstands “up to half” of the data being changed and “is not affected” by extremes. Now: it withstands less than half, and is barely affected."
+      - "Was: Huygens supposedly used the median for “noisy observations”. Now: in 1669, he and his brother discussed Graunt's table by letter, one using the mean and the other the median of the remaining lifetime."
+
+- data: 2026-11-23
+  commit: 55822ef
+  url_pt: /pt/estatistica-descritiva/analise-exploratoria
+  url_en: /en/descriptive-statistics/exploratory-analysis
+  pt:
+    pagina: "Análise Exploratória de Dados"
+    itens:
+      - "Estava: “há correlação positiva entre horas de estudo e notas”. Ficou: com os 8 alunos do exemplo, r = 0,07, e o sinal positivo vem de um aluno só (sem ele, r = −0,60)."
+      - "Estava: saídas do código com desvio padrão da idade 2,39 e da nota 1,41. Ficou: 2,26 e 1,31, os valores da execução."
+  en:
+    pagina: "Exploratory Data Analysis"
+    itens:
+      - "Was: “there is a positive correlation between study hours and grades”. Now: with the 8 students in the example, r = 0.07, and the positive sign comes from a single student (without them, r = −0.60)."
+      - "Was: code outputs with a standard deviation of 2.39 for age and 1.41 for grade. Now: 2.26 and 1.31, the values from the actual run."
+
+- data: 2026-11-23
+  commit: a22ec84
+  url_pt: /pt/estatistica-descritiva/graficos
+  url_en: /en/descriptive-statistics/charts
+  pt:
+    pagina: "Gráficos Estatísticos"
+    itens:
+      - "Estava: “Android 70%, iOS 28%, Outros 2% em 2023”, sem fonte. Ficou: StatCounter, média anual de 2023: Android 70,37%, iOS 29,06%, outros 0,57%."
+      - "Estava: a Figura 1 mostrava o gráfico de outra página. Ficou: o gráfico dos alunos por curso, com os dados da tabela."
+  en:
+    pagina: "Statistical Charts"
+    itens:
+      - "Was: “Android 70%, iOS 28%, Others 2% in 2023”, with no source. Now: StatCounter, 2023 annual average: Android 70.37%, iOS 29.06%, others 0.57%."
+      - "Was: Figure 1 showed a chart from another page. Now: the chart of students by course, with the data from the table."
+
+- data: 2026-09-22
+  commit: edc4dc1
+  url_pt: /ztable.html
+  url_en:
+  pt:
+    pagina: "Tabela Z"
+    itens:
+      - "Estava: sete das 820 células diferentes da normal além do arredondamento: z = 0,16 trazia 0,56360 (o certo é 0,56356) e z = −0,16 trazia 0,43645 (é 0,43644); as outras cinco estavam em −1,36, −0,17, −0,18, −0,19 e 1,36. Ficou: a tabela inteira conferida contra a normal."
+  en:
+    pagina: "Z table"
+    itens:
+      - "Was: seven of the 820 cells differed from the normal distribution beyond rounding: z = 0.16 showed 0.56360 (it is 0.56356) and z = −0.16 showed 0.43645 (it is 0.43644); the other five were at −1.36, −0.17, −0.18, −0.19 and 1.36. Now: the whole table checked against the normal distribution."
+
+- data: 2026-09-22
+  commit: b690194
+  url_pt: /ftable.html
+  url_en:
+  pt:
+    pagina: "Tabela F"
+    itens:
+      - "Estava: os graus de liberdade com rótulos invertidos (a primeira coluna, marcada ν₁, era ν₂). Quem seguisse os rótulos leria o valor errado fora da diagonal: com α = 0,05 e 5 e 10 graus de liberdade, 4,74 em vez de 3,33. Ficou: rótulos certos, conferidos contra os 2.016 valores da tabela."
+  en:
+    pagina: "F table"
+    itens:
+      - "Was: the degrees of freedom labels swapped (the first column, marked ν₁, was ν₂). Anyone following the labels would read the wrong value off the diagonal: with α = 0.05 and 5 and 10 degrees of freedom, 4.74 instead of 3.33. Now: correct labels, checked against the table's 2,016 values."
+
+- data: 2026-09-22
+  commit: 2fa4523
+  url_pt: /ztable.html
+  url_en:
+  pt:
+    pagina: "Tabela Z (painel de seleção)"
+    itens:
+      - "Estava: o painel Z1/Z2/Intervalo cortava a probabilidade em quatro casas (a cauda em −4,00, que vale 0,00003, aparecia como 0,0000) e calculava o intervalo com valores já arredondados (0,9750 onde o certo é 0,97497). Ficou: o painel saiu; as calculadoras ao lado da tabela dão os valores com cinco casas."
+  en:
+    pagina: "Z table (selection panel)"
+    itens:
+      - "Was: the Z1/Z2/Interval panel cut probabilities to four decimal places (the tail at −4.00, which is 0.00003, showed as 0.0000) and computed the interval from already rounded values (0.9750 where the right value is 0.97497). Now: the panel was removed; the calculators next to the table give values to five decimal places."
+
+- data: 2026-08-01
+  commit: 0da099e
+  url_pt: /acidentes-por-animais-peconhentos-no-brasil-sazonalidade-clima-julia/
+  url_en:
+  pt:
+    pagina: "Acidentes por animais peçonhentos no Brasil"
+    itens:
+      - "Estava: o pico dos acidentes com escorpião em outubro no Centro-Oeste e no Sudeste e em dezembro no Sul, e os mapas regionais usando a UF de residência. Ficou: o pico é em novembro nas três regiões, e os mapas usam a UF onde o acidente ocorreu."
+  en:
+    pagina: "Venomous animal accidents in Brazil"
+    itens:
+      - "Was: the peak of scorpion accidents given as October in the Central-West and Southeast and December in the South, and the regional maps using the state of residence. Now: the peak is in November in all three regions, and the maps use the state where the accident happened."
