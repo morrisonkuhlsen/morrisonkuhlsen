@@ -1592,6 +1592,74 @@ $$
 
 Cerca de **63%**, não 100%. O resultado fica perto de $$1-e^{-1}\approx 0{,}632$$ por um motivo geral: para $$p$$ pequeno, $$\ln(1-p)\approx -p$$, e então $$(1-p)^{1/p}=e^{\ln(1-p)/p}\approx e^{-1}\approx 0{,}368$$.
 
+### Um exemplo: 10.003 concursos com 15 dezenas garantem a sena?
+
+A tabela diz que uma aposta de 15 dezenas acerta a sena com chance de 1 em 10.003. Se eu fizer essa aposta em 10.003 concursos, a chance chega a 100%? E quanto tempo eu levaria para acertar?
+
+**Os dados.** Uma aposta de 15 dezenas contém
+
+$$
+\binom{15}{6}=\frac{15\cdot 14\cdot 13\cdot 12\cdot 11\cdot 10}{6\cdot 5\cdot 4\cdot 3\cdot 2\cdot 1}=\frac{3.603.600}{720}=5005
+$$
+
+combinações de 6 dezenas e custa $$5005\times 6=$$ R\\$ 30.030,00. A chance de acertar a sena num concurso é
+
+$$
+p=\frac{5005}{50.063.860}=\frac{13}{130.036}\approx 0{,}00009997232,
+$$
+
+depois de dividir em cima e embaixo por 385. Isso dá 1 em $$130.036/13\approx 10.002{,}8$$, que a tabela arredonda para 10.003.
+
+**10.003 concursos não dão 100%.** Os concursos são independentes, e a chance de não acertar em um deles é $$1-p$$. Pela regra da multiplicação, a chance de não acertar em nenhum de 10.003 concursos é $$(1-p)^{10.003}$$. Pela regra do complemento, a de acertar pelo menos uma vez é $$1-(1-p)^{10.003}$$:
+
+$$
+\begin{aligned}
+\ln(1-p)=\ln(0{,}99990002768)&=-0{,}00009997731\\
+10.003\times(-0{,}00009997731)&=-1{,}00007\\
+(1-p)^{10.003}=e^{-1{,}00007}&=0{,}36785\\
+1-0{,}36785&=0{,}63215.
+\end{aligned}
+$$
+
+São cerca de **63%**, e não 100%. Em cerca de 37% dos casos, quem jogasse 10.003 concursos seguidos ainda não teria acertado a sena. Somar $$10.003\times p\approx 1$$ não funciona, porque a soma conta mais de uma vez os casos em que a sena sai duas ou mais vezes (seção 6). "1 em 10.003" é uma média de longo prazo, e não uma contagem regressiva: o sorteio não sabe quantas vezes você já jogou (a falácia do jogador, seção 3).
+
+Também não adianta fazer as 10.003 apostas no mesmo concurso. Elas custariam R\\$ 300 milhões e, como $$10.003\times 5005=50.065.015$$ passa das 50.063.860 combinações, teriam de repetir combinações entre si.
+
+**Em quanto tempo?** Seja $$T$$ o número de concursos até a primeira sena, contando o concurso em que ela sai ($$T=1, 2, 3, \dots$$). $$T$$ segue uma distribuição geométrica, e a chance de já ter acertado depois de $$x$$ concursos é a mesma conta de cima:
+
+$$
+P(T\le x)=1-(1-p)^{x},\qquad \mathbb{E}[T]=\frac{1}{p}=\frac{130.036}{13}\approx 10.002{,}8\ \text{concursos}.
+$$
+
+Para saber quantos concursos são necessários para uma chance $$q$$, resolve-se $$1-(1-p)^x\ge q$$, ou seja, $$(1-p)^x\le 1-q$$. Tomando o logaritmo dos dois lados, $$x\cdot\ln(1-p)\le\ln(1-q)$$. Como $$\ln(1-p)$$ é negativo, dividir por ele inverte a desigualdade:
+
+$$
+x\ \ge\ \frac{\ln(1-q)}{\ln(1-p)}.
+$$
+
+Com $$\ln(1-p)=-0{,}00009997731$$:
+
+$$
+\begin{aligned}
+q=50\%:&\quad \frac{\ln 0{,}5}{\ln(1-p)}=\frac{-0{,}693147}{-0{,}00009997731}=6.933{,}04\ \Rightarrow\ 6.934\ \text{concursos},\\
+q=90\%:&\quad \frac{\ln 0{,}1}{\ln(1-p)}=\frac{-2{,}302585}{-0{,}00009997731}=23.031{,}08\ \Rightarrow\ 23.032\ \text{concursos},\\
+q=99\%:&\quad \frac{\ln 0{,}01}{\ln(1-p)}=\frac{-4{,}605170}{-0{,}00009997731}=46.062{,}15\ \Rightarrow\ 46.063\ \text{concursos}.
+\end{aligned}
+$$
+
+Para passar de concursos a anos, é preciso saber quantos sorteios há por ano. Em 2026, a Mega-Sena teve sorteios às terças, quintas e sábados, e foram 145 concursos de 1º de janeiro (concurso 2955) a 15 de dezembro (concurso 3099), segundo a API do Portal de Loterias da Caixa (acesso em 18/12/2026). Com 145 concursos por ano e uma aposta de 15 dezenas, a R\\$ 30.030,00, em cada concurso:
+
+| Chance de já ter acertado a sena | Concursos | Anos (145 por ano) | Gasto total |
+|---|---|---|---|
+| 50% | 6.934 | 47,8 | R\\$ 208.228.020,00 |
+| 63% | 10.003 | 69,0 | R\\$ 300.390.090,00 |
+| 90% | 23.032 | 158,8 | R\\$ 691.650.960,00 |
+| 99% | 46.063 | 317,7 | R\\$ 1.383.271.890,00 |
+
+Os anos saem de dividir os concursos por 145 ($$6.934/145=47{,}82$$; $$10.003/145=68{,}99$$; $$23.032/145=158{,}84$$; $$46.063/145=317{,}68$$), e o gasto, de multiplicá-los por 30.030 ($$6.934\times 30.030=208.228.020$$, e assim por diante). A espera média, $$\mathbb{E}[T]\approx 10.002{,}8$$ concursos, também dá cerca de 69 anos.
+
+A resposta, então: com uma aposta de 15 dezenas por concurso, metade das pessoas ainda estaria esperando a sena depois de quase 48 anos, e uma em cada dez continuaria esperando depois de mais de um século e meio. Os 10.003 concursos custariam R\\$ 300.390.090,00, praticamente o preço de comprar as 50.063.860 combinações num único concurso (R\\$ 300.383.160,00). Jogar por mais tempo aumenta a chance, mas mais devagar que o gasto. Dobrar de 10.003 para 20.006 concursos dobra o gasto, para R\\$ 600.780.180,00, e leva a chance só de 63% para $$1-e^{-2{,}00015}=1-0{,}13532\approx 86\%$$, porque cada concurso a mais só conta quando nenhum dos anteriores deu certo. Também não muda o prêmio médio por real apostado, que continua abaixo de um real (seção 4).
+
 ### Onde só contar não basta
 
 A contagem resolve um sorteio de cada vez, quando todos os resultados têm a mesma chance. O resto do post precisa de outras ferramentas da probabilidade:
@@ -1835,6 +1903,7 @@ São 45 quinas contra 14,3 esperadas, acima da média. Mas, como cada aposta que
 - Sena com uma aposta de 20 dezenas: $$\binom{20}{6}/\binom{60}{6}=102/131.747$$, 1 em cerca de 1.292, por R\\$ 232.560,00.
 - Com o mesmo dinheiro, várias apostas simples diferentes e uma aposta com mais dezenas dão a mesma chance de sena e a mesma média de prêmios. As apostas simples sem dezenas em comum ganham quina e quadra com mais frequência; a aposta com mais dezenas ganha menos vezes, mas vários prêmios de uma vez.
 - As chances de $$x$$ apostas simples diferentes no mesmo concurso se somam exatamente ($$x/50.063.860$$); em concursos diferentes, a conta certa é $$1-(1-p)^x$$, quase igual à soma. A chance sobe junto com o gasto, e o prêmio médio por real apostado não muda.
+- "1 em N" é média, não garantia: uma aposta de 15 dezenas (1 em 10.003) jogada em 10.003 concursos acerta a sena com chance de 63%. Com 145 concursos por ano (2026), metade das pessoas ainda estaria esperando depois de 6.934 concursos, quase 48 anos.
 - Apostas no mesmo concurso não são tentativas independentes: a soma das chances é um teto para a sena, e a chance de pelo menos uma quina depende de quantas dezenas as apostas têm em comum.
 
 ## Referências

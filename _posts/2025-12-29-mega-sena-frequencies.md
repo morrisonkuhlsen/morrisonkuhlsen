@@ -1591,6 +1591,74 @@ $$
 
 About **63%**, not 100%. The result lands close to $$1-e^{-1}\approx 0.632$$ for a general reason: for small $$p$$, $$\ln(1-p)\approx -p$$, so $$(1-p)^{1/p}=e^{\ln(1-p)/p}\approx e^{-1}\approx 0.368$$.
 
+### An example: do 10,003 draws with 15 numbers guarantee the jackpot?
+
+The table says a 15-number bet hits the jackpot with a chance of 1 in 10,003. If I place that bet in 10,003 draws, does the chance reach 100%? And how long would it take me to win?
+
+**The data.** A 15-number bet contains
+
+$$
+\binom{15}{6}=\frac{15\cdot 14\cdot 13\cdot 12\cdot 11\cdot 10}{6\cdot 5\cdot 4\cdot 3\cdot 2\cdot 1}=\frac{3{,}603{,}600}{720}=5005
+$$
+
+combinations of 6 numbers and costs $$5005\times 6=$$ R\\$ 30,030.00. The chance of hitting the jackpot in one draw is
+
+$$
+p=\frac{5005}{50{,}063{,}860}=\frac{13}{130{,}036}\approx 0.00009997232,
+$$
+
+after dividing top and bottom by 385. That is 1 in $$130{,}036/13\approx 10{,}002.8$$, which the table rounds to 10,003.
+
+**10,003 draws do not give 100%.** The draws are independent, and the chance of missing in one of them is $$1-p$$. By the multiplication rule, the chance of missing in all 10,003 draws is $$(1-p)^{10{,}003}$$. By the complement rule, the chance of winning at least once is $$1-(1-p)^{10{,}003}$$:
+
+$$
+\begin{aligned}
+\ln(1-p)=\ln(0.99990002768)&=-0.00009997731\\
+10{,}003\times(-0.00009997731)&=-1.00007\\
+(1-p)^{10{,}003}=e^{-1.00007}&=0.36785\\
+1-0.36785&=0.63215.
+\end{aligned}
+$$
+
+That is about **63%**, not 100%. In about 37% of cases, someone who played 10,003 draws in a row would still not have hit the jackpot. Adding up $$10{,}003\times p\approx 1$$ does not work, because the sum counts more than once the cases in which the jackpot comes up two or more times (section 6). "1 in 10,003" is a long-run average, not a countdown: the draw does not know how many times you have already played (the gambler's fallacy, section 3).
+
+Placing all 10,003 bets in the same draw does not work either. They would cost R\\$ 300 million and, since $$10{,}003\times 5005=50{,}065{,}015$$ is more than the 50,063,860 combinations, they would have to repeat combinations among themselves.
+
+**How long?** Let $$T$$ be the number of draws until the first jackpot, counting the draw in which it comes up ($$T=1, 2, 3, \dots$$). $$T$$ follows a geometric distribution, and the chance of having already won after $$x$$ draws is the same calculation as above:
+
+$$
+P(T\le x)=1-(1-p)^{x},\qquad \mathbb{E}[T]=\frac{1}{p}=\frac{130{,}036}{13}\approx 10{,}002.8\ \text{draws}.
+$$
+
+To find how many draws give a chance $$q$$, solve $$1-(1-p)^x\ge q$$, that is, $$(1-p)^x\le 1-q$$. Taking logarithms of both sides, $$x\cdot\ln(1-p)\le\ln(1-q)$$. Since $$\ln(1-p)$$ is negative, dividing by it flips the inequality:
+
+$$
+x\ \ge\ \frac{\ln(1-q)}{\ln(1-p)}.
+$$
+
+With $$\ln(1-p)=-0.00009997731$$:
+
+$$
+\begin{aligned}
+q=50\%:&\quad \frac{\ln 0.5}{\ln(1-p)}=\frac{-0.693147}{-0.00009997731}=6{,}933.04\ \Rightarrow\ 6{,}934\ \text{draws},\\
+q=90\%:&\quad \frac{\ln 0.1}{\ln(1-p)}=\frac{-2.302585}{-0.00009997731}=23{,}031.08\ \Rightarrow\ 23{,}032\ \text{draws},\\
+q=99\%:&\quad \frac{\ln 0.01}{\ln(1-p)}=\frac{-4.605170}{-0.00009997731}=46{,}062.15\ \Rightarrow\ 46{,}063\ \text{draws}.
+\end{aligned}
+$$
+
+To turn draws into years, you need the number of draws per year. In 2026, the Mega-Sena held draws on Tuesdays, Thursdays and Saturdays, and there were 145 draws from January 1 (draw 2955) to December 15 (draw 3099), according to the API of CAIXA's lottery portal (accessed on December 18, 2026). With 145 draws a year and one 15-number bet, at R\\$ 30,030.00, in each draw:
+
+| Chance of having hit the jackpot | Draws | Years (145 a year) | Total spent |
+|---|---|---|---|
+| 50% | 6,934 | 47.8 | R\\$ 208,228,020.00 |
+| 63% | 10,003 | 69.0 | R\\$ 300,390,090.00 |
+| 90% | 23,032 | 158.8 | R\\$ 691,650,960.00 |
+| 99% | 46,063 | 317.7 | R\\$ 1,383,271,890.00 |
+
+The years come from dividing the draws by 145 ($$6{,}934/145=47.82$$; $$10{,}003/145=68.99$$; $$23{,}032/145=158.84$$; $$46{,}063/145=317.68$$), and the spending from multiplying them by 30,030 ($$6{,}934\times 30{,}030=208{,}228{,}020$$, and so on). The mean wait, $$\mathbb{E}[T]\approx 10{,}002.8$$ draws, also comes to about 69 years.
+
+So the answer is: with one 15-number bet per draw, half the people would still be waiting for the jackpot after almost 48 years, and one in ten would still be waiting after more than a century and a half. The 10,003 draws would cost R\\$ 300,390,090.00, practically the price of buying all 50,063,860 combinations in a single draw (R\\$ 300,383,160.00). Playing longer raises the chance, but more slowly than the spending. Going from 10,003 to 20,006 draws doubles the spending, to R\\$ 600,780,180.00, and takes the chance only from 63% to $$1-e^{-2.00015}=1-0.13532\approx 86\%$$, because each extra draw only matters when none of the earlier ones paid off. Nor does it change the average prize per real wagered, which stays below one real (section 4).
+
 ### Where counting alone is not enough
 
 Counting solves one draw at a time, when all outcomes have the same chance. The rest of this post needs other probability tools:
@@ -1834,6 +1902,7 @@ That is 45 five-hit prizes against 14.3 expected, above the average. But since e
 - Jackpot with a 20-number bet: $$\binom{20}{6}/\binom{60}{6}=102/131{,}747$$, 1 in about 1,292, for R\\$ 232,560.00.
 - With the same money, several different single bets and one bet with more numbers give the same jackpot chance and the same mean number of prizes. Single bets with no numbers in common win five-hit and four-hit prizes more often; the bet with more numbers wins less often, but several prizes at once.
 - The chances of $$x$$ different single bets in the same draw add up exactly ($$x/50{,}063{,}860$$); in different draws, the right formula is $$1-(1-p)^x$$, almost equal to the sum. The chance rises with the spending, and the average prize per real wagered does not change.
+- "1 in N" is an average, not a guarantee: a 15-number bet (1 in 10,003) played in 10,003 draws hits the jackpot with a 63% chance. With 145 draws a year (2026), half the people would still be waiting after 6,934 draws, almost 48 years.
 - Bets in the same draw are not independent tries: the sum of the chances is a ceiling for the jackpot, and the chance of at least one five-hit prize depends on how many numbers the bets share.
 
 ## References
