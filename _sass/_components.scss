@@ -106,8 +106,53 @@
 /* Com imagem: foto em cima no celular, ao lado do texto no desktop. */
 .feature-card--media { display: grid; gap: 1.5rem; }
 
+/* A partir do tablet, a capa cobre o card inteiro, como uma capa de revista,
+   e o texto fica embaixo, sobre um degradê escuro. Com a capa ao lado do
+   texto (meia coluna, object-fit: contain), o card esticava até a altura da
+   coluna lateral e a imagem sobrava pequena no meio do cinza. As capas são
+   horizontais (de 1,33 a 1,86 vezes mais largas que altas) e o card fica
+   perto de 16:9, então o corte é pequeno. O texto usa cores fixas claras,
+   nos dois temas, porque o fundo é sempre a imagem escurecida. */
 @media (min-width: 48rem) {
-  .feature-card--media { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; }
+  .feature-card--media {
+    display: flex;
+    align-items: flex-end;
+    /* width: 100% fixa a largura na da coluna; sem isso, min-height com
+       aspect-ratio alargava o card até 26rem × 16/9 (uns 740 px) e ele
+       passava por baixo da coluna lateral em 1.024 px. */
+    width: 100%;
+    min-height: 26rem;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    border-color: transparent;
+    background: #15171c;
+  }
+  .feature-card--media .feature-card__media { position: absolute; inset: 0; }
+  .feature-card--media .feature-card__media img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .feature-card--media .feature-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(10 11 14 / 92%) 0%, rgb(10 11 14 / 72%) 38%, rgb(10 11 14 / 10%) 72%, transparent 100%),
+      linear-gradient(to right, rgb(10 11 14 / 45%) 0%, transparent 65%);
+  }
+  .feature-card--media .feature-card__body {
+    position: relative;
+    max-width: 44rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    color: #f3f1ec;
+  }
+  .feature-card--media .post-card__meta { color: rgb(243 241 236 / 82%); }
+  .feature-card--media .feature-card__text { color: rgb(243 241 236 / 88%); }
+  .feature-card--media .read-more { color: #ffffff; }
 }
 
 /* Proporção natural: um corte fixo em 16/10 cortava as capas largas (gráficos
