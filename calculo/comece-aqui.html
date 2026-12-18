@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cálculo do Zero — Comece Aqui</title>
+  <meta name="description" content="Cálculo do zero para quem não sabe nada: derivada e integral em palavras simples, um teste que mostra o que revisar antes e o roteiro das lições em ordem.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/calculo/comece-aqui.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/calculo/comece-aqui.html">
+  <meta property="og:title" content="Cálculo do Zero — Comece Aqui">
+  <meta property="og:description" content="Cálculo do zero para quem não sabe nada: derivada e integral em palavras simples, um teste que mostra o que revisar antes e o roteiro das lições em ordem.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Cálculo do Zero — Comece Aqui">
+  <meta name="twitter:description" content="Cálculo do zero para quem não sabe nada: derivada e integral em palavras simples, um teste que mostra o que revisar antes e o roteiro das lições em ordem.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também.
+       Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="comece-aqui.js"></script>
+</head>
+<body>
+  <a href="./" class="back-link" aria-label="Cálculo intuitivo" title="Cálculo intuitivo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Cálculo do Zero — Comece Aqui</h1>
+    <p class="page-lede">Se você nunca estudou cálculo, ou estudou e não entendeu, esta página é o seu ponto de partida. Ela não pressupõe nada. Primeiro, a ideia do cálculo inteiro em duas perguntas. Depois, um teste rápido mostra se falta alguma base e qual lição revisar. Por fim, o roteiro: em que ordem estudar e como estudar.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#ideia">A ideia</a>
+      <a href="#carro">O carro</a>
+      <a href="#diagnostico">O que você já sabe?</a>
+      <a href="#roteiro">Roteiro</a>
+      <a href="#como-estudar">Como estudar</a>
+      <a href="#mitos">Mitos</a>
+    </nav>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">O cálculo em duas perguntas</h2>
+      <p>O cálculo é a matemática das coisas que <strong>mudam</strong>. Quase tudo nele é resposta a uma de duas perguntas:</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\text{Quão rápido muda?}"></span>
+          <p>Quão depressa algo está mudando <strong>neste instante</strong>: a velocidade do carro agora, quanto a febre sobe por hora, quanto o custo aumenta a cada peça a mais. A ferramenta que responde é a <strong>derivada</strong>.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\text{Quanto acumulou?}"></span>
+          <p>Quanto se juntou, somando pedacinhos que mudam o tempo todo: a distância percorrida com a velocidade variando, a água que entrou num tanque, a área embaixo de uma curva. A ferramenta que responde é a <strong>integral</strong>.</p>
+        </div>
+      </div>
+      <p>O resultado mais importante do cálculo, o <a href="teorema-fundamental.html">teorema fundamental</a>, diz que essas duas perguntas são inversas uma da outra: derivar desfaz integrar, e integrar desfaz derivar. Você vai chegar lá. Por enquanto, guarde só as duas perguntas.</p>
+    </section>
+
+    <section class="lesson" id="carro" aria-labelledby="carro-title">
+      <h2 id="carro-title">Você já usa cálculo no carro</h2>
+      <p>O painel de um carro tem dois mostradores, e cada um responde a uma das duas perguntas:</p>
+      <ul>
+        <li>O <strong>velocímetro</strong> mostra quão rápido a distância está mudando agora. É a derivada da distância.</li>
+        <li>O <strong>hodômetro</strong> mostra quanto o carro já andou, juntando a velocidade de cada instante. É a integral da velocidade.</li>
+      </ul>
+      <p><strong>Um exemplo para conferir à mão.</strong> Um carro anda 2 horas a 60 km/h constantes.</p>
+      <ul>
+        <li><strong>Dados</strong> (do enunciado): velocidade <i>v</i> = 60 km/h; tempo <i>t</i> = 2 h.</li>
+        <li><strong>Fórmula</strong>: com velocidade constante, distância = velocidade × tempo.</li>
+        <li><strong>Substituição</strong>: distância = 60 km/h × 2 h.</li>
+        <li><strong>Conta</strong>: 60 × 2 = 120.</li>
+        <li><strong>Resultado</strong>: 120 km.</li>
+      </ul>
+      <p>Agora o desenho. Ponha o tempo no eixo de baixo e a velocidade no eixo da esquerda. A velocidade constante é uma linha reta deitada na altura 60. Embaixo dela, de 0 a 2 horas, fica um retângulo de 2 de largura por 60 de altura. A área dele é 2 × 60 = 120, <strong>a mesma conta da distância</strong>. A distância percorrida é a área embaixo da curva da velocidade.</p>
+      <span class="rule-tex" data-tex="\begin{aligned} \text{distância} &amp;= \text{área} \\ &amp;= 60 \times 2 \\ &amp;= 120\ \text{km} \end{aligned}"></span>
+      <div class="tip">
+        <strong>Por que precisamos do cálculo, então?</strong> Com velocidade constante, basta multiplicar. Mas nenhum carro anda a velocidade constante: ele acelera, freia, para no sinal. A curva da velocidade sobe e desce, e a área embaixo dela deixa de ser um retângulo. Medir a velocidade num instante, e a área embaixo de uma curva qualquer, é exatamente o que o cálculo ensina.
+      </div>
+    </section>
+
+    <!-- Diagnóstico: dez perguntas de base, cada uma ligada a uma lição de
+         Matemática Elementar. A correção e a lista de revisão vêm do
+         comece-aqui.js. -->
+    <section class="lesson" id="diagnostico" aria-labelledby="diag-title">
+      <h2 id="diag-title">O que você já sabe? Um teste de dez perguntas</h2>
+      <p>O cálculo usa contas do ensino fundamental e médio o tempo todo. Muitas vezes, quem tropeça no cálculo tropeça numa dessas contas, e não nas ideias novas. Responda sem calculadora e sem pressa. Se não souber, marque “Não sei”: o teste não dá nota, só mostra o que revisar.</p>
+
+      <form class="diag-form" novalidate>
+        <div class="quiz-q exercise" data-certa="b" data-licao="negativos">
+          <p><strong>1.</strong> Quanto é (−3)²?</p>
+          <label class="quiz-opt"><input type="radio" name="d1" value="a"> <span>−9</span></label>
+          <label class="quiz-opt"><input type="radio" name="d1" value="b"> <span>9</span></label>
+          <label class="quiz-opt"><input type="radio" name="d1" value="c"> <span>−6</span></label>
+          <label class="quiz-opt"><input type="radio" name="d1" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>(−3)² = (−3) × (−3). Negativo vezes negativo dá positivo: <strong>9</strong>. O parêntese diz que o sinal também é elevado ao quadrado.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="a" data-licao="expressoes">
+          <p><strong>2.</strong> Quanto é 2 + 3 × 4?</p>
+          <label class="quiz-opt"><input type="radio" name="d2" value="a"> <span>14</span></label>
+          <label class="quiz-opt"><input type="radio" name="d2" value="b"> <span>20</span></label>
+          <label class="quiz-opt"><input type="radio" name="d2" value="c"> <span>24</span></label>
+          <label class="quiz-opt"><input type="radio" name="d2" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>A multiplicação vem antes da soma: 3 × 4 = 12, e depois 2 + 12 = <strong>14</strong>.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="c" data-licao="fracoes">
+          <p><strong>3.</strong> Quanto é <span data-tex="\frac{1}{2} + \frac{1}{3}"></span>?</p>
+          <label class="quiz-opt"><input type="radio" name="d3" value="a"> <span><span data-tex="\frac{2}{5}"></span></span></label>
+          <label class="quiz-opt"><input type="radio" name="d3" value="b"> <span><span data-tex="\frac{1}{6}"></span></span></label>
+          <label class="quiz-opt"><input type="radio" name="d3" value="c"> <span><span data-tex="\frac{5}{6}"></span></span></label>
+          <label class="quiz-opt"><input type="radio" name="d3" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>Para somar frações, os denominadores precisam ser iguais. Com denominador 6: <span data-tex="\frac{1}{2} = \frac{3}{6}"></span> e <span data-tex="\frac{1}{3} = \frac{2}{6}"></span>, então a soma é <span data-tex="\frac{3}{6} + \frac{2}{6} = \frac{5}{6}"></span>. Somar em cima e embaixo, que daria <span data-tex="\frac{2}{5}"></span>, é o erro mais comum.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="a" data-licao="potencias">
+          <p><strong>4.</strong> Quanto é 2³ × 2²?</p>
+          <label class="quiz-opt"><input type="radio" name="d4" value="a"> <span>2⁵ = 32</span></label>
+          <label class="quiz-opt"><input type="radio" name="d4" value="b"> <span>2⁶ = 64</span></label>
+          <label class="quiz-opt"><input type="radio" name="d4" value="c"> <span>4⁵ = 1.024</span></label>
+          <label class="quiz-opt"><input type="radio" name="d4" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>2³ × 2² = (2 × 2 × 2) × (2 × 2): são cinco fatores 2, então <strong>2⁵ = 32</strong>. Na multiplicação de potências de mesma base, os expoentes se somam.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="b" data-licao="equacao-1grau">
+          <p><strong>5.</strong> Se 3<i>x</i> − 5 = 7, quanto vale <i>x</i>?</p>
+          <label class="quiz-opt"><input type="radio" name="d5" value="a"> <span><span data-tex="\frac{2}{3}"></span></span></label>
+          <label class="quiz-opt"><input type="radio" name="d5" value="b"> <span>4</span></label>
+          <label class="quiz-opt"><input type="radio" name="d5" value="c"> <span>6</span></label>
+          <label class="quiz-opt"><input type="radio" name="d5" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>Some 5 dos dois lados: 3<i>x</i> = 12. Divida os dois lados por 3: <i>x</i> = <strong>4</strong>. Conferindo: 3 × 4 − 5 = 12 − 5 = 7.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="c" data-licao="plano-cartesiano">
+          <p><strong>6.</strong> Partindo da origem (0, 0), como se chega ao ponto (2, −1)?</p>
+          <label class="quiz-opt"><input type="radio" name="d6" value="a"> <span>2 para cima e 1 para a esquerda</span></label>
+          <label class="quiz-opt"><input type="radio" name="d6" value="b"> <span>1 para a esquerda e 2 para baixo</span></label>
+          <label class="quiz-opt"><input type="radio" name="d6" value="c"> <span>2 para a direita e 1 para baixo</span></label>
+          <label class="quiz-opt"><input type="radio" name="d6" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>O primeiro número é o <i>x</i>, o andar para os lados: 2 positivo, <strong>2 para a direita</strong>. O segundo é o <i>y</i>, o andar para cima ou para baixo: −1, <strong>1 para baixo</strong>.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="a" data-licao="funcao">
+          <p><strong>7.</strong> Se <i>f</i>(<i>x</i>) = <i>x</i>² + 1, quanto é <i>f</i>(3)?</p>
+          <label class="quiz-opt"><input type="radio" name="d7" value="a"> <span>10</span></label>
+          <label class="quiz-opt"><input type="radio" name="d7" value="b"> <span>7</span></label>
+          <label class="quiz-opt"><input type="radio" name="d7" value="c"> <span>16</span></label>
+          <label class="quiz-opt"><input type="radio" name="d7" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden><i>f</i>(3) quer dizer: troque <i>x</i> por 3 na regra. 3² + 1 = 9 + 1 = <strong>10</strong>. Não é <i>f</i> vezes 3.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="b" data-licao="funcao-1grau">
+          <p><strong>8.</strong> Na reta <i>y</i> = 3<i>x</i> + 2, quando <i>x</i> aumenta 1, quanto <i>y</i> aumenta?</p>
+          <label class="quiz-opt"><input type="radio" name="d8" value="a"> <span>2</span></label>
+          <label class="quiz-opt"><input type="radio" name="d8" value="b"> <span>3</span></label>
+          <label class="quiz-opt"><input type="radio" name="d8" value="c"> <span>5</span></label>
+          <label class="quiz-opt"><input type="radio" name="d8" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>Com <i>x</i> = 0, <i>y</i> = 2; com <i>x</i> = 1, <i>y</i> = 5. Aumentou 5 − 2 = <strong>3</strong>, o número que multiplica o <i>x</i>. Essa é a <strong>inclinação</strong> da reta, a ideia de onde nasce a derivada.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="c" data-licao="produtos-notaveis">
+          <p><strong>9.</strong> Quanto é (<i>x</i> + 3)²?</p>
+          <label class="quiz-opt"><input type="radio" name="d9" value="a"> <span><i>x</i>² + 9</span></label>
+          <label class="quiz-opt"><input type="radio" name="d9" value="b"> <span><i>x</i>² + 3<i>x</i> + 9</span></label>
+          <label class="quiz-opt"><input type="radio" name="d9" value="c"> <span><i>x</i>² + 6<i>x</i> + 9</span></label>
+          <label class="quiz-opt"><input type="radio" name="d9" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>(<i>x</i> + 3)² = (<i>x</i> + 3)(<i>x</i> + 3) = <i>x</i>² + 3<i>x</i> + 3<i>x</i> + 9 = <strong><i>x</i>² + 6<i>x</i> + 9</strong>. Esquecer o termo do meio é o erro mais comum. Teste com <i>x</i> = 1: (1 + 3)² = 16, e 1 + 6 + 9 = 16.</p>
+        </div>
+
+        <div class="quiz-q exercise" data-certa="a" data-licao="fracoes-algebricas">
+          <p><strong>10.</strong> Para <i>x</i> ≠ 2, a que é igual <span data-tex="\frac{x^2 - 4}{x - 2}"></span>?</p>
+          <label class="quiz-opt"><input type="radio" name="d10" value="a"> <span><i>x</i> + 2</span></label>
+          <label class="quiz-opt"><input type="radio" name="d10" value="b"> <span><i>x</i> − 2</span></label>
+          <label class="quiz-opt"><input type="radio" name="d10" value="c"> <span><i>x</i> + 4</span></label>
+          <label class="quiz-opt"><input type="radio" name="d10" value="n"> <span>Não sei</span></label>
+          <p class="diag-exp" hidden>Pela diferença de quadrados, <i>x</i>² − 4 = (<i>x</i> + 2)(<i>x</i> − 2). Como <i>x</i> ≠ 2, o fator (<i>x</i> − 2) não é zero e pode ser cancelado: sobra <strong><i>x</i> + 2</strong>. Contas desse tipo aparecem logo na lição de <a href="limite.html">limite</a>.</p>
+        </div>
+
+        <span class="calc-actions"><button type="submit">Ver meu resultado</button></span>
+      </form>
+      <div class="diag-out" aria-live="polite"></div>
+    </section>
+
+    <!-- Roteiro: as lições em ordem; a marcação de "já estudei" fica no
+         localStorage (mk-calculo-feitas). -->
+    <section class="lesson" id="roteiro" aria-labelledby="rot-title">
+      <h2 id="rot-title">O roteiro, em ordem</h2>
+      <p>Cada lição usa a anterior, então a ordem importa. Marque as que terminar: a marcação fica guardada neste navegador, para você saber onde parou.</p>
+
+      <h3>Etapa 1 — Derivadas: quão rápido muda</h3>
+      <ol class="roteiro" start="1">
+        <li><label><input type="checkbox" data-licao="taxa-variacao"> <a href="taxa-variacao.html">Taxa de Variação</a></label> — velocidade média, velocidade num instante e por que isso é uma inclinação.</li>
+        <li><label><input type="checkbox" data-licao="limite"> <a href="limite.html">Limite</a></label> — chegar perto sem chegar: a ferramenta que resolve o 0 ÷ 0 da velocidade num instante.</li>
+        <li><label><input type="checkbox" data-licao="limite-formal"> <a href="limite-formal.html">Definição Formal de Limite</a></label> — o jogo do ε e do δ. <em>Opcional na primeira leitura:</em> dá para seguir sem ela e voltar depois.</li>
+        <li><label><input type="checkbox" data-licao="derivada"> <a href="derivada.html">Derivada</a></label> — o zoom que transforma a curva em reta.</li>
+        <li><label><input type="checkbox" data-licao="tabela-derivadas"> <a href="tabela-derivadas.html">Tabela de Derivadas</a></label> — as regras, cada uma com a ideia de onde vem. Antes dela, vale ter visto <a href="/matematica-basica/exponencial.html">Crescimento Exponencial</a> e <a href="/matematica-basica/logaritmos.html">Logaritmos</a>.</li>
+        <li><label><input type="checkbox" data-licao="maximos-minimos"> <a href="maximos-minimos.html">Máximos e Mínimos</a></label> — onde a inclinação zera: o maior, o menor, o melhor.</li>
+      </ol>
+
+      <h3>Etapa 2 — Integrais: quanto acumulou</h3>
+      <ol class="roteiro" start="7">
+        <li><label><input type="checkbox" data-licao="integral"> <a href="integral.html">Integral</a></label> — área como acúmulo, medida com retângulos. Usa a notação Σ, vista em <a href="/matematica-basica/somatorio.html">Somatório</a>.</li>
+        <li><label><input type="checkbox" data-licao="teorema-fundamental"> <a href="teorema-fundamental.html">Teorema Fundamental</a></label> — derivar e integrar se desfazem.</li>
+        <li><label><input type="checkbox" data-licao="tabela-integrais"> <a href="tabela-integrais.html">Tabela de Integrais</a></label> — as primitivas e as técnicas de substituição e por partes.</li>
+        <li><label><input type="checkbox" data-licao="derivadas-integrais"> <a href="derivadas-integrais.html">Derivar e Integrar Lado a Lado</a></label> — as duas tabelas numa só.</li>
+      </ol>
+
+      <h3>Etapa 3 — Para que serve</h3>
+      <ol class="roteiro" start="11">
+        <li><label><input type="checkbox" data-licao="calculo-estatistica"> <a href="calculo-estatistica.html">Cálculo na Estatística</a></label> — densidade, média e verossimilhança.</li>
+      </ol>
+      <p class="roteiro-status" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="como-estudar" aria-labelledby="como-title">
+      <h2 id="como-title">Como estudar cada lição</h2>
+      <ol>
+        <li><strong>Uma lição por vez.</strong> Não passe para a próxima com dúvida na anterior. O cálculo é uma escada: um degrau faltando derruba os de cima.</li>
+        <li><strong>Mexa nos gráficos antes de ler as fórmulas.</strong> Cada lição tem controles que você arrasta. Arraste, observe o que muda e tente dizer o porquê com suas palavras. A fórmula vem depois, para dar nome ao que você já viu.</li>
+        <li><strong>Tenha papel e lápis.</strong> Refaça os exemplos à mão, uma conta por linha. Ler uma conta e fazer uma conta são habilidades diferentes, e só a segunda fica.</li>
+        <li><strong>Tente os exercícios antes de abrir a resposta.</strong> Errar e depois entender o erro ensina mais do que acertar de primeira.</li>
+        <li><strong>Explique para alguém, ou para você mesmo.</strong> Se você consegue explicar a ideia sem fórmula (“a derivada é a inclinação da curva naquele ponto”), entendeu. Se só consegue repetir a fórmula, volte ao gráfico.</li>
+        <li><strong>Travou numa conta?</strong> Quase sempre a dificuldade está na base, não no cálculo. Volte ao <a href="#diagnostico">teste</a> e revise a lição da conta em que travou.</li>
+      </ol>
+    </section>
+
+    <section class="lesson" id="mitos" aria-labelledby="mitos-title">
+      <h2 id="mitos-title">Três mitos que atrapalham</h2>
+      <p><strong>“Cálculo é decorar fórmulas.”</strong> As fórmulas resumem ideias, e as ideias centrais são poucas: a derivada é uma inclinação, a integral é uma área. Quem entende a ideia consegue reconstruir a regra; quem só decora esquece a regra na primeira semana.</p>
+      <p><strong>“Precisa ser bom de matemática.”</strong> Precisa da base do <a href="#diagnostico">teste</a> acima, e de tempo. As ideias do cálculo vêm de perguntas do dia a dia, como a velocidade do carro e a água no tanque.</p>
+      <p><strong>“Se eu não entendi de primeira, não é para mim.”</strong> Quase ninguém entende limite ou integral de primeira. Ler a mesma lição duas vezes, com alguns dias entre uma e outra, é parte normal do caminho, não um sinal de fracasso.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outras lições">
+      <a class="pager-next" href="taxa-variacao.html" rel="next"><span>Próxima</span>Taxa de Variação — Quão Rápido Algo Muda</a>
+    </nav>
+  </main>
+</body>
+</html>

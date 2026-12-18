@@ -1498,6 +1498,12 @@
   tags: "cálculo intuitivo derivada limite aulas lições"
   lang: pt
 
+- title: "Cálculo do Zero — Comece Aqui"
+  url: "/calculo/comece-aqui.html"
+  description: "Cálculo do zero para quem não sabe nada: derivada e integral em palavras simples, um teste que mostra o que revisar antes e o roteiro das lições em ordem."
+  tags: "cálculo do zero começar iniciante pré-requisitos teste diagnóstico roteiro derivada integral como estudar"
+  lang: pt
+
 - title: "Taxa de Variação — Quão Rápido Algo Muda"
   url: "/calculo/taxa-variacao.html"
   description: "Taxa de variação explicada do zero e de forma intuitiva: velocidade média, a velocidade num instante, inclinação de retas e curvas, com gráficos interativos e exercícios."
