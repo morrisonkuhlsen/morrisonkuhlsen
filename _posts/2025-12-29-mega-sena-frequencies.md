@@ -13,7 +13,7 @@ mathjax: true
 
 <img src="/assets/images/mega-sena.jpg" alt="Illustration of a hand marking numbers on a Mega-Sena betting slip, on a desk with an old telephone, at sunset." style="max-width: 500px; width: 100%; height: auto; display: block; margin: 1em auto; border-radius: 8px;">
 
-The Mega-Sena is Brazil's largest lottery: each draw picks 6 distinct numbers from 1 to 60, and a bet wins the top prize (the *sena*) by matching all six. Five matches (the *quina*) and four (the *quadra*) pay smaller prizes. Every list of "the most drawn Mega-Sena numbers" shows numbers that came up dozens of times more than others. This post answers, with calculations and with the official record, the questions such a list raises: why the frequencies are not equal, whether the real record fits a fair draw, whether it pays to pick the "hot" numbers, and what changes when you mark 20 numbers or play a pool of 57 bets.
+The Mega-Sena is Brazil's largest lottery: each draw picks 6 distinct numbers from 1 to 60, and a bet wins the top prize (the *sena*) by matching all six. Five matches (the *quina*) and four (the *quadra*) pay smaller prizes. Every list of "the most drawn Mega-Sena numbers" shows numbers that came up dozens of times more than others. This post answers, with calculations and with the official record, the questions such a list raises: why the frequencies are not equal, whether the real record fits a fair draw, whether it pays to pick the "hot" numbers, what changes when you mark 20 numbers, whether one bet with more numbers beats several single bets, and what happens in a pool of 57 bets.
 
 The data are the 2,955 Mega-Sena draws from draw 1 (March 11, 1996) to the 2025 New Year's Eve draw (draw 2955), downloaded from the API of CAIXA's lottery portal (CAIXA is the state-owned bank that runs Brazil's federal lotteries). Every code block comes in Julia and in Python.
 
@@ -1460,6 +1460,116 @@ $$
 
 If it hits 4, there are $$\binom{4}{4}\binom{16}{2}=1\cdot 120=120$$ four-hits.
 
+### Several single bets or one bet with more numbers?
+
+A common question: with the same money, do you get a better chance from several single bets of 6 numbers each, or from one bet with more numbers? For example, R\\$ 42.00 buys 7 single bets ($$7\times 6=42$$) or one 7-number bet, which costs $$6\times\binom{7}{6}=6\times 7=$$ R\\$ 42.00 according to the table above.
+
+**The jackpot.** A bet of $$n$$ numbers is equivalent to the $$\binom{n}{6}$$ single bets that can be formed from its numbers. It hits the jackpot when the 6 drawn numbers are among the $$n$$ marked ones, that is, when the outcome is one of those combinations. That is why its chance is $$\binom{n}{6}/\binom{60}{6}$$ and its price is $$\binom{n}{6}\times$$ R\\$ 6.00.
+
+Now take $$x$$ **different** single bets in the same draw. The events "bet $$i$$ hits the jackpot" are mutually exclusive: the draw has a single outcome, and it matches at most one of the bets. So the chances add up, with nothing to subtract:
+
+$$
+P(\text{jackpot with } x \text{ different single bets})=\underbrace{\frac{1}{\binom{60}{6}}+\cdots+\frac{1}{\binom{60}{6}}}_{x\ \text{terms}}=\frac{x}{\binom{60}{6}}.
+$$
+
+In both cases, the jackpot chance is the number of different 6-number combinations you paid for, divided by 50,063,860, and each combination costs R\\$ 6.00. With the same money, the chance is **the same**. In the R\\$ 42.00 example, the 7 single bets and the 7-number bet both give
+
+$$
+\frac{7}{50{,}063{,}860}=\frac{1}{7{,}151{,}980},
+$$
+
+the same value as in the table. The question "do $$x$$ bets of 6 numbers give a better chance than one bet of $$n$$ numbers?" comes down to comparing $$x$$ with $$\binom{n}{6}$$. Whoever buys more combinations has a better chance, and pays more in the same proportion. An 8-number bet, for example, contains $$\binom{8}{6}=\frac{8\cdot 7}{2}=28$$ combinations and costs $$28\times 6=$$ R\\$ 168.00, the same as 28 different single bets, with the same jackpot chance. The only way to lose chance is to repeat a single bet: two identical bets count as one combination (section 6).
+
+**Five and four hits: same mean, different distribution.** In the lower prize tiers, the way you bet makes a difference. To see which, compare the two ways of spending R\\$ 42.00, with the 7 single bets chosen so that no two share a number (they take up 42 of the 60 numbers).
+
+*One 7-number bet.* With the draw's-side form, with $$n=7$$ marked numbers and $$60-7=53$$ unmarked ones, and using $$\binom{7}{5}=\binom{7}{2}=\frac{7\cdot 6}{2}=21$$, $$\binom{7}{4}=\binom{7}{3}=\frac{7\cdot 6\cdot 5}{3\cdot 2\cdot 1}=35$$ and $$\binom{53}{2}=\frac{53\cdot 52}{2}=1378$$:
+
+$$
+\begin{aligned}
+P(X=6)&=\frac{\binom{7}{6}\binom{53}{0}}{\binom{60}{6}}=\frac{7\cdot 1}{50{,}063{,}860}=\frac{7}{50{,}063{,}860},\\
+P(X=5)&=\frac{\binom{7}{5}\binom{53}{1}}{\binom{60}{6}}=\frac{21\cdot 53}{50{,}063{,}860}=\frac{1113}{50{,}063{,}860},\\
+P(X=4)&=\frac{\binom{7}{4}\binom{53}{2}}{\binom{60}{6}}=\frac{35\cdot 1378}{50{,}063{,}860}=\frac{48{,}230}{50{,}063{,}860}.
+\end{aligned}
+$$
+
+The prizes inside the bet are counted as for the 20-number bet. With 6 hits, 1 marked number did not come up: that gives 1 jackpot, $$\binom{6}{5}\binom{1}{1}=6$$ five-hits and no four-hit, since a four-hit would need 2 numbers that were not drawn. With 5 hits, 2 are left: $$\binom{5}{5}\binom{2}{1}=2$$ five-hits and $$\binom{5}{4}\binom{2}{2}=5$$ four-hits. With 4 hits, 3 are left: $$\binom{4}{4}\binom{3}{2}=3$$ four-hits. So
+
+$$
+\begin{aligned}
+P(\text{at least one five-hit})&=P(X=5)+P(X=6)=\frac{1113+7}{50{,}063{,}860}=\frac{1120}{50{,}063{,}860},\\
+P(\text{at least one four-hit})&=P(X=4)+P(X=5)=\frac{48{,}230+1113}{50{,}063{,}860}=\frac{49{,}343}{50{,}063{,}860},\\
+\mathbb{E}[\text{five-hits}]&=2\cdot\frac{1113}{50{,}063{,}860}+6\cdot\frac{7}{50{,}063{,}860}=\frac{2226+42}{50{,}063{,}860}=\frac{2268}{50{,}063{,}860},\\
+\mathbb{E}[\text{four-hits}]&=3\cdot\frac{48{,}230}{50{,}063{,}860}+5\cdot\frac{1113}{50{,}063{,}860}=\frac{144{,}690+5565}{50{,}063{,}860}=\frac{150{,}255}{50{,}063{,}860}.
+\end{aligned}
+$$
+
+*Seven single bets with no numbers in common.* Two of these bets cannot both get five hits in the same draw: each would need 5 drawn numbers of its own, 10 in all, and the draw has 6. For the same reason, they cannot both get four hits ($$4+4=8$$), nor can one get five hits while another hits the jackpot. The events "bet $$i$$ gets five hits" are mutually exclusive, and the chances add up, as for the jackpot. With $$P(\text{five hits})=324/50{,}063{,}860$$ and $$P(\text{four hits})=21{,}465/50{,}063{,}860$$ for each single bet:
+
+$$
+\begin{aligned}
+P(\text{at least one five-hit})&=7\cdot\frac{324}{50{,}063{,}860}=\frac{2268}{50{,}063{,}860},\\
+P(\text{at least one four-hit})&=7\cdot\frac{21{,}465}{50{,}063{,}860}=\frac{150{,}255}{50{,}063{,}860}.
+\end{aligned}
+$$
+
+Since at most one bet gets five hits in each draw, the number of five-hits is 0 or 1, and its mean equals its chance: $$2268/50{,}063{,}860$$. The same holds for four-hits.
+
+| R\\$ 42.00 spent on… | 7 single bets with no numbers in common | 1 bet of 7 numbers |
+|---|---|---|
+| Jackpot chance | 1 in 7,151,980 | 1 in 7,151,980 |
+| Chance of at least one five-hit | 2,268 in 50,063,860 (1 in 22,074) | 1,120 in 50,063,860 (1 in 44,700) |
+| Mean five-hits per draw | 2,268/50,063,860 | 2,268/50,063,860 |
+| Chance of at least one four-hit | 150,255 in 50,063,860 (1 in 333) | 49,343 in 50,063,860 (1 in 1,015) |
+| Mean four-hits per draw | 150,255/50,063,860 | 150,255/50,063,860 |
+
+The means agree by linearity of expectation: each of the 7 combinations paid for is a five-hit with chance $$324/50{,}063{,}860$$, whether they are spread out or packed into one bet, and $$7\times 324=2268$$. What changes is how the prizes arrive. The 7-number bet only gets five-hits when it hits 5 or 6 numbers, and then it takes 2 or 6 of them at once. The spread-out bets get a five-hit about twice as often ($$2268/1120\approx 2.03$$) and a four-hit about three times as often ($$150{,}255/49{,}343\approx 3.05$$), but one prize at a time. It is the same effect as in the lottery pool of section 7: clustering the numbers does not change the average number of prizes; it only bunches them into fewer draws. For five-hits, the single bets do not even need to be disjoint: if each pair shares at most 3 numbers, two of them still cannot get five hits together, because the 5 drawn numbers of one and the 5 of the other would have to overlap in at least $$5+5-6=4$$. The $$n$$-number bet sits at the opposite extreme: its combinations overlap as much as possible.
+
+That is why neither way changes the expected value of the bet. The average prize per real wagered is the same for both, and it stays below the amount wagered, because only 43.79% of ticket sales go to prizes (section 4). The choice only changes the shape of the risk: smaller prizes more often, or rarer ones that come in groups.
+
+### Do the chances of several single bets add up?
+
+They do, and the overall chance goes up. But the sum is exact in only one of the two possible cases.
+
+**In the same draw**, the sum is exact, as long as the bets are different. As in the previous subsection, the draw produces a single combination, and two different bets never hit the jackpot together. So
+
+$$
+P(\text{jackpot with } x \text{ different single bets})=\frac{x}{50{,}063{,}860}.
+$$
+
+The chance grows in the same proportion as the spending. Each row of the table divides 50,063,860 by the number of bets: $$50{,}063{,}860/10=5{,}006{,}386$$, $$50{,}063{,}860/100=500{,}638.6$$, $$50{,}063{,}860/1000=50{,}063.86$$ and $$50{,}063{,}860/10{,}000=5006.386$$.
+
+| Different single bets | Cost | Jackpot chance | As a percentage (approx.) |
+|---|---|---|---|
+| 1 | R\\$ 6.00 | 1 in 50,063,860 | 0.000002% |
+| 10 | R\\$ 60.00 | 1 in 5,006,386 | 0.00002% |
+| 100 | R\\$ 600.00 | 1 in 500,639 | 0.0002% |
+| 1,000 | R\\$ 6,000.00 | 1 in 50,064 | 0.002% |
+| 10,000 | R\\$ 60,000.00 | 1 in 5,006 | 0.02% |
+
+An even chance would take $$50{,}063{,}860/2=25{,}031{,}930$$ different bets, at a cost of $$25{,}031{,}930\times 6=$$ R\\$ 150,191,580.00. Certainty would take all 50,063,860 combinations, at a cost of $$50{,}063{,}860\times 6=$$ R\\$ 300,383,160.00. The 20-number bet is a case of this same calculation: it is worth 38,760 single bets, and $$50{,}063{,}860/38{,}760\approx 1292$$.
+
+**In different draws**, the sum is not exact. Two bets in different draws can both win, and the sum counts that case twice. The right way is the complement rule, as in section 6. With $$p=1/50{,}063{,}860$$ and one single bet in each of $$x$$ draws,
+
+$$
+P(\text{at least one jackpot})=1-(1-p)^{x}.
+$$
+
+For $$x=1000$$ draws, the calculation goes through the natural logarithm:
+
+$$
+\begin{aligned}
+p&=\frac{1}{50{,}063{,}860}=0.00000001997449,\\
+\ln(1-p)&=\ln(0.99999998002551)=-0.00000001997449,\\
+1000\times(-0.00000001997449)&=-0.00001997449,\\
+(1-p)^{1000}=e^{-0.00001997449}&=0.99998002571,\\
+1-0.99998002571&=0.00001997429.
+\end{aligned}
+$$
+
+The sum would give $$1000\times p=0.00001997449$$. The difference, about 0.0000000002, is practically the chance of hitting the jackpot twice, a case the sum counted double. Both ways give 1 in about 50,064. When $$p$$ is this small, the sum is an excellent approximation, but it is still an approximation.
+
+**The chance goes up, the edge does not.** Each new bet adds the same chance and the same cost, so the average prize per real wagered is the same with 1 bet or with 1,000. Since only 43.79% of ticket sales go to prizes (section 4), that average prize is below one real: betting more raises the chance and the average loss in the same proportion. A thousand single bets in the same draw cost R\\$ 6,000.00 and hit the jackpot once every 50,064 draws, on average.
+
 ### "1 in 1,292" is not a guarantee
 
 "1 in 1,292" means that, on average, such a bet hits the jackpot once every 1,292 draws. It does not mean that 1,292 tries guarantee the prize. With one 20-number bet in each of $$x$$ different draws, the chance of winning at least once is
@@ -1722,6 +1832,8 @@ That is 45 five-hit prizes against 14.3 expected, above the average. But since e
 - In the chi-square test with the numbers of a draw, divide $$X^2$$ by $$54/59$$. With draws 1 to 2955, the result is p ≈ 0.012, with the deviation concentrated in the most recent draws; frequencies cannot tell the cause.
 - "Hot" numbers in one half of the record were not more frequent in the other (correlation of 0.07).
 - Jackpot with a 20-number bet: $$\binom{20}{6}/\binom{60}{6}=102/131{,}747$$, 1 in about 1,292, for R\\$ 232,560.00.
+- With the same money, several different single bets and one bet with more numbers give the same jackpot chance and the same mean number of prizes. Single bets with no numbers in common win five-hit and four-hit prizes more often; the bet with more numbers wins less often, but several prizes at once.
+- The chances of $$x$$ different single bets in the same draw add up exactly ($$x/50{,}063{,}860$$); in different draws, the right formula is $$1-(1-p)^x$$, almost equal to the sum. The chance rises with the spending, and the average prize per real wagered does not change.
 - Bets in the same draw are not independent tries: the sum of the chances is a ceiling for the jackpot, and the chance of at least one five-hit prize depends on how many numbers the bets share.
 
 ## References

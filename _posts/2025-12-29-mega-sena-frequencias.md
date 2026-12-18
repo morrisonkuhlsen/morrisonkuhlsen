@@ -13,7 +13,7 @@ mathjax: true
 
 <img src="/assets/images/mega-sena.jpg" alt="Ilustração de uma mão marcando números num volante da Mega-Sena, sobre uma mesa com um telefone antigo, ao pôr do sol." style="max-width: 500px; width: 100%; height: auto; display: block; margin: 1em auto; border-radius: 8px;">
 
-Toda lista de "dezenas mais sorteadas da Mega-Sena" mostra números que saíram dezenas de vezes a mais que outros. Este post responde, com contas e com o histórico oficial, às perguntas que essa lista provoca: por que as frequências não são iguais, se o histórico real é compatível com um sorteio justo, se vale a pena escolher as dezenas "quentes" e o que muda quando se marcam 20 dezenas ou se joga um bolão de 57 apostas.
+Toda lista de "dezenas mais sorteadas da Mega-Sena" mostra números que saíram dezenas de vezes a mais que outros. Este post responde, com contas e com o histórico oficial, às perguntas que essa lista provoca: por que as frequências não são iguais, se o histórico real é compatível com um sorteio justo, se vale a pena escolher as dezenas "quentes" o que muda quando se marcam 20 dezenas, se uma aposta com mais dezenas vale mais que várias apostas simples e o que acontece num bolão de 57 apostas.
 
 Os dados são os 2.955 concursos da Mega-Sena, do concurso 1 (11/03/1996) à Mega da Virada de 2025 (concurso 2955), baixados da API do Portal de Loterias da Caixa. Todos os blocos de código têm versão em Julia e em Python.
 
@@ -1461,6 +1461,116 @@ $$
 
 Se acerta 4, são $$\binom{4}{4}\binom{16}{2}=1\cdot 120=120$$ quadras.
 
+### Várias apostas simples ou uma aposta com mais dezenas?
+
+Uma dúvida comum: com o mesmo dinheiro, dá mais chance fazer várias apostas simples, de 6 dezenas, ou uma aposta só, com mais dezenas? Por exemplo, com R\\$ 42,00 dá para fazer 7 apostas simples ($$7\times 6=42$$) ou uma aposta de 7 dezenas, que custa $$6\times\binom{7}{6}=6\times 7=$$ R\\$ 42,00 pela tabela acima.
+
+**A sena.** Uma aposta de $$n$$ dezenas equivale às $$\binom{n}{6}$$ apostas simples que dá para formar com as suas dezenas. Ela acerta a sena quando as 6 dezenas sorteadas estão entre as $$n$$ marcadas, isto é, quando o resultado é uma dessas combinações. Por isso a chance é $$\binom{n}{6}/\binom{60}{6}$$, e o preço, $$\binom{n}{6}\times$$ R\\$ 6,00.
+
+Agora, $$x$$ apostas simples **diferentes** no mesmo concurso. Os eventos "a aposta $$i$$ acerta a sena" são mutuamente exclusivos: o sorteio dá um único resultado, e ele coincide com no máximo uma das apostas. Então as chances se somam, sem nada a descontar:
+
+$$
+P(\text{sena com } x \text{ apostas simples diferentes})=\underbrace{\frac{1}{\binom{60}{6}}+\cdots+\frac{1}{\binom{60}{6}}}_{x\ \text{parcelas}}=\frac{x}{\binom{60}{6}}.
+$$
+
+Nos dois casos, a chance da sena é o número de combinações diferentes de 6 dezenas que você pagou, dividido por 50.063.860, e cada combinação custa R\\$ 6,00. Com o mesmo dinheiro, a chance é **a mesma**. No exemplo de R\\$ 42,00, tanto as 7 apostas simples quanto a aposta de 7 dezenas dão
+
+$$
+\frac{7}{50.063.860}=\frac{1}{7.151.980},
+$$
+
+o mesmo valor da tabela. A pergunta "$$x$$ apostas de 6 dezenas dão mais chance que uma aposta de $$n$$ dezenas?" se resume a comparar $$x$$ com $$\binom{n}{6}$$. Quem compra mais combinações tem mais chance, e paga mais na mesma proporção. Uma aposta de 8 dezenas, por exemplo, contém $$\binom{8}{6}=\frac{8\cdot 7}{2}=28$$ combinações e custa $$28\times 6=$$ R\\$ 168,00, o mesmo que 28 apostas simples diferentes, com a mesma chance de sena. A única forma de perder chance é repetir uma aposta simples: duas apostas iguais contam como uma combinação só (seção 6).
+
+**Quina e quadra: a média é a mesma, a distribuição não.** Nas faixas menores, a forma de apostar faz diferença. Para ver qual, compare as duas maneiras de gastar R\\$ 42,00, com as 7 apostas simples escolhidas sem nenhuma dezena em comum (elas ocupam 42 das 60 dezenas).
+
+*Aposta de 7 dezenas.* Pela forma do lado do sorteio, com $$n=7$$ dezenas marcadas e $$60-7=53$$ não marcadas, e usando $$\binom{7}{5}=\binom{7}{2}=\frac{7\cdot 6}{2}=21$$, $$\binom{7}{4}=\binom{7}{3}=\frac{7\cdot 6\cdot 5}{3\cdot 2\cdot 1}=35$$ e $$\binom{53}{2}=\frac{53\cdot 52}{2}=1378$$:
+
+$$
+\begin{aligned}
+P(X=6)&=\frac{\binom{7}{6}\binom{53}{0}}{\binom{60}{6}}=\frac{7\cdot 1}{50.063.860}=\frac{7}{50.063.860},\\
+P(X=5)&=\frac{\binom{7}{5}\binom{53}{1}}{\binom{60}{6}}=\frac{21\cdot 53}{50.063.860}=\frac{1113}{50.063.860},\\
+P(X=4)&=\frac{\binom{7}{4}\binom{53}{2}}{\binom{60}{6}}=\frac{35\cdot 1378}{50.063.860}=\frac{48.230}{50.063.860}.
+\end{aligned}
+$$
+
+Os prêmios dentro da aposta se contam como na de 20 dezenas. Com 6 acertos, sobra 1 dezena marcada que não saiu: são 1 sena, $$\binom{6}{5}\binom{1}{1}=6$$ quinas e nenhuma quadra, porque uma quadra precisaria de 2 dezenas não sorteadas. Com 5 acertos, sobram 2: $$\binom{5}{5}\binom{2}{1}=2$$ quinas e $$\binom{5}{4}\binom{2}{2}=5$$ quadras. Com 4 acertos, sobram 3: $$\binom{4}{4}\binom{3}{2}=3$$ quadras. Então
+
+$$
+\begin{aligned}
+P(\text{pelo menos uma quina})&=P(X=5)+P(X=6)=\frac{1113+7}{50.063.860}=\frac{1120}{50.063.860},\\
+P(\text{pelo menos uma quadra})&=P(X=4)+P(X=5)=\frac{48.230+1113}{50.063.860}=\frac{49.343}{50.063.860},\\
+\mathbb{E}[\text{quinas}]&=2\cdot\frac{1113}{50.063.860}+6\cdot\frac{7}{50.063.860}=\frac{2226+42}{50.063.860}=\frac{2268}{50.063.860},\\
+\mathbb{E}[\text{quadras}]&=3\cdot\frac{48.230}{50.063.860}+5\cdot\frac{1113}{50.063.860}=\frac{144.690+5565}{50.063.860}=\frac{150.255}{50.063.860}.
+\end{aligned}
+$$
+
+*Sete apostas simples sem dezenas em comum.* Duas dessas apostas não podem fazer quina no mesmo sorteio: cada uma precisaria de 5 dezenas sorteadas só suas, 10 ao todo, e o sorteio tem 6. Pelo mesmo motivo, não podem fazer duas quadras ($$4+4=8$$), nem uma quina e uma sena. Os eventos "a aposta $$i$$ faz quina" são mutuamente exclusivos, e as chances se somam, como na sena. Com $$P(\text{quina})=324/50.063.860$$ e $$P(\text{quadra})=21.465/50.063.860$$ para cada aposta simples:
+
+$$
+\begin{aligned}
+P(\text{pelo menos uma quina})&=7\cdot\frac{324}{50.063.860}=\frac{2268}{50.063.860},\\
+P(\text{pelo menos uma quadra})&=7\cdot\frac{21.465}{50.063.860}=\frac{150.255}{50.063.860}.
+\end{aligned}
+$$
+
+Como no máximo uma aposta faz quina em cada sorteio, o número de quinas é 0 ou 1, e a média é igual à chance: $$2268/50.063.860$$. O mesmo vale para as quadras.
+
+| R\\$ 42,00 em… | 7 apostas simples sem dezenas em comum | 1 aposta de 7 dezenas |
+|---|---|---|
+| Chance da sena | 1 em 7.151.980 | 1 em 7.151.980 |
+| Chance de pelo menos uma quina | 2.268 em 50.063.860 (1 em 22.074) | 1.120 em 50.063.860 (1 em 44.700) |
+| Média de quinas por sorteio | 2.268/50.063.860 | 2.268/50.063.860 |
+| Chance de pelo menos uma quadra | 150.255 em 50.063.860 (1 em 333) | 49.343 em 50.063.860 (1 em 1.015) |
+| Média de quadras por sorteio | 150.255/50.063.860 | 150.255/50.063.860 |
+
+As médias coincidem pela linearidade da esperança: cada uma das 7 combinações pagas é quina com chance $$324/50.063.860$$, estejam elas espalhadas ou juntas numa aposta só, e $$7\times 324=2268$$. O que muda é como os prêmios chegam. A aposta de 7 dezenas só faz quina quando acerta 5 ou 6 dezenas, e aí leva 2 ou 6 quinas de uma vez. As apostas espalhadas fazem quina com frequência cerca de duas vezes maior ($$2268/1120\approx 2{,}03$$) e quadra com frequência cerca de três vezes maior ($$150.255/49.343\approx 3{,}05$$), mas um prêmio de cada vez. É o mesmo fenômeno do bolão da seção 7: concentrar as dezenas não muda o número médio de prêmios, só os junta em menos sorteios. Para a quina, nem é preciso que as apostas simples não tenham dezenas em comum: se cada par divide no máximo 3 dezenas, duas delas também não fazem quina juntas, porque para isso as 5 dezenas sorteadas de uma e as 5 da outra teriam de coincidir em pelo menos $$5+5-6=4$$. A aposta de $$n$$ dezenas fica no extremo oposto: as suas combinações se sobrepõem ao máximo.
+
+Por isso nenhuma das duas formas muda o valor esperado da aposta. O prêmio médio por real apostado é o mesmo nas duas, e continua abaixo do valor apostado, porque só 43,79% da arrecadação vira prêmio (seção 4). A escolha muda só o formato do risco: prêmios menores com mais frequência, ou mais raros e em grupo.
+
+### As chances de várias apostas simples se somam?
+
+Somam, e a chance final aumenta. Mas a soma só é exata num dos dois casos possíveis.
+
+**No mesmo concurso**, a soma é exata, desde que as apostas sejam diferentes. Como na subseção anterior, o sorteio dá uma única combinação, e duas apostas diferentes nunca acertam a sena juntas. Por isso
+
+$$
+P(\text{sena com } x \text{ apostas simples diferentes})=\frac{x}{50.063.860}.
+$$
+
+A chance cresce na mesma proporção que o gasto. Cada linha da tabela divide 50.063.860 pelo número de apostas: $$50.063.860/10=5.006.386$$, $$50.063.860/100=500.638{,}6$$, $$50.063.860/1000=50.063{,}86$$ e $$50.063.860/10.000=5006{,}386$$.
+
+| Apostas simples diferentes | Custo | Chance da sena | Em porcentagem (aprox.) |
+|---|---|---|---|
+| 1 | R\\$ 6,00 | 1 em 50.063.860 | 0,000002% |
+| 10 | R\\$ 60,00 | 1 em 5.006.386 | 0,00002% |
+| 100 | R\\$ 600,00 | 1 em 500.639 | 0,0002% |
+| 1.000 | R\\$ 6.000,00 | 1 em 50.064 | 0,002% |
+| 10.000 | R\\$ 60.000,00 | 1 em 5.006 | 0,02% |
+
+Para chegar a meia chance, seriam necessárias $$50.063.860/2=25.031.930$$ apostas diferentes, ao custo de $$25.031.930\times 6=$$ R\\$ 150.191.580,00. A certeza exigiria todas as 50.063.860 combinações, ao custo de $$50.063.860\times 6=$$ R\\$ 300.383.160,00. A aposta de 20 dezenas é um caso dessa mesma conta: ela vale 38.760 apostas simples, e $$50.063.860/38.760\approx 1292$$.
+
+**Em concursos diferentes**, a soma não é exata. Duas apostas em concursos diferentes podem ganhar as duas, e a soma conta esse caso duas vezes. O certo é usar a regra do complemento, como na seção 6. Com $$p=1/50.063.860$$ e uma aposta simples em cada um de $$x$$ concursos,
+
+$$
+P(\text{pelo menos uma sena})=1-(1-p)^{x}.
+$$
+
+Para $$x=1000$$ concursos, a conta passa pelo logaritmo natural:
+
+$$
+\begin{aligned}
+p&=\frac{1}{50.063.860}=0{,}00000001997449,\\
+\ln(1-p)&=\ln(0{,}99999998002551)=-0{,}00000001997449,\\
+1000\times(-0{,}00000001997449)&=-0{,}00001997449,\\
+(1-p)^{1000}=e^{-0{,}00001997449}&=0{,}99998002571,\\
+1-0{,}99998002571&=0{,}00001997429.
+\end{aligned}
+$$
+
+A soma daria $$1000\times p=0{,}00001997449$$. A diferença, de cerca de 0,0000000002, é praticamente a chance de ganhar a sena duas vezes, caso que a soma contou em dobro. Os dois caminhos dão 1 em cerca de 50.064. Quando $$p$$ é tão pequeno, a soma é uma aproximação excelente, mas continua sendo uma aproximação.
+
+**A chance aumenta, a vantagem não.** Cada aposta nova acrescenta a mesma chance e o mesmo custo, e por isso o prêmio médio por real apostado é o mesmo com 1 aposta ou com 1.000. Como só 43,79% da arrecadação vira prêmio (seção 4), esse prêmio médio fica abaixo de um real: quem aposta mais aumenta a chance e o prejuízo médio na mesma proporção. Mil apostas simples no mesmo concurso custam R\\$ 6.000,00 e acertam a sena 1 vez a cada 50.064 concursos, em média.
+
 ### "1 em 1.292" não é garantia
 
 "1 em 1.292" quer dizer que, em média, uma aposta assim acerta a sena uma vez a cada 1.292 concursos. Não quer dizer que 1.292 tentativas garantem o prêmio. Com uma aposta de 20 dezenas em cada um de $$x$$ concursos diferentes, a chance de acertar pelo menos uma vez é
@@ -1723,6 +1833,8 @@ São 45 quinas contra 14,3 esperadas, acima da média. Mas, como cada aposta que
 - No qui-quadrado com as dezenas de um sorteio, divida $$X^2$$ por $$54/59$$. Com os concursos 1 a 2955, o resultado é p ≈ 0,012, com o desvio concentrado nos concursos mais recentes; a causa não pode ser determinada pelas frequências.
 - Dezenas "quentes" numa metade do histórico não foram mais frequentes na outra (correlação de 0,07).
 - Sena com uma aposta de 20 dezenas: $$\binom{20}{6}/\binom{60}{6}=102/131.747$$, 1 em cerca de 1.292, por R\\$ 232.560,00.
+- Com o mesmo dinheiro, várias apostas simples diferentes e uma aposta com mais dezenas dão a mesma chance de sena e a mesma média de prêmios. As apostas simples sem dezenas em comum ganham quina e quadra com mais frequência; a aposta com mais dezenas ganha menos vezes, mas vários prêmios de uma vez.
+- As chances de $$x$$ apostas simples diferentes no mesmo concurso se somam exatamente ($$x/50.063.860$$); em concursos diferentes, a conta certa é $$1-(1-p)^x$$, quase igual à soma. A chance sobe junto com o gasto, e o prêmio médio por real apostado não muda.
 - Apostas no mesmo concurso não são tentativas independentes: a soma das chances é um teto para a sena, e a chance de pelo menos uma quina depende de quantas dezenas as apostas têm em comum.
 
 ## Referências
