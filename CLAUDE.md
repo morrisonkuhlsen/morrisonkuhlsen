@@ -800,6 +800,11 @@ mesmo commit, sem esperar pedido:
 | cateto / hipotenusa | leg / hypotenuse |
 | terno pitagórico | Pythagorean triple |
 | lei dos cossenos | law of cosines |
+| seno / cosseno / tangente | sine / cosine / tangent |
+| cateto oposto / cateto adjacente | opposite leg / adjacent leg |
+| relação fundamental da trigonometria | Pythagorean identity |
+| funções trigonométricas inversas (arco seno, arco cosseno, arco tangente) | inverse trigonometric functions (arcsine, arccosine, arctangent) |
+| ângulos complementares | complementary angles |
 
 ---
 

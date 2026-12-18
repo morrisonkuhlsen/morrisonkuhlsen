@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trigonometry — Sine, Cosine and Tangent in the Right Triangle</title>
+  <meta name="description" content="Sine, cosine and tangent from scratch: side ratios that depend only on the angle, the 30°, 45° and 60° angles, degrees and radians, and correlation as a cosine.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/trigonometry.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/trigonometria.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/trigonometry.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/trigonometria.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/trigonometry.html">
+  <meta property="og:title" content="Trigonometry — Sine, Cosine and Tangent in the Right Triangle">
+  <meta property="og:description" content="Sine, cosine and tangent from scratch: side ratios that depend only on the angle, the 30°, 45° and 60° angles, degrees and radians, and correlation as a cosine.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Trigonometry — Sine, Cosine and Tangent in the Right Triangle">
+  <meta name="twitter:description" content="Sine, cosine and tangent from scratch: side ratios that depend only on the angle, the 30°, 45° and 60° angles, degrees and radians, and correlation as a cosine.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too. It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/trigonometria.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/trigonometria.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Trigonometry — Sine, Cosine and Tangent</h1>
+    <p class="page-lede">In a right triangle, pick one of the acute angles. The divisions between the sides <strong>depend only on that angle</strong>: the triangle can be the size of a ramp or of a mountain. These divisions have names: sine, cosine and tangent.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#laboratorio">Try it</a>
+      <a href="#ideia">The idea</a>
+      <a href="#porque">Why only the angle matters</a>
+      <a href="#notaveis">30°, 45° and 60°</a>
+      <a href="#relacoes">Relations</a>
+      <a href="#exemplo">Worked examples</a>
+      <a href="#radianos">Degrees and radians</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#armadilhas">Pitfalls</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <!-- Lab; state in ?g=&h=. -->
+    <section class="calc tri-lab" id="laboratorio" aria-labelledby="lab-title">
+      <h2 id="lab-title" class="visually-hidden">The triangle and the three ratios</h2>
+      <div class="tri-paineis">
+        <div class="tri-fig"></div>
+        <div>
+          <div class="tri-grafico"></div>
+          <p class="tri-legenda-graf"><span class="is-op">sin θ</span> rises from 0 to 1; <span class="is-adj">cos θ</span> falls from 1 to 0.</p>
+        </div>
+      </div>
+      <div class="tri-contas-box"><span class="tri-contas"></span></div>
+      <p class="tri-result" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">The idea, in plain words</h2>
+      <p>Start with the <a href="pythagorean-theorem.html">right triangle</a>: one right angle, of 90°, two <strong>legs</strong> that form that angle, and the <strong>hypotenuse</strong>, the side opposite it. Now pick one of the other two angles and call it <strong>θ</strong> (the Greek letter theta). Seen from θ, each leg gets a name:</p>
+      <ul>
+        <li><span class="tri-op">opposite leg</span>: the leg on the far side of the triangle, facing θ;</li>
+        <li><span class="tri-adj">adjacent leg</span>: the leg that touches θ (adjacent means “next to”);</li>
+        <li><span class="tri-hip">hypotenuse</span>: still the side opposite the right angle, the longest one.</li>
+      </ul>
+      <p>The three <strong>trigonometric ratios</strong> are divisions between these sides:</p>
+      <span class="tex-block" data-tex="\sin\theta = \frac{\text{opposite leg}}{\text{hypotenuse}} \qquad \cos\theta = \frac{\text{adjacent leg}}{\text{hypotenuse}} \qquad \tan\theta = \frac{\text{opposite leg}}{\text{adjacent leg}}"></span>
+      <p>Read “sine of theta”, “cosine of theta” and “tangent of theta”. Since the hypotenuse is the longest side, the sine and the cosine of an acute angle are always between 0 and 1. The tangent can go past 1: it compares the two legs.</p>
+      <p>In the lab above, with θ = 35° and hypotenuse 10, the opposite leg is about 5.74 and the adjacent one about 8.19. So sin 35° ≈ 0.5736: the opposite leg is 57.36% as long as the hypotenuse.</p>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="porque-title">
+      <h2 id="porque-title">Why only the angle matters</h2>
+      <p>In the lab, change the hypotenuse without changing θ: the sides change, and the three ratios do not. The reason lies in the angles. The three angles of a triangle add up to 180°. In a right triangle with an angle θ, the other two are 90° and 180° − 90° − θ = 90° − θ. So <strong>all</strong> right triangles with the same θ have the same three angles.</p>
+      <p>Triangles with the same angles are <strong>similar</strong>: one is an enlargement of the other, with every side multiplied by the same number. If the hypotenuse doubles, the legs double too, and the division between them stays the same:</p>
+      <span class="tex-block" data-tex="\frac{2 \cdot \text{opposite}}{2 \cdot \text{hypotenuse}} = \frac{\text{opposite}}{\text{hypotenuse}}"></span>
+      <p>This is what lets you measure a height without climbing it: just measure an angle and a distance on the ground, as in the second example below.</p>
+    </section>
+
+    <section class="lesson" id="notaveis" aria-labelledby="notaveis-title">
+      <h2 id="notaveis-title">The 30°, 45° and 60° angles</h2>
+      <p>For most angles, the sine is a number with endless decimals, taken from a calculator. Three angles have exact values, which come from familiar shapes and from Pythagoras.</p>
+      <p><strong>45°, half a square.</strong> The diagonal of a square of side 1 cuts it into two right triangles with legs 1 and 1 and angles of 45°. The diagonal is √(1² + 1²) = √2. So:</p>
+      <span class="tex-block" data-tex="\sin 45^\circ = \cos 45^\circ = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \qquad \tan 45^\circ = \frac{1}{1} = 1"></span>
+      <p><strong>30° and 60°, half an equilateral triangle.</strong> An equilateral triangle of side 2 has all three angles equal to 60°. Its height cuts it into two right triangles with hypotenuse 2, one leg 1 (half the base) and angles of 30° and 60°. The other leg, the height, is √(2² − 1²) = √3. From the 30° angle, the opposite leg is the 1; from the 60° angle, it is the √3:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \sin 30^\circ &amp;= \frac{1}{2} &amp; \sin 60^\circ &amp;= \frac{\sqrt{3}}{2} \\ \cos 30^\circ &amp;= \frac{\sqrt{3}}{2} &amp; \cos 60^\circ &amp;= \frac{1}{2} \\ \tan 30^\circ &amp;= \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3} &amp; \tan 60^\circ &amp;= \frac{\sqrt{3}}{1} = \sqrt{3} \end{aligned}"></span>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>θ</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr></thead>
+          <tbody>
+            <tr><td>30°</td><td>1/2 = 0.5</td><td>√3/2 ≈ 0.8660</td><td>√3/3 ≈ 0.5774</td></tr>
+            <tr><td>45°</td><td>√2/2 ≈ 0.7071</td><td>√2/2 ≈ 0.7071</td><td>1</td></tr>
+            <tr><td>60°</td><td>√3/2 ≈ 0.8660</td><td>1/2 = 0.5</td><td>√3 ≈ 1.7321</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice the swap: the sine of 30° is the cosine of 60°, and the other way around. The next section explains why.</p>
+    </section>
+
+    <section class="lesson" id="relacoes" aria-labelledby="relacoes-title">
+      <h2 id="relacoes-title">Three relations that hold for every angle</h2>
+      <p><strong>1. The Pythagorean identity.</strong> Call the legs a (opposite) and b (adjacent) and the hypotenuse c. Pythagoras says a² + b² = c². Dividing both sides by c² (which is not zero, since c is a length):</p>
+      <span class="tex-block" data-tex="\begin{aligned} \frac{a^2}{c^2} + \frac{b^2}{c^2} &amp;= \frac{c^2}{c^2} \\ \left(\frac{a}{c}\right)^2 + \left(\frac{b}{c}\right)^2 &amp;= 1 \\ \sin^2\theta + \cos^2\theta &amp;= 1 \end{aligned}"></span>
+      <p>The notation sin²θ means (sin θ)², the sine squared. With θ = 30°: (1/2)² + (√3/2)² = 1/4 + 3/4 = 1.</p>
+      <p><strong>2. The tangent is sine divided by cosine.</strong> Divide the sine by the cosine; the hypotenuse c cancels out:</p>
+      <span class="tex-block" data-tex="\frac{\sin\theta}{\cos\theta} = \frac{a / c}{b / c} = \frac{a}{c} \cdot \frac{c}{b} = \frac{a}{b} = \tan\theta"></span>
+      <p><strong>3. Complementary angles.</strong> The two acute angles of a right triangle add up to 90°: they are θ and 90° − θ. The leg opposite one is adjacent to the other. So the sine of one is the cosine of the other:</p>
+      <span class="tex-block" data-tex="\sin(90^\circ - \theta) = \cos\theta \qquad \cos(90^\circ - \theta) = \sin\theta"></span>
+      <p>That is where the name comes from: the cosine is the sine of the <em>complement</em>.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Worked examples</h2>
+      <p>In all three examples, the calculator is in <strong>degree</strong> mode (DEG). Decimal values are shown with four places, but the calculations use the calculator's full value.</p>
+
+      <h3>1. The height of a ramp (finding a leg with the sine)</h3>
+      <p><strong>Data</strong> (illustrative numbers). A straight ramp is 10 m long and makes a 30° angle with the ground. How high does it rise, and how far does it go horizontally?</p>
+      <p><strong>Who is who.</strong> The ground and the height form a right angle. The ramp is the hypotenuse (10 m). Seen from the 30° angle, the height is the opposite leg and the horizontal run is the adjacent leg.</p>
+      <p><strong>Formula and substitution.</strong> Isolating the leg in each ratio (multiplying both sides by the hypotenuse):</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{height} &amp;= \text{hypotenuse} \cdot \sin 30^\circ \\ &amp;= 10 \cdot \frac{1}{2} = 5 \\[4pt] \text{run} &amp;= \text{hypotenuse} \cdot \cos 30^\circ \\ &amp;= 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3} \approx 8.66 \end{aligned}"></span>
+      <p><strong>Result and interpretation.</strong> The ramp rises <strong>5 m</strong> and runs about <strong>8.66 m</strong>. Checking with Pythagoras, using the exact value 5√3: 5² + (5√3)² = 25 + 25 · 3 = 25 + 75 = 100 = 10². At 30°, the height is always half the length of the ramp, whatever that length is.</p>
+
+      <h3>2. The height of a tree (finding a leg with the tangent)</h3>
+      <p><strong>Data</strong> (illustrative numbers). From a point 20 m from the foot of a tree, on flat ground, the top is seen 35° above the horizontal. How tall is the tree?</p>
+      <p><strong>Who is who.</strong> The tree is vertical and the ground is horizontal: a right angle at the foot of the tree. Seen from the 35° angle, the height is the opposite leg and the 20 m are the adjacent leg. The hypotenuse (the line of sight) was not measured, so the right ratio is the one linking the two legs, the tangent.</p>
+      <p><strong>Formula and substitution.</strong> The tangent of 35° is not a special value; the calculator gives tan 35° ≈ 0.7002.</p>
+      <span class="tex-block" data-tex="\begin{aligned} \tan 35^\circ &amp;= \frac{\text{height}}{20} \\ \text{height} &amp;= 20 \cdot \tan 35^\circ \\ &amp;\approx 20 \cdot 0.7002 \\ &amp;\approx 14.00 \end{aligned}"></span>
+      <p><strong>Result and interpretation.</strong> The tree is about <strong>14.00 m</strong> tall. In practice, the angle is measured from eye level, not from the ground: if the eye is 1.60 m above the ground, the tree is 14.00 + 1.60 = 15.60 m tall. And an error of 1° in the angle changes the result by almost half a meter (20 · tan 36° ≈ 14.53 m).</p>
+
+      <h3>3. The angle of a ladder (finding the angle)</h3>
+      <p><strong>Data.</strong> The 5 m ladder from the <a href="pythagorean-theorem.html#exemplo">Pythagoras lesson</a> has its foot 1.4 m from the wall. What angle does it make with the ground?</p>
+      <p><strong>Who is who.</strong> Seen from the angle θ at the foot of the ladder, the ladder is the hypotenuse (5 m) and the distance to the wall is the adjacent leg (1.4 m). The ratio that uses these two is the cosine.</p>
+      <p><strong>Formula and substitution.</strong> Here the question is the other way around: the cosine is known and the angle is not. The function that undoes the cosine is called <strong>arccosine</strong> (arccos; on a calculator, the cos⁻¹ key). In the same way, there are the arcsine (arcsin, sin⁻¹) and the arctangent (arctan, tan⁻¹).</p>
+      <span class="tex-block" data-tex="\begin{aligned} \cos\theta &amp;= \frac{1.4}{5} = 0.28 \\ \theta &amp;= \arccos(0.28) \\ &amp;\approx 73.74^\circ \end{aligned}"></span>
+      <p><strong>Result and interpretation.</strong> The ladder makes about <strong>73.74°</strong> with the ground. Checking another way: the height, computed in the Pythagoras lesson, is 4.8 m, and sin θ = 4.8/5 = 0.96 gives arcsin(0.96) ≈ 73.74°, the same angle.</p>
+    </section>
+
+    <section class="lesson" id="radianos" aria-labelledby="radianos-title">
+      <h2 id="radianos-title">Degrees and radians</h2>
+      <p>Degrees split a full turn into 360 parts. Mathematics and programming languages prefer another unit, the <strong>radian</strong>: the angle that, in a circle of radius 1, spans an arc of length 1. Half a turn is π radians, so:</p>
+      <span class="tex-block" data-tex="180^\circ = \pi \text{ rad} \qquad\Longrightarrow\qquad \text{angle in radians} = \text{angle in degrees} \cdot \frac{\pi}{180}"></span>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>Degrees</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th></tr></thead>
+          <tbody><tr><td>Radians</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td></tr></tbody>
+        </table>
+      </div>
+      <div class="tip"><strong>The most common mistake in trigonometry.</strong> On a calculator in radian mode (RAD), or in <code>sin(30)</code> in Julia, R, Python or JavaScript, the 30 is read as 30 radians, almost five full turns. The result is sin(30 rad) ≈ −0.9880, not 0.5. Check the mode before any calculation; in code, convert first (<code>sin(30 * pi / 180)</code>) or use the degree function when there is one (<code>sind(30)</code> in Julia).</div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">Trigonometry in statistics</h2>
+      <p><strong>Correlation is a cosine.</strong> The <a href="/en/formulas/pearson-correlation.html">Pearson correlation coefficient</a>, r, measures how much two variables move together along a straight line. It has a geometric reading: subtract from each list its mean, and treat the two lists as arrows (vectors) with one coordinate per observation. The formula for r is exactly the formula for the cosine of the angle between these arrows.</p>
+      <p><strong>Data</strong> (illustrative numbers). x = (1, 2, 3) and y = (1, 3, 2). Both means are 2. Subtracting the mean:</p>
+      <span class="tex-block" data-tex="u = (1 - 2,\ 2 - 2,\ 3 - 2) = (-1,\ 0,\ 1) \qquad v = (1 - 2,\ 3 - 2,\ 2 - 2) = (-1,\ 1,\ 0)"></span>
+      <p>The cosine of the angle between u and v is the sum of the coordinate-by-coordinate products (the “sum” below), divided by the lengths of the arrows, written |u| and |v| (each length comes from Pythagoras):</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{sum} &amp;= (-1)(-1) + 0 \cdot 1 + 1 \cdot 0 = 1 \\ |u| &amp;= \sqrt{(-1)^2 + 0^2 + 1^2} = \sqrt{2} \\ |v| &amp;= \sqrt{(-1)^2 + 1^2 + 0^2} = \sqrt{2} \\[4pt] r = \cos\alpha &amp;= \frac{1}{\sqrt{2} \cdot \sqrt{2}} = \frac{1}{2} \end{aligned}"></span>
+      <p>So r = 0.5, and the angle between the arrows is 60°, because cos 60° = 1/2. The general reading: r = 1 when the arrows point the same way (angle 0°), r = −1 when they point opposite ways (180°) and r = 0 when they are perpendicular (90°). Since r is a cosine, it never leaves the interval [−1, 1].</p>
+      <p>What this number does not say: r = 0.5 with three points is almost nothing, and r measures only the straight-line relationship, not cause and effect.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="arm-title">
+      <h2 id="arm-title">Pitfalls</h2>
+      <p><strong>Calculator in the wrong mode.</strong> sin 30° = 0.5, but sin(30 rad) ≈ −0.9880. If a sine comes out negative for a triangle's angle, suspect the mode.</p>
+      <p><strong>Opposite and adjacent depend on the angle.</strong> The leg opposite θ is adjacent to the other acute angle. Before writing the ratio, mark which angle is the θ of the problem.</p>
+      <p><strong>sin θ is not “sin times θ”.</strong> sin is the name of a function, like the square root. That is why sin(2θ) is not 2 · sin θ: with θ = 30°, sin 60° ≈ 0.8660, while 2 · sin 30° = 1.</p>
+      <p><strong>The tangent blows up near 90°.</strong> tan 85° ≈ 11.43 and tan 89° ≈ 57.29: the adjacent leg becomes tiny and the division grows without bound. At 90°, the tangent does not exist. In practice, angles near 90° measured with a small error give very wrong heights.</p>
+      <p><strong>Only in the right triangle.</strong> The “opposite over hypotenuse” ratios assume a right angle. In triangles without a right angle, use the law of cosines, which appears in the lab of the <a href="pythagorean-theorem.html">Pythagoras lesson</a>.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Test yourself</h2>
+      <div class="exercise">
+        <p><strong>1.</strong> A right triangle has a hypotenuse of 8 cm and a 30° angle. How long is the leg opposite that angle?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><span class="tex-block" data-tex="\text{opposite} = 8 \cdot \sin 30^\circ = 8 \cdot \frac{1}{2} = 4"></span><p>The opposite leg is <strong>4 cm</strong>, half the hypotenuse.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>2.</strong> In a right triangle with a 45° angle, the adjacent leg is 10 m. How long is the opposite leg?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><span class="tex-block" data-tex="\text{opposite} = 10 \cdot \tan 45^\circ = 10 \cdot 1 = 10"></span><p>It is <strong>10 m</strong>: at 45°, the two legs are equal (it is half a square).</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>3.</strong> In a triangle with sides 3, 4 and 5, let θ be the angle opposite the side 3. Find sin θ, cos θ, tan θ and the angle θ.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>The longest side, 5, is the hypotenuse (3² + 4² = 25 = 5²). Seen from θ, the opposite leg is 3 and the adjacent one is 4:</p><span class="tex-block" data-tex="\sin\theta = \frac{3}{5} = 0.6 \qquad \cos\theta = \frac{4}{5} = 0.8 \qquad \tan\theta = \frac{3}{4} = 0.75"></span><p>And θ = arcsin(0.6) ≈ <strong>36.87°</strong> (arctan(0.75) gives the same angle).</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>4.</strong> A pole casts a 4 m shadow on flat ground when the sun's rays reach the ground at 60°. How tall is the pole?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>The shadow is the leg adjacent to the 60° angle, and the height is the opposite one:</p><span class="tex-block" data-tex="\text{height} = 4 \cdot \tan 60^\circ = 4\sqrt{3} \approx 6.93"></span><p>The pole is about <strong>6.93 m</strong> tall.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>5.</strong> Check the Pythagorean identity with the 3, 4, 5 triangle from exercise 3.</p>
+        <details>
+          <summary>Show answer</summary>
+          <div><span class="tex-block" data-tex="\sin^2\theta + \cos^2\theta = 0.6^2 + 0.8^2 = 0.36 + 0.64 = 1"></span><p>It gives <strong>1</strong>, as it must.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>Algebra and Trigonometry</i>. 2nd ed. OpenStax. Section 7.2, “Right Triangle Trigonometry”, with the ratios in the right triangle, the 30°, 45° and 60° angles, and the relations between complementary angles. <a href="https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry">openstax.org</a></li>
+      </ul>
+      <p>The three ratios as divisions between the sides, the fact that they depend only on the angle, the Pythagorean identity (by trigonometry and by Pythagoras), tan = sin/cos, complementary angles, the values at 30°, 45° and 60°, the conversion to radians, the pitfall sin(2θ) ≠ 2 sin θ, and the exact calculations on this page are proved in the Lean proof assistant (<code>provas/Provas/Trigonometria.lean</code>, in the site's repository). The lab was checked at every angle and hypotenuse the controls allow.</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="pythagorean-theorem.html" rel="prev"><span>Previous</span>Pythagorean Theorem — The Squares on the Sides</a>
+      <a class="pager-next" href="/matematica-basica/somatorio.html" rel="next"><span>Next</span>Summation (in Portuguese)</a>
+    </nav>
+  </main>
+</body>
+</html>

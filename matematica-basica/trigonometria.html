@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trigonometria — Seno, Cosseno e Tangente no Triângulo Retângulo</title>
+  <meta name="description" content="Seno, cosseno e tangente do zero: razões entre os lados que só dependem do ângulo, os ângulos de 30°, 45° e 60°, graus e radianos e a correlação como cosseno.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/trigonometria.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/trigonometria.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/trigonometry.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/trigonometria.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/trigonometria.html">
+  <meta property="og:title" content="Trigonometria — Seno, Cosseno e Tangente no Triângulo Retângulo">
+  <meta property="og:description" content="Seno, cosseno e tangente do zero: razões entre os lados que só dependem do ângulo, os ângulos de 30°, 45° e 60°, graus e radianos e a correlação como cosseno.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Trigonometria — Seno, Cosseno e Tangente no Triângulo Retângulo">
+  <meta name="twitter:description" content="Seno, cosseno e tangente do zero: razões entre os lados que só dependem do ângulo, os ângulos de 30°, 45° e 60°, graus e radianos e a correlação como cosseno.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- O tema do site (botão do topo, guardado em mk-theme) vale aqui também. Vem antes da folha de estilo para a página não piscar no tema errado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/trigonometria.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/trigonometry.html" hreflang="en" lang="en">English</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Trigonometria — Seno, Cosseno e Tangente</h1>
+    <p class="page-lede">Num triângulo retângulo, escolha um dos ângulos agudos. As divisões entre os lados <strong>só dependem desse ângulo</strong>: o triângulo pode ser do tamanho de uma rampa ou de uma montanha. Essas divisões têm nome: seno, cosseno e tangente.</p>
+
+    <nav class="toc" aria-label="Nesta página">
+      <a href="#laboratorio">Experimente</a>
+      <a href="#ideia">A ideia</a>
+      <a href="#porque">Por que só o ângulo importa</a>
+      <a href="#notaveis">30°, 45° e 60°</a>
+      <a href="#relacoes">Relações</a>
+      <a href="#exemplo">Exemplos resolvidos</a>
+      <a href="#radianos">Graus e radianos</a>
+      <a href="#estatistica">Na estatística</a>
+      <a href="#armadilhas">Armadilhas</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+
+    <!-- Laboratório; estado em ?g=&h=. -->
+    <section class="calc tri-lab" id="laboratorio" aria-labelledby="lab-title">
+      <h2 id="lab-title" class="visually-hidden">O triângulo e as três razões</h2>
+      <div class="tri-paineis">
+        <div class="tri-fig"></div>
+        <div>
+          <div class="tri-grafico"></div>
+          <p class="tri-legenda-graf"><span class="is-op">sen θ</span> sobe de 0 a 1; <span class="is-adj">cos θ</span> desce de 1 a 0.</p>
+        </div>
+      </div>
+      <div class="tri-contas-box"><span class="tri-contas"></span></div>
+      <p class="tri-result" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson" id="ideia" aria-labelledby="ideia-title">
+      <h2 id="ideia-title">A ideia, em português corrente</h2>
+      <p>Comece pelo <a href="pitagoras.html">triângulo retângulo</a>: um ângulo reto, de 90°, dois <strong>catetos</strong> que formam esse ângulo e a <strong>hipotenusa</strong>, o lado oposto a ele. Agora escolha um dos outros dois ângulos e chame-o de <strong>θ</strong> (a letra grega teta). Visto de θ, cada cateto ganha um nome:</p>
+      <ul>
+        <li><span class="tri-op">cateto oposto</span>: o cateto que fica do outro lado do triângulo, de frente para θ;</li>
+        <li><span class="tri-adj">cateto adjacente</span>: o cateto que encosta em θ (adjacente quer dizer “vizinho”);</li>
+        <li><span class="tri-hip">hipotenusa</span>: continua sendo o lado oposto ao ângulo reto, o maior.</li>
+      </ul>
+      <p>As três <strong>razões trigonométricas</strong> são divisões entre esses lados:</p>
+      <span class="tex-block" data-tex="\operatorname{sen}\theta = \frac{\text{cateto oposto}}{\text{hipotenusa}} \qquad \cos\theta = \frac{\text{cateto adjacente}}{\text{hipotenusa}} \qquad \tan\theta = \frac{\text{cateto oposto}}{\text{cateto adjacente}}"></span>
+      <p>Lê-se “seno de teta”, “cosseno de teta” e “tangente de teta”. Como a hipotenusa é o maior lado, o seno e o cosseno de um ângulo agudo ficam sempre entre 0 e 1. A tangente pode passar de 1: ela compara os dois catetos.</p>
+      <p>No laboratório acima, com θ = 35° e hipotenusa 10, o cateto oposto mede cerca de 5,74 e o adjacente, cerca de 8,19. Então sen 35° ≈ 0,5736: o cateto oposto tem 57,36% do comprimento da hipotenusa.</p>
+    </section>
+
+    <section class="lesson" id="porque" aria-labelledby="porque-title">
+      <h2 id="porque-title">Por que só o ângulo importa</h2>
+      <p>No laboratório, mexa na hipotenusa sem mexer em θ: os lados mudam, e as três razões não. O motivo está nos ângulos. Os três ângulos de um triângulo somam 180°. Num triângulo retângulo com um ângulo θ, os outros dois são 90° e 180° − 90° − θ = 90° − θ. Então <strong>todos</strong> os triângulos retângulos com o mesmo θ têm os mesmos três ângulos.</p>
+      <p>Triângulos com os mesmos ângulos são <strong>semelhantes</strong>: um é uma ampliação do outro, com todos os lados multiplicados pelo mesmo número. Se a hipotenusa dobra, os catetos também dobram, e a divisão entre eles fica igual:</p>
+      <span class="tex-block" data-tex="\frac{2 \cdot \text{oposto}}{2 \cdot \text{hipotenusa}} = \frac{\text{oposto}}{\text{hipotenusa}}"></span>
+      <p>É isso que permite medir uma altura sem subir nela: basta medir um ângulo e uma distância no chão, como no segundo exemplo abaixo.</p>
+    </section>
+
+    <section class="lesson" id="notaveis" aria-labelledby="notaveis-title">
+      <h2 id="notaveis-title">Os ângulos de 30°, 45° e 60°</h2>
+      <p>Para a maioria dos ângulos, o seno é um número com infinitas casas, tirado da calculadora. Três ângulos têm valores exatos, que saem de figuras conhecidas e de Pitágoras.</p>
+      <p><strong>45°, a metade de um quadrado.</strong> A diagonal de um quadrado de lado 1 corta o quadrado em dois triângulos retângulos com catetos 1 e 1 e ângulos de 45°. A diagonal mede √(1² + 1²) = √2. Então:</p>
+      <span class="tex-block" data-tex="\operatorname{sen} 45^\circ = \cos 45^\circ = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \qquad \tan 45^\circ = \frac{1}{1} = 1"></span>
+      <p><strong>30° e 60°, a metade de um triângulo equilátero.</strong> Um triângulo equilátero de lado 2 tem os três ângulos de 60°. A altura o corta em dois triângulos retângulos com hipotenusa 2, um cateto 1 (metade da base) e ângulos de 30° e 60°. O outro cateto, a altura, mede √(2² − 1²) = √3. Do ângulo de 30°, o cateto oposto é o 1; do ângulo de 60°, é o √3:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \operatorname{sen} 30^\circ &amp;= \frac{1}{2} &amp; \operatorname{sen} 60^\circ &amp;= \frac{\sqrt{3}}{2} \\ \cos 30^\circ &amp;= \frac{\sqrt{3}}{2} &amp; \cos 60^\circ &amp;= \frac{1}{2} \\ \tan 30^\circ &amp;= \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3} &amp; \tan 60^\circ &amp;= \frac{\sqrt{3}}{1} = \sqrt{3} \end{aligned}"></span>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>θ</th><th>sen θ</th><th>cos θ</th><th>tan θ</th></tr></thead>
+          <tbody>
+            <tr><td>30°</td><td>1/2 = 0,5</td><td>√3/2 ≈ 0,8660</td><td>√3/3 ≈ 0,5774</td></tr>
+            <tr><td>45°</td><td>√2/2 ≈ 0,7071</td><td>√2/2 ≈ 0,7071</td><td>1</td></tr>
+            <tr><td>60°</td><td>√3/2 ≈ 0,8660</td><td>1/2 = 0,5</td><td>√3 ≈ 1,7321</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Repare na troca: o seno de 30° é o cosseno de 60°, e o contrário. A próxima seção explica por quê.</p>
+    </section>
+
+    <section class="lesson" id="relacoes" aria-labelledby="relacoes-title">
+      <h2 id="relacoes-title">Três relações que valem para todo ângulo</h2>
+      <p><strong>1. A relação fundamental.</strong> Chame os catetos de a (oposto) e b (adjacente) e a hipotenusa de c. Pitágoras diz que a² + b² = c². Dividindo os dois lados por c² (que não é zero, porque c é um comprimento):</p>
+      <span class="tex-block" data-tex="\begin{aligned} \frac{a^2}{c^2} + \frac{b^2}{c^2} &amp;= \frac{c^2}{c^2} \\ \left(\frac{a}{c}\right)^2 + \left(\frac{b}{c}\right)^2 &amp;= 1 \\ \operatorname{sen}^2\theta + \cos^2\theta &amp;= 1 \end{aligned}"></span>
+      <p>A notação sen²θ quer dizer (sen θ)², o seno elevado ao quadrado. Com θ = 30°: (1/2)² + (√3/2)² = 1/4 + 3/4 = 1.</p>
+      <p><strong>2. A tangente é seno dividido por cosseno.</strong> Divida o seno pelo cosseno; a hipotenusa c some:</p>
+      <span class="tex-block" data-tex="\frac{\operatorname{sen}\theta}{\cos\theta} = \frac{a / c}{b / c} = \frac{a}{c} \cdot \frac{c}{b} = \frac{a}{b} = \tan\theta"></span>
+      <p><strong>3. Ângulos complementares.</strong> Os dois ângulos agudos de um triângulo retângulo somam 90°: são θ e 90° − θ. O cateto que é oposto a um é adjacente ao outro. Então o seno de um é o cosseno do outro:</p>
+      <span class="tex-block" data-tex="\operatorname{sen}(90^\circ - \theta) = \cos\theta \qquad \cos(90^\circ - \theta) = \operatorname{sen}\theta"></span>
+      <p>Daí vem o nome: cosseno é o seno do <em>complemento</em>.</p>
+    </section>
+
+    <section class="lesson" id="exemplo" aria-labelledby="exemplo-title">
+      <h2 id="exemplo-title">Exemplos resolvidos</h2>
+      <p>Nos três exemplos, a calculadora está no modo <strong>graus</strong> (DEG). Os valores decimais têm quatro casas, mas as contas usam o valor completo da calculadora.</p>
+
+      <h3>1. A altura de uma rampa (achar um cateto pelo seno)</h3>
+      <p><strong>Dados</strong> (números ilustrativos). Uma rampa reta tem 10 m de comprimento e faz um ângulo de 30° com o chão. Quanto ela sobe e quanto avança na horizontal?</p>
+      <p><strong>Quem é quem.</strong> O chão e a altura formam um ângulo reto. A rampa é a hipotenusa (10 m). Visto do ângulo de 30°, a altura é o cateto oposto e o avanço é o cateto adjacente.</p>
+      <p><strong>Fórmula e substituição.</strong> Isolando o cateto em cada razão (multiplicando os dois lados pela hipotenusa):</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{altura} &amp;= \text{hipotenusa} \cdot \operatorname{sen} 30^\circ \\ &amp;= 10 \cdot \frac{1}{2} = 5 \\[4pt] \text{avanço} &amp;= \text{hipotenusa} \cdot \cos 30^\circ \\ &amp;= 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3} \approx 8{,}66 \end{aligned}"></span>
+      <p><strong>Resultado e interpretação.</strong> A rampa sobe <strong>5 m</strong> e avança cerca de <strong>8,66 m</strong>. Conferindo com Pitágoras, com o valor exato 5√3: 5² + (5√3)² = 25 + 25 · 3 = 25 + 75 = 100 = 10². Com 30°, a altura é sempre a metade do comprimento da rampa, qualquer que seja esse comprimento.</p>
+
+      <h3>2. A altura de uma árvore (achar um cateto pela tangente)</h3>
+      <p><strong>Dados</strong> (números ilustrativos). De um ponto a 20 m do pé de uma árvore, no chão plano, o topo é visto a 35° acima da horizontal. Qual é a altura da árvore?</p>
+      <p><strong>Quem é quem.</strong> A árvore é vertical e o chão é horizontal: ângulo reto no pé da árvore. Visto do ângulo de 35°, a altura é o cateto oposto e os 20 m são o cateto adjacente. A hipotenusa (a linha de visada) não foi medida, então a razão certa é a que liga os dois catetos, a tangente.</p>
+      <p><strong>Fórmula e substituição.</strong> A tangente de 35° não é um valor notável; a calculadora dá tan 35° ≈ 0,7002.</p>
+      <span class="tex-block" data-tex="\begin{aligned} \tan 35^\circ &amp;= \frac{\text{altura}}{20} \\ \text{altura} &amp;= 20 \cdot \tan 35^\circ \\ &amp;\approx 20 \cdot 0{,}7002 \\ &amp;\approx 14{,}00 \end{aligned}"></span>
+      <p><strong>Resultado e interpretação.</strong> A árvore tem cerca de <strong>14,00 m</strong>. Na prática, o ângulo é medido da altura do olho, e não do chão: se o olho está a 1,60 m do chão, a altura da árvore é 14,00 + 1,60 = 15,60 m. E um erro de 1° no ângulo muda o resultado em quase meio metro (20 · tan 36° ≈ 14,53 m).</p>
+
+      <h3>3. O ângulo de uma escada (achar o ângulo)</h3>
+      <p><strong>Dados.</strong> A escada de 5 m da <a href="pitagoras.html#exemplo">lição de Pitágoras</a> tem o pé a 1,4 m da parede. Que ângulo ela faz com o chão?</p>
+      <p><strong>Quem é quem.</strong> Visto do ângulo θ no pé da escada, a escada é a hipotenusa (5 m) e a distância até a parede é o cateto adjacente (1,4 m). A razão que usa esses dois é o cosseno.</p>
+      <p><strong>Fórmula e substituição.</strong> Aqui a pergunta é ao contrário: o cosseno é conhecido e o ângulo, não. A função que desfaz o cosseno se chama <strong>arco cosseno</strong> (arccos; na calculadora, a tecla cos⁻¹). Do mesmo jeito, há o arco seno (arcsen, sin⁻¹) e o arco tangente (arctan, tan⁻¹).</p>
+      <span class="tex-block" data-tex="\begin{aligned} \cos\theta &amp;= \frac{1{,}4}{5} = 0{,}28 \\ \theta &amp;= \arccos(0{,}28) \\ &amp;\approx 73{,}74^\circ \end{aligned}"></span>
+      <p><strong>Resultado e interpretação.</strong> A escada faz cerca de <strong>73,74°</strong> com o chão. Conferindo por outro caminho: a altura, calculada na lição de Pitágoras, é 4,8 m, e sen θ = 4,8/5 = 0,96 dá arcsen(0,96) ≈ 73,74°, o mesmo ângulo.</p>
+    </section>
+
+    <section class="lesson" id="radianos" aria-labelledby="radianos-title">
+      <h2 id="radianos-title">Graus e radianos</h2>
+      <p>Os graus dividem uma volta em 360 partes. A matemática e as linguagens de programação preferem outra unidade, o <strong>radiano</strong>: o ângulo que, num círculo de raio 1, enxerga um arco de comprimento 1. Meia volta mede π radianos, então:</p>
+      <span class="tex-block" data-tex="180^\circ = \pi \text{ rad} \qquad\Longrightarrow\qquad \text{ângulo em radianos} = \text{ângulo em graus} \cdot \frac{\pi}{180}"></span>
+      <div class="table-scroll">
+        <table class="plain-table">
+          <thead><tr><th>Graus</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th></tr></thead>
+          <tbody><tr><td>Radianos</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td></tr></tbody>
+        </table>
+      </div>
+      <div class="tip"><strong>O erro mais comum da trigonometria.</strong> Na calculadora em modo radianos (RAD), ou em <code>sin(30)</code> no Julia, no R, no Python ou no JavaScript, o 30 é lido como 30 radianos, quase cinco voltas. O resultado é sen(30 rad) ≈ −0,9880, e não 0,5. Confira o modo antes de qualquer conta; nos programas, converta antes (<code>sin(30 * pi / 180)</code>) ou use a função em graus quando houver (<code>sind(30)</code> no Julia).</div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">Trigonometria na estatística</h2>
+      <p><strong>A correlação é um cosseno.</strong> O <a href="/formulas/coeficiente-pearson.html">coeficiente de correlação de Pearson</a>, r, mede quanto duas variáveis andam juntas em linha reta. Ele tem uma leitura geométrica: subtraia de cada lista a sua média, e trate as duas listas como setas (vetores) com uma coordenada por observação. A fórmula de r é exatamente a fórmula do cosseno do ângulo entre essas setas.</p>
+      <p><strong>Dados</strong> (números ilustrativos). x = (1; 2; 3) e y = (1; 3; 2). As duas médias valem 2. Subtraindo a média:</p>
+      <span class="tex-block" data-tex="u = (1 - 2;\ 2 - 2;\ 3 - 2) = (-1;\ 0;\ 1) \qquad v = (1 - 2;\ 3 - 2;\ 2 - 2) = (-1;\ 1;\ 0)"></span>
+      <p>O cosseno do ângulo entre u e v é a soma dos produtos coordenada a coordenada (a “soma” abaixo), dividida pelos comprimentos das setas, escritos |u| e |v| (cada comprimento sai de Pitágoras):</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{soma} &amp;= (-1)(-1) + 0 \cdot 1 + 1 \cdot 0 = 1 \\ |u| &amp;= \sqrt{(-1)^2 + 0^2 + 1^2} = \sqrt{2} \\ |v| &amp;= \sqrt{(-1)^2 + 1^2 + 0^2} = \sqrt{2} \\[4pt] r = \cos\alpha &amp;= \frac{1}{\sqrt{2} \cdot \sqrt{2}} = \frac{1}{2} \end{aligned}"></span>
+      <p>Então r = 0,5, e o ângulo entre as setas é de 60°, porque cos 60° = 1/2. A leitura geral: r = 1 quando as setas apontam para o mesmo lado (ângulo 0°), r = −1 quando apontam para lados opostos (180°) e r = 0 quando são perpendiculares (90°). Como r é um cosseno, ele nunca sai do intervalo [−1, 1].</p>
+      <p>O que esse número não diz: r = 0,5 com três pontos é quase nada, e r mede só a relação em linha reta, não causa e efeito.</p>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="arm-title">
+      <h2 id="arm-title">Armadilhas</h2>
+      <p><strong>Calculadora no modo errado.</strong> sen 30° = 0,5, mas sen(30 rad) ≈ −0,9880. Se um seno der negativo para um ângulo de triângulo, desconfie do modo.</p>
+      <p><strong>Oposto e adjacente dependem do ângulo.</strong> O cateto que é oposto a θ é adjacente ao outro ângulo agudo. Antes de montar a razão, marque qual ângulo é o θ do problema.</p>
+      <p><strong>sen θ não é “sen vezes θ”.</strong> sen é o nome de uma função, como a raiz quadrada. Por isso sen(2θ) não é 2 · sen θ: com θ = 30°, sen 60° ≈ 0,8660, e 2 · sen 30° = 1.</p>
+      <p><strong>A tangente explode perto de 90°.</strong> tan 85° ≈ 11,43 e tan 89° ≈ 57,29: o cateto adjacente fica minúsculo e a divisão cresce sem limite. Em 90°, a tangente não existe. Na prática, ângulos perto de 90° medidos com pequeno erro dão alturas muito erradas.</p>
+      <p><strong>Só no triângulo retângulo.</strong> As razões “oposto sobre hipotenusa” supõem um ângulo reto. Em triângulos sem ângulo reto, use a lei dos cossenos, que aparece no laboratório da <a href="pitagoras.html">lição de Pitágoras</a>.</p>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Teste você mesmo</h2>
+      <div class="exercise">
+        <p><strong>1.</strong> Um triângulo retângulo tem hipotenusa 8 cm e um ângulo de 30°. Quanto mede o cateto oposto a esse ângulo?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><span class="tex-block" data-tex="\text{oposto} = 8 \cdot \operatorname{sen} 30^\circ = 8 \cdot \frac{1}{2} = 4"></span><p>O cateto oposto mede <strong>4 cm</strong>, a metade da hipotenusa.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>2.</strong> Num triângulo retângulo com um ângulo de 45°, o cateto adjacente mede 10 m. Quanto mede o cateto oposto?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><span class="tex-block" data-tex="\text{oposto} = 10 \cdot \tan 45^\circ = 10 \cdot 1 = 10"></span><p>Mede <strong>10 m</strong>: com 45°, os dois catetos são iguais (é a metade de um quadrado).</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>3.</strong> Num triângulo de lados 3, 4 e 5, seja θ o ângulo oposto ao lado 3. Calcule sen θ, cos θ, tan θ e o ângulo θ.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>O maior lado, 5, é a hipotenusa (3² + 4² = 25 = 5²). Visto de θ, o oposto é 3 e o adjacente é 4:</p><span class="tex-block" data-tex="\operatorname{sen}\theta = \frac{3}{5} = 0{,}6 \qquad \cos\theta = \frac{4}{5} = 0{,}8 \qquad \tan\theta = \frac{3}{4} = 0{,}75"></span><p>E θ = arcsen(0,6) ≈ <strong>36,87°</strong> (arctan(0,75) dá o mesmo ângulo).</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>4.</strong> Um poste projeta no chão plano uma sombra de 4 m quando os raios de sol chegam a 60° do chão. Qual é a altura do poste?</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><p>A sombra é o cateto adjacente ao ângulo de 60°, e a altura é o oposto:</p><span class="tex-block" data-tex="\text{altura} = 4 \cdot \tan 60^\circ = 4\sqrt{3} \approx 6{,}93"></span><p>O poste tem cerca de <strong>6,93 m</strong>.</p></div>
+        </details>
+      </div>
+      <div class="exercise">
+        <p><strong>5.</strong> Confira a relação fundamental com o triângulo 3, 4, 5 do exercício 3.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div><span class="tex-block" data-tex="\operatorname{sen}^2\theta + \cos^2\theta = 0{,}6^2 + 0{,}8^2 = 0{,}36 + 0{,}64 = 1"></span><p>Dá <strong>1</strong>, como tinha de dar.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Abramson, J. (2021). <i>Algebra and Trigonometry</i>. 2ª ed. OpenStax (em inglês). Seção 7.2, “Right Triangle Trigonometry”, com as razões no triângulo retângulo, os ângulos de 30°, 45° e 60° e as relações entre ângulos complementares. <a href="https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry">openstax.org</a></li>
+      </ul>
+      <p>As três razões como divisões entre os lados, o fato de dependerem só do ângulo, a relação fundamental (pela trigonometria e por Pitágoras), tan = sen/cos, os ângulos complementares, os valores de 30°, 45° e 60°, a conversão para radianos, a armadilha sen(2θ) ≠ 2 sen θ e as contas exatas da página estão provados no assistente de provas Lean (<code>provas/Provas/Trigonometria.lean</code>, no repositório do site). O laboratório foi conferido em todos os ângulos e hipotenusas que os controles permitem.</p>
+    </section>
+
+    <nav class="pager" aria-label="Outros assuntos">
+      <a class="pager-prev" href="pitagoras.html" rel="prev"><span>Anterior</span>Teorema de Pitágoras — Os Quadrados nos Lados</a>
+      <a class="pager-next" href="somatorio.html" rel="next"><span>Próximo</span>Somatório — A Notação Σ</a>
+    </nav>
+  </main>
+</body>
+</html>

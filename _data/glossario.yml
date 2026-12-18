@@ -1196,6 +1196,7 @@ pt:
     def: "Unidade de ângulo: o ângulo que, num círculo de raio 1, enxerga um arco de comprimento 1. Meia volta mede π radianos, ou 180°."
     veja:
       - { t: "A fórmula de Euler", u: "/formula-de-euler-e-elevado-a-i-pi/" }
+      - { t: "Trigonometria", u: "/matematica-basica/trigonometria.html#radianos" }
 
   - termo: "Fórmula de Euler"
     slug: formula-de-euler
@@ -2330,6 +2331,45 @@ pt:
     def: "Em qualquer triângulo, c² = a² + b² − 2ab · cos γ, em que γ é o ângulo entre os lados a e b. Com γ = 90°, o cosseno é 0 e sobra o teorema de Pitágoras."
     veja:
       - { t: "Teorema de Pitágoras", u: "/matematica-basica/pitagoras.html#ideia" }
+
+  - termo: "Seno"
+    slug: seno
+    ordem: "seno"
+    tambem: ["sen"]
+    def: "Num triângulo retângulo, o seno de um ângulo agudo é o cateto oposto a ele dividido pela hipotenusa. Só depende do ângulo, e não do tamanho do triângulo."
+    veja:
+      - { t: "Trigonometria", u: "/matematica-basica/trigonometria.html#ideia" }
+
+  - termo: "Cosseno"
+    slug: cosseno
+    ordem: "cosseno"
+    def: "Num triângulo retângulo, o cosseno de um ângulo agudo é o cateto adjacente a ele dividido pela hipotenusa. É o seno do ângulo complementar, que completa 90°."
+    veja:
+      - { t: "Trigonometria", u: "/matematica-basica/trigonometria.html#ideia" }
+      - { t: "Lei dos cossenos", u: "/matematica-basica/pitagoras.html#ideia" }
+
+  - termo: "Tangente"
+    slug: tangente
+    ordem: "tangente"
+    auto: false
+    def: "Num triângulo retângulo, a tangente de um ângulo agudo é o cateto oposto dividido pelo cateto adjacente; vale também seno dividido por cosseno. Cresce sem limite perto de 90°."
+    veja:
+      - { t: "Trigonometria", u: "/matematica-basica/trigonometria.html#ideia" }
+
+  - termo: "Relação fundamental da trigonometria"
+    slug: relacao-fundamental-da-trigonometria
+    ordem: "relacao fundamental da trigonometria"
+    def: "Para todo ângulo θ, sen²θ + cos²θ = 1. No triângulo retângulo, é o teorema de Pitágoras dividido pelo quadrado da hipotenusa."
+    veja:
+      - { t: "Trigonometria", u: "/matematica-basica/trigonometria.html#relacoes" }
+
+  - termo: "Funções trigonométricas inversas"
+    slug: funcoes-trigonometricas-inversas
+    ordem: "funcoes trigonometricas inversas"
+    tambem: ["arco seno", "arco cosseno", "arco tangente"]
+    def: "Arco seno, arco cosseno e arco tangente desfazem o seno, o cosseno e a tangente: recebem a razão entre os lados e devolvem o ângulo. Na calculadora, são as teclas sin⁻¹, cos⁻¹ e tan⁻¹."
+    veja:
+      - { t: "Trigonometria", u: "/matematica-basica/trigonometria.html#exemplo" }
 
   - termo: "Tensor"
     slug: tensor
@@ -3593,6 +3633,7 @@ en:
     def: "A unit of angle: the angle that, in a circle of radius 1, spans an arc of length 1. Half a turn is π radians, or 180°."
     veja:
       - { t: "Euler's formula", u: "/euler-formula-identity/" }
+      - { t: "Trigonometry", u: "/en/elementary-math/trigonometry.html#radianos" }
 
   - termo: "Euler's formula"
     slug: eulers-formula
@@ -4716,6 +4757,45 @@ en:
     def: "In any triangle, c² = a² + b² − 2ab · cos γ, where γ is the angle between sides a and b. With γ = 90°, the cosine is 0 and what is left is the Pythagorean theorem."
     veja:
       - { t: "Pythagorean Theorem", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
+
+  - termo: "Sine"
+    slug: sine
+    ordem: "sine"
+    tambem: ["sin"]
+    def: "In a right triangle, the sine of an acute angle is the leg opposite it divided by the hypotenuse. It depends only on the angle, not on the size of the triangle."
+    veja:
+      - { t: "Trigonometry", u: "/en/elementary-math/trigonometry.html#ideia" }
+
+  - termo: "Cosine"
+    slug: cosine
+    ordem: "cosine"
+    def: "In a right triangle, the cosine of an acute angle is the leg adjacent to it divided by the hypotenuse. It is the sine of the complementary angle, the one that completes 90°."
+    veja:
+      - { t: "Trigonometry", u: "/en/elementary-math/trigonometry.html#ideia" }
+      - { t: "Law of cosines", u: "/en/elementary-math/pythagorean-theorem.html#ideia" }
+
+  - termo: "Tangent"
+    slug: tangent
+    ordem: "tangent"
+    auto: false
+    def: "In a right triangle, the tangent of an acute angle is the opposite leg divided by the adjacent leg; it also equals sine divided by cosine. It grows without bound near 90°."
+    veja:
+      - { t: "Trigonometry", u: "/en/elementary-math/trigonometry.html#ideia" }
+
+  - termo: "Pythagorean identity"
+    slug: pythagorean-identity
+    ordem: "pythagorean identity"
+    def: "For every angle θ, sin²θ + cos²θ = 1. In a right triangle, it is the Pythagorean theorem divided by the square of the hypotenuse."
+    veja:
+      - { t: "Trigonometry", u: "/en/elementary-math/trigonometry.html#relacoes" }
+
+  - termo: "Inverse trigonometric functions"
+    slug: inverse-trigonometric-functions
+    ordem: "inverse trigonometric functions"
+    tambem: ["arcsine", "arccosine", "arctangent"]
+    def: "Arcsine, arccosine and arctangent undo the sine, cosine and tangent: they take the ratio between the sides and return the angle. On a calculator, they are the sin⁻¹, cos⁻¹ and tan⁻¹ keys."
+    veja:
+      - { t: "Trigonometry", u: "/en/elementary-math/trigonometry.html#exemplo" }
 
   - termo: "Tensor"
     slug: tensor

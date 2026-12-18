@@ -3499,3 +3499,79 @@
   .pit-legenda,
   .pit-result { min-height: 4.7em; }
 }
+
+/* ------------------------------------------------------------------
+   Trigonometria: o triângulo com θ e o gráfico de sen e cos.
+   Oposto no tom 1, adjacente no tom 2, hipotenusa no tom 3, como as
+   cores dos lados na lição de Pitágoras.
+   ------------------------------------------------------------------ */
+.tri-lab { padding-top: 1.4rem; }
+.tri-paineis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: .8rem 1.4rem;
+  align-items: center;
+  margin: .6rem 0 .3rem;
+}
+.tri-cena,
+.tri-graf { display: block; overflow: visible; width: 100%; margin: 0 auto; }
+.tri-cena { max-width: 400px; }
+.tri-graf { max-width: 400px; }
+
+.tri-corpo { fill: color-mix(in srgb, var(--text-muted) 14%, var(--surface)); stroke: none; }
+.tri-sombra { fill: none; stroke: var(--text-muted); stroke-width: 1.3; stroke-dasharray: 5 5; }
+.tri-lado { stroke-width: 3.2; stroke-linecap: round; }
+.tri-lado.is-op { stroke: var(--tone-1); }
+.tri-lado.is-adj { stroke: var(--tone-2); }
+.tri-lado.is-hip { stroke: var(--tone-3); }
+.tri-reto,
+.tri-arco { fill: none; stroke: var(--text-strong); stroke-width: 1.6; }
+
+.tri-theta,
+.tri-medida {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tri-theta { font: italic 18px KaTeX_Math, serif; fill: var(--text-strong); }
+.tri-medida { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tri-medida.is-op { fill: var(--tone-1); }
+.tri-medida.is-adj { fill: var(--tone-2); }
+.tri-medida.is-hip { fill: var(--tone-3); }
+
+.tri-grade { stroke: color-mix(in srgb, var(--text-muted) 35%, transparent); stroke-width: 1; }
+.tri-eixo { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.tri-curva { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.tri-curva.is-op { stroke: var(--tone-1); }
+.tri-curva.is-adj { stroke: var(--tone-2); }
+.tri-marca { stroke: var(--text-strong); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.tri-ponto { stroke: var(--bg); stroke-width: 2; }
+.tri-ponto.is-op { fill: var(--tone-1); }
+.tri-ponto.is-adj { fill: var(--tone-2); }
+.tri-legenda-graf { margin: .2rem 0 0; font-size: .85rem; text-align: center; color: var(--text-muted); }
+.tri-legenda-graf .is-op { color: var(--tone-1); font-weight: 600; }
+.tri-legenda-graf .is-adj { color: var(--tone-2); font-weight: 600; }
+
+.tri-contas-box { overflow-x: auto; text-align: center; margin-top: .4rem; }
+.tri-result {
+  min-height: 3.1em;
+  margin: .5rem auto 0;
+  max-width: 34rem;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+.tri-result b { color: var(--text-strong); }
+
+/* Nomes dos lados coloridos no texto. */
+.tri-op { color: var(--tone-1); font-weight: 600; }
+.tri-adj { color: var(--tone-2); font-weight: 600; }
+.tri-hip { color: var(--tone-3); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .tri-lab { padding-inline: .8rem; }
+  .tri-result { min-height: 4.7em; }
+}

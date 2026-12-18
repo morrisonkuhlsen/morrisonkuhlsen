@@ -1456,6 +1456,12 @@
   tags: "teorema de pitágoras pitágoras triângulo retângulo cateto catetos hipotenusa terno pitagórico recíproca esquadro diagonal distância lei dos cossenos geometria"
   lang: pt
 
+- title: "Trigonometria — Seno, Cosseno e Tangente no Triângulo Retângulo"
+  url: "/matematica-basica/trigonometria.html"
+  description: "Seno, cosseno e tangente do zero: razões entre os lados que só dependem do ângulo, os ângulos de 30°, 45° e 60°, graus e radianos e a correlação como cosseno."
+  tags: "trigonometria seno cosseno tangente sen cos tan triângulo retângulo cateto oposto cateto adjacente hipotenusa ângulos notáveis 30 45 60 relação fundamental arco seno arco cosseno arco tangente radiano graus ângulos complementares correlação geometria"
+  lang: pt
+
 - title: "Logaritmos — O Expoente que Falta"
   url: "/matematica-basica/logaritmos.html"
   description: "Logaritmos do zero: a pergunta inversa da potência, a escala logarítmica, as regras testadas com os seus números, as armadilhas e o tempo para dobrar."
@@ -1742,4 +1748,10 @@
   url: "/en/elementary-math/pythagorean-theorem.html"
   description: "The Pythagorean theorem from scratch: the squares on the sides, a proof where you slide the triangles, the converse, Pythagorean triples and its use in statistics."
   tags: "pythagorean theorem pythagoras right triangle leg legs hypotenuse pythagorean triple converse diagonal distance law of cosines geometry"
+  lang: en
+
+- title: "Trigonometry — Sine, Cosine and Tangent in the Right Triangle"
+  url: "/en/elementary-math/trigonometry.html"
+  description: "Sine, cosine and tangent from scratch: side ratios that depend only on the angle, the 30°, 45° and 60° angles, degrees and radians, and correlation as a cosine."
+  tags: "trigonometry sine cosine tangent sin cos tan right triangle opposite leg adjacent leg hypotenuse special angles 30 45 60 pythagorean identity arcsine arccosine arctangent radian degrees complementary angles correlation geometry"
   lang: en
