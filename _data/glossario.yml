@@ -2372,7 +2372,14 @@ pt:
     def: "Problema de decidir quando parar, comparando o que se tem com o valor esperado de continuar. Resolve-se de trás para frente, a partir da última escolha."
     veja:
       - { t: "100 dados, 31 contas", u: "/contas-com-100-dados/#31-parar-ou-jogar-de-novo-parada-ótima" }
+      - { t: "O problema da secretária", u: "/problema-da-secretaria/" }
 
+  - termo: "Problema da secretária"
+    slug: problema-da-secretaria
+    ordem: "problema da secretaria"
+    def: "Escolher o melhor de n candidatos que chegam em ordem aleatória, decidindo na hora e sem volta. A melhor regra observa cerca de 37% (1/e) deles e fica com o primeiro que superar todos."
+    veja:
+      - { t: "O problema da secretária", u: "/problema-da-secretaria/" }
 
 en:
   - termo: "Neyman allocation"
@@ -4721,4 +4728,11 @@ en:
     def: "The problem of deciding when to stop, by comparing what you have with the expected value of continuing. It is solved backwards, starting from the last choice."
     veja:
       - { t: "100 dice, 31 calculations", u: "/math-with-100-dice/#31-stop-or-roll-again-optimal-stopping" }
+      - { t: "The secretary problem", u: "/secretary-problem/" }
 
+  - termo: "Secretary problem"
+    slug: secretary-problem
+    ordem: "secretary problem"
+    def: "Choosing the best of n candidates who arrive in random order, deciding on the spot with no going back. The best rule watches about 37% (1/e) of them and takes the first who beats them all."
+    veja:
+      - { t: "The secretary problem", u: "/secretary-problem/" }

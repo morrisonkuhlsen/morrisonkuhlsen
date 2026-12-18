@@ -2,10 +2,10 @@
 {
  "lean": "leanprover/lean4:v4.37.0-rc1",
  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
- "arquivos": 59,
- "teoremas": 1122,
- "teoremas_pt": "1.122",
- "teoremas_en": "1,122",
+ "arquivos": 60,
+ "teoremas": 1132,
+ "teoremas_pt": "1.132",
+ "teoremas_en": "1,132",
  "itens": [
   {
    "arquivo": "provas/Provas/Drake.lean",
@@ -3536,6 +3536,66 @@
     {
      "nome": "exercicios",
      "doc": ""
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Secretaria.lean",
+   "titulo": "O problema da secretária",
+   "grupo": "posts",
+   "n": 10,
+   "pt": [
+    {
+     "url": "/problema-da-secretaria/",
+     "titulo": "O problema da secretária: quando parar de procurar e a regra dos 37%"
+    }
+   ],
+   "en": [
+    {
+     "url": "/secretary-problem/",
+     "titulo": "The secretary problem: when to stop searching and the 37% rule"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "ordens_corretas",
+     "doc": "Para n = 3, 4, 5, `ordens` dá exatamente as n! ordens de 1, …, n: são n! listas, sem repetição, e cada uma é uma reordenação de 1, …, n."
+    },
+    {
+     "nome": "tres_a_mao",
+     "doc": "n = 3, contado à mão no post: ficar com o primeiro acerta em 2 das 6 ordens, observar 1 acerta em 3, observar 2 acerta em 2."
+    },
+    {
+     "nome": "contagens",
+     "doc": "As contagens para n = 4 e n = 5."
+    },
+    {
+     "nome": "formula_bate_forca_bruta",
+     "doc": "A fórmula bate com a contagem de todas as ordens, para n = 3, 4, 5 e todo r < n."
+    },
+    {
+     "nome": "ninguem_forca_bruta",
+     "doc": "Ninguém é escolhido exatamente quando o melhor está entre os r observados: chance r/n (conferido em todas as ordens para n = 3, 4, 5 e 1 ≤ r < n)."
+    },
+    {
+     "nome": "tabela_dez",
+     "doc": "Os valores exatos da tabela do post (n = 10)."
+    },
+    {
+     "nome": "conta_r3",
+     "doc": "A conta à mão do post: 1/3 + 1/4 + … + 1/9 = 3349/2520, e 3/10 disso é 3349/8400."
+    },
+    {
+     "nome": "r3_e_o_melhor",
+     "doc": "Com 10 candidatos, r = 3 é o melhor número de observados."
+    },
+    {
+     "nome": "menos_x_log_x_le",
+     "doc": "Para todo x > 0, −x·ln x ≤ 1/e: a curva x·ln(1/x) nunca passa de 1/e."
+    },
+    {
+     "nome": "no_ponto_um_sobre_e",
+     "doc": "E o valor 1/e é atingido em x = 1/e."
     }
    ]
   },

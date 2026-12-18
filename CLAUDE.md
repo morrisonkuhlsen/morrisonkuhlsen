@@ -790,6 +790,7 @@ mesmo commit, sem esperar pedido:
 | distribuição a priori / a posteriori | prior / posterior distribution |
 | intervalo de credibilidade | credible interval |
 | parada ótima | optimal stopping |
+| problema da secretária | secretary problem |
 | teorema de Pitágoras | Pythagorean theorem |
 | triângulo retângulo | right triangle |
 | cateto / hipotenusa | leg / hypotenuse |

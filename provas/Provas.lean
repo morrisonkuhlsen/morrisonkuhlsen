@@ -57,3 +57,4 @@ import Provas.Aniversario
 import Provas.Dados
 import Provas.DeMorgan
 import Provas.Pitagoras
+import Provas.Secretaria
