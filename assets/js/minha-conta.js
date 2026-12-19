@@ -942,8 +942,9 @@
     atualizarOrigemCards(P.ler());
   }
 
-  // ─── Timer de foco Brai.la integrado (compartilha braila.timer.v1 com /braila/)
+  // ─── Timer de foco Brai.la integrado (compartilha braila.timer.v1 e braila.stats.v1 com /braila/)
   const CHAVE_BRAILA = "braila.timer.v1";
+  const CHAVE_BRAILA_STATS = "braila.stats.v1";
   let mesclarBrailaRemoto = () => {};
   {
     const box = $("[data-braila]");
@@ -969,6 +970,72 @@
         const n = parseInt(v, 10);
         return Number.isNaN(n) ? fb : Math.min(hi, Math.max(lo, n));
       };
+      const DIA_RE = /^\d{4}-\d{2}-\d{2}$/;
+      const diaHojeStr = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      };
+      function sanitizarBrailaStats(bruto) {
+        const res = { s: 0, b: 0, sc: 0, bc: 0, d: {} };
+        if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) return res;
+        if (bruto.d && typeof bruto.d === "object" && !Array.isArray(bruto.d)) {
+          for (const k of Object.keys(bruto.d).filter(x => DIA_RE.test(x)).sort().slice(-30)) {
+            const a = bruto.d[k];
+            if (!Array.isArray(a)) continue;
+            const s = clampInt(a[0], 0, 86400, 0);
+            const b = clampInt(a[1], 0, 86400, 0);
+            const c = clampInt(a[2], 0, 500, 0);
+            if (s > 0 || b > 0 || c > 0) res.d[k] = [s, b, c];
+          }
+        }
+        let ss = 0, sb = 0, sc = 0;
+        for (const [s, b, c] of Object.values(res.d)) { ss += s; sb += b; sc += c; }
+        res.s = Math.max(clampInt(bruto.s, 0, 1e9, 0), ss);
+        res.b = Math.max(clampInt(bruto.b, 0, 1e9, 0), sb);
+        res.sc = Math.max(clampInt(bruto.sc, 0, 1e6, 0), sc);
+        res.bc = clampInt(bruto.bc, 0, 1e6, 0);
+        return res;
+      }
+      function mesclarBrailaStats(a, b) {
+        const x = sanitizarBrailaStats(a);
+        const y = sanitizarBrailaStats(b);
+        const ks = [...new Set([...Object.keys(x.d), ...Object.keys(y.d)])].sort().slice(-30);
+        const d = {};
+        let ss = 0, sb = 0, sc = 0;
+        for (const k of ks) {
+          const xa = x.d[k] || [0, 0, 0];
+          const ya = y.d[k] || [0, 0, 0];
+          const s = Math.max(xa[0], ya[0]);
+          const br = Math.max(xa[1], ya[1]);
+          const c = Math.max(xa[2], ya[2]);
+          if (s > 0 || br > 0 || c > 0) { d[k] = [s, br, c]; ss += s; sb += br; sc += c; }
+        }
+        return { s: Math.max(x.s, y.s, ss), b: Math.max(x.b, y.b, sb), sc: Math.max(x.sc, y.sc, sc), bc: Math.max(x.bc, y.bc), d };
+      }
+      function lerBrailaStatsLocal() {
+        try { return sanitizarBrailaStats(JSON.parse(localStorage.getItem(CHAVE_BRAILA_STATS) || "{}")); }
+        catch (e) { return sanitizarBrailaStats(null); }
+      }
+      function salvarBrailaStatsLocal(obj) {
+        try { localStorage.setItem(CHAVE_BRAILA_STATS, JSON.stringify(obj)); } catch (e) {}
+      }
+      function registrarTempoBraila(isBreak, segs, cicloConcluido = false) {
+        if (segs <= 0 && !cicloConcluido) return;
+        const cur = lerBrailaStatsLocal();
+        const k = diaHojeStr();
+        if (!cur.d[k]) cur.d[k] = [0, 0, 0];
+        if (segs > 0) {
+          if (isBreak) { cur.b += segs; cur.d[k][1] += segs; }
+          else { cur.s += segs; cur.d[k][0] += segs; }
+        }
+        if (cicloConcluido) {
+          if (isBreak) cur.bc += 1;
+          else { cur.sc += 1; cur.d[k][2] += 1; }
+        }
+        const ks = Object.keys(cur.d).sort();
+        while (ks.length > 30) delete cur.d[ks.shift()];
+        salvarBrailaStatsLocal(cur);
+      }
 
       const st = {
         studyTimeMin: 30,
@@ -981,6 +1048,7 @@
         isBreak: false,
         remMs: 30 * 60 * 1000,
         endAt: 0,
+        lastStatsAt: 0,
         tickId: 0,
       };
 
@@ -1027,12 +1095,18 @@
         try {
           const c = await P.cliente();
           if (c) {
+            const bs = lerBrailaStatsLocal();
             await c.auth.updateUser({
               data: {
                 braila: {
                   studyTimeMin: st.studyTimeMin,
                   breakTimeMin: st.breakTimeMin,
                   cyclesCompleted: st.cyclesCompleted,
+                  s: bs.s,
+                  b: bs.b,
+                  sc: bs.sc,
+                  bc: bs.bc,
+                  d: bs.d,
                 },
               },
             });
@@ -1085,15 +1159,29 @@
         if (st.tickId) { clearInterval(st.tickId); st.tickId = 0; }
       }
 
+      function drenarTempoStats(forcar = false) {
+        if (!st.lastStatsAt) return;
+        const agora = Date.now();
+        const segs = Math.floor((agora - st.lastStatsAt) / 1000);
+        if (segs >= (forcar ? 1 : 10)) {
+          st.lastStatsAt += segs * 1000;
+          registrarTempoBraila(st.isBreak, Math.min(segs, 7200), false);
+        }
+      }
+
       function iniciarTimer() {
         limparTick();
         if (st.remMs <= 0) st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
         st.endAt = Date.now() + st.remMs;
+        st.lastStatsAt = Date.now();
         st.running = true;
         st.paused = false;
         st.tickId = setInterval(() => {
           const left = st.endAt - Date.now();
           if (left <= 0) {
+            drenarTempoStats(true);
+            const eraPausa = st.isBreak;
+            registrarTempoBraila(eraPausa, 0, true);
             st.isBreak = !st.isBreak;
             if (st.isBreak) {
               st.cyclesCompleted += 1;
@@ -1101,13 +1189,16 @@
               sincronizarBrailaConta();
               tocarSom("wolf");
             } else {
+              sincronizarBrailaConta();
               tocarSom("beep");
             }
             st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
             st.endAt = Date.now() + st.remMs;
+            st.lastStatsAt = Date.now();
             pintarBraila();
             return;
           }
+          drenarTempoStats(false);
           st.remMs = left;
           pintarBraila();
         }, 250);
@@ -1115,19 +1206,25 @@
       }
 
       function pausarTimer() {
+        drenarTempoStats(true);
+        st.lastStatsAt = 0;
         limparTick();
         st.remMs = Math.max(0, st.endAt - Date.now());
         st.running = false;
         st.paused = true;
+        sincronizarBrailaConta();
         pintarBraila();
       }
 
       function pararTimer() {
+        drenarTempoStats(true);
+        st.lastStatsAt = 0;
         limparTick();
         st.running = false;
         st.paused = false;
         st.isBreak = false;
         st.remMs = st.studyTimeMin * 60 * 1000;
+        sincronizarBrailaConta();
         pintarBraila();
       }
 
@@ -1177,6 +1274,8 @@
         const cRem = clampInt(rem.cyclesCompleted, 0, 9999, 0);
         if (cRem > st.cyclesCompleted) st.cyclesCompleted = cRem;
         if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
+        const mesclado = mesclarBrailaStats(lerBrailaStatsLocal(), rem);
+        salvarBrailaStatsLocal(mesclado);
         salvarBrailaLocal();
         pintarBraila();
       };
