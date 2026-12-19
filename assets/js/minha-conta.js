@@ -11,6 +11,12 @@
   const P = window.Progresso;
   const raiz = document.querySelector("[data-conta]");
   if (!P || !raiz) return;
+  // Proteção defensiva contra clickjacking em iframe (o GitHub Pages não
+  // permite enviar X-Frame-Options nem frame-ancestors em CSP).
+  if (window.self !== window.top) {
+    raiz.hidden = true;
+    return;
+  }
   const { t } = P;
   const $ = sel => raiz.querySelector(sel);
 
@@ -225,9 +231,13 @@
   // senha", no lugar do de entrada. O painel aparece depois de salvar;
   // "Cancelar" encerra a sessão.
   const casaNovaSenha = { pai: novaSenha.parentNode, depois: novaSenha.nextSibling };
+  const CHAVE_RECUP = "mk-recuperacao";
+  const temRecup = () => { try { return sessionStorage.getItem(CHAVE_RECUP) === "1"; } catch (e) { return false; } };
+  const setRecup = v => { try { if (v) sessionStorage.setItem(CHAVE_RECUP, "1"); else sessionStorage.removeItem(CHAVE_RECUP); } catch (e) {} };
   let telaRecuperacao = false;
   function abrirRecuperacao(u) {
     telaRecuperacao = true;
+    setRecup(true);
     entrada.hidden = false;
     corpo.hidden = true;
     logado.hidden = true;
@@ -248,6 +258,7 @@
   }
   function fecharRecuperacao() {
     telaRecuperacao = false;
+    setRecup(false);
     novaSenha.classList.remove("conta__form--cartao");
     casaNovaSenha.pai.insertBefore(novaSenha, casaNovaSenha.depois);
     novaSenha.hidden = true;
@@ -310,6 +321,20 @@
 
   async function iniciarConta() {
     local.hidden = true;
+    const q = new URLSearchParams(location.search);
+    const erroUrl = q.get("error_description");
+    const temErro = q.has("error");
+    const temCodigo = q.has("code");
+    // Volta do link de "Esqueci minha senha": a marca vem no redirectTo (fluxo PKCE).
+    const voltouRecuperacao = q.has("nova-senha");
+    const tokenHash = q.get("token_hash");
+    const tipoLink = q.get("type");
+    // Limpa ?token_hash, erros e marcas da barra de endereço antes mesmo de
+    // baixar o SDK ou falar com a rede (só mantém ?code= até o SDK lê-lo).
+    if ((tokenHash || erroUrl || temErro || voltouRecuperacao) && !temCodigo) {
+      history.replaceState(null, "", location.pathname);
+    }
+
     let c;
     try {
       c = await P.cliente();
@@ -317,16 +342,12 @@
       dizer(t("Não foi possível carregar o login. Tente recarregar a página.", "Could not load sign-in. Try reloading the page."));
       return;
     }
-    const q = new URLSearchParams(location.search);
-    const erroUrl = q.get("error_description");
-    // Volta do link de "Esqueci minha senha": a marca vem no redirectTo.
-    const voltouRecuperacao = q.has("nova-senha");
 
     // Escuta antes de esperar a sessão: o SDK pode emitir PASSWORD_RECOVERY
     // ao trocar o ?code= do endereço pela sessão.
-    let recuperando = false;
+    let recuperando = temRecup();
     c.auth.onAuthStateChange((evento, sessao) => {
-      if (evento === "PASSWORD_RECOVERY") recuperando = true;
+      if (evento === "PASSWORD_RECOVERY") { recuperando = true; setRecup(true); }
       const u = (sessao && sessao.user) || null;
       if ((u && u.id) !== (usuarioAtual && usuarioAtual.id)) {
         mostrarConta(u);
@@ -339,31 +360,30 @@
     // O código é conferido no servidor e vale uma vez só; ao contrário do
     // ?code= do PKCE, funciona em qualquer navegador ou aparelho.
     const TIPOS = ["email", "signup", "magiclink", "recovery", "email_change"];
-    const tokenHash = q.get("token_hash");
-    const tipoLink = q.get("type");
     let falhaLink = false;
     if (tokenHash && TIPOS.includes(tipoLink)) {
-      if (tipoLink === "recovery") recuperando = true;
+      if (tipoLink === "recovery") { recuperando = true; setRecup(true); }
       const { error } = await c.auth.verifyOtp({ token_hash: tokenHash, type: tipoLink });
-      if (error) { falhaLink = true; recuperando = false; }
+      if (error) { falhaLink = true; recuperando = false; setRecup(false); }
     }
 
     const { data } = await c.auth.getSession();
     const sessao = data && data.session;
+    if (!sessao) setRecup(false);
     mostrarConta((sessao && sessao.user) || null);
     // ?code= que não virou sessão: o link (formato antigo, ou login social)
     // foi aberto num navegador diferente daquele em que foi pedido.
-    const codigoPerdido = q.has("code") && !sessao;
+    const codigoPerdido = temCodigo && !sessao;
     const pediuSenha = tipoLink === "recovery" || voltouRecuperacao;
     if (falhaLink || erroUrl || codigoPerdido) {
       dizer(codigoPerdido
         ? t("Este link foi aberto num navegador diferente daquele em que foi pedido. Peça outro aqui.", "This link was opened in a different browser from the one where it was requested. Ask for another here.")
         : t("O link não funcionou: ele vale uma vez só e por 1 hora, e um pedido novo cancela o anterior. Peça outro.", "The link did not work: it can be used once, for 1 hour, and a new request cancels the previous one. Ask for another."));
     }
-    // Tira o código, a marca e os erros do endereço, para não ficarem no histórico.
-    if (q.has("code") || q.has("error") || erroUrl || voltouRecuperacao || tokenHash) history.replaceState(null, "", location.pathname);
+    // Tira o ?code= do endereço, para não ficar no histórico.
+    if (temCodigo) history.replaceState(null, "", location.pathname);
     if (sessao) await sincronizar(true);
-    if (sessao && (voltouRecuperacao || recuperando)) abrirNovaSenha("", true);
+    if (sessao && ((voltouRecuperacao && temCodigo) || recuperando)) abrirNovaSenha("", true);
 
     // Provedores OAuth configurados.
     const caixa = $("[data-conta-provedores]");
@@ -496,9 +516,9 @@
     $("[data-nova-cancelar]").addEventListener("click", async () => {
       recuperando = false;
       if (telaRecuperacao) {
-        // Desistiu da senha nova: a sessão aberta pelo link não fica para trás.
+        // Desistiu da senha nova: encerra só a sessão deste navegador, sem derrubar outros aparelhos.
         fecharRecuperacao();
-        await c.auth.signOut().catch(() => {});
+        await c.auth.signOut({ scope: "local" }).catch(() => {});
         mostrarConta(null);
         dizer(t("Nada mudou: a senha continua a antiga.", "Nothing changed: your password is still the old one."));
         return;
@@ -512,6 +532,7 @@
 
     $("[data-conta-sair]").addEventListener("click", async () => {
       // scope "local": sai só deste navegador; outros aparelhos continuam logados.
+      setRecup(false);
       await c.auth.signOut({ scope: "local" });
       mostrarConta(null);
     });
@@ -560,6 +581,7 @@
         // O usuário já não existe no servidor: a sessão guardada sai daqui
         // mesmo que o pedido de logout responda com erro.
         await c.auth.signOut({ scope: "local" }).catch(() => {});
+        setRecup(false);
         try { localStorage.removeItem("mk-sessao"); } catch (e) {}
         mostrarConta(null);
         dizer(t("Conta apagada.", "Account deleted."));

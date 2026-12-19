@@ -16,10 +16,12 @@ create table if not exists public.progresso (
   concluida_em timestamptz not null default now(),
   primary key (user_id, pagina),
   -- Só caminhos do próprio site, curtos: barra no começo, letras minúsculas,
-  -- algarismos e - _ . /. Barra a gravação de texto arbitrário na tabela.
+  -- algarismos e - _ . /, sem ".." nem "//". Barra gravação de texto arbitrário.
   constraint pagina_formato check (
     char_length(pagina) between 2 and 200
     and pagina ~ '^/[a-z0-9/_.-]+$'
+    and pagina !~ '\.\.'
+    and pagina !~ '//'
   ),
   -- Data no futuro não faz sentido (folga de 1 dia para relógio adiantado).
   constraint data_valida check (concluida_em <= now() + interval '1 day')
@@ -105,7 +107,7 @@ grant execute on function public.apagar_conta() to authenticated;
 
 -- Tabelas criadas no futuro pelo postgres (painel e SQL Editor) não nascem
 -- dando privilégio nenhum aos papéis do site; o padrão do Supabase dava
--- TRUNCATE, REFERENCES, TRIGGER e MAINTAIN, e o TRUNCATE passa por cima da
--- RLS. Cada tabela nova recebe só o GRANT que precisar, como a de cima.
+-- todos (inclusive TRUNCATE, que passa por cima da RLS). Cada tabela nova
+-- recebe só o GRANT que precisar, como a de cima.
 alter default privileges for role postgres in schema public
-  revoke truncate, references, trigger, maintain on tables from anon, authenticated;
+  revoke all on tables from anon, authenticated;

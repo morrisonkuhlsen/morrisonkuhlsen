@@ -43,7 +43,7 @@ window.Progresso = (() => {
   const t = (pt, en) => (EN ? en : pt);
   const CONTA = EN ? "/en/my-account" : "/pt/minha-conta";
 
-  const paginaValida = p => typeof p === "string" && p.length >= 2 && p.length <= 200 && FORMATO.test(p);
+  const paginaValida = p => typeof p === "string" && p.length >= 2 && p.length <= 200 && FORMATO.test(p) && !p.includes("..") && !p.includes("//");
   const dataValida = d => typeof d === "string" && !Number.isNaN(Date.parse(d));
 
   // ─── Armazenamento local ─────────────────────────────────────────────────
