@@ -299,12 +299,33 @@
       if (recuperando && u) abrirNovaSenha(t("Escolha a sua nova senha.", "Choose your new password."));
     });
 
+    // Links dos e-mails: ?token_hash=…&type=… (modelos em supabase/emails/).
+    // O código é conferido no servidor e vale uma vez só; ao contrário do
+    // ?code= do PKCE, funciona em qualquer navegador ou aparelho.
+    const TIPOS = ["email", "signup", "magiclink", "recovery", "email_change"];
+    const tokenHash = q.get("token_hash");
+    const tipoLink = q.get("type");
+    let falhaLink = false;
+    if (tokenHash && TIPOS.includes(tipoLink)) {
+      if (tipoLink === "recovery") recuperando = true;
+      const { error } = await c.auth.verifyOtp({ token_hash: tokenHash, type: tipoLink });
+      if (error) { falhaLink = true; recuperando = false; }
+    }
+
     const { data } = await c.auth.getSession();
     const sessao = data && data.session;
     mostrarConta((sessao && sessao.user) || null);
-    if (erroUrl) dizer(t("O link não funcionou (pode ter vencido ou já ter sido usado). Peça outro.", "The link did not work (it may have expired or been used already). Ask for another."));
-    // Tira ?code=…, a marca e os erros do endereço, para não ficarem no histórico.
-    if (q.has("code") || q.has("error") || erroUrl || voltouRecuperacao) history.replaceState(null, "", location.pathname);
+    // ?code= que não virou sessão: o link (formato antigo, ou login social)
+    // foi aberto num navegador diferente daquele em que foi pedido.
+    const codigoPerdido = q.has("code") && !sessao;
+    const pediuSenha = tipoLink === "recovery" || voltouRecuperacao;
+    if (falhaLink || erroUrl || codigoPerdido) {
+      dizer(codigoPerdido
+        ? t("Este link foi aberto num navegador diferente daquele em que foi pedido. Peça outro aqui.", "This link was opened in a different browser from the one where it was requested. Ask for another here.")
+        : t("O link não funcionou: ele vale uma vez só e por 1 hora, e um pedido novo cancela o anterior. Peça outro.", "The link did not work: it can be used once, for 1 hour, and a new request cancels the previous one. Ask for another."));
+    }
+    // Tira o código, a marca e os erros do endereço, para não ficarem no histórico.
+    if (q.has("code") || q.has("error") || erroUrl || voltouRecuperacao || tokenHash) history.replaceState(null, "", location.pathname);
     if (sessao) await sincronizar(true);
     if (sessao && (voltouRecuperacao || recuperando)) abrirNovaSenha(t("Escolha a sua nova senha.", "Choose your new password."));
 
@@ -336,7 +357,8 @@
       b.setAttribute("aria-pressed", String(ver));
       b.textContent = ver ? t("Ocultar", "Hide") : t("Mostrar", "Show");
     }));
-    irPara("entrar");
+    // Link de nova senha que falhou: já abre em "Esqueceu a senha?".
+    irPara((falhaLink || erroUrl || codigoPerdido) && pediuSenha ? "esqueci" : "entrar");
 
     const volta = location.origin + location.pathname;
     form.addEventListener("submit", async e => {
@@ -388,19 +410,19 @@
             // revelar quem é cadastrado); a frase cobre os dois casos.
             form.reset();
             irPara("entrar");
-            dizer(t(`Se ${email} ainda não tinha conta, mandamos um link de confirmação para lá. Abra-o neste navegador e depois entre com a senha.`,
-              `If ${email} did not have an account yet, we sent a confirmation link there. Open it in this browser, then sign in with your password.`));
+            dizer(t(`Se ${email} ainda não tinha conta, mandamos um link de confirmação para lá. Abra-o e depois entre com a senha.`,
+              `If ${email} did not have an account yet, we sent a confirmation link there. Open it, then sign in with your password.`));
           }
         } else if (modo === "link") {
           const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: volta, captchaToken, data: { idioma: P.EN ? "en" : "pt" } } });
           dizer(error
             ? mensagemErro(error, t("Não foi possível enviar o link. Confira o e-mail e tente de novo.", "Could not send the link. Check the email and try again."))
-            : t(`Link enviado para ${email}. Abra o e-mail neste navegador para entrar.`, `Link sent to ${email}. Open the email in this browser to sign in.`));
+            : t(`Link enviado para ${email}. Abra o e-mail e use o botão para entrar.`, `Link sent to ${email}. Open the email and use the button to sign in.`));
         } else if (modo === "esqueci") {
           const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: `${volta}?nova-senha=1`, captchaToken });
           dizer(error
             ? mensagemErro(error, t("Não foi possível enviar o link. Tente de novo.", "Could not send the link. Try again."))
-            : t(`Se ${email} tem conta, mandamos um link para criar uma senha nova. Abra-o neste navegador.`, `If ${email} has an account, we sent a link to set a new password. Open it in this browser.`));
+            : t(`Se ${email} tem conta, mandamos um link para criar uma senha nova. Use o link do e-mail mais recente.`, `If ${email} has an account, we sent a link to set a new password. Use the link in the most recent email.`));
         }
       } catch (err) {
         dizer(t("Não foi possível falar com o servidor. Confira a conexão e tente de novo.", "Could not reach the server. Check your connection and try again."));

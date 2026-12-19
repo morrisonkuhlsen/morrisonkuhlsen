@@ -79,8 +79,15 @@ def pagina(previa, titulo, texto, botao=None, url=None, codigo=None, aviso=None)
 </html>
 '''
 
-MESMO_NAVEGADOR = tr("<strong>Abra o link no mesmo navegador</strong> em que você fez o pedido. Por segurança, ele só funciona lá e vale por 1 hora.",
-                     "<strong>Open the link in the same browser</strong> where you made the request. For security, it only works there and is valid for 1 hour.")
+def link(tipo):
+    """Link direto para a página da conta, na língua do leitor, com o código
+    do e-mail (token_hash). A página o confere com verifyOtp; funciona em
+    qualquer navegador, ao contrário do ?code= do PKCE."""
+    pagina_conta = tr("https://morrisonkuhlsen.com/pt/minha-conta", "https://morrisonkuhlsen.com/en/my-account")
+    return f'{pagina_conta}?token_hash={{{{ .TokenHash }}}}&amp;type={tipo}'
+
+MESMO_NAVEGADOR = tr("<strong>O link vale uma vez só, por 1 hora.</strong> Se você fizer um pedido novo, use o link do e-mail mais recente.",
+                     "<strong>The link works once, for 1 hour.</strong> If you make a new request, use the link in the most recent email.")
 
 modelos = {
   'confirmacao': dict(
@@ -89,27 +96,27 @@ modelos = {
                 tr("Confirme seu e-mail", "Confirm your email"),
                 tr("Falta só um passo para criar a sua conta no MorrisonKühlsen. Confirme o endereço {{ .Email }} e o seu progresso nas lições passa a acompanhar você em qualquer aparelho.",
                    "Just one step left to create your MorrisonKühlsen account. Confirm the address {{ .Email }} and your lesson progress will follow you on any device."),
-                botao=tr("Confirmar e-mail", "Confirm email"), url='{{ .ConfirmationURL }}', aviso=MESMO_NAVEGADOR)),
+                botao=tr("Confirmar e-mail", "Confirm email"), url=link('email'), aviso=MESMO_NAVEGADOR)),
   'link': dict(
     assunto='Seu link de acesso · Your sign-in link',
     html=pagina(tr("Entre na sua conta sem senha.", "Sign in without a password."),
                 tr("Seu link de acesso", "Your sign-in link"),
                 tr("Use o botão abaixo para entrar na sua conta no MorrisonKühlsen, sem senha.", "Use the button below to sign in to your MorrisonKühlsen account, no password needed."),
-                botao=tr("Entrar na conta", "Sign in"), url='{{ .ConfirmationURL }}', aviso=MESMO_NAVEGADOR)),
+                botao=tr("Entrar na conta", "Sign in"), url=link('email'), aviso=MESMO_NAVEGADOR)),
   'recuperacao': dict(
     assunto='Crie uma nova senha · Reset your password',
     html=pagina(tr("Pedido de nova senha.", "Password reset request."),
                 tr("Crie uma nova senha", "Reset your password"),
                 tr("Recebemos um pedido para criar uma nova senha para {{ .Email }}. Use o botão abaixo para escolher a nova senha.",
                    "We received a request to reset the password for {{ .Email }}. Use the button below to choose a new one."),
-                botao=tr("Criar nova senha", "Choose new password"), url='{{ .ConfirmationURL }}', aviso=MESMO_NAVEGADOR)),
+                botao=tr("Criar nova senha", "Choose new password"), url=link('recovery'), aviso=MESMO_NAVEGADOR)),
   'troca-email': dict(
     assunto='Confirme a troca de e-mail · Confirm your email change',
     html=pagina(tr("Confirme o novo endereço da sua conta.", "Confirm your account's new address."),
                 tr("Confirme a troca de e-mail", "Confirm your email change"),
                 tr("Recebemos um pedido para trocar o e-mail da conta de {{ .Email }} para {{ .NewEmail }}. Confirme para concluir a troca.",
                    "We received a request to change the account email from {{ .Email }} to {{ .NewEmail }}. Confirm to finish the change."),
-                botao=tr("Confirmar troca", "Confirm change"), url='{{ .ConfirmationURL }}', aviso=MESMO_NAVEGADOR)),
+                botao=tr("Confirmar troca", "Confirm change"), url=link('email_change'), aviso=MESMO_NAVEGADOR)),
   'reautenticacao': dict(
     assunto='Seu código de confirmação · Your confirmation code',
     html=pagina(tr("Código para confirmar que é você.", "Code to confirm it is you."),
