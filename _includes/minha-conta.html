@@ -110,14 +110,20 @@
           <p class="painel__email" data-conta-email></p>
           <div class="painel__estado" data-estado-logado></div>
         </div>
-        <div class="painel__geral" aria-hidden="true">
-          <svg class="painel__anel" viewBox="0 0 120 120" width="132" height="132">
-            <circle class="painel__anel-fundo" cx="60" cy="60" r="52"></circle>
-            <circle class="painel__anel-valor" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 100" data-conta-anel></circle>
-          </svg>
-          <span class="painel__pct" data-conta-pct>0%</span>
+        <div class="painel__metrica">
+          <div class="painel__ticker-topo">
+            <span class="painel__metrica-rotulo">{% if lang == "en" %}Overall progress{% else %}Progresso geral{% endif %}</span>
+            <span class="painel__ticker-janela">{% if lang == "en" %}30d{% else %}30d{% endif %}</span>
+          </div>
+          <div class="painel__ticker-linha">
+            <svg class="painel__spark" viewBox="0 0 96 34" width="96" height="34" aria-hidden="true" data-conta-spark></svg>
+            <div class="painel__ticker-nums">
+              <span class="painel__pct" data-conta-pct>0%</span>
+              <span class="painel__delta" data-conta-delta>+0%</span>
+            </div>
+          </div>
+          <p class="painel__resumo" data-conta-resumo aria-live="polite"></p>
         </div>
-        <p class="painel__resumo" data-conta-resumo aria-live="polite"></p>
       </div>
     </section>
 
@@ -158,8 +164,19 @@
               {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
               {%- if licoes.size > 0 %}
             <article class="area" data-area="{{ prefixo }}">
-              <h3 class="area__titulo">{% if lang == "en" %}{{ partes[1] }}{% else %}<a href="{{ prefixo }}">{{ partes[1] }}</a>{% endif %}</h3>
-              <p class="area__conta" data-area-conta></p>
+              <div class="area__cabeca">
+                <div class="area__topo">
+                  <h3 class="area__titulo">{% if lang == "en" %}{{ partes[1] }}{% else %}<a href="{{ prefixo }}">{{ partes[1] }}</a>{% endif %}</h3>
+                  <p class="area__conta" data-area-conta></p>
+                </div>
+                <div class="area__ticker" aria-hidden="true">
+                  <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-area-spark></svg>
+                  <div class="area__ticker-nums">
+                    <span class="area__pct" data-area-pct>0%</span>
+                    <span class="area__delta" data-area-delta></span>
+                  </div>
+                </div>
+              </div>
               <div class="area__barra" role="progressbar" aria-label="{{ partes[1] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
               <a class="area__seguir" href="{% if trilha %}{{ trilha.first }}{% else %}{{ licoes.first.url }}{% endif %}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
               <div class="area__caminho" data-area-caminho hidden>
@@ -169,6 +186,34 @@
             </article>
               {%- endif -%}
             {%- endfor %}
+          </div>
+        </section>
+
+        <section class="painel__bloco painel__bloco--evolucao" aria-labelledby="conta-evolucao-titulo">
+          <div class="painel__cabeca">
+            <div class="evolucao__titulo-grupo">
+              <h2 id="conta-evolucao-titulo" class="painel__h2">{% if lang == "en" %}Progress over time{% else %}Evolução{% endif %}</h2>
+              <div class="evolucao__ticker" data-evolucao-ticker>
+                <svg class="evolucao__icone" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><polyline points="1.5 11.5 6.5 6.5 10.5 9.5 18 2"/><polyline points="13.5 2 18 2 18 6.5"/></svg>
+                <span class="evolucao__valor" data-evolucao-valor>0%</span>
+                <span class="evolucao__delta" data-evolucao-delta></span>
+              </div>
+            </div>
+            <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Period{% else %}Período{% endif %}">
+              <button type="button" data-periodo="30" aria-pressed="true">30d</button>
+              <button type="button" data-periodo="90" aria-pressed="false">90d</button>
+              <button type="button" data-periodo="tudo" aria-pressed="false">{% if lang == "en" %}All{% else %}Tudo{% endif %}</button>
+            </div>
+          </div>
+          <div class="evolucao">
+            <div class="evolucao__barra-info">
+              <span class="evolucao__leitura" data-evolucao-leitura></span>
+              <span class="evolucao__legenda" data-evolucao-legenda></span>
+            </div>
+            <div class="evolucao__palco">
+              <svg class="evolucao__svg" viewBox="0 0 680 190" role="img" aria-labelledby="conta-evolucao-titulo" data-evolucao-svg></svg>
+            </div>
+            <p class="evolucao__vazio" data-evolucao-vazio hidden>{% if lang == "en" %}Finish your first lesson to see your learning curve take shape here.{% else %}Conclua sua primeira lição para acompanhar sua curva de evolução aqui.{% endif %}</p>
           </div>
         </section>
 
@@ -216,73 +261,115 @@
       </div>
 
       <aside class="painel__lado" aria-label="{% if lang == "en" %}Account settings{% else %}Configurações da conta{% endif %}">
-        <section class="cartao" aria-labelledby="cartao-sinc">
-          <h2 id="cartao-sinc" class="cartao__titulo">{% if lang == "en" %}Sync{% else %}Sincronização{% endif %}</h2>
-          <p class="cartao__texto">{% if lang == "en" %}Your marks are saved in this browser and in your account, so they follow you to other devices.{% else %}Suas marcações ficam neste navegador e na sua conta, e seguem você para outros aparelhos.{% endif %}</p>
-          <div class="conta__linha" data-conta-acoes>
-            <button class="btn btn--outline" type="button" data-conta-sincronizar>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</button>
-          </div>
-        </section>
+        <div class="painel__config">
+          <section class="cartao cartao--secao" aria-labelledby="cartao-sinc">
+            <h2 id="cartao-sinc" class="cartao__titulo">{% if lang == "en" %}Sync{% else %}Sincronização{% endif %}</h2>
+            <p class="cartao__texto">{% if lang == "en" %}Your marks are saved in this browser and in your account, so they follow you to other devices.{% else %}Suas marcações ficam neste navegador e na sua conta, e seguem você para outros aparelhos.{% endif %}</p>
+            <div class="conta__acoes-lista" data-conta-acoes>
+              <button class="conta__acao conta__acao--tactil" type="button" data-conta-sincronizar>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                  <span>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</span>
+                </span>
+              </button>
+            </div>
+          </section>
 
-        <section class="cartao" aria-labelledby="cartao-seg">
-          <h2 id="cartao-seg" class="cartao__titulo">{% if lang == "en" %}Security{% else %}Segurança{% endif %}</h2>
-          <div class="conta__linha">
-            <button class="btn btn--outline" type="button" data-conta-trocar-senha>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</button>
-            <button class="btn btn--outline" type="button" data-conta-trocar-email>{% if lang == "en" %}Change email{% else %}Trocar e-mail{% endif %}</button>
-            <button class="btn btn--outline" type="button" data-conta-sair>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</button>
-            <button class="btn btn--outline" type="button" data-conta-sair-todos>{% if lang == "en" %}Sign out everywhere{% else %}Sair de todos os aparelhos{% endif %}</button>
-          </div>
-          <form class="conta__form" data-conta-novo-email hidden novalidate>
-            <h3>{% if lang == "en" %}New email{% else %}Novo e-mail{% endif %}</h3>
-            <label for="conta-email-novo">{% if lang == "en" %}New email address{% else %}Novo endereço de e-mail{% endif %}</label>
-            <input id="conta-email-novo" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="conta-email-nota">
-            <p class="conta__nota" id="conta-email-nota">{% if lang == "en" %}We send a confirmation link to the current address and to the new one. The change only happens after you open both.{% else %}Mandamos um link de confirmação para o endereço atual e para o novo. A troca só acontece depois que você abrir os dois.{% endif %}</p>
-            <div class="conta__linha">
-              <button class="btn btn--primary" type="submit">{% if lang == "en" %}Send confirmation{% else %}Enviar confirmação{% endif %}</button>
-              <button class="btn btn--outline" type="button" data-email-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+          <section class="cartao cartao--secao" aria-labelledby="cartao-seg">
+            <h2 id="cartao-seg" class="cartao__titulo">{% if lang == "en" %}Security{% else %}Segurança{% endif %}</h2>
+            <div class="conta__menu">
+              <button class="conta__item" type="button" data-conta-trocar-senha>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</span>
+                </span>
+              </button>
+              <button class="conta__item" type="button" data-conta-trocar-email>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>{% if lang == "en" %}Change email{% else %}Trocar e-mail{% endif %}</span>
+                </span>
+              </button>
+              <hr class="conta__divisor">
+              <button class="conta__item" type="button" data-conta-sair>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  <span>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</span>
+                </span>
+              </button>
+              <button class="conta__item conta__acao--suave" type="button" data-conta-sair-todos>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <span>{% if lang == "en" %}Sign out everywhere{% else %}Sair de todos os aparelhos{% endif %}</span>
+                </span>
+              </button>
             </div>
-          </form>
-          <div class="conta__confirmar" data-sair-todos-confirmar hidden>
-            <p>{% if lang == "en" %}This ends your session on every device where you are signed in, including this one. Devices may take up to 1 hour to notice.{% else %}Isto encerra a sua sessão em todos os aparelhos em que você entrou, inclusive neste. Os outros aparelhos podem levar até 1 hora para perceber.{% endif %}</p>
-            <div class="conta__linha">
-              <button class="btn btn--primary" type="button" data-sair-todos-sim>{% if lang == "en" %}Yes, sign out everywhere{% else %}Sim, sair de todos{% endif %}</button>
-              <button class="btn btn--outline" type="button" data-sair-todos-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+            <form class="conta__form" data-conta-novo-email hidden novalidate>
+              <h3>{% if lang == "en" %}New email{% else %}Novo e-mail{% endif %}</h3>
+              <label for="conta-email-novo">{% if lang == "en" %}New email address{% else %}Novo endereço de e-mail{% endif %}</label>
+              <input id="conta-email-novo" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="conta-email-nota">
+              <p class="conta__nota" id="conta-email-nota">{% if lang == "en" %}We send a confirmation link to the current address and to the new one. The change only happens after you open both.{% else %}Mandamos um link de confirmação para o endereço atual e para o novo. A troca só acontece depois que você abrir os dois.{% endif %}</p>
+              <div class="conta__linha">
+                <button class="btn btn--primary" type="submit">{% if lang == "en" %}Send confirmation{% else %}Enviar confirmação{% endif %}</button>
+                <button class="btn btn--outline" type="button" data-email-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+              </div>
+            </form>
+            <div class="conta__confirmar" data-sair-todos-confirmar hidden>
+              <p>{% if lang == "en" %}This ends your session on every device where you are signed in, including this one. Devices may take up to 1 hour to notice.{% else %}Isto encerra a sua sessão em todos os aparelhos em que você entrou, inclusive neste. Os outros aparelhos podem levar até 1 hora para perceber.{% endif %}</p>
+              <div class="conta__linha">
+                <button class="btn btn--primary" type="button" data-sair-todos-sim>{% if lang == "en" %}Yes, sign out everywhere{% else %}Sim, sair de todos{% endif %}</button>
+                <button class="btn btn--outline" type="button" data-sair-todos-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+              </div>
             </div>
-          </div>
-          <form class="conta__form" data-conta-nova-senha hidden novalidate>
-            <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
-            <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
-            <div class="conta__senha">
-              <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
-              <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
-            </div>
-            <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
-            <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
-            <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
-            <div class="conta__linha">
-              <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
-              <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
-            </div>
-          </form>
-        </section>
+            <form class="conta__form" data-conta-nova-senha hidden novalidate>
+              <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
+              <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
+              <div class="conta__senha">
+                <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
+                <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
+              </div>
+              <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
+              <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
+              <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
+              <div class="conta__linha">
+                <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
+                <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+              </div>
+            </form>
+          </section>
 
-        <section class="cartao" aria-labelledby="conta-dados-titulo">
-          <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
-          <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked, the date you finished it and, if you mark it, the date of your last review, plus your email (used only to sign in) and the language of your emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou, a data em que a concluiu e, se você marcar, a data da última revisão, mais o seu e-mail (usado só para o login) e o idioma dos e-mails.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
-          <div class="conta__linha">
-            <button class="btn btn--outline" type="button" data-conta-exportar>{% if lang == "en" %}Export (JSON){% else %}Exportar (JSON){% endif %}</button>
-            <label class="btn btn--outline conta__arquivo">
-              {% if lang == "en" %}Import{% else %}Importar{% endif %}
-              <input type="file" accept="application/json,.json" data-conta-importar>
-            </label>
-          </div>
-        </section>
+          <section class="cartao cartao--secao" aria-labelledby="conta-dados-titulo">
+            <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
+            <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked, the date you finished it and, if you mark it, the date of your last review, plus your email (used only to sign in) and the language of your emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou, a data em que a concluiu e, se você marcar, a data da última revisão, mais o seu e-mail (usado só para o login) e o idioma dos e-mails.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
+            <div class="conta__par">
+              <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-exportar>
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>{% if lang == "en" %}Export{% else %}Exportar{% endif %}</span>
+              </button>
+              <label class="conta__acao conta__acao--tactil conta__acao--centro conta__arquivo">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>{% if lang == "en" %}Import{% else %}Importar{% endif %}</span>
+                <input type="file" accept="application/json,.json" data-conta-importar>
+              </label>
+            </div>
+          </section>
+        </div>
 
         <section class="cartao cartao--perigo" aria-labelledby="cartao-perigo">
           <h2 id="cartao-perigo" class="cartao__titulo">{% if lang == "en" %}Danger zone{% else %}Zona de perigo{% endif %}</h2>
           <div class="conta__perigo">
-            <button class="btn btn--outline" type="button" data-conta-limpar>{% if lang == "en" %}Erase progress from this browser{% else %}Apagar o progresso deste navegador{% endif %}</button>
-            <button class="btn btn--outline" type="button" data-conta-apagar hidden>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</button>
+            <button class="conta__item conta__item--perigo" type="button" data-conta-limpar>
+              <span class="conta__acao-rotulo">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                <span>{% if lang == "en" %}Erase browser progress{% else %}Apagar progresso local{% endif %}</span>
+              </span>
+            </button>
+            <button class="conta__item conta__item--perigo" type="button" data-conta-apagar hidden>
+              <span class="conta__acao-rotulo">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                <span>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</span>
+              </span>
+            </button>
             <div class="conta__confirmar" data-conta-confirmar hidden>
               <p data-conta-confirmar-texto></p>
               <div class="conta__linha">

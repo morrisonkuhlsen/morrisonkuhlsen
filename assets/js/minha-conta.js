@@ -41,7 +41,279 @@
   const itens = Array.from(raiz.querySelectorAll("li[data-pagina]"));
 
   const dataCurta = iso => new Intl.DateTimeFormat(P.EN ? "en-US" : "pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(iso));
+  const dataDiaMes = ms => new Intl.DateTimeFormat(P.EN ? "en-US" : "pt-BR", { day: "2-digit", month: "2-digit" }).format(new Date(ms));
+  const fmtPct = v => {
+    const casas = v > 0 && v < 10 ? 1 : 0;
+    return `${new Intl.NumberFormat(P.EN ? "en-US" : "pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(v)}%`;
+  };
+  const fmtDeltaPct = v => (v > 0 ? `+${fmtPct(v)}` : fmtPct(0));
   const dizer = msg => { estado.textContent = msg; };
+
+  // ─── Gráficos de evolução (SVG puro, sem dependências externas) ──────────
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs = {}) => {
+    const e = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    return e;
+  };
+  let periodoEvolucao = "30";
+
+  // Série acumulada por dia para uma lista de páginas, na janela escolhida.
+  function serieEvolucao(prog, paginas, periodo) {
+    const ts = [];
+    for (const p of paginas) {
+      if (!(p in prog)) continue;
+      const ms = Date.parse(prog[p]);
+      if (!Number.isNaN(ms)) ts.push(ms);
+    }
+    ts.sort((a, b) => a - b);
+
+    const agora = new Date();
+    const hoje0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime();
+    const fim = hoje0 + 864e5 - 1;
+    let dias;
+    if (periodo === "tudo") {
+      if (ts.length) {
+        const prim = new Date(ts[0]);
+        const prim0 = new Date(prim.getFullYear(), prim.getMonth(), prim.getDate()).getTime();
+        dias = Math.max(14, Math.round((hoje0 - prim0) / 864e5) + 3);
+      } else {
+        dias = 30;
+      }
+    } else {
+      dias = Number(periodo) || 30;
+    }
+
+    const inicio = hoje0 - (dias - 1) * 864e5;
+    const nPontos = Math.min(dias, 45);
+    const pontos = [];
+    let j = 0;
+    while (j < ts.length && ts[j] < inicio) j += 1;
+    const antes = j;
+
+    for (let i = 0; i < nPontos; i++) {
+      const tPonto = nPontos === 1
+        ? fim
+        : Math.round(inicio + ((fim - inicio) * i) / (nPontos - 1));
+      while (j < ts.length && ts[j] <= tPonto) j += 1;
+      const pct = paginas.length ? (100 * j) / paginas.length : 0;
+      pontos.push({ t: tPonto, n: j, pct });
+    }
+    const atual = pontos.length ? pontos[pontos.length - 1].n : 0;
+    const atualPct = paginas.length ? (100 * atual) / paginas.length : 0;
+    const antesPct = paginas.length ? (100 * antes) / paginas.length : 0;
+    return {
+      pontos,
+      antes,
+      atual,
+      total: paginas.length,
+      delta: atual - antes,
+      atualPct,
+      deltaPct: Math.max(0, atualPct - antesPct),
+      inicio,
+      fim,
+    };
+  }
+
+  // Sparkline compacto estilo ticker (linha crescente + área suave + ponto final).
+  function desenharSpark(el, serie, gradId) {
+    if (!el) return;
+    el.replaceChildren();
+    const vb = (el.getAttribute("viewBox") || "0 0 96 34").split(/\s+/).map(Number);
+    const W = vb[2] || 96, H = vb[3] || 34;
+    const px = 3, py = 5, iw = W - 2 * px, ih = H - 2 * py;
+    const pts = serie.pontos;
+    const vals = pts.map(p => p.n);
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+
+    if (max === 0) {
+      const y0 = H - py;
+      el.append(
+        svgEl("line", { x1: px, y1: y0, x2: W - px, y2: y0, class: "spark__base" }),
+        svgEl("circle", { cx: W - px, cy: y0, r: 2.3, class: "spark__ponto spark__ponto--zero" })
+      );
+      return;
+    }
+
+    const span = Math.max(1, max - (min === max ? 0 : min));
+    const baseMin = min === max ? 0 : min;
+    const coords = pts.map((p, i) => [
+      px + (pts.length > 1 ? (iw * i) / (pts.length - 1) : iw),
+      py + ih - ((p.n - baseMin) / span) * ih,
+    ]);
+
+    const defs = svgEl("defs");
+    const grad = svgEl("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" });
+    grad.append(
+      svgEl("stop", { offset: "0%", "stop-color": "var(--accent)", "stop-opacity": "0.28" }),
+      svgEl("stop", { offset: "100%", "stop-color": "var(--accent)", "stop-opacity": "0" })
+    );
+    defs.append(grad);
+
+    const linhaD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(" ");
+    const areaD = `${linhaD} L${coords[coords.length - 1][0].toFixed(1)} ${(H - py + 1).toFixed(1)} L${coords[0][0].toFixed(1)} ${(H - py + 1).toFixed(1)} Z`;
+    const ult = coords[coords.length - 1];
+
+    el.append(
+      defs,
+      svgEl("path", { d: areaD, fill: `url(#${gradId})` }),
+      svgEl("path", { d: linhaD, class: "spark__linha" }),
+      svgEl("circle", { cx: ult[0].toFixed(1), cy: ult[1].toFixed(1), r: 5, class: "spark__halo" }),
+      svgEl("circle", { cx: ult[0].toFixed(1), cy: ult[1].toFixed(1), r: 2.5, class: "spark__ponto" })
+    );
+  }
+
+  // Gráfico principal de evolução acumulada com eixo, grade e cursor interativo.
+  function pintarEvolucao(prog) {
+    const svg = $("[data-evolucao-svg]");
+    if (!svg) return;
+    const todas = itens.map(li => li.dataset.pagina);
+    const serie = serieEvolucao(prog, todas, periodoEvolucao);
+
+    const valorEl = $("[data-evolucao-valor]");
+    const deltaEl = $("[data-evolucao-delta]");
+    const leituraEl = $("[data-evolucao-leitura]");
+    const legendaEl = $("[data-evolucao-legenda]");
+    const vazioEl = $("[data-evolucao-vazio]");
+
+    if (valorEl) valorEl.textContent = fmtPct(serie.atualPct);
+    if (deltaEl) {
+      const rotuloJanela = periodoEvolucao === "tudo"
+        ? t("no total", "all time")
+        : t(`em ${periodoEvolucao}d`, `in ${periodoEvolucao}d`);
+      deltaEl.textContent = `${fmtDeltaPct(serie.deltaPct)} ${rotuloJanela}`;
+      deltaEl.classList.toggle("is-positivo", serie.delta > 0);
+    }
+
+    const resumoPadrao = () => {
+      if (!leituraEl) return;
+      if (serie.atual === 0) {
+        leituraEl.textContent = t("0 lições concluídas até agora", "0 lessons finished so far");
+        return;
+      }
+      const dTxt = serie.delta === 1
+        ? t("+1 lição", "+1 lesson")
+        : t(`+${serie.delta} lições`, `+${serie.delta} lessons`);
+      const per = periodoEvolucao === "tudo"
+        ? t("desde o início", "since start")
+        : t(`nos últimos ${periodoEvolucao} dias`, `in the last ${periodoEvolucao} days`);
+      leituraEl.textContent = `${dTxt} ${per} · ${serie.atual}/${serie.total}`;
+    };
+    resumoPadrao();
+
+    if (legendaEl) {
+      const partes = [];
+      for (const area of raiz.querySelectorAll("[data-area]")) {
+        const daArea = itens.filter(li => li.dataset.pagina.startsWith(area.dataset.area));
+        const feitasArea = daArea.filter(li => li.dataset.pagina in prog).length;
+        const nome = area.querySelector(".area__titulo").textContent.trim();
+        partes.push(`${nome}: ${feitasArea}/${daArea.length}`);
+      }
+      legendaEl.textContent = partes.join(" · ");
+    }
+    if (vazioEl) vazioEl.hidden = serie.atual > 0;
+
+    svg.replaceChildren();
+    const W = 680, H = 190;
+    const ml = 34, mr = 16, mt = 14, mb = 28;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    const pts = serie.pontos;
+    const maxN = Math.max(0, ...pts.map(p => p.n));
+    const yMax = maxN <= 4 ? 4 : maxN <= 10 ? Math.ceil(maxN * 1.25) : Math.min(serie.total, Math.ceil((maxN * 1.15) / 5) * 5);
+
+    const xOf = i => ml + (pts.length > 1 ? (iw * i) / (pts.length - 1) : iw);
+    const yOf = n => mt + ih - (n / yMax) * ih;
+
+    // Grade horizontal e rótulos do eixo Y (3 marcas limpas: 0, meio, topo).
+    const marcasY = [0, Math.round(yMax / 2), yMax];
+    for (const v of marcasY) {
+      const y = yOf(v);
+      svg.append(svgEl("line", { x1: ml, y1: y.toFixed(1), x2: W - mr, y2: y.toFixed(1), class: v === 0 ? "ev__eixo" : "ev__grade" }));
+      const txt = svgEl("text", { x: ml - 8, y: (y + 3.5).toFixed(1), class: "ev__rotulo ev__rotulo--y" });
+      txt.textContent = String(v);
+      svg.append(txt);
+    }
+
+    // Rótulos do eixo X (início, meio e hoje).
+    const idxsX = [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
+    for (const idx of idxsX) {
+      const x = xOf(idx);
+      const anc = idx === 0 ? "start" : idx === pts.length - 1 ? "end" : "middle";
+      const txt = svgEl("text", { x: x.toFixed(1), y: H - 6, "text-anchor": anc, class: "ev__rotulo" });
+      txt.textContent = idx === pts.length - 1 ? t("Hoje", "Today") : dataDiaMes(pts[idx].t);
+      svg.append(txt);
+    }
+
+    // Área em degradê e curva principal.
+    const defs = svgEl("defs");
+    const grad = svgEl("linearGradient", { id: "mk-ev-grad", x1: "0", y1: "0", x2: "0", y2: "1" });
+    grad.append(
+      svgEl("stop", { offset: "0%", "stop-color": "var(--accent)", "stop-opacity": "0.24" }),
+      svgEl("stop", { offset: "100%", "stop-color": "var(--accent)", "stop-opacity": "0" })
+    );
+    defs.append(grad);
+    svg.append(defs);
+
+    const coords = pts.map((p, i) => [xOf(i), yOf(p.n)]);
+    const linhaD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(" ");
+    const areaD = `${linhaD} L${coords[coords.length - 1][0].toFixed(1)} ${yOf(0).toFixed(1)} L${coords[0][0].toFixed(1)} ${yOf(0).toFixed(1)} Z`;
+
+    if (maxN > 0) svg.append(svgEl("path", { d: areaD, fill: "url(#mk-ev-grad)" }));
+    svg.append(svgEl("path", { d: linhaD, class: maxN > 0 ? "ev__linha" : "ev__linha ev__linha--zero" }));
+
+    // Pontos discretos nos dias em que houve avanço.
+    for (let i = 0; i < pts.length; i++) {
+      const subiu = i === 0 ? pts[i].n > serie.antes : pts[i].n > pts[i - 1].n;
+      if (subiu) {
+        svg.append(svgEl("circle", { cx: coords[i][0].toFixed(1), cy: coords[i][1].toFixed(1), r: 3.2, class: "ev__marco" }));
+      }
+    }
+
+    const ult = coords[coords.length - 1];
+    svg.append(
+      svgEl("circle", { cx: ult[0].toFixed(1), cy: ult[1].toFixed(1), r: 6.5, class: maxN > 0 ? "ev__halo" : "ev__halo ev__halo--zero" }),
+      svgEl("circle", { cx: ult[0].toFixed(1), cy: ult[1].toFixed(1), r: 3.5, class: maxN > 0 ? "ev__ponto" : "ev__ponto ev__ponto--zero" })
+    );
+
+    // Cursor interativo ao passar o ponteiro sobre o gráfico.
+    const guia = svgEl("line", { x1: ml, y1: mt, x2: ml, y2: mt + ih, class: "ev__cursor", hidden: "" });
+    const foco = svgEl("circle", { cx: ml, cy: yOf(0), r: 4.5, class: "ev__foco", hidden: "" });
+    const alvo = svgEl("rect", { x: ml, y: mt, width: iw, height: ih, fill: "transparent", class: "ev__hit" });
+    alvo.addEventListener("pointermove", e => {
+      const r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      const sx = ((e.clientX - r.left) / r.width) * W;
+      const frac = Math.max(0, Math.min(1, (sx - ml) / iw));
+      const idx = Math.round(frac * (pts.length - 1));
+      const p = pts[idx];
+      const [cx, cy] = coords[idx];
+      guia.setAttribute("x1", cx.toFixed(1));
+      guia.setAttribute("x2", cx.toFixed(1));
+      guia.removeAttribute("hidden");
+      foco.setAttribute("cx", cx.toFixed(1));
+      foco.setAttribute("cy", cy.toFixed(1));
+      foco.removeAttribute("hidden");
+      if (leituraEl) {
+        const lTxt = p.n === 1 ? t("1 lição", "1 lesson") : t(`${p.n} lições`, `${p.n} lessons`);
+        leituraEl.textContent = `${dataCurta(p.t)} · ${lTxt} (${fmtPct(p.pct)})`;
+      }
+    });
+    alvo.addEventListener("pointerleave", () => {
+      guia.setAttribute("hidden", "");
+      foco.setAttribute("hidden", "");
+      resumoPadrao();
+    });
+    svg.append(guia, foco, alvo);
+  }
+
+  for (const b of raiz.querySelectorAll("[data-periodo]")) {
+    b.addEventListener("click", () => {
+      periodoEvolucao = b.dataset.periodo;
+      for (const o of raiz.querySelectorAll("[data-periodo]")) o.setAttribute("aria-pressed", String(o === b));
+      pintarEvolucao(P.ler());
+    });
+  }
 
   // ─── Lista ───────────────────────────────────────────────────────────────
   function pintarLista() {
@@ -63,16 +335,20 @@
       ? `${feitas} of ${n} lesson${n === 1 ? "" : "s"} finished.`
       : `${feitas} de ${n} ${n === 1 ? "lição concluída" : "lições concluídas"}.`;
 
-    // Painel: porcentagem geral (arredondada para baixo, para só mostrar 100%
-    // quando tudo estiver feito) e o anel, que usa pathLength="100".
-    const pct = n ? Math.floor((100 * feitas) / n) : 0;
+    // Painel: ticker geral de evolução nos últimos 30 dias.
+    const serieGeral = serieEvolucao(prog, itens.map(li => li.dataset.pagina), 30);
     const pctEl = $("[data-conta-pct]");
-    const anel = $("[data-conta-anel]");
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (anel) anel.setAttribute("stroke-dasharray", `${pct} ${100 - pct}`);
+    const deltaEl = $("[data-conta-delta]");
+    if (pctEl) pctEl.textContent = fmtPct(serieGeral.atualPct);
+    if (deltaEl) {
+      deltaEl.textContent = fmtDeltaPct(serieGeral.deltaPct);
+      deltaEl.classList.toggle("is-positivo", serieGeral.delta > 0);
+    }
+    desenharSpark($("[data-conta-spark]"), serieGeral, "mk-spark-geral");
 
-    // Um cartão por área: quantas feitas, barra e a próxima lição não feita
-    // (na ordem do índice); com tudo feito, o link vira "Revisar" a primeira.
+    // Um cartão por área: quantas feitas, sparkline da área, barra e a
+    // próxima lição não feita (na ordem do índice).
+    let areaIdx = 0;
     for (const area of raiz.querySelectorAll("[data-area]")) {
       const daArea = itens.filter(li => li.dataset.pagina.startsWith(area.dataset.area));
       const feitasArea = daArea.filter(li => li.classList.contains("is-feita")).length;
@@ -81,6 +357,17 @@
       area.querySelector("[data-area-conta]").textContent = P.EN
         ? `${feitasArea} of ${tot} finished`
         : `${feitasArea} de ${tot} ${tot === 1 ? "concluída" : "concluídas"}`;
+
+      const serieArea = serieEvolucao(prog, daArea.map(li => li.dataset.pagina), 30);
+      const areaPct = area.querySelector("[data-area-pct]");
+      const areaDelta = area.querySelector("[data-area-delta]");
+      if (areaPct) areaPct.textContent = fmtPct(serieArea.atualPct);
+      if (areaDelta) {
+        areaDelta.textContent = serieArea.delta > 0 ? fmtDeltaPct(serieArea.deltaPct) : "";
+        areaDelta.classList.toggle("is-positivo", serieArea.delta > 0);
+      }
+      desenharSpark(area.querySelector("[data-area-spark]"), serieArea, `mk-spark-area-${areaIdx++}`);
+
       const barra = area.querySelector("[data-area-barra]");
       barra.setAttribute("aria-valuenow", String(p));
       barra.firstElementChild.style.width = `${p}%`;
@@ -110,6 +397,7 @@
       }));
       caminho.hidden = depois.length === 0;
     }
+    pintarEvolucao(prog);
     const corrigidas = pintarCorrecoes(prog, rev);
     pintarRevisar(prog, rev, corrigidas);
     aplicarFiltro();
