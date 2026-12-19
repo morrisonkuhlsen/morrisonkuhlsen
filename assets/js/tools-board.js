@@ -209,6 +209,20 @@
         [T('MÉDIA [0,' + b + ']', 'MEAN [0,' + b + ']'), num(a * b * b / 3, 0)]
       ]];
     },
+    pomodoro: function () {
+      var study = pick([25, 30, 45, 50]);
+      var brk = pick([5, 10, 15]);
+      var cycle = int(1, 6);
+      var min = int(0, study - 1), sec = pick([0, 15, 30, 45]);
+      var clock = (min < 10 ? '0' : '') + min + ':' + (sec < 10 ? '0' : '') + sec;
+      return [T('TIMER POMODORO', 'POMODORO TIMER'), [
+        [T('ESTUDO', 'STUDY'), study + ' MIN'],
+        [T('PAUSA', 'BREAK'), brk + ' MIN'],
+        [T('RESTANTE', 'REMAINING'), clock],
+        [T('CICLOS', 'CYCLES'), String(cycle)],
+        ['APP', 'BRAI.LA']
+      ]];
+    },
     problema: function () {
       return [T('PROBLEMA SEMANAL', 'WEEKLY PROBLEM'), [
         [T('TODA SEMANA', 'EVERY WEEK'), T('UM NOVO', 'A NEW ONE')],

@@ -9,7 +9,7 @@
   <ul class="home-aside__chips">
     {%- for t in tools -%}
       {%- unless t.featured -%}
-        <li><a href="{{ t.url | relative_url }}">{{ t.name }}</a></li>
+        <li><a href="{{ t.url | relative_url }}"{% if t.external %} target="_blank" rel="noopener"{% endif %}>{{ t.name }}</a></li>
       {%- endunless -%}
     {%- endfor -%}
   </ul>

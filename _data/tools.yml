@@ -14,6 +14,7 @@ pt:
   - { name: "Glossário",             url: "/pt/glossario", board: glossario }
   - { name: "Matemática elementar",  url: "/matematica-basica/", board: elementar }
   - { name: "Cálculo intuitivo",     url: "/calculo/", board: calculo }
+  - { name: "Timer Pomodoro (Brai.la)", url: "https://dantebertuzzi.github.io/braila/", external: true, board: pomodoro }
   - { name: "Problema Semanal",      url: "/problema-semanal/", external: true, featured: true, board: problema }
 
 en:
@@ -23,4 +24,5 @@ en:
   - { name: "Chi-Square Table",      url: "/chitable.html", board: chi }
   - { name: "Formulas",              url: "/en/formulas/", board: formulas }
   - { name: "Statistical tests",     url: "/en/statistical-tests/", board: testes }
+  - { name: "Pomodoro Timer (Brai.la)", url: "https://dantebertuzzi.github.io/braila/", external: true, board: pomodoro }
   - { name: "Weekly Problem",        url: "/problema-semanal/", external: true, featured: true, board: problema }
