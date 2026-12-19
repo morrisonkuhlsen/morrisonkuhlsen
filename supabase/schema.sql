@@ -102,3 +102,10 @@ $$;
 
 revoke all on function public.apagar_conta() from public, anon;
 grant execute on function public.apagar_conta() to authenticated;
+
+-- Tabelas criadas no futuro pelo postgres (painel e SQL Editor) não nascem
+-- dando privilégio nenhum aos papéis do site; o padrão do Supabase dava
+-- TRUNCATE, REFERENCES, TRIGGER e MAINTAIN, e o TRUNCATE passa por cima da
+-- RLS. Cada tabela nova recebe só o GRANT que precisar, como a de cima.
+alter default privileges for role postgres in schema public
+  revoke truncate, references, trigger, maintain on tables from anon, authenticated;

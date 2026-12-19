@@ -17,3 +17,6 @@ provas/.lake/
 
 # SDK do Supabase servido pelo próprio site (área do usuário); o vendor/ acima é o do Bundler.
 !assets/vendor/
+
+# Relatório e roteiro do teste de segurança: ficam só na máquina (o repositório é público)
+supabase/PENTEST*.md
