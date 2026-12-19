@@ -96,6 +96,35 @@
 
 
 
+/* Link da área do usuário, à esquerda do idioma. Mesma tipografia do
+   alternador de idioma; no celular estreito fica só o ícone (o rótulo
+   continua para o leitor de tela). */
+.topbar-conta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg { width: 1.05rem; height: 1.05rem; fill: currentColor; flex: none; }
+  &:hover .topbar-conta__rotulo { text-decoration: underline; }
+  &[aria-current="page"] { color: var(--accent); font-weight: 700; }
+}
+
+@media (max-width: 26rem) {
+  .topbar-conta { padding-inline: 0.5rem; }
+  .topbar-conta__rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 .lang-toggle { display: inline-flex; align-items: center; gap: 0.15rem; }
 
 .lang-toggle__item {

@@ -198,3 +198,14 @@ window.Licao = (() => {
 
   return { EN, t, fmt, forma, fmtNum, fmtExato, sup, texNum, tone, isInt, sgn, paren, same, math, el, svg, factor, saveParams, regras, renderTex };
 })();
+
+// Toda lição que usa este arquivo ganha o botão "Concluí esta lição" (área do
+// usuário, assets/js/progresso.js). Carregado daqui para não repetir a tag em
+// cada página.
+(() => {
+  if (window.Progresso || document.querySelector('script[src="/assets/js/progresso.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "/assets/js/progresso.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();

@@ -22,6 +22,7 @@ exclude:
   - CLAUDE.md
   - agents   # harness de agentes por setor; não vai para o site
   - provas   # projeto Lean das demonstrações; não vai para o site
+  - supabase # esquema SQL da área do usuário; roda no painel do Supabase
   - vendor
 
 # Deixe vazio para desligar. Só carrega em produção.

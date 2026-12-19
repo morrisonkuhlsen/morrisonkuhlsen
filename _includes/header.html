@@ -22,6 +22,18 @@
 
   <div class="topbar">
     <div class="topbar__inner">
+      {%- comment -%}
+        Área do usuário. O rótulo começa "Entrar" e o site.js troca para
+        "Minha conta" quando há sessão guardada (mk-sessao); quem decide se a
+        sessão vale é a própria página da conta.
+      {%- endcomment -%}
+      <a class="topbar-conta" href="{% if lang == 'en' %}/en/my-account{% else %}/pt/minha-conta{% endif %}"
+         data-conta-topo data-rotulo-logado="{% if lang == 'en' %}My account{% else %}Minha conta{% endif %}"
+         {% if page.ref == 'minha-conta' %}aria-current="page"{% endif %}>
+        <svg aria-hidden="true"><use href="#i-user"></use></svg>
+        <span class="topbar-conta__rotulo">{% if lang == 'en' %}Sign in{% else %}Entrar{% endif %}</span>
+      </a>
+
       {%- include lang-switch.html -%}
 
       <button class="icon-btn" type="button"

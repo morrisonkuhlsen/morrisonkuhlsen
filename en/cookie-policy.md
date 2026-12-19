@@ -1,13 +1,13 @@
 ---
 layout: page
 title: Cookie Policy
-description: Which cookies and browser storage Morrison Kuhlsen uses (preferences, Google Analytics, Google ads, SoundCloud) and how to refuse or delete each one.
+description: Which cookies and browser storage Morrison Kuhlsen uses (preferences, account, Google Analytics, ads, Turnstile) and how to refuse or delete each one.
 lang: en
 ref: cookie-policy
 permalink: /en/cookie-policy
 ---
 
-**Last updated: December 5, 2026**
+**Last updated: December 19, 2026**
 
 ### What are cookies?
 
@@ -20,15 +20,19 @@ The site itself sets no cookies. Your preferences are kept in your browser's loc
 *   light or dark theme;
 *   text size;
 *   the language chosen in code blocks (Julia, R or Python);
-*   whether you have already closed the cookie notice and other notices.
+*   whether you have already closed the cookie notice and other notices;
+*   the lessons you marked as finished.
 
-If you delete this data, the site goes back to its default options.
+If you sign in to an [account](/en/my-account), the sign-in session is also kept in `localStorage` and is used only to talk to Supabase, the service that stores the account. See item 3 of the [Privacy Policy](/en/privacy-policy).
+
+If you delete this data, the site goes back to its default options, signs you out and forgets any progress that was not in an account.
 
 ### Third-party cookies
 
 *   **Google Analytics (audience measurement):** counts visits and pages read, in aggregate. To opt out on every site, use the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 *   **Google AdSense (advertising):** when ads are shown, Google and third-party vendors use cookies to serve ads based on your visits to this and other sites. You can opt out of personalized advertising in [Google Ads Settings](https://www.google.com/settings/ads) or at [www.aboutads.info](https://www.aboutads.info).
 *   **giscus and GitHub (post comments):** to comment you sign in with GitHub, and GitHub and giscus may keep your session in the browser. See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+*   **Cloudflare Turnstile (anti-bot check):** only on the account page, when the sign-in form is shown. See the [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
 *   **SoundCloud (embedded podcasts):** on pages with SoundCloud episodes, the player may set its own cookies. See the [SoundCloud privacy policy](https://soundcloud.com/pages/privacy).
 
 ### How to refuse or delete cookies

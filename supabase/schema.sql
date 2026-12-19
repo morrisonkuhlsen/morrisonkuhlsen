@@ -1,0 +1,104 @@
+-- Área do usuário (protótipo): o progresso nas lições.
+--
+-- Rodar uma vez no SQL Editor do projeto no Supabase. O site só usa a chave
+-- pública (anon); quem garante que cada pessoa vê e muda só o que é dela são
+-- as regras de Row Level Security (RLS) abaixo. Sem RLS ligada, a chave
+-- pública daria acesso à tabela inteira.
+--
+-- O que se guarda: o endereço da lição (ex.: /matematica-basica/potencias.html)
+-- e quando ela foi marcada como concluída. Nada além disso; o e-mail fica só
+-- na tabela de usuários do próprio Supabase (auth.users).
+
+create table if not exists public.progresso (
+  user_id      uuid        not null default auth.uid()
+                           references auth.users (id) on delete cascade,
+  pagina       text        not null,
+  concluida_em timestamptz not null default now(),
+  primary key (user_id, pagina),
+  -- Só caminhos do próprio site, curtos: barra no começo, letras minúsculas,
+  -- algarismos e - _ . /. Barra a gravação de texto arbitrário na tabela.
+  constraint pagina_formato check (
+    char_length(pagina) between 2 and 200
+    and pagina ~ '^/[a-z0-9/_.-]+$'
+  ),
+  -- Data no futuro não faz sentido (folga de 1 dia para relógio adiantado).
+  constraint data_valida check (concluida_em <= now() + interval '1 day')
+);
+
+alter table public.progresso enable row level security;
+
+-- Visitante sem login (papel anon) não toca na tabela. O Supabase dá, por
+-- padrão, todos os privilégios aos dois papéis, inclusive TRUNCATE (que passa
+-- por cima da RLS): tira tudo e devolve só as quatro operações de que o site
+-- precisa, e só a quem está logado.
+revoke all on public.progresso from anon, authenticated;
+grant select, insert, update, delete on public.progresso to authenticated;
+
+-- (select auth.uid()) em vez de auth.uid(): o Postgres calcula uma vez por
+-- consulta, não uma vez por linha.
+drop policy if exists "le o proprio progresso" on public.progresso;
+create policy "le o proprio progresso" on public.progresso
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+drop policy if exists "grava o proprio progresso" on public.progresso;
+create policy "grava o proprio progresso" on public.progresso
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "atualiza o proprio progresso" on public.progresso;
+create policy "atualiza o proprio progresso" on public.progresso
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "apaga o proprio progresso" on public.progresso;
+create policy "apaga o proprio progresso" on public.progresso
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- Teto de linhas por pessoa: o site tem menos de 200 lições, então 1.000
+-- linhas é folga de sobra e impede alguém de encher o banco com uma conta só.
+create or replace function public.progresso_limite()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  -- Conta as outras lições: regravar uma que já existe (upsert) não esbarra no teto.
+  if (select count(*) from public.progresso
+      where user_id = new.user_id and pagina <> new.pagina) >= 1000 then
+    raise exception 'limite de 1000 lições por conta';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists progresso_limite on public.progresso;
+create trigger progresso_limite
+  before insert on public.progresso
+  for each row execute function public.progresso_limite();
+
+-- Apagar a conta (LGPD): o site não tem a chave de administrador, então a
+-- própria pessoa logada chama esta função, que apaga só o usuário dela.
+-- O "on delete cascade" leva junto o progresso.
+-- security definer roda com o dono da função (que pode apagar em auth.users);
+-- search_path vazio impede que alguém troque o significado dos nomes.
+create or replace function public.apagar_conta()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+begin
+  if uid is null then
+    raise exception 'é preciso estar logado';
+  end if;
+  delete from auth.users where id = uid;
+end;
+$$;
+
+revoke all on function public.apagar_conta() from public, anon;
+grant execute on function public.apagar_conta() to authenticated;

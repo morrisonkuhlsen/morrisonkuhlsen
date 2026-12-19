@@ -6,7 +6,7 @@ permalink: /search.json
   Índice de busca. Entram os posts e as páginas que têm título e layout —
   isso exclui os assets processados e as ferramentas em HTML avulso.
 {%- endcomment -%}
-{%- assign pages = site.pages | where_exp: "p", "p.title" | where_exp: "p", "p.layout" | where_exp: "p", "p.layout != 'null'" -%}
+{%- assign pages = site.pages | where_exp: "p", "p.title" | where_exp: "p", "p.layout" | where_exp: "p", "p.layout != 'null'" | where_exp: "p", "p.search != false" -%}
 {%- assign items = site.posts | concat: pages -%}
 [
 {%- comment -%}

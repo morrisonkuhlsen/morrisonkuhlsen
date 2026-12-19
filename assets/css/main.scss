@@ -15,6 +15,7 @@
 @use "search";
 @use "glossary";
 @use "registros";
+@use "conta";    // área do usuário (/pt/minha-conta)
 @use "footer";
 @use "type";    // fontes por elemento: depois dos componentes
 @use "print";   // por último: vence as anteriores sem !important

@@ -17,8 +17,12 @@
 set -euo pipefail
 
 DOMINIO="morrisonkuhlsen.com"
-CONHECIDOS="homepage www"
-PERMITIDOS="morrisonkuhlsen.com. morrisonkuhlsen.github.io."
+# send e rsend: envio de e-mail pelo Resend (login da área do usuário, via
+# SMTP do Supabase), criados em 19/12/2026. Ficam em CONHECIDOS porque não têm
+# certificado e o crt.sh não os lista; os destinos são os que o Resend mandou
+# criar para a região de São Paulo.
+CONHECIDOS="homepage www send rsend"
+PERMITIDOS="morrisonkuhlsen.com. morrisonkuhlsen.github.io. send.forge.rmta.net. rsend-sae1.forge.rmta.net."
 
 nomes=""
 ct=""

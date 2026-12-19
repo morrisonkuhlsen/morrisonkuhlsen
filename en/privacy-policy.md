@@ -1,19 +1,19 @@
 ---
 layout: page
 title: Privacy Policy
-description: What data Morrison Kuhlsen collects, why, which third-party services it uses (Google Analytics, ads, comments, SoundCloud) and how you can opt out.
+description: What data Morrison Kuhlsen collects, why, how the optional account works, which third-party services it uses and how to opt out, access or delete your data.
 lang: en
 ref: privacy-policy
 permalink: /en/privacy-policy
 ---
 
-**Last updated: December 5, 2026**
+**Last updated: December 19, 2026**
 
 This page explains what data the Morrison Kuhlsen website (morrisonkuhlsen.com) collects when you visit it, what that data is used for, and what you can do to limit it.
 
 ### 1. What the site does not collect
 
-The site has no sign-up and no forms of its own, and it does not ask for your name, email or any other personal data. The one exception is post comments, described in item 3. The calculators and simulations run in your browser: the numbers you type are not sent to us.
+The site does not ask for your name, phone number, ID number or address. It only receives personal data from you in two cases, both optional: if you create an account to keep your lesson progress (item 3) or if you comment on a post (item 4). The calculators and simulations run in your browser: the numbers you type are not sent to us.
 
 ### 2. What is stored in your browser
 
@@ -22,11 +22,47 @@ A few preferences are saved in your browser's local storage (`localStorage`) and
 *   the light or dark theme;
 *   the text size;
 *   the language chosen in code blocks (Julia, R or Python);
-*   whether you have already closed the cookie notice and other site notices.
+*   whether you have already closed the cookie notice and other site notices;
+*   the lessons you marked as finished, with the date;
+*   if you signed in to an account, the sign-in session (item 3).
 
 You can delete this data at any time by clearing the site's data in your browser settings.
 
-### 3. Third-party services
+### 3. Account and lesson progress (optional)
+
+You can mark the Elementary Math and Calculus lessons as finished without an account: in that case your progress stays only in your browser (item 2). The account exists only to carry that progress to your other devices.
+
+**What we keep if you create an account:**
+
+*   your email address;
+*   your password, if you choose to sign in with one. It is stored only in scrambled form (a hash): not even we can read it;
+*   the lessons you marked as finished and the date of each;
+*   technical access records that the sign-in service keeps for security, such as sign-in dates and IP address.
+
+We do not ask for your name or any other data, and we do not use your email for marketing: it is used only to sign in, confirm the sign-up and reset the password.
+
+**Who processes this data:**
+
+*   **Supabase**, which handles sign-in and stores the account and progress on a server in São Paulo, Brazil. See the [Supabase privacy policy](https://supabase.com/privacy).
+*   **Resend**, which sends the confirmation, sign-in link and new-password emails, from `nao-responda@morrisonkuhlsen.com`. It receives your email address and the message content. See the [Resend privacy policy](https://resend.com/legal/privacy-policy).
+*   **Cloudflare Turnstile**, the anti-bot check on the account forms. It loads only on the account page, when the sign-in form is shown, and analyzes technical browser signals (such as IP address and browser type) to tell people from bots. See the [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
+
+**Why we process this data (legal bases):**
+
+*   email, password and progress: to provide the service you asked for when you created the account (LGPD, art. 7, V; under the European GDPR, art. 6(1)(b));
+*   access records and the anti-bot check: to protect the account and the site against abuse, which is a legitimate interest (LGPD, art. 7, IX; GDPR, art. 6(1)(f)).
+
+**How long:** for as long as the account exists. There is no inactivity deadline: the account is removed only when you delete it or ask us to.
+
+**Outside Brazil:** the account and progress are stored in São Paulo, but Resend and Cloudflare are US companies and may process your email address and the technical signals outside Brazil, under the safeguards set out in their contracts and policies.
+
+**Sale and advertising:** account data is not sold, not passed to advertisers and not used to personalize ads.
+
+**Age:** the account is not intended for children under 13. If you are a parent or guardian and find that a child has created an account, write to the contact in item 8 and the account will be deleted.
+
+**How to see, take or delete your data:** on the [My account](/en/my-account) page you can export your progress to a file, erase the progress stored in your browser and **delete your account**. Deleting the account immediately removes your email, password and progress from our records at Supabase; only the providers' backups and technical logs may last a while longer, under their own policies.
+
+### 4. Third-party services
 
 #### a) Google Analytics
 
@@ -55,20 +91,32 @@ Comments at the end of posts use [giscus](https://giscus.app), which stores each
 
 Some pages embed podcast episodes from SoundCloud. When an episode loads or plays, SoundCloud may collect data and set its own cookies, under the [SoundCloud privacy policy](https://soundcloud.com/pages/privacy).
 
-### 4. Links to other sites
+### 5. Links to other sites
 
 The site links to external sites (books, documentation, databases). We do not control those sites and are not responsible for their privacy practices.
 
-### 5. Your rights
+### 6. Your rights
 
-Brazil's General Data Protection Law (LGPD, Law No. 13,709/2018) gives you, among other rights, the right to know whether your data is processed, to access it and to ask for it to be corrected or deleted. Since the site keeps no personal data of its own, browsing data stays with the services described above. You can limit it with the options given in each item, or contact us at the address below.
+Brazil's General Data Protection Law (LGPD, Law No. 13,709/2018, art. 18) gives you, among others, the right to:
 
-### 6. Changes to this policy
+*   know whether we process your data and access it;
+*   correct incomplete, inaccurate or outdated data;
+*   ask for your data to be deleted or ported to another service;
+*   know who your data is shared with (the services in items 3 and 4);
+*   object to processing based on legitimate interest.
+
+If you are in the European Union or the United Kingdom, the GDPR gives you similar rights: access, rectification, erasure, restriction, portability and objection. In other countries, local law may give you equivalent rights, and we handle the request the same way.
+
+The only personal data the site keeps is that of the optional account (item 3). You can export your progress and delete the account yourself on the [My account](/en/my-account) page; to change your email or make any other request, write to the contact in item 8. We reply within 15 days. Browsing data stays with the services in item 4, and you can limit it with the options given in each one.
+
+If you think a request was not handled, you can complain to Brazil's National Data Protection Authority ([ANPD](https://www.gov.br/anpd/pt-br)) or, outside Brazil, to the data protection authority of your country.
+
+### 7. Changes to this policy
 
 When this policy changes, the date at the top of the page is updated.
 
-### 7. Contact
+### 8. Contact
 
-Questions about this policy or your data: **morrisonkuhlsen@gmail.com**. See also the [contact page](/en/contact).
+The person responsible for the data (the controller, under the LGPD) is the author of the Morrison Kuhlsen website, who also acts as the data protection officer (encarregado). Questions about this policy or requests about your data: **morrisonkuhlsen@gmail.com**. See also the [contact page](/en/contact).
 
 See also the [Cookie Policy](/en/cookie-policy).

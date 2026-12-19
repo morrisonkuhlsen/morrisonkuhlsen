@@ -1,0 +1,146 @@
+{%- comment -%}
+  Página da área do usuário (protótipo), a mesma nas duas línguas.
+  A lista de lições vem de _data/standalone.yml: as páginas de Matemática
+  elementar e de Cálculo na língua da página, sem os índices. O JavaScript
+  (assets/js/minha-conta.js) só marca quais estão concluídas.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- if lang == "en" -%}
+  {%- assign grupos = "/en/elementary-math/|Elementary math;/en/calculus/|Calculus" | split: ";" -%}
+{%- else -%}
+  {%- assign grupos = "/matematica-basica/|Matemática elementar;/calculo/|Cálculo" | split: ";" -%}
+{%- endif -%}
+{%- assign total = 0 -%}
+
+<div class="conta" data-conta>
+
+  <section class="conta__bloco" aria-labelledby="conta-entrar-titulo">
+    <h2 id="conta-entrar-titulo">{% if lang == "en" %}Account{% else %}Conta{% endif %}</h2>
+    <p class="conta__estado" data-conta-estado role="status">
+      {%- if lang == "en" %}Loading…{% else %}Carregando…{% endif -%}
+    </p>
+
+    <noscript><p>{% if lang == "en" %}This page needs JavaScript.{% else %}Esta página precisa de JavaScript.{% endif %}</p></noscript>
+
+    <div data-conta-local hidden>
+      <p>{% if lang == "en" %}Signing in is not enabled yet. Your progress is saved <strong>only in this browser</strong>: nothing is sent anywhere. To take it to another device, use “Export” and “Import” below.{% else %}O login ainda não está ativado. O seu progresso fica salvo <strong>só neste navegador</strong>: nada é enviado para lugar nenhum. Para levá-lo a outro aparelho, use “Exportar” e “Importar”, mais abaixo.{% endif %}</p>
+    </div>
+
+    {%- comment -%}
+      Um formulário só, em quatro modos (data-modo): entrar com senha, criar
+      conta, receber link por e-mail e esqueci a senha. O JS troca os campos
+      visíveis, o autocomplete e o texto do botão. A senha vai direto para o
+      Supabase; o site não a guarda nem a vê depois do envio.
+    {%- endcomment %}
+    <form class="conta__form" data-conta-entrar data-modo="entrar" hidden novalidate>
+      <div class="conta__modos" role="group" aria-label="{% if lang == 'en' %}Sign in or create account{% else %}Entrar ou criar conta{% endif %}">
+        <button type="button" data-modo-ir="entrar" aria-pressed="true">{% if lang == "en" %}Sign in{% else %}Entrar{% endif %}</button>
+        <button type="button" data-modo-ir="criar" aria-pressed="false">{% if lang == "en" %}Create account{% else %}Criar conta{% endif %}</button>
+      </div>
+      <p class="conta__intro" data-conta-intro></p>
+
+      <label for="conta-email">{% if lang == "en" %}Email{% else %}E-mail{% endif %}</label>
+      <input id="conta-email" name="email" type="email" autocomplete="username" required maxlength="254" inputmode="email">
+
+      <div data-campo-senha>
+        <label for="conta-senha">{% if lang == "en" %}Password{% else %}Senha{% endif %}</label>
+        <div class="conta__senha">
+          <input id="conta-senha" name="senha" type="password" autocomplete="current-password" maxlength="72" aria-describedby="conta-regra-senha">
+          <button type="button" class="conta__ver" data-ver-senha="conta-senha" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
+        </div>
+      </div>
+      <div data-campo-senha2 hidden>
+        <label for="conta-senha2">{% if lang == "en" %}Repeat the password{% else %}Repita a senha{% endif %}</label>
+        <input id="conta-senha2" name="senha2" type="password" autocomplete="new-password" maxlength="72">
+      </div>
+      <p class="conta__nota" id="conta-regra-senha" data-regra-senha hidden>{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
+
+      <div class="conta__robo" data-conta-robo hidden></div>
+      <div class="conta__linha">
+        <button class="btn btn--primary" type="submit" data-conta-enviar>{% if lang == "en" %}Sign in{% else %}Entrar{% endif %}</button>
+      </div>
+      <p class="conta__atalhos">
+        <button type="button" class="conta__link" data-modo-ir="esqueci">{% if lang == "en" %}Forgot my password{% else %}Esqueci minha senha{% endif %}</button>
+        <button type="button" class="conta__link" data-modo-ir="link">{% if lang == "en" %}Sign in without a password (email link){% else %}Entrar sem senha (link por e-mail){% endif %}</button>
+        <button type="button" class="conta__link" data-modo-ir="entrar" hidden>{% if lang == "en" %}Back to sign in with password{% else %}Voltar para entrar com senha{% endif %}</button>
+      </p>
+      <p class="conta__nota">{% if lang == "en" %}Links we email you must be opened in this same browser. By signing in you agree to the{% else %}Os links que mandamos por e-mail devem ser abertos neste mesmo navegador. Ao entrar, você concorda com a{% endif %} <a href="{% if lang == 'en' %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}privacy policy{% else %}política de privacidade{% endif %}</a>.</p>
+      <div class="conta__provedores" data-conta-provedores></div>
+    </form>
+
+    {%- comment -%}
+      Nova senha: aparece quando a pessoa volta pelo link de "Esqueci minha
+      senha" (evento PASSWORD_RECOVERY) ou clica em "Trocar senha" logada.
+    {%- endcomment %}
+    <form class="conta__form" data-conta-nova-senha hidden novalidate>
+      <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
+      <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
+      <div class="conta__senha">
+        <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
+        <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
+      </div>
+      <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
+      <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
+      <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
+      <div class="conta__linha">
+        <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
+        <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+      </div>
+    </form>
+
+    <div data-conta-logado hidden>
+      <div class="conta__linha">
+        <button class="btn btn--outline" type="button" data-conta-sincronizar>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</button>
+        <button class="btn btn--outline" type="button" data-conta-trocar-senha>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</button>
+        <button class="btn btn--outline" type="button" data-conta-sair>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="conta__bloco" aria-labelledby="conta-progresso-titulo">
+    <h2 id="conta-progresso-titulo">{% if lang == "en" %}Your progress{% else %}Seu progresso{% endif %}</h2>
+    <p class="conta__resumo" data-conta-resumo aria-live="polite"></p>
+    {%- for g in grupos -%}
+      {%- assign partes = g | split: "|" -%}
+      {%- assign prefixo = partes[0] -%}
+      {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+      {%- if licoes.size > 0 %}
+    <h3>{{ partes[1] }}</h3>
+    <ul class="conta__lista">
+      {%- for l in licoes -%}
+        {%- assign total = total | plus: 1 %}
+      <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+      {%- endfor %}
+    </ul>
+      {%- endif -%}
+    {%- endfor %}
+  </section>
+
+  <section class="conta__bloco" aria-labelledby="conta-dados-titulo">
+    <h2 id="conta-dados-titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
+    <p>{% if lang == "en" %}What is stored: the address of each lesson you marked and the date. With an account, also your email, used only to sign in.{% else %}O que fica guardado: o endereço de cada lição que você marcou e a data. Com conta, também o seu e-mail, usado só para o login.{% endif %}</p>
+    <div class="conta__linha">
+      <button class="btn btn--outline" type="button" data-conta-exportar>{% if lang == "en" %}Export (JSON){% else %}Exportar (JSON){% endif %}</button>
+      <label class="btn btn--outline conta__arquivo">
+        {% if lang == "en" %}Import{% else %}Importar{% endif %}
+        <input type="file" accept="application/json,.json" data-conta-importar>
+      </label>
+    </div>
+
+    <div class="conta__perigo">
+      <button class="btn btn--outline" type="button" data-conta-limpar>{% if lang == "en" %}Erase progress from this browser{% else %}Apagar o progresso deste navegador{% endif %}</button>
+      <button class="btn btn--outline" type="button" data-conta-apagar hidden>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</button>
+      <div class="conta__confirmar" data-conta-confirmar hidden>
+        <p data-conta-confirmar-texto></p>
+        <div class="conta__linha">
+          <button class="btn btn--primary conta__botao-perigo" type="button" data-conta-confirmar-sim>{% if lang == "en" %}Yes, erase{% else %}Sim, apagar{% endif %}</button>
+          <button class="btn btn--outline" type="button" data-conta-confirmar-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script defer src="/assets/js/progresso.js"></script>
+<script defer src="/assets/js/minha-conta.js"></script>

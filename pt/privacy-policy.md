@@ -1,19 +1,19 @@
 ---
 layout: page
 title: Política de Privacidade
-description: Que dados o Morrison Kuhlsen coleta, para quê, quais serviços de terceiros usa (Google Analytics, anúncios, comentários, SoundCloud) e como você pode recusar.
+description: Que dados o Morrison Kuhlsen coleta, para quê, como funciona a conta opcional, quais serviços de terceiros usa e como recusar, acessar ou apagar seus dados.
 lang: pt
 ref: privacy-policy
 permalink: /pt/privacy-policy
 ---
 
-**Última atualização: 5 de dezembro de 2026**
+**Última atualização: 19 de dezembro de 2026**
 
 Esta página explica que dados o site Morrison Kuhlsen (morrisonkuhlsen.com) coleta quando você o visita, para que eles servem e o que você pode fazer para limitar essa coleta.
 
 ### 1. O que o site não coleta
 
-O site não tem cadastro nem formulários próprios, e não pede seu nome, e-mail ou qualquer outro dado pessoal. A única exceção são os comentários dos posts, descritos no item 3. As calculadoras e simulações rodam no seu navegador: os números que você digita não são enviados para nós.
+O site não pede seu nome, telefone, CPF ou endereço. Ele só recebe um dado pessoal seu em dois casos, ambos opcionais: se você criar uma conta para guardar o progresso nas lições (item 3) ou se comentar um post (item 4). As calculadoras e simulações rodam no seu navegador: os números que você digita não são enviados para nós.
 
 ### 2. O que fica guardado no seu navegador
 
@@ -22,11 +22,47 @@ Algumas preferências ficam salvas no armazenamento local do seu navegador (`loc
 *   o tema claro ou escuro;
 *   o tamanho do texto;
 *   a linguagem escolhida nos blocos de código (Julia, R ou Python);
-*   se você já fechou o aviso de cookies e outros avisos do site.
+*   se você já fechou o aviso de cookies e outros avisos do site;
+*   as lições que você marcou como concluídas, com a data;
+*   se você entrou numa conta, a sessão de login (item 3).
 
 Você pode apagar esses dados a qualquer momento limpando os dados do site nas configurações do navegador.
 
-### 3. Serviços de terceiros
+### 3. Conta e progresso nas lições (opcional)
+
+Você pode marcar as lições de Matemática elementar e de Cálculo como concluídas sem criar conta: nesse caso, o progresso fica só no seu navegador (item 2). A conta serve apenas para levar esse progresso para outros aparelhos.
+
+**O que guardamos se você criar uma conta:**
+
+*   o seu e-mail;
+*   a sua senha, se você escolher entrar com senha. Ela é guardada só em forma embaralhada (hash): nem nós conseguimos lê-la;
+*   as lições que você marcou como concluídas e a data de cada uma;
+*   registros técnicos de acesso que o serviço de login mantém por segurança, como datas de entrada e endereço IP.
+
+Não pedimos nome nem outro dado, e não usamos o e-mail para propaganda: ele serve só para entrar, confirmar o cadastro e recuperar a senha.
+
+**Quem trata esses dados:**
+
+*   **Supabase**, que faz o login e guarda a conta e o progresso num servidor em São Paulo. Veja a [política de privacidade do Supabase](https://supabase.com/privacy).
+*   **Resend**, que envia os e-mails de confirmação, de link de acesso e de nova senha, a partir de `nao-responda@morrisonkuhlsen.com`. Ele recebe o seu e-mail e o conteúdo da mensagem. Veja a [política de privacidade do Resend](https://resend.com/legal/privacy-policy).
+*   **Cloudflare Turnstile**, a verificação anti-robô dos formulários da conta. Ela só é carregada na página da conta, quando o formulário de login aparece, e analisa sinais técnicos do navegador (como endereço IP e tipo de navegador) para separar pessoas de robôs. Veja o [adendo de privacidade do Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
+
+**Por que tratamos esses dados (bases legais):**
+
+*   e-mail, senha e progresso: para prestar o serviço que você pediu ao criar a conta (LGPD, art. 7º, V; no GDPR europeu, art. 6(1)(b));
+*   registros de acesso e verificação anti-robô: para proteger a conta e o site contra abuso, que é um interesse legítimo (LGPD, art. 7º, IX; GDPR, art. 6(1)(f)).
+
+**Por quanto tempo:** enquanto a conta existir. Não há prazo de inatividade: a conta só some quando você a apaga ou pede a exclusão.
+
+**Fora do Brasil:** a conta e o progresso ficam em São Paulo, mas o Resend e a Cloudflare são empresas dos Estados Unidos e podem tratar o seu e-mail e os sinais técnicos fora do Brasil, conforme as garantias previstas nos contratos e nas políticas delas.
+
+**Venda e publicidade:** os dados da conta não são vendidos, não são cedidos a anunciantes e não são usados para personalizar anúncios.
+
+**Idade:** a conta não se destina a crianças com menos de 13 anos. Se você é pai, mãe ou responsável e descobrir que uma criança criou uma conta, escreva para o contato do item 8, e a conta será apagada.
+
+**Como ver, levar ou apagar os seus dados:** na página [Minha conta](/pt/minha-conta), você pode exportar o progresso num arquivo, apagar o progresso guardado no navegador e **apagar a conta**. Apagar a conta remove na hora o seu e-mail, a senha e o progresso dos nossos registros no Supabase; só cópias de segurança e registros técnicos dos fornecedores podem durar mais um tempo, conforme as políticas deles.
+
+### 4. Serviços de terceiros
 
 #### a) Google Analytics
 
@@ -55,20 +91,32 @@ Os comentários no fim dos posts usam o [giscus](https://giscus.app), que guarda
 
 Algumas páginas trazem episódios de podcast incorporados do SoundCloud. Ao carregar ou tocar um episódio, o SoundCloud pode coletar dados e usar os próprios cookies, conforme a [política de privacidade do SoundCloud](https://soundcloud.com/pages/privacy).
 
-### 4. Links para outros sites
+### 5. Links para outros sites
 
 O site tem links para sites externos (livros, documentação, bases de dados). Não controlamos esses sites e não respondemos pelas práticas de privacidade deles.
 
-### 5. Seus direitos
+### 6. Seus direitos
 
-A Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) garante a você, entre outros direitos, saber se há tratamento de dados seus, ter acesso a eles e pedir correção ou exclusão. Como o site não guarda dados pessoais próprios, os dados de navegação ficam com os serviços descritos acima. Você pode limitá-los pelas opções indicadas em cada item, ou falar com a gente pelo contato abaixo.
+A Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018, art. 18) garante a você, entre outros, os direitos de:
 
-### 6. Alterações nesta política
+*   saber se tratamos dados seus e ter acesso a eles;
+*   corrigir dados incompletos, inexatos ou desatualizados;
+*   pedir a eliminação dos dados e a portabilidade para outro serviço;
+*   saber com quem os dados são compartilhados (os serviços do item 3 e do item 4);
+*   se opor a um tratamento feito por interesse legítimo.
+
+Se você está na União Europeia ou no Reino Unido, o GDPR dá direitos parecidos: acesso, retificação, apagamento, limitação, portabilidade e oposição. Em outros países, a lei local pode dar direitos equivalentes, e atendemos o pedido da mesma forma.
+
+Os únicos dados pessoais que o site guarda são os da conta opcional (item 3). Você mesmo pode exportar o progresso e apagar a conta na página [Minha conta](/pt/minha-conta); para trocar o e-mail ou fazer qualquer outro pedido, escreva para o contato do item 8. Respondemos em até 15 dias. Os dados de navegação ficam com os serviços do item 4, e você pode limitá-los pelas opções indicadas em cada um.
+
+Se achar que um pedido não foi atendido, você pode reclamar à Autoridade Nacional de Proteção de Dados ([ANPD](https://www.gov.br/anpd/pt-br)) ou, fora do Brasil, à autoridade de proteção de dados do seu país.
+
+### 7. Alterações nesta política
 
 Quando esta política mudar, a data no alto da página será atualizada.
 
-### 7. Contato
+### 8. Contato
 
-Dúvidas sobre esta política ou sobre seus dados: **morrisonkuhlsen@gmail.com**. Veja também a página de [contato](/pt/contato).
+O responsável pelos dados (controlador, na LGPD) é o autor do site Morrison Kuhlsen, que também atua como encarregado pelo tratamento de dados. Dúvidas sobre esta política ou pedidos sobre seus dados: **morrisonkuhlsen@gmail.com**. Veja também a página de [contato](/pt/contato).
 
 Veja também a [Política de Cookies](/pt/cookie-policy).

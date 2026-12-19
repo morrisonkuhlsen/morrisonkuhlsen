@@ -1,0 +1,467 @@
+/* Página Minha conta / My account (_includes/minha-conta.html).
+ * Depende de assets/js/progresso.js (window.Progresso), carregado antes.
+ *
+ * Sem Supabase configurado: mostra o aviso de modo local e a lista.
+ * Com Supabase: entrar com e-mail e senha, criar conta (com confirmação do
+ * e-mail), esqueci a senha, link por e-mail sem senha, provedores listados em
+ * Progresso.PROVEDORES, trocar senha, sincronização, sair e apagar a conta.
+ * Nenhuma ação destrutiva usa confirm(): a confirmação aparece na página.
+ */
+(() => {
+  const P = window.Progresso;
+  const raiz = document.querySelector("[data-conta]");
+  if (!P || !raiz) return;
+  const { t } = P;
+  const $ = sel => raiz.querySelector(sel);
+
+  const estado = $("[data-conta-estado]");
+  const local = $("[data-conta-local]");
+  const form = $("[data-conta-entrar]");
+  const novaSenha = $("[data-conta-nova-senha]");
+  const logado = $("[data-conta-logado]");
+  const resumo = $("[data-conta-resumo]");
+  const btApagar = $("[data-conta-apagar]");
+  const confirmar = $("[data-conta-confirmar]");
+  const confirmarTexto = $("[data-conta-confirmar-texto]");
+  const itens = Array.from(raiz.querySelectorAll("li[data-pagina]"));
+
+  const dataCurta = iso => new Intl.DateTimeFormat(P.EN ? "en-US" : "pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(iso));
+  const dizer = msg => { estado.textContent = msg; };
+
+  // ─── Lista ───────────────────────────────────────────────────────────────
+  function pintarLista() {
+    const prog = P.ler();
+    let feitas = 0;
+    for (const li of itens) {
+      const d = prog[li.dataset.pagina];
+      li.classList.toggle("is-feita", Boolean(d));
+      // Leitor de tela: o ✓ é decorativo, então o estado vai em texto.
+      li.querySelector(".conta__data").textContent = d ? `${t("concluída em", "finished on")} ${dataCurta(d)}` : "";
+      if (d) feitas += 1;
+    }
+    const n = itens.length;
+    resumo.textContent = P.EN
+      ? `${feitas} of ${n} lesson${n === 1 ? "" : "s"} finished.`
+      : `${feitas} de ${n} ${n === 1 ? "lição concluída" : "lições concluídas"}.`;
+  }
+
+  // ─── Conta ───────────────────────────────────────────────────────────────
+  let usuarioAtual = null;
+
+  function mostrarConta(u) {
+    usuarioAtual = u;
+    form.hidden = Boolean(u);
+    logado.hidden = !u;
+    btApagar.hidden = !u;
+    if (!u) novaSenha.hidden = true;
+    // O desafio anti-robô só é carregado quando o formulário aparece.
+    if (!u) iniciarRobo();
+    if (u) dizer(t(`Você entrou como ${u.email}.`, `Signed in as ${u.email}.`));
+    else dizer(t("Você não entrou na conta. O progresso abaixo é o deste navegador.", "You are not signed in. The progress below is this browser's."));
+  }
+
+  async function sincronizar(silencioso) {
+    try {
+      const r = await P.sincronizar();
+      if (r.conectado && !silencioso) dizer(t(`Sincronizado: ${r.total} lições na conta.`, `Synced: ${r.total} lessons in your account.`));
+    } catch (e) {
+      dizer(t("Não foi possível falar com a conta agora. O progresso deste navegador continua salvo.", "Could not reach your account now. This browser's progress is still saved."));
+    }
+  }
+
+  // ─── Senha ───────────────────────────────────────────────────────────────
+  // A mesma regra configurada no painel do Supabase (Authentication → Sign In /
+  // Providers → Email): 8 caracteres ou mais, "Letters and digits". O
+  // servidor confere de novo; esta conferência só poupa uma ida e volta.
+  // Acima de 72 bytes o bcrypt do Supabase ignora o resto, por isso o teto.
+  function problemaSenha(senha) {
+    if (senha.length < 8) return t("A senha precisa ter pelo menos 8 caracteres.", "The password needs at least 8 characters.");
+    if (new TextEncoder().encode(senha).length > 72) return t("A senha pode ter no máximo 72 caracteres.", "The password can have at most 72 characters.");
+    // O Supabase só conta letras de a a z (sem acento): "çççç1234" é recusada.
+    if (!/[A-Za-z]/.test(senha) || !/\d/.test(senha)) return t("A senha precisa ter pelo menos uma letra de a a z (sem acento) e um número.", "The password needs at least one letter from a to z and one number.");
+    return null;
+  }
+
+  // Mensagem para o leitor a partir do erro do Supabase (error.code, da
+  // auth-js). Erro sem código conhecido cai na mensagem genérica.
+  function mensagemErro(error, generica) {
+    const m = {
+      invalid_credentials: t("E-mail ou senha incorretos.", "Wrong email or password."),
+      email_not_confirmed: t("Confirme o seu e-mail antes de entrar: abra o link que mandamos no cadastro.", "Confirm your email before signing in: open the link we sent when you signed up."),
+      weak_password: t("Senha fraca: use pelo menos 8 caracteres, com uma letra de a a z e um número.", "Weak password: use at least 8 characters, with a letter from a to z and a number."),
+      same_password: t("A nova senha precisa ser diferente da atual.", "The new password must differ from the current one."),
+      over_email_send_rate_limit: t("Muitos e-mails pedidos seguidos. Espere alguns minutos e tente de novo.", "Too many emails requested. Wait a few minutes and try again."),
+      over_request_rate_limit: t("Muitas tentativas seguidas. Espere alguns minutos e tente de novo.", "Too many attempts. Wait a few minutes and try again."),
+      email_address_not_authorized: t("Por enquanto o site ainda não consegue mandar e-mail para este endereço.", "For now the site cannot send email to this address yet."),
+      email_address_invalid: t("Este endereço de e-mail não é aceito.", "This email address is not accepted."),
+      signup_disabled: t("O cadastro de contas novas está fechado no momento.", "New sign-ups are closed at the moment."),
+      captcha_failed: t("A verificação anti-robô falhou ou venceu. Espere ela terminar de novo e tente outra vez.", "The anti-bot check failed or expired. Wait for it to finish again and retry."),
+      reauthentication_needed: t("Por segurança, saia e entre de novo antes de trocar a senha.", "For security, sign out and in again before changing the password."),
+    };
+    if (error && m[error.code]) return m[error.code];
+    if (error && error.status === 429) return m.over_request_rate_limit;
+    return generica;
+  }
+
+  // ─── Modos do formulário ─────────────────────────────────────────────────
+  const MODOS = {
+    entrar: { senha: true, senha2: false, auto: "current-password", botao: t("Entrar", "Sign in"),
+      intro: t("Entre para guardar o seu progresso entre aparelhos.", "Sign in to keep your progress across devices.") },
+    criar: { senha: true, senha2: true, auto: "new-password", botao: t("Criar conta", "Create account"),
+      intro: t("Crie uma conta com e-mail e senha. Vamos mandar um link para confirmar o e-mail. A conta é para quem tem 13 anos ou mais.", "Create an account with email and password. We will email you a link to confirm the address. Accounts are for people aged 13 or over.") },
+    link: { senha: false, senha2: false, botao: t("Enviar link", "Send link"),
+      intro: t("Sem senha: mandamos um link de acesso para o seu e-mail.", "No password: we email you a sign-in link.") },
+    esqueci: { senha: false, senha2: false, botao: t("Enviar link para nova senha", "Send new-password link"),
+      intro: t("Mandamos um link para o seu e-mail; ao abri-lo, você escolhe uma senha nova.", "We email you a link; when you open it, you choose a new password.") },
+  };
+
+  function irPara(modo) {
+    const cfg = MODOS[modo];
+    form.dataset.modo = modo;
+    $("[data-campo-senha]").hidden = !cfg.senha;
+    $("[data-campo-senha2]").hidden = !cfg.senha2;
+    $("[data-regra-senha]").hidden = !cfg.senha2;
+    if (cfg.senha) form.senha.autocomplete = cfg.auto;
+    $("[data-conta-enviar]").textContent = cfg.botao;
+    $("[data-conta-intro]").textContent = cfg.intro;
+    form.querySelectorAll(".conta__modos [data-modo-ir]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modoIr === modo)));
+    // Atalhos: em entrar/criar, "esqueci" e "sem senha"; nos outros, só "voltar".
+    form.querySelectorAll(".conta__atalhos [data-modo-ir]").forEach(b => {
+      b.hidden = (modo === "entrar" || modo === "criar") ? b.dataset.modoIr === "entrar" : b.dataset.modoIr !== "entrar";
+    });
+  }
+
+  function abrirNovaSenha(texto) {
+    novaSenha.hidden = false;
+    form.hidden = true;
+    logado.hidden = true;
+    novaSenha.reset();
+    if (texto) dizer(texto);
+    novaSenha.nova.focus();
+  }
+
+  // ─── Cloudflare Turnstile (anti-robô) ────────────────────────────────────
+  // O Supabase confere o token no servidor (captchaToken); cada token vale
+  // para um só pedido, então o widget é reiniciado depois de cada envio.
+  const robo = { id: null, token: "", pronto: null };
+  function iniciarRobo() {
+    if (!P.TURNSTILE_SITEKEY) return null;
+    if (robo.pronto) return robo.pronto;
+    const caixa = $("[data-conta-robo]");
+    caixa.hidden = false;
+    robo.pronto = new Promise((ok, falha) => {
+      window.mkTurnstilePronto = ok;
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=mkTurnstilePronto";
+      s.async = true;
+      s.onerror = falha;
+      document.head.appendChild(s);
+    }).then(() => {
+      robo.id = window.turnstile.render(caixa, {
+        sitekey: P.TURNSTILE_SITEKEY,
+        language: t("pt-br", "en"),
+        theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+        size: "flexible",
+        callback: tk => { robo.token = tk; },
+        "expired-callback": () => { robo.token = ""; },
+        "error-callback": () => { robo.token = ""; },
+      });
+    });
+    robo.pronto.catch(() => dizer(t("Não foi possível carregar a verificação anti-robô. Confira a conexão e recarregue a página.", "Could not load the anti-bot check. Check your connection and reload the page.")));
+    return robo.pronto;
+  }
+  function tokenRobo() {
+    if (!P.TURNSTILE_SITEKEY) return undefined;
+    return robo.token || null;
+  }
+  function reiniciarRobo() {
+    if (robo.id === null || !window.turnstile) return;
+    robo.token = "";
+    window.turnstile.reset(robo.id);
+  }
+
+  async function iniciarConta() {
+    local.hidden = true;
+    let c;
+    try {
+      c = await P.cliente();
+    } catch (e) {
+      dizer(t("Não foi possível carregar o login. Tente recarregar a página.", "Could not load sign-in. Try reloading the page."));
+      return;
+    }
+    const q = new URLSearchParams(location.search);
+    const erroUrl = q.get("error_description");
+    // Volta do link de "Esqueci minha senha": a marca vem no redirectTo.
+    const voltouRecuperacao = q.has("nova-senha");
+
+    // Escuta antes de esperar a sessão: o SDK pode emitir PASSWORD_RECOVERY
+    // ao trocar o ?code= do endereço pela sessão.
+    let recuperando = false;
+    c.auth.onAuthStateChange((evento, sessao) => {
+      if (evento === "PASSWORD_RECOVERY") recuperando = true;
+      const u = (sessao && sessao.user) || null;
+      if ((u && u.id) !== (usuarioAtual && usuarioAtual.id)) {
+        mostrarConta(u);
+        if (u) sincronizar(true);
+      }
+      if (recuperando && u) abrirNovaSenha(t("Escolha a sua nova senha.", "Choose your new password."));
+    });
+
+    const { data } = await c.auth.getSession();
+    const sessao = data && data.session;
+    mostrarConta((sessao && sessao.user) || null);
+    if (erroUrl) dizer(t("O link não funcionou (pode ter vencido ou já ter sido usado). Peça outro.", "The link did not work (it may have expired or been used already). Ask for another."));
+    // Tira ?code=…, a marca e os erros do endereço, para não ficarem no histórico.
+    if (q.has("code") || q.has("error") || erroUrl || voltouRecuperacao) history.replaceState(null, "", location.pathname);
+    if (sessao) await sincronizar(true);
+    if (sessao && (voltouRecuperacao || recuperando)) abrirNovaSenha(t("Escolha a sua nova senha.", "Choose your new password."));
+
+    // Provedores OAuth configurados.
+    const caixa = $("[data-conta-provedores]");
+    const nomes = { google: "Google", github: "GitHub" };
+    for (const p of P.PROVEDORES) {
+      if (!nomes[p]) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn--outline";
+      b.textContent = t(`Entrar com ${nomes[p]}`, `Sign in with ${nomes[p]}`);
+      b.addEventListener("click", async () => {
+        const { error } = await c.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + location.pathname } });
+        if (error) dizer(t("Não foi possível abrir o login.", "Could not open sign-in."));
+      });
+      caixa.appendChild(b);
+    }
+
+    form.querySelectorAll("[data-modo-ir]").forEach(b => b.addEventListener("click", () => {
+      irPara(b.dataset.modoIr);
+      dizer("");
+      form.email.focus();
+    }));
+    raiz.querySelectorAll("[data-ver-senha]").forEach(b => b.addEventListener("click", () => {
+      const campo = document.getElementById(b.dataset.verSenha);
+      const ver = campo.type === "password";
+      campo.type = ver ? "text" : "password";
+      b.setAttribute("aria-pressed", String(ver));
+      b.textContent = ver ? t("Ocultar", "Hide") : t("Mostrar", "Show");
+    }));
+    irPara("entrar");
+
+    const volta = location.origin + location.pathname;
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const modo = form.dataset.modo;
+      const email = form.email.value.trim();
+      // A validação de verdade é a do Supabase; esta só evita envios inúteis.
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        dizer(t("Escreva um e-mail válido, como nome@exemplo.com.", "Enter a valid email, like name@example.com."));
+        form.email.focus();
+        return;
+      }
+      const senha = form.senha.value;
+      if (modo === "entrar" && !senha) {
+        dizer(t("Escreva a sua senha.", "Enter your password."));
+        form.senha.focus();
+        return;
+      }
+      if (modo === "criar") {
+        const p = problemaSenha(senha);
+        if (p) { dizer(p); form.senha.focus(); return; }
+        if (senha !== form.senha2.value) {
+          dizer(t("As duas senhas não são iguais.", "The two passwords do not match."));
+          form.senha2.focus();
+          return;
+        }
+      }
+
+      const captchaToken = tokenRobo();
+      if (captchaToken === null) {
+        dizer(t("Espere a verificação anti-robô, logo acima do botão, terminar e tente de novo.", "Wait for the anti-bot check, just above the button, to finish and try again."));
+        return;
+      }
+
+      const bt = $("[data-conta-enviar]");
+      bt.disabled = true;
+      try {
+        if (modo === "entrar") {
+          const { error } = await c.auth.signInWithPassword({ email, password: senha, options: { captchaToken } });
+          if (error) dizer(mensagemErro(error, t("Não foi possível entrar agora. Tente de novo.", "Could not sign in now. Try again.")));
+          else form.reset();
+          // Com sucesso, o onAuthStateChange mostra a conta e sincroniza.
+        } else if (modo === "criar") {
+          const { data: d, error } = await c.auth.signUp({ email, password: senha, options: { emailRedirectTo: volta, captchaToken } });
+          if (error) dizer(mensagemErro(error, t("Não foi possível criar a conta agora. Tente de novo.", "Could not create the account now. Try again.")));
+          else if (d && d.session) form.reset(); // confirmação de e-mail desligada no painel
+          else {
+            // O Supabase responde igual quando o e-mail já tem conta (para não
+            // revelar quem é cadastrado); a frase cobre os dois casos.
+            form.reset();
+            irPara("entrar");
+            dizer(t(`Se ${email} ainda não tinha conta, mandamos um link de confirmação para lá. Abra-o neste navegador e depois entre com a senha.`,
+              `If ${email} did not have an account yet, we sent a confirmation link there. Open it in this browser, then sign in with your password.`));
+          }
+        } else if (modo === "link") {
+          const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: volta, captchaToken } });
+          dizer(error
+            ? mensagemErro(error, t("Não foi possível enviar o link. Confira o e-mail e tente de novo.", "Could not send the link. Check the email and try again."))
+            : t(`Link enviado para ${email}. Abra o e-mail neste navegador para entrar.`, `Link sent to ${email}. Open the email in this browser to sign in.`));
+        } else if (modo === "esqueci") {
+          const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: `${volta}?nova-senha=1`, captchaToken });
+          dizer(error
+            ? mensagemErro(error, t("Não foi possível enviar o link. Tente de novo.", "Could not send the link. Try again."))
+            : t(`Se ${email} tem conta, mandamos um link para criar uma senha nova. Abra-o neste navegador.`, `If ${email} has an account, we sent a link to set a new password. Open it in this browser.`));
+        }
+      } catch (err) {
+        dizer(t("Não foi possível falar com o servidor. Confira a conexão e tente de novo.", "Could not reach the server. Check your connection and try again."));
+      } finally {
+        bt.disabled = false;
+        reiniciarRobo();
+      }
+    });
+
+    novaSenha.addEventListener("submit", async e => {
+      e.preventDefault();
+      const nova = novaSenha.nova.value;
+      const p = problemaSenha(nova);
+      if (p) { dizer(p); novaSenha.nova.focus(); return; }
+      if (nova !== novaSenha.nova2.value) {
+        dizer(t("As duas senhas não são iguais.", "The two passwords do not match."));
+        novaSenha.nova2.focus();
+        return;
+      }
+      const bt = novaSenha.querySelector("button[type=submit]");
+      bt.disabled = true;
+      const { error } = await c.auth.updateUser({ password: nova }).catch(() => ({ error: {} }));
+      bt.disabled = false;
+      if (error) {
+        dizer(mensagemErro(error, t("Não foi possível salvar a senha. Tente de novo.", "Could not save the password. Try again.")));
+        return;
+      }
+      recuperando = false;
+      novaSenha.hidden = true;
+      mostrarConta(usuarioAtual);
+      dizer(t("Senha nova salva. Use-a da próxima vez que entrar.", "New password saved. Use it next time you sign in."));
+    });
+    $("[data-nova-cancelar]").addEventListener("click", () => {
+      recuperando = false;
+      novaSenha.hidden = true;
+      mostrarConta(usuarioAtual);
+    });
+    $("[data-conta-trocar-senha]").addEventListener("click", () => abrirNovaSenha(""));
+
+    $("[data-conta-sincronizar]").addEventListener("click", () => sincronizar(false));
+
+    $("[data-conta-sair]").addEventListener("click", async () => {
+      // scope "local": sai só deste navegador; outros aparelhos continuam logados.
+      await c.auth.signOut({ scope: "local" });
+      mostrarConta(null);
+    });
+  }
+
+  // ─── Confirmação na página ───────────────────────────────────────────────
+  let acaoPendente = null;
+  function pedirConfirmacao(texto, acao) {
+    confirmarTexto.textContent = texto;
+    acaoPendente = acao;
+    confirmar.hidden = false;
+    $("[data-conta-confirmar-nao]").focus();
+  }
+  function fecharConfirmacao() {
+    confirmar.hidden = true;
+    acaoPendente = null;
+  }
+  $("[data-conta-confirmar-nao]").addEventListener("click", fecharConfirmacao);
+  $("[data-conta-confirmar-sim]").addEventListener("click", async () => {
+    const acao = acaoPendente;
+    fecharConfirmacao();
+    if (acao) await acao();
+  });
+
+  $("[data-conta-limpar]").addEventListener("click", () => {
+    pedirConfirmacao(
+      usuarioAtual
+        ? t("Apagar as marcações deste navegador? As da conta continuam lá e voltam na próxima sincronização.", "Erase the marks in this browser? Those in your account stay there and come back at the next sync.")
+        : t("Apagar todas as marcações deste navegador? Não dá para desfazer, a não ser que você tenha exportado antes.", "Erase all marks in this browser? This cannot be undone unless you exported first."),
+      async () => {
+        P.gravar({});
+        dizer(t("Progresso deste navegador apagado.", "This browser's progress was erased."));
+      });
+  });
+
+  btApagar.addEventListener("click", () => {
+    pedirConfirmacao(
+      t("Apagar a conta e todo o progresso guardado nela? Não dá para desfazer. O progresso deste navegador fica.", "Delete your account and all progress stored in it? This cannot be undone. This browser's progress stays."),
+      async () => {
+        const c = await P.cliente();
+        const { error } = await c.rpc("apagar_conta");
+        if (error) {
+          dizer(t("Não foi possível apagar a conta agora. Tente de novo ou escreva pela página de contato.", "Could not delete the account now. Try again or write through the contact page."));
+          return;
+        }
+        // O usuário já não existe no servidor: a sessão guardada sai daqui
+        // mesmo que o pedido de logout responda com erro.
+        await c.auth.signOut({ scope: "local" }).catch(() => {});
+        try { localStorage.removeItem("mk-sessao"); } catch (e) {}
+        mostrarConta(null);
+        dizer(t("Conta apagada.", "Account deleted."));
+      });
+  });
+
+  // ─── Exportar e importar ─────────────────────────────────────────────────
+  $("[data-conta-exportar]").addEventListener("click", () => {
+    const corpo = JSON.stringify({ site: "morrisonkuhlsen.com", versao: 1, exportado_em: new Date().toISOString(), progresso: P.ler() }, null, 2);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([corpo], { type: "application/json" }));
+    a.download = "morrisonkuhlsen-progresso.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  $("[data-conta-importar]").addEventListener("change", async e => {
+    const arquivo = e.target.files[0];
+    e.target.value = "";
+    if (!arquivo) return;
+    // 1 MB é muito mais do que o progresso de todas as lições ocupa.
+    if (arquivo.size > 1024 * 1024) {
+      dizer(t("Arquivo grande demais para ser um progresso exportado daqui.", "File too large to be progress exported from here."));
+      return;
+    }
+    let dados;
+    try {
+      dados = JSON.parse(await arquivo.text());
+    } catch (err) {
+      dizer(t("O arquivo não é um JSON válido.", "The file is not valid JSON."));
+      return;
+    }
+    const bruto = dados && typeof dados.progresso === "object" && !Array.isArray(dados.progresso) ? dados.progresso : null;
+    if (!bruto) {
+      dizer(t("O arquivo não tem o formato do progresso exportado por esta página.", "The file does not have the format exported by this page."));
+      return;
+    }
+    const novo = {};
+    let ignoradas = 0;
+    for (const [p, d] of Object.entries(bruto)) {
+      if (P.paginaValida(p) && P.dataValida(d) && Date.parse(d) <= Date.now() + 864e5) novo[p] = new Date(d).toISOString();
+      else ignoradas += 1;
+    }
+    P.gravar(P.unir(P.ler(), novo));
+    const n = Object.keys(novo).length;
+    const pt = `${n === 1 ? "Importada 1 marcação" : `Importadas ${n} marcações`}${ignoradas ? ` (${ignoradas === 1 ? "1 ignorada" : `${ignoradas} ignoradas`} por formato inválido)` : ""}.`;
+    const en = `Imported ${n} mark${n === 1 ? "" : "s"}${ignoradas ? ` (${ignoradas} skipped, invalid format)` : ""}.`;
+    dizer(t(pt, en));
+    if (usuarioAtual) await sincronizar(true);
+  });
+
+  // ─── Início ──────────────────────────────────────────────────────────────
+  window.addEventListener("storage", e => { if (e.key === "mk-progresso") pintarLista(); });
+  document.addEventListener("mk-progresso", pintarLista);
+  pintarLista();
+
+  if (P.configurado()) {
+    iniciarConta();
+  } else {
+    local.hidden = false;
+    dizer(t("Modo local: sem login.", "Local mode: no sign-in."));
+  }
+})();

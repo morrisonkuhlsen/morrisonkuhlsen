@@ -14,3 +14,6 @@ __pycache__/
 
 # Lean: dependências e compilação do projeto de provas (refeitas com `lake exe cache get`)
 provas/.lake/
+
+# SDK do Supabase servido pelo próprio site (área do usuário); o vendor/ acima é o do Bundler.
+!assets/vendor/

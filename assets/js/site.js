@@ -859,8 +859,21 @@
     });
   }
 
+  /* ── Link da conta no topo ───────────────────────────────────────────────
+     "Entrar" vira "Minha conta" quando há sessão do Supabase guardada neste
+     navegador (chave mk-sessao, ver assets/js/progresso.js). Só o rótulo
+     muda: o SDK não é carregado aqui. */
+  function initContaTopo() {
+    var link = document.querySelector('[data-conta-topo]');
+    if (!link) return;
+    var logado = false;
+    try { logado = Boolean(localStorage.getItem('mk-sessao')); } catch (e) {}
+    if (logado) link.querySelector('.topbar-conta__rotulo').textContent = link.getAttribute('data-rotulo-logado');
+  }
+
   function init() {
     initHeader();
+    initContaTopo();
     initBrandRipple();
     initMegaMenu();
     initDrawer();

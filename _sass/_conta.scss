@@ -1,0 +1,221 @@
+/* Área do usuário: Minha conta / My account (_includes/minha-conta.html).
+   Só tokens, para valer nos dois temas. Os botões são os .btn do site. */
+
+.conta__bloco {
+  margin: 0 0 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+
+  &:first-child { border-top: 0; padding-top: 0; }
+}
+
+.conta__estado { font-weight: 600; }
+
+.conta__form label {
+  display: block;
+  margin: 0.9rem 0 0.35rem;
+  font-weight: 600;
+}
+
+.conta__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.conta__form {
+  max-width: 34rem;
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .conta__linha { margin-top: 1rem; }
+  h3 { margin-top: 0; }
+}
+
+/* Entrar | Criar conta: dois botões colados, o ativo preenchido. */
+.conta__modos {
+  display: inline-flex;
+  margin: 0.5rem 0 0.25rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  button {
+    padding: 0.45rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+}
+
+.conta__intro { color: var(--ink-soft); }
+
+/* Campo de senha com o botão Mostrar/Ocultar dentro da mesma linha. */
+.conta__senha {
+  display: flex;
+  gap: 0.4rem;
+
+  input { flex: 1 1 auto; min-width: 0; }
+}
+
+.conta__ver {
+  flex: none;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-alt);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+.conta__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin: 0.5rem 0;
+}
+
+/* Botão com cara de link: ação na página, não navegação. */
+.conta__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+}
+
+/* .btn é inline-flex sem borda; nos <button> desta página falta o cursor e
+   a fonte herdada. */
+.conta button.btn,
+.conta .conta__arquivo {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.conta button.btn:disabled { opacity: 0.6; cursor: progress; }
+
+.conta .btn:focus-visible,
+.conta__arquivo:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.conta__nota { color: var(--ink-soft); font-size: var(--step--1); }
+
+.conta__provedores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  &:empty { display: none; }
+}
+
+/* O input de arquivo some dentro do rótulo com cara de botão, mas continua
+   no teclado (focus-within acima). */
+.conta__arquivo {
+  position: relative;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.conta__resumo { font-weight: 600; }
+
+.conta__lista {
+  list-style: none;
+  padding: 0;
+  columns: 2 18rem;
+  column-gap: 2rem;
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin: 0 0 0.35rem;
+    break-inside: avoid;
+  }
+}
+
+/* Caixinha vazia; com a lição concluída, preenchida e com ✓ (forma, não só cor). */
+.conta__marca {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--ink-faint);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  line-height: 1;
+  transform: translateY(0.15em);
+}
+
+.conta__lista li.is-feita .conta__marca {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+
+  &::before { content: "✓"; font-weight: 700; }
+}
+
+.conta__data { display: block; color: var(--ink-soft); font-size: var(--step--1); }
+.conta__data:empty { display: none; }
+
+.conta__perigo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.conta__confirmar {
+  flex-basis: 100%;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--mk-tint-danger);
+
+  p { margin: 0 0 0.5rem; }
+}
+
+@media print {
+  .conta__bloco:first-child,
+  .conta__bloco:last-child { display: none; }
+}
+
+// Widget do Cloudflare Turnstile: ocupa a largura do formulário.
+.conta__robo {
+  margin: 0.75rem 0 0.25rem;
+  min-height: 65px;
+  max-width: 28rem;
+}
