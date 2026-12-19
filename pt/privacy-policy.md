@@ -37,6 +37,7 @@ Você pode marcar as lições de Matemática elementar e de Cálculo como conclu
 *   o seu e-mail;
 *   a sua senha, se você escolher entrar com senha. Ela é guardada só em forma embaralhada (hash): nem nós conseguimos lê-la;
 *   as lições que você marcou como concluídas e a data de cada uma;
+*   o idioma em que você criou a conta (português ou inglês), para os e-mails de acesso saírem nessa língua;
 *   registros técnicos de acesso que o serviço de login mantém por segurança, como datas de entrada e endereço IP.
 
 Não pedimos nome nem outro dado, e não usamos o e-mail para propaganda: ele serve só para entrar, confirmar o cadastro e recuperar a senha.

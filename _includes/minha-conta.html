@@ -92,80 +92,141 @@
     </div>
   </section>
 
-  <div class="reading conta__corpo" data-conta-corpo hidden>
-    {%- comment -%}
-      Bloco da conta, só com login: a mensagem de estado vem para cá, mais
-      os botões e o formulário de nova senha (que também aparece na volta do
-      link de "Esqueci a senha").
-    {%- endcomment %}
-    <section class="conta__bloco conta__logado" data-conta-logado hidden aria-labelledby="conta-titulo">
-      <h1 id="conta-titulo" class="page-header__title">{% if lang == "en" %}My account{% else %}Minha conta{% endif %}</h1>
-      <div data-estado-logado></div>
-      <div class="conta__linha" data-conta-acoes>
-        <button class="btn btn--outline" type="button" data-conta-sincronizar>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</button>
-        <button class="btn btn--outline" type="button" data-conta-trocar-senha>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</button>
-        <button class="btn btn--outline" type="button" data-conta-sair>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</button>
+  {%- comment -%}
+    Painel com login (rework de 19/12/2026): faixa de boas-vindas com o
+    resumo do progresso, um cartão por área com barra e "continuar", a lista
+    de lições com filtro e, ao lado, os cartões da conta (sincronização,
+    segurança, dados e zona de perigo). Os data-* são os que o
+    minha-conta.js usa.
+  {%- endcomment %}
+  <div class="painel" data-conta-corpo hidden>
+    <section class="painel__topo" data-conta-logado hidden aria-labelledby="conta-titulo">
+      <div class="painel__topo-grade">
+        <div class="painel__ola">
+          <p class="painel__sobre">{% if lang == "en" %}My account{% else %}Minha conta{% endif %}</p>
+          <h1 id="conta-titulo" class="painel__titulo">{% if lang == "en" %}Welcome back{% else %}Que bom ver você de novo{% endif %}</h1>
+          <p class="painel__email" data-conta-email></p>
+          <div class="painel__estado" data-estado-logado></div>
+        </div>
+        <div class="painel__geral" aria-hidden="true">
+          <svg class="painel__anel" viewBox="0 0 120 120" width="132" height="132">
+            <circle class="painel__anel-fundo" cx="60" cy="60" r="52"></circle>
+            <circle class="painel__anel-valor" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 100" data-conta-anel></circle>
+          </svg>
+          <span class="painel__pct" data-conta-pct>0%</span>
+        </div>
+        <p class="painel__resumo" data-conta-resumo aria-live="polite"></p>
       </div>
-
-      <form class="conta__form" data-conta-nova-senha hidden novalidate>
-        <h2>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h2>
-        <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
-        <div class="conta__senha">
-          <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
-          <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
-        </div>
-        <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
-        <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
-        <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
-        <div class="conta__linha">
-          <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
-          <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
-        </div>
-      </form>
     </section>
 
-  <section class="conta__bloco" aria-labelledby="conta-progresso-titulo">
-    <h2 id="conta-progresso-titulo">{% if lang == "en" %}Your progress{% else %}Seu progresso{% endif %}</h2>
-    <p class="conta__resumo" data-conta-resumo aria-live="polite"></p>
-    {%- for g in grupos -%}
-      {%- assign partes = g | split: "|" -%}
-      {%- assign prefixo = partes[0] -%}
-      {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
-      {%- if licoes.size > 0 %}
-    <h3>{{ partes[1] }}</h3>
-    <ul class="conta__lista">
-      {%- for l in licoes -%}
-        {%- assign total = total | plus: 1 %}
-      <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
-      {%- endfor %}
-    </ul>
-      {%- endif -%}
-    {%- endfor %}
-  </section>
+    <div class="painel__grade">
+      <div class="painel__principal">
+        <section class="painel__bloco" aria-labelledby="conta-areas-titulo">
+          <h2 id="conta-areas-titulo" class="painel__h2">{% if lang == "en" %}Your areas{% else %}Suas áreas{% endif %}</h2>
+          <div class="painel__areas">
+            {%- for g in grupos -%}
+              {%- assign partes = g | split: "|" -%}
+              {%- assign prefixo = partes[0] -%}
+              {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+              {%- if licoes.size > 0 %}
+            <article class="area" data-area="{{ prefixo }}">
+              <h3 class="area__titulo"><a href="{{ prefixo }}">{{ partes[1] }}</a></h3>
+              <p class="area__conta" data-area-conta></p>
+              <div class="area__barra" role="progressbar" aria-label="{{ partes[1] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
+              <a class="area__seguir" href="{{ licoes.first.url }}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
+            </article>
+              {%- endif -%}
+            {%- endfor %}
+          </div>
+        </section>
 
-  <section class="conta__bloco" aria-labelledby="conta-dados-titulo">
-    <h2 id="conta-dados-titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
-    <p>{% if lang == "en" %}What is stored: the address of each lesson you marked and the date. With an account, also your email, used only to sign in.{% else %}O que fica guardado: o endereço de cada lição que você marcou e a data. Com conta, também o seu e-mail, usado só para o login.{% endif %}</p>
-    <div class="conta__linha">
-      <button class="btn btn--outline" type="button" data-conta-exportar>{% if lang == "en" %}Export (JSON){% else %}Exportar (JSON){% endif %}</button>
-      <label class="btn btn--outline conta__arquivo">
-        {% if lang == "en" %}Import{% else %}Importar{% endif %}
-        <input type="file" accept="application/json,.json" data-conta-importar>
-      </label>
-    </div>
-
-    <div class="conta__perigo">
-      <button class="btn btn--outline" type="button" data-conta-limpar>{% if lang == "en" %}Erase progress from this browser{% else %}Apagar o progresso deste navegador{% endif %}</button>
-      <button class="btn btn--outline" type="button" data-conta-apagar hidden>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</button>
-      <div class="conta__confirmar" data-conta-confirmar hidden>
-        <p data-conta-confirmar-texto></p>
-        <div class="conta__linha">
-          <button class="btn btn--primary conta__botao-perigo" type="button" data-conta-confirmar-sim>{% if lang == "en" %}Yes, erase{% else %}Sim, apagar{% endif %}</button>
-          <button class="btn btn--outline" type="button" data-conta-confirmar-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
-        </div>
+        <section class="painel__bloco" aria-labelledby="conta-progresso-titulo">
+          <div class="painel__cabeca">
+            <h2 id="conta-progresso-titulo" class="painel__h2">{% if lang == "en" %}Lessons{% else %}Lições{% endif %}</h2>
+            <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Show{% else %}Mostrar{% endif %}">
+              <button type="button" data-filtro="todas" aria-pressed="true">{% if lang == "en" %}All{% else %}Todas{% endif %}</button>
+              <button type="button" data-filtro="feitas" aria-pressed="false">{% if lang == "en" %}Finished{% else %}Concluídas{% endif %}</button>
+              <button type="button" data-filtro="faltam" aria-pressed="false">{% if lang == "en" %}To do{% else %}A fazer{% endif %}</button>
+            </div>
+          </div>
+          {%- for g in grupos -%}
+            {%- assign partes = g | split: "|" -%}
+            {%- assign prefixo = partes[0] -%}
+            {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+            {%- if licoes.size > 0 %}
+          <h3 class="painel__h3">{{ partes[1] }}</h3>
+          <ul class="conta__lista painel__lista">
+            {%- for l in licoes -%}
+              {%- assign total = total | plus: 1 %}
+            <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+            {%- endfor %}
+          </ul>
+            {%- endif -%}
+          {%- endfor %}
+          <p class="painel__vazio" data-filtro-vazio hidden>{% if lang == "en" %}Nothing here yet.{% else %}Nada aqui ainda.{% endif %}</p>
+        </section>
       </div>
+
+      <aside class="painel__lado" aria-label="{% if lang == "en" %}Account settings{% else %}Configurações da conta{% endif %}">
+        <section class="cartao" aria-labelledby="cartao-sinc">
+          <h2 id="cartao-sinc" class="cartao__titulo">{% if lang == "en" %}Sync{% else %}Sincronização{% endif %}</h2>
+          <p class="cartao__texto">{% if lang == "en" %}Your marks are saved in this browser and in your account, so they follow you to other devices.{% else %}Suas marcações ficam neste navegador e na sua conta, e seguem você para outros aparelhos.{% endif %}</p>
+          <div class="conta__linha" data-conta-acoes>
+            <button class="btn btn--outline" type="button" data-conta-sincronizar>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</button>
+          </div>
+        </section>
+
+        <section class="cartao" aria-labelledby="cartao-seg">
+          <h2 id="cartao-seg" class="cartao__titulo">{% if lang == "en" %}Security{% else %}Segurança{% endif %}</h2>
+          <div class="conta__linha">
+            <button class="btn btn--outline" type="button" data-conta-trocar-senha>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</button>
+            <button class="btn btn--outline" type="button" data-conta-sair>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</button>
+          </div>
+          <form class="conta__form" data-conta-nova-senha hidden novalidate>
+            <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
+            <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
+            <div class="conta__senha">
+              <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
+              <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
+            </div>
+            <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
+            <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
+            <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
+            <div class="conta__linha">
+              <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
+              <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="cartao" aria-labelledby="conta-dados-titulo">
+          <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
+          <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked and the date, plus your email (used only to sign in) and the language of your emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou e a data, mais o seu e-mail (usado só para o login) e o idioma dos e-mails.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
+          <div class="conta__linha">
+            <button class="btn btn--outline" type="button" data-conta-exportar>{% if lang == "en" %}Export (JSON){% else %}Exportar (JSON){% endif %}</button>
+            <label class="btn btn--outline conta__arquivo">
+              {% if lang == "en" %}Import{% else %}Importar{% endif %}
+              <input type="file" accept="application/json,.json" data-conta-importar>
+            </label>
+          </div>
+        </section>
+
+        <section class="cartao cartao--perigo" aria-labelledby="cartao-perigo">
+          <h2 id="cartao-perigo" class="cartao__titulo">{% if lang == "en" %}Danger zone{% else %}Zona de perigo{% endif %}</h2>
+          <div class="conta__perigo">
+            <button class="btn btn--outline" type="button" data-conta-limpar>{% if lang == "en" %}Erase progress from this browser{% else %}Apagar o progresso deste navegador{% endif %}</button>
+            <button class="btn btn--outline" type="button" data-conta-apagar hidden>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</button>
+            <div class="conta__confirmar" data-conta-confirmar hidden>
+              <p data-conta-confirmar-texto></p>
+              <div class="conta__linha">
+                <button class="btn btn--primary conta__botao-perigo" type="button" data-conta-confirmar-sim>{% if lang == "en" %}Yes, erase{% else %}Sim, apagar{% endif %}</button>
+                <button class="btn btn--outline" type="button" data-conta-confirmar-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
     </div>
-  </section>
   </div>
 
 </div>

@@ -52,6 +52,68 @@
     resumo.textContent = P.EN
       ? `${feitas} of ${n} lesson${n === 1 ? "" : "s"} finished.`
       : `${feitas} de ${n} ${n === 1 ? "lição concluída" : "lições concluídas"}.`;
+
+    // Painel: porcentagem geral (arredondada para baixo, para só mostrar 100%
+    // quando tudo estiver feito) e o anel, que usa pathLength="100".
+    const pct = n ? Math.floor((100 * feitas) / n) : 0;
+    const pctEl = $("[data-conta-pct]");
+    const anel = $("[data-conta-anel]");
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (anel) anel.setAttribute("stroke-dasharray", `${pct} ${100 - pct}`);
+
+    // Um cartão por área: quantas feitas, barra e a próxima lição não feita
+    // (na ordem do índice); com tudo feito, o link vira "Revisar" a primeira.
+    for (const area of raiz.querySelectorAll("[data-area]")) {
+      const daArea = itens.filter(li => li.dataset.pagina.startsWith(area.dataset.area));
+      const feitasArea = daArea.filter(li => li.classList.contains("is-feita")).length;
+      const tot = daArea.length;
+      const p = tot ? Math.floor((100 * feitasArea) / tot) : 0;
+      area.querySelector("[data-area-conta]").textContent = P.EN
+        ? `${feitasArea} of ${tot} finished`
+        : `${feitasArea} de ${tot} ${tot === 1 ? "concluída" : "concluídas"}`;
+      const barra = area.querySelector("[data-area-barra]");
+      barra.setAttribute("aria-valuenow", String(p));
+      barra.firstElementChild.style.width = `${p}%`;
+      const proxima = daArea.find(li => !li.classList.contains("is-feita"));
+      const seguir = area.querySelector("[data-area-seguir]");
+      const alvo = (proxima || daArea[0]);
+      if (alvo) {
+        const a = alvo.querySelector("a");
+        seguir.href = a.getAttribute("href");
+        const titulo = a.textContent.split(" — ")[0];
+        seguir.textContent = !proxima
+          ? t(`Revisar: ${titulo}`, `Review: ${titulo}`)
+          : feitasArea === 0 ? t(`Começar: ${titulo}`, `Start: ${titulo}`) : t(`Continuar: ${titulo}`, `Continue: ${titulo}`);
+      }
+    }
+    aplicarFiltro();
+  }
+
+  // ─── Filtro da lista (Todas / Concluídas / A fazer) ──────────────────────
+  let filtro = "todas";
+  function aplicarFiltro() {
+    let visiveis = 0;
+    for (const li of itens) {
+      const feita = li.classList.contains("is-feita");
+      const mostra = filtro === "todas" || (filtro === "feitas" ? feita : !feita);
+      li.hidden = !mostra;
+      if (mostra) visiveis += 1;
+    }
+    // Título da área some quando a lista dela fica vazia.
+    for (const ul of raiz.querySelectorAll(".painel__lista")) {
+      const vazia = !ul.querySelector("li:not([hidden])");
+      ul.hidden = vazia;
+      if (ul.previousElementSibling) ul.previousElementSibling.hidden = vazia;
+    }
+    const vazio = $("[data-filtro-vazio]");
+    if (vazio) vazio.hidden = visiveis > 0;
+  }
+  for (const b of raiz.querySelectorAll("[data-filtro]")) {
+    b.addEventListener("click", () => {
+      filtro = b.dataset.filtro;
+      for (const o of raiz.querySelectorAll("[data-filtro]")) o.setAttribute("aria-pressed", String(o === b));
+      aplicarFiltro();
+    });
   }
 
   // ─── Conta ───────────────────────────────────────────────────────────────
@@ -73,7 +135,10 @@
     if (!u) novaSenha.hidden = true;
     // O desafio anti-robô só é carregado quando o formulário aparece.
     if (!u) iniciarRobo();
-    if (u) dizer(t(`Você entrou como ${u.email}.`, `Signed in as ${u.email}.`));
+    // O e-mail fica no topo do painel; a linha de estado é para avisos.
+    const emailEl = $("[data-conta-email]");
+    if (emailEl) emailEl.textContent = u ? u.email : "";
+    if (u) dizer("");
     // Sem login, o cartão já diz o que fazer; a mensagem fica para avisos e erros.
     else dizer("");
   }
@@ -315,7 +380,7 @@
           else form.reset();
           // Com sucesso, o onAuthStateChange mostra a conta e sincroniza.
         } else if (modo === "criar") {
-          const { data: d, error } = await c.auth.signUp({ email, password: senha, options: { emailRedirectTo: volta, captchaToken } });
+          const { data: d, error } = await c.auth.signUp({ email, password: senha, options: { emailRedirectTo: volta, captchaToken, data: { idioma: P.EN ? "en" : "pt" } } });
           if (error) dizer(mensagemErro(error, t("Não foi possível criar a conta agora. Tente de novo.", "Could not create the account now. Try again.")));
           else if (d && d.session) form.reset(); // confirmação de e-mail desligada no painel
           else {
@@ -327,7 +392,7 @@
               `If ${email} did not have an account yet, we sent a confirmation link there. Open it in this browser, then sign in with your password.`));
           }
         } else if (modo === "link") {
-          const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: volta, captchaToken } });
+          const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: volta, captchaToken, data: { idioma: P.EN ? "en" : "pt" } } });
           dizer(error
             ? mensagemErro(error, t("Não foi possível enviar o link. Confira o e-mail e tente de novo.", "Could not send the link. Check the email and try again."))
             : t(`Link enviado para ${email}. Abra o e-mail neste navegador para entrar.`, `Link sent to ${email}. Open the email in this browser to sign in.`));

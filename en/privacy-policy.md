@@ -37,6 +37,7 @@ You can mark the Elementary Math and Calculus lessons as finished without an acc
 *   your email address;
 *   your password, if you choose to sign in with one. It is stored only in scrambled form (a hash): not even we can read it;
 *   the lessons you marked as finished and the date of each;
+*   the language you signed up in (Portuguese or English), so that sign-in emails are sent in that language;
 *   technical access records that the sign-in service keeps for security, such as sign-in dates and IP address.
 
 We do not ask for your name or any other data, and we do not use your email for marketing: it is used only to sign in, confirm the sign-up and reset the password.
