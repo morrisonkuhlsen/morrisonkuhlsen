@@ -22,7 +22,7 @@ Algumas preferências ficam salvas no armazenamento local do seu navegador (`loc
 *   o tema claro ou escuro;
 *   o tamanho do texto;
 *   a linguagem escolhida nos blocos de código (Julia, R ou Python);
-*   se você já fechou o aviso de cookies e outros avisos do site;
+*   a sua escolha no aviso de cookies e se você já fechou outros avisos do site;
 *   as lições que você marcou como concluídas, com a data;
 *   se você entrou numa conta, a sessão de login (item 3).
 
@@ -54,7 +54,7 @@ Não pedimos nome nem outro dado, e não usamos o e-mail para propaganda: ele se
 
 **Por quanto tempo:** enquanto a conta existir. Não há prazo de inatividade: a conta só some quando você a apaga ou pede a exclusão.
 
-**Fora do Brasil:** a conta e o progresso ficam em São Paulo, mas o Resend e a Cloudflare são empresas dos Estados Unidos e podem tratar o seu e-mail e os sinais técnicos fora do Brasil, conforme as garantias previstas nos contratos e nas políticas delas.
+**Fora do Brasil:** a conta e o progresso ficam em São Paulo, mas o Resend e a Cloudflare são empresas dos Estados Unidos e tratam o seu e-mail e os sinais técnicos lá. Essa transferência é necessária para prestar o serviço que você pediu (mandar o e-mail de acesso e liberar o login), o que a LGPD permite no art. 33, IX, combinado com o art. 7º, V. Os dois fornecedores têm acordos de tratamento de dados (DPAs) que valem para todos os clientes e adotam as cláusulas-padrão da União Europeia para transferências internacionais: veja o [DPA do Resend](https://resend.com/legal/dpa) e o [DPA da Cloudflare](https://www.cloudflare.com/cloudflare-customer-dpa/).
 
 **Venda e publicidade:** os dados da conta não são vendidos, não são cedidos a anunciantes e não são usados para personalizar anúncios.
 
@@ -66,7 +66,7 @@ Não pedimos nome nem outro dado, e não usamos o e-mail para propaganda: ele se
 
 #### a) Google Analytics
 
-Usamos o Google Analytics para saber quantas pessoas visitam o site, quais páginas são lidas e de onde vêm as visitas (busca, links, acesso direto). O Google Analytics usa cookies e coleta dados como o endereço IP, o tipo de navegador e de aparelho e as páginas visitadas. Vemos esses dados de forma agregada, sem identificar você. O Google trata esses dados conforme a [Política de Privacidade do Google](https://policies.google.com/privacy).
+Com o seu consentimento, usamos o Google Analytics para saber quantas pessoas visitam o site, quais páginas são lidas e de onde vêm as visitas (busca, links, acesso direto). Ele só é carregado depois que você clica em "Aceitar" no aviso de cookies, e você pode retirar o consentimento a qualquer momento pelo link "Preferências de cookies" no rodapé (base legal: consentimento, LGPD art. 7º, I; GDPR art. 6(1)(a)). O Google Analytics usa cookies e coleta dados como o endereço IP, o tipo de navegador e de aparelho e as páginas visitadas. Vemos esses dados de forma agregada, sem identificar você. O Google trata esses dados conforme a [Política de Privacidade do Google](https://policies.google.com/privacy).
 
 Para não ser contado pelo Google Analytics em nenhum site, você pode instalar o [complemento de desativação do Google Analytics](https://tools.google.com/dlpage/gaoptout).
 

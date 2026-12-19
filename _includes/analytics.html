@@ -1,11 +1,28 @@
 {%- comment -%}
-  Google Analytics, só em produção (ver a condicional em head.html).
-  O ID vem de `google_analytics` no _config.yml.
+  Google Analytics, só em produção (ver a condicional em head.html) e só com
+  consentimento: nada do Google é carregado antes de o leitor clicar em
+  "Aceitar" no aviso de cookies (LGPD e GDPR pedem consentimento prévio para
+  cookies que não são essenciais). A escolha fica em localStorage, na chave
+  mk-consentimento ({"analytics": true|false, "em": "data ISO"}), e vale
+  também para as páginas avulsas (tabelas e alfabeto grego). O aviso chama
+  window.mkAnalytics() quando o leitor aceita. O ID vem de `google_analytics`
+  no _config.yml.
 {%- endcomment -%}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', '{{ site.google_analytics }}');
+  window.mkAnalytics = function () {
+    if (window.mkAnalyticsLigado) return;
+    window.mkAnalyticsLigado = true;
+    window['ga-disable-{{ site.google_analytics }}'] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', '{{ site.google_analytics }}');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}';
+    document.head.appendChild(s);
+  };
+  try {
+    if ((JSON.parse(localStorage.getItem('mk-consentimento')) || {}).analytics === true) window.mkAnalytics();
+  } catch (e) {}
 </script>

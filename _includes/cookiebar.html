@@ -1,23 +1,30 @@
 {%- comment -%}
-  Aviso de cookies. Some depois do aceite, guardado em localStorage.
+  Aviso de cookies com consentimento prévio (LGPD e GDPR): o Google
+  Analytics só carrega depois de "Aceitar"; "Recusar" tem o mesmo peso.
+  O que é essencial (tema, progresso, sessão da conta, verificação
+  anti-robô) não depende desta escolha. A escolha fica em localStorage
+  (mk-consentimento) e pode ser mudada no link "Preferências de cookies"
+  do rodapé. A lógica está em assets/js/site.js (initConsentimento).
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
-{%- assign privacy = site.data.site.footer_links[lang] | first -%}
 
 <div class="cookiebar" id="cookiebar" role="region"
-     aria-label="{% if lang == 'en' %}Cookie notice{% else %}Aviso de cookies{% endif %}" hidden>
+     aria-label="{% if lang == 'en' %}Cookie consent{% else %}Consentimento de cookies{% endif %}" hidden>
   <div class="cookiebar__inner">
     <p class="cookiebar__text">
       {%- if lang == 'en' -%}
-        This site uses technical, analytics and third-party cookies. By continuing to browse, you accept their use.
+        With your permission, we use Google Analytics cookies to count visits and see which pages are read. If you decline, the site works the same: only what is essential (such as your theme, progress and sign-in) stays in your browser.
       {%- else -%}
-        Este site utiliza cookies técnicos, analíticos e de terceiros. Prosseguindo na navegação, você aceita o uso de cookies.
+        Com a sua permissão, usamos cookies do Google Analytics para contar visitas e ver quais páginas são lidas. Se você recusar, o site funciona igual: só o essencial (como o tema, o progresso e o login) fica no seu navegador.
       {%- endif -%}
     </p>
     <div class="cookiebar__actions">
-      <a class="cookiebar__link" href="{{ privacy.url | relative_url }}">{{ privacy.name }}</a>
-      <button class="btn btn--primary" type="button" data-cookiebar-accept>
-        {%- if lang == 'en' -%}Accept{%- else -%}Aceito{%- endif -%}
+      <a class="cookiebar__link" href="{% if lang == 'en' %}/en/cookie-policy{% else %}/pt/cookie-policy{% endif %}">{% if lang == 'en' %}Cookie policy{% else %}Política de cookies{% endif %}</a>
+      <button class="btn btn--primary" type="button" data-consentimento="nao">
+        {%- if lang == 'en' -%}Decline{%- else -%}Recusar{%- endif -%}
+      </button>
+      <button class="btn btn--primary" type="button" data-consentimento="sim">
+        {%- if lang == 'en' -%}Accept{%- else -%}Aceitar{%- endif -%}
       </button>
     </div>
   </div>

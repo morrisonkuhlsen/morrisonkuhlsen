@@ -26,18 +26,22 @@
   })();
 </script>
 
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js): só carrega com o consentimento dado no aviso de
+     cookies do site (localStorage mk-consentimento, ver _includes/analytics.html). -->
 <script>
-  // Desativa o rastreamento se o cookie de consentimento não existir
-  if (document.cookie.indexOf('cookies_consent=true') === -1) {
-    window['ga-disable-G-NCGKDHE0Y6'] = true;
-  }
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NCGKDHE0Y6', { 'anonymize_ip': true });
+  try {
+    if ((JSON.parse(localStorage.getItem('mk-consentimento')) || {}).analytics === true) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-NCGKDHE0Y6', { 'anonymize_ip': true });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NCGKDHE0Y6';
+      document.head.appendChild(s);
+    }
+  } catch (e) {}
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NCGKDHE0Y6"></script>
 
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">

@@ -22,7 +22,7 @@ A few preferences are saved in your browser's local storage (`localStorage`) and
 *   the light or dark theme;
 *   the text size;
 *   the language chosen in code blocks (Julia, R or Python);
-*   whether you have already closed the cookie notice and other site notices;
+*   your choice in the cookie notice and whether you have already closed other site notices;
 *   the lessons you marked as finished, with the date;
 *   if you signed in to an account, the sign-in session (item 3).
 
@@ -54,7 +54,7 @@ We do not ask for your name or any other data, and we do not use your email for 
 
 **How long:** for as long as the account exists. There is no inactivity deadline: the account is removed only when you delete it or ask us to.
 
-**Outside Brazil:** the account and progress are stored in São Paulo, but Resend and Cloudflare are US companies and may process your email address and the technical signals outside Brazil, under the safeguards set out in their contracts and policies.
+**Outside Brazil:** the account and progress are stored in São Paulo, but Resend and Cloudflare are US companies and process your email address and the technical signals there. This transfer is necessary to provide the service you asked for (sending the sign-in email and allowing the sign-in), which the LGPD permits under art. 33, IX, together with art. 7, V. Both providers have data processing agreements (DPAs) that apply to all customers and use the European Union's standard contractual clauses for international transfers: see the [Resend DPA](https://resend.com/legal/dpa) and the [Cloudflare DPA](https://www.cloudflare.com/cloudflare-customer-dpa/).
 
 **Sale and advertising:** account data is not sold, not passed to advertisers and not used to personalize ads.
 
@@ -66,7 +66,7 @@ We do not ask for your name or any other data, and we do not use your email for 
 
 #### a) Google Analytics
 
-We use Google Analytics to learn how many people visit the site, which pages are read and where visits come from (search, links, direct access). Google Analytics uses cookies and collects data such as your IP address, browser and device type, and the pages you visit. We look at this data in aggregate, without identifying you. Google handles this data under the [Google Privacy Policy](https://policies.google.com/privacy).
+With your consent, we use Google Analytics to learn how many people visit the site, which pages are read and where visits come from (search, links, direct access). It is loaded only after you click "Accept" in the cookie notice, and you can withdraw consent at any time with the "Cookie preferences" link in the footer (legal basis: consent, LGPD art. 7, I; GDPR art. 6(1)(a)). Google Analytics uses cookies and collects data such as your IP address, browser and device type, and the pages you visit. We look at this data in aggregate, without identifying you. Google handles this data under the [Google Privacy Policy](https://policies.google.com/privacy).
 
 To stop being counted by Google Analytics on any site, you can install the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 

@@ -66,6 +66,18 @@
 
 .footer-bottom__links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 
+/* "Preferências de cookies" é um botão (reabre o aviso), mas se parece com
+   os links ao lado. */
+.footer-bottom__botao {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--on-dark-soft);
+  cursor: pointer;
+}
+.footer-bottom__botao:hover { color: var(--on-dark); text-decoration: underline; }
+
 
 /* O afastamento do rodapé só faz sentido quando o último bloco da página é
    conteúdo solto. Se ele já traz superfície própria — a seção de categorias,

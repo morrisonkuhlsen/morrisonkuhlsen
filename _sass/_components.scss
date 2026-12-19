@@ -486,6 +486,15 @@
 
 .cookiebar__link:hover { color: var(--on-dark); }
 
+/* "Recusar" e "Aceitar" com o mesmo peso visual: o consentimento só vale se
+   recusar for tão fácil quanto aceitar. */
+.cookiebar__actions { flex-wrap: wrap; }
+@media (max-width: 30rem) {
+  /* No celular, o link fica numa linha e os dois botões dividem a de baixo. */
+  .cookiebar__link { flex-basis: 100%; }
+  .cookiebar__actions .btn { flex: 1 1 0; }
+}
+
 
 /* ── Card de anúncio do post ───────────────────────────────────────────────
    Fixo no canto inferior direito. Os slots ocupam a mesma célula do grid e

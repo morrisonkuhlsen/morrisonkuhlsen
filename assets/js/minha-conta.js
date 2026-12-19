@@ -19,6 +19,15 @@
   const form = $("[data-conta-entrar]");
   const novaSenha = $("[data-conta-nova-senha]");
   const logado = $("[data-conta-logado]");
+  const entrada = $("[data-conta-entrada]");
+  const acoes = $("[data-conta-acoes]");
+  const titulo = $("[data-conta-titulo]");
+  // Conta, progresso e "Seus dados": só com login. Sem login, a página é só
+  // a tela de entrada.
+  const corpo = $("[data-conta-corpo]");
+  // A mensagem de estado é uma só e muda de lugar: no cartão de entrada ou
+  // no bloco da conta, conforme haja login.
+  const lugarEstado = { fora: $("[data-estado-entrada]"), dentro: $("[data-estado-logado]") };
   const resumo = $("[data-conta-resumo]");
   const btApagar = $("[data-conta-apagar]");
   const confirmar = $("[data-conta-confirmar]");
@@ -51,13 +60,22 @@
   function mostrarConta(u) {
     usuarioAtual = u;
     form.hidden = Boolean(u);
+    entrada.hidden = Boolean(u);
+    corpo.hidden = !u;
     logado.hidden = !u;
+    // O link do topo do site troca "Entrar" por "Minha conta" na hora.
+    const topo = document.querySelector("[data-conta-topo] .topbar-conta__rotulo");
+    const rotulo = document.querySelector("[data-conta-topo]");
+    if (topo && rotulo) topo.textContent = u ? rotulo.dataset.rotuloLogado : t("Entrar", "Sign in");
+    acoes.hidden = false;
+    (u ? lugarEstado.dentro : lugarEstado.fora).appendChild(estado);
     btApagar.hidden = !u;
     if (!u) novaSenha.hidden = true;
     // O desafio anti-robô só é carregado quando o formulário aparece.
     if (!u) iniciarRobo();
     if (u) dizer(t(`Você entrou como ${u.email}.`, `Signed in as ${u.email}.`));
-    else dizer(t("Você não entrou na conta. O progresso abaixo é o deste navegador.", "You are not signed in. The progress below is this browser's."));
+    // Sem login, o cartão já diz o que fazer; a mensagem fica para avisos e erros.
+    else dizer("");
   }
 
   async function sincronizar(silencioso) {
@@ -106,12 +124,16 @@
   // ─── Modos do formulário ─────────────────────────────────────────────────
   const MODOS = {
     entrar: { senha: true, senha2: false, auto: "current-password", botao: t("Entrar", "Sign in"),
-      intro: t("Entre para guardar o seu progresso entre aparelhos.", "Sign in to keep your progress across devices.") },
+      titulo: t("Entre na sua conta", "Sign in to your account"),
+      intro: t("Use o e-mail e a senha da sua conta.", "Use your account's email and password.") },
     criar: { senha: true, senha2: true, auto: "new-password", botao: t("Criar conta", "Create account"),
-      intro: t("Crie uma conta com e-mail e senha. Vamos mandar um link para confirmar o e-mail. A conta é para quem tem 13 anos ou mais.", "Create an account with email and password. We will email you a link to confirm the address. Accounts are for people aged 13 or over.") },
+      titulo: t("Crie sua conta", "Create your account"),
+      intro: t("Vamos mandar um link para confirmar o e-mail. Só para quem tem 13 anos ou mais.", "We will email you a link to confirm the address. For people aged 13 or over.") },
     link: { senha: false, senha2: false, botao: t("Enviar link", "Send link"),
+      titulo: t("Entrar sem senha", "Sign in without a password"),
       intro: t("Sem senha: mandamos um link de acesso para o seu e-mail.", "No password: we email you a sign-in link.") },
     esqueci: { senha: false, senha2: false, botao: t("Enviar link para nova senha", "Send new-password link"),
+      titulo: t("Esqueceu a senha?", "Forgot your password?"),
       intro: t("Mandamos um link para o seu e-mail; ao abri-lo, você escolhe uma senha nova.", "We email you a link; when you open it, you choose a new password.") },
   };
 
@@ -124,17 +146,22 @@
     if (cfg.senha) form.senha.autocomplete = cfg.auto;
     $("[data-conta-enviar]").textContent = cfg.botao;
     $("[data-conta-intro]").textContent = cfg.intro;
+    titulo.textContent = cfg.titulo;
     form.querySelectorAll(".conta__modos [data-modo-ir]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modoIr === modo)));
-    // Atalhos: em entrar/criar, "esqueci" e "sem senha"; nos outros, só "voltar".
-    form.querySelectorAll(".conta__atalhos [data-modo-ir]").forEach(b => {
-      b.hidden = (modo === "entrar" || modo === "criar") ? b.dataset.modoIr === "entrar" : b.dataset.modoIr !== "entrar";
+    // Partes que só valem em alguns modos (atalhos, "ou", troca entrar/criar).
+    form.querySelectorAll("[data-so-modos]").forEach(el => {
+      el.hidden = !el.dataset.soModos.split(" ").includes(modo);
     });
   }
 
   function abrirNovaSenha(texto) {
     novaSenha.hidden = false;
     form.hidden = true;
-    logado.hidden = true;
+    entrada.hidden = true;
+    corpo.hidden = false;
+    logado.hidden = false;
+    acoes.hidden = true;
+    lugarEstado.dentro.appendChild(estado);
     novaSenha.reset();
     if (texto) dizer(texto);
     novaSenha.nova.focus();
@@ -462,6 +489,7 @@
     iniciarConta();
   } else {
     local.hidden = false;
+    corpo.hidden = false;
     dizer(t("Modo local: sem login.", "Local mode: no sign-in."));
   }
 })();

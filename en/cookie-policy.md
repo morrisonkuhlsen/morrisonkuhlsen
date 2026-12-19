@@ -20,7 +20,7 @@ The site itself sets no cookies. Your preferences are kept in your browser's loc
 *   light or dark theme;
 *   text size;
 *   the language chosen in code blocks (Julia, R or Python);
-*   whether you have already closed the cookie notice and other notices;
+*   your choice in the cookie notice (accept or decline Google Analytics) and whether you have already closed other notices;
 *   the lessons you marked as finished.
 
 If you sign in to an [account](/en/my-account), the sign-in session is also kept in `localStorage` and is used only to talk to Supabase, the service that stores the account. See item 3 of the [Privacy Policy](/en/privacy-policy).
@@ -29,7 +29,7 @@ If you delete this data, the site goes back to its default options, signs you ou
 
 ### Third-party cookies
 
-*   **Google Analytics (audience measurement):** counts visits and pages read, in aggregate. To opt out on every site, use the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
+*   **Google Analytics (audience measurement):** counts visits and pages read, in aggregate. **It is loaded only if you click "Accept" in the cookie notice**; before that, or if you decline, no Google Analytics script or cookie is used. To change your choice, use the "Cookie preferences" link in the footer of any page; when you decline, we delete the `_ga` cookies Google had left on the site. To opt out on every site, there is also the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 *   **Google AdSense (advertising):** when ads are shown, Google and third-party vendors use cookies to serve ads based on your visits to this and other sites. You can opt out of personalized advertising in [Google Ads Settings](https://www.google.com/settings/ads) or at [www.aboutads.info](https://www.aboutads.info).
 *   **giscus and GitHub (post comments):** to comment you sign in with GitHub, and GitHub and giscus may keep your session in the browser. See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 *   **Cloudflare Turnstile (anti-bot check):** only on the account page, when the sign-in form is shown. See the [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
@@ -37,7 +37,7 @@ If you delete this data, the site goes back to its default options, signs you ou
 
 ### How to refuse or delete cookies
 
-You can block or delete cookies in your browser settings (look for "cookies" or "site data" in your browser's help). The site keeps working without them: calculators, charts and text do not depend on cookies. Without third-party cookies, your visits are no longer counted and ads, when shown, are no longer personalized.
+In the cookie notice, "Decline" carries the same weight as "Accept", and you can change your mind at any time with the "Cookie preferences" link in the footer. You can block or delete cookies in your browser settings (look for "cookies" or "site data" in your browser's help). The site keeps working without them: calculators, charts and text do not depend on cookies. Without third-party cookies, your visits are no longer counted and ads, when shown, are no longer personalized.
 
 ### More information
 

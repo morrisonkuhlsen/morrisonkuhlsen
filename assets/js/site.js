@@ -586,19 +586,65 @@
       }
     }
 
-    var cookiebar = document.getElementById('cookiebar');
-    if (cookiebar) {
-      var accepted = false;
-      try { accepted = localStorage.getItem('mk-cookies') === '1'; } catch (e) {}
+  }
 
-      if (!accepted) {
-        cookiebar.hidden = false;
-        cookiebar.querySelector('[data-cookiebar-accept]').addEventListener('click', function () {
-          cookiebar.hidden = true;
-          try { localStorage.setItem('mk-cookies', '1'); } catch (e) {}
+  /* ── Consentimento de cookies (LGPD e GDPR) ─────────────────────────────
+     O Google Analytics só carrega com "Aceitar" (window.mkAnalytics, em
+     _includes/analytics.html). A escolha vai para mk-consentimento; a chave
+     antiga mk-cookies ("prosseguindo, você aceita") não vale como
+     consentimento e é descartada, então quem só a tinha vê o aviso de novo.
+     O link "Preferências de cookies" do rodapé reabre o aviso. */
+  function initConsentimento() {
+    var bar = document.getElementById('cookiebar');
+    if (!bar) return;
+    var CHAVE = 'mk-consentimento';
+    var escolha = null;
+    try {
+      localStorage.removeItem('mk-cookies');
+      escolha = JSON.parse(localStorage.getItem(CHAVE));
+    } catch (e) {}
+    var decidido = escolha && typeof escolha.analytics === 'boolean';
+
+    function apagarCookiesGA() {
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (!/^_ga/.test(nome)) return;
+        var partes = location.hostname.split('.');
+        for (var i = 0; i < partes.length - 1; i++) {
+          var dominio = partes.slice(i).join('.');
+          document.cookie = nome + '=; Max-Age=0; path=/; domain=.' + dominio;
+        }
+        document.cookie = nome + '=; Max-Age=0; path=/';
+      });
+    }
+
+    function decidir(sim) {
+      try { localStorage.setItem(CHAVE, JSON.stringify({ analytics: sim, em: new Date().toISOString() })); } catch (e) {}
+      bar.hidden = true;
+      if (sim) {
+        if (window.mkAnalytics) window.mkAnalytics();
+      } else {
+        /* Quem aceitou antes e agora recusa: para o envio nesta página e
+           apaga os cookies _ga que o Google deixou no domínio. */
+        document.querySelectorAll('script[src*="googletagmanager.com"]').forEach(function (s) {
+          var id = (s.src.match(/id=([^&]+)/) || [])[1];
+          if (id) window['ga-disable-' + id] = true;
         });
+        apagarCookiesGA();
       }
     }
+
+    bar.querySelectorAll('[data-consentimento]').forEach(function (b) {
+      b.addEventListener('click', function () { decidir(b.getAttribute('data-consentimento') === 'sim'); });
+    });
+    document.querySelectorAll('[data-preferencias-cookies]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        bar.hidden = false;
+        var foco = bar.querySelector('[data-consentimento="nao"]');
+        if (foco) foco.focus();
+      });
+    });
+    if (!decidido) bar.hidden = false;
   }
 
   /* ── Card de anúncio do post ─────────────────────────────────────────────
@@ -882,6 +928,7 @@
     initBlog();
     initSearch();
     initDismissables();
+    initConsentimento();
     initAdCard();
     initAdContagem();
     initRail();

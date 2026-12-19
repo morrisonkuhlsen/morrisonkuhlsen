@@ -20,7 +20,7 @@ O próprio site não cria cookies. As suas preferências ficam no armazenamento 
 *   tema claro ou escuro;
 *   tamanho do texto;
 *   linguagem escolhida nos blocos de código (Julia, R ou Python);
-*   se você já fechou o aviso de cookies e outros avisos;
+*   a sua escolha no aviso de cookies (aceitar ou recusar o Google Analytics) e se você já fechou outros avisos;
 *   as lições que você marcou como concluídas.
 
 Se você entrar numa [conta](/pt/minha-conta), a sessão de login também fica no `localStorage` e é usada só para falar com o Supabase, o serviço que guarda a conta. Veja o item 3 da [Política de Privacidade](/pt/privacy-policy).
@@ -29,7 +29,7 @@ Se você apagar esses dados, o site volta às opções padrão, sai da conta e e
 
 ### Cookies de terceiros
 
-*   **Google Analytics (medição de audiência):** conta visitas e páginas lidas, de forma agregada. Para desativar em qualquer site, use o [complemento de desativação do Google Analytics](https://tools.google.com/dlpage/gaoptout).
+*   **Google Analytics (medição de audiência):** conta visitas e páginas lidas, de forma agregada. **Só é carregado se você clicar em "Aceitar" no aviso de cookies**; antes disso, ou se você recusar, nenhum script nem cookie do Google Analytics é usado. Para mudar a escolha, use o link "Preferências de cookies" no rodapé de qualquer página; ao recusar, apagamos os cookies `_ga` que o Google tinha deixado no site. Para desativar em qualquer site, há também o [complemento de desativação do Google Analytics](https://tools.google.com/dlpage/gaoptout).
 *   **Google AdSense (publicidade):** quando houver anúncios, o Google e fornecedores terceiros usam cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas [Configurações de anúncios do Google](https://www.google.com/settings/ads) ou em [www.aboutads.info](https://www.aboutads.info).
 *   **giscus e GitHub (comentários dos posts):** para comentar, você entra com a conta do GitHub, e o GitHub e o giscus podem guardar a sua sessão no navegador. Veja a [declaração de privacidade do GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 *   **Cloudflare Turnstile (verificação anti-robô):** só na página da conta, quando o formulário de login aparece. Veja o [adendo de privacidade do Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
@@ -37,7 +37,7 @@ Se você apagar esses dados, o site volta às opções padrão, sai da conta e e
 
 ### Como recusar ou apagar cookies
 
-Você pode bloquear ou apagar cookies nas configurações do seu navegador (procure por "cookies" ou "dados de sites" na ajuda do navegador). O site continua funcionando sem eles: as calculadoras, os gráficos e os textos não dependem de cookies. Sem os cookies de terceiros, as visitas deixam de ser contadas e os anúncios, quando houver, deixam de ser personalizados.
+No aviso de cookies, "Recusar" tem o mesmo peso que "Aceitar", e você pode mudar de ideia quando quiser pelo link "Preferências de cookies" no rodapé. Você pode bloquear ou apagar cookies nas configurações do seu navegador (procure por "cookies" ou "dados de sites" na ajuda do navegador). O site continua funcionando sem eles: as calculadoras, os gráficos e os textos não dependem de cookies. Sem os cookies de terceiros, as visitas deixam de ser contadas e os anúncios, quando houver, deixam de ser personalizados.
 
 ### Mais informações
 

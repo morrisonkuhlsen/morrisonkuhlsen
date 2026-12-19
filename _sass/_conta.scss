@@ -219,3 +219,310 @@
   min-height: 65px;
   max-width: 28rem;
 }
+
+/* ── Tela de entrada (sem login) ──────────────────────────────────────────
+   Texto à esquerda e cartão com o formulário à direita, sobre uma faixa de
+   fundo azul-claro que vai de ponta a ponta. No celular, uma coluna só. */
+.entrada {
+  display: flex;
+  align-items: center;
+  /* Sem login a página é só esta faixa: ela ocupa a tela, e o rodapé fica
+     abaixo da dobra, como numa tela de login. */
+  min-height: calc(100svh - var(--header-h));
+  background: var(--mk-tint-info);
+  padding-block: clamp(2.5rem, 2rem + 4vw, 5.5rem);
+  border-bottom: 1px solid var(--line);
+
+  &[hidden] { display: none; }
+}
+
+.entrada__grade {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: clamp(2rem, 1rem + 5vw, 6rem);
+  align-items: center;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @media (max-width: 52rem) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.entrada__texto { max-width: 36rem; }
+
+.entrada__titulo {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.entrada__lede {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.entrada__nota {
+  margin: 0;
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.entrada__cartao {
+  padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem) clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.entrada__cartao-titulo {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.entrada__sub {
+  margin: 0 0 1rem;
+  font-size: var(--step--1);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.entrada__estado .conta__estado {
+  margin: 0 0 0.5rem;
+  font-size: var(--step--1);
+  text-align: center;
+
+  &:empty { display: none; }
+}
+
+/* Campos com o rótulo dentro da caixa, que sobe para a borda quando o campo
+   ganha foco ou é preenchido (placeholder=" " no HTML liga o truque). */
+.campo {
+  position: relative;
+  margin-top: 1rem;
+
+  &[hidden] { display: none; }
+
+  input {
+    display: block;
+    width: 100%;
+    height: 3.25rem;
+    padding: 1rem 1rem 0.35rem;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  label {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    padding: 0 0.3rem;
+    background: var(--paper);
+    color: var(--ink-soft);
+    line-height: 1;
+    transform: translateY(-50%);
+    transition: top var(--speed) var(--ease), font-size var(--speed) var(--ease), color var(--speed);
+    pointer-events: none;
+  }
+
+  input:focus {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+  }
+
+  input:focus + label,
+  input:not(:placeholder-shown) + label {
+    top: 0;
+    font-size: 0.8rem;
+  }
+
+  input:focus + label { color: var(--accent); }
+}
+
+.campo--senha input { padding-right: 5.75rem; }
+
+.campo__ver {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:hover { background: var(--paper-alt); }
+}
+
+.entrada__regra {
+  margin: 0.5rem 0 0;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+
+  &[hidden] { display: none; }
+}
+
+.entrada__esqueci,
+.entrada__voltar {
+  margin: 0.6rem 0 0;
+  text-align: right;
+
+  &[hidden] { display: none; }
+}
+
+.entrada__voltar { text-align: center; }
+
+.entrada__cartao .conta__robo {
+  max-width: none;
+  margin: 1rem 0 0;
+}
+
+/* Botões em pílula, da largura do cartão. */
+.entrada__botao {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1rem;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--speed), color var(--speed), border-color var(--speed);
+
+  svg { flex: none; width: 1.2rem; height: 1.2rem; fill: currentColor; }
+  &:hover { background: var(--paper-alt); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  &:disabled { opacity: 0.6; cursor: progress; }
+}
+
+.entrada__botao--cheio {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+
+  &:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+}
+
+/* "ou" entre dois filetes. */
+.entrada__ou {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+
+  &::before,
+  &::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+}
+
+.entrada__troca {
+  margin: 1.25rem 0 0;
+  font-size: var(--step--1);
+  text-align: center;
+
+  &[hidden] { display: none; }
+  .conta__link { font-weight: 600; }
+}
+
+.entrada__legal {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+[data-so-modos][hidden] { display: none; }
+
+/* Abaixo da faixa: o bloco da conta (com login), o progresso e os dados. */
+.conta__corpo[hidden] { display: none; }
+.conta__corpo { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.conta__logado .page-header__title { margin-bottom: 0.75rem; }
+
+/* Na tela de entrada não há rodapé: a página é só a faixa com o cartão,
+   como numa tela de login. Com login, o rodapé volta. */
+.site-main:has(.entrada:not([hidden])) + .site-footer { display: none; }
+
+/* ── O cartão cabe na tela ────────────────────────────────────────────────
+   A faixa ocupa a altura da janela abaixo do cabeçalho e centraliza o
+   cartão; os espaços verticais encolhem com a altura da janela (vh), para o
+   cartão inteiro caber sem rolar em notebooks de 768 px de altura. */
+.entrada {
+  min-height: calc(100svh - var(--header-h) - var(--annbar-h, 0px));
+  padding-block: clamp(0.75rem, 3vh, 3rem);
+  border-bottom: 0;
+}
+
+.entrada__cartao {
+  padding: clamp(0.9rem, 3vh, 2.25rem) clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+}
+
+.entrada__cartao-titulo { margin-bottom: 0.35rem; font-size: clamp(1.25rem, 1rem + 1vh, 1.5rem); }
+.entrada__sub { margin-bottom: clamp(0.4rem, 1.2vh, 1rem); }
+.entrada .campo { margin-top: clamp(0.6rem, 1.6vh, 1rem); }
+.entrada .campo input { height: clamp(2.6rem, 5.5vh, 3.25rem); }
+.entrada__esqueci, .entrada__voltar { margin-top: 0.4rem; }
+.entrada__cartao .conta__robo { margin-top: clamp(0.5rem, 1.4vh, 1rem); min-height: 65px; }
+.entrada__botao { min-height: clamp(2.5rem, 5vh, 3rem); margin-top: clamp(0.6rem, 1.6vh, 1rem); }
+.entrada__ou { margin-top: clamp(0.75rem, 2vh, 1.5rem); }
+.entrada__troca { margin-top: clamp(0.6rem, 1.8vh, 1.25rem); }
+.entrada__legal { margin-top: clamp(0.6rem, 1.8vh, 1.25rem); font-size: 0.75rem; }
+/* Janelas bem baixas (720 px): a linha de apoio sai, o título já diz tudo. */
+@media (max-height: 740px) and (min-width: 52rem) { .entrada__sub { display: none; } }
+
+/* ── Imagem na faixa da esquerda ──────────────────────────────────────────
+   Em telas largas a faixa vira duas colunas: a imagem, de ponta a ponta na
+   altura, e o conteúdo (texto e cartão). Em telas mais estreitas a imagem
+   sai, para o texto e o cartão não ficarem espremidos. */
+.entrada__imagem { display: none; }
+
+@media (min-width: 75rem) {
+  .entrada {
+    display: grid;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    padding-block: 0;
+  }
+
+  .entrada__imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+  }
+
+  .entrada__grade {
+    align-self: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: clamp(2rem, 3vw, 4rem);
+    max-width: none;
+    margin: 0;
+    padding: clamp(0.75rem, 3vh, 3rem) clamp(2rem, 4vw, 5rem);
+  }
+
+  .entrada__titulo { font-size: clamp(2rem, 1rem + 1.6vw, 2.8rem); }
+}
