@@ -38,3 +38,7 @@ layout: base
 </div>
 
 {%- if page.mathjax -%}{%- include mathjax.html -%}{%- endif -%}
+{%- assign areas_prog = "estatistica-descritiva,probabilidade,inferencia-estatistica,analise-de-dados" | split: "," -%}
+{%- if page.parent and areas_prog contains page.parent -%}
+<script defer src="{{ '/assets/js/progresso.js' | relative_url }}"></script>
+{%- endif -%}

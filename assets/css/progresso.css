@@ -1,6 +1,6 @@
 /* Botão "Concluí esta lição" (assets/js/progresso.js). Usa as variáveis de
-   formulas/style.css, que todas as lições carregam; os valores depois da
-   vírgula são só reserva para uma página que não as tenha. */
+   formulas/style.css nas lições avulsas e os tokens do tema principal
+   (_sass/_tokens.scss) nos capítulos de Estatística. */
 
 .mk-progresso {
   display: flex;
@@ -9,7 +9,12 @@
   gap: .6rem 1.2rem;
   width: 100%;
   max-width: 720px;
-  margin: 2rem 0 1.25rem;
+  margin: 2.25rem 0 1.25rem;
+}
+
+.reading .mk-progresso {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line, #e2e5ea);
 }
 
 .mk-progresso__botao {
@@ -17,17 +22,17 @@
   align-items: center;
   gap: .6rem;
   padding: .55rem 1rem;
-  border: 1px solid var(--border, #ccc);
+  border: 1px solid var(--border, var(--line, #ccc));
   border-radius: 8px;
-  background: var(--surface, #fff);
-  color: var(--text-strong, #1c1c1c);
+  background: var(--surface, var(--paper, #fff));
+  color: var(--text-strong, var(--ink, #1c1c1c));
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-.mk-progresso__botao:hover { border-color: var(--tone-1, #2f5f96); }
-.mk-progresso__botao:focus-visible { outline: 2px solid var(--tone-1, #2f5f96); outline-offset: 2px; }
+.mk-progresso__botao:hover { border-color: var(--tone-1, var(--accent, #2540d8)); }
+.mk-progresso__botao:focus-visible { outline: 2px solid var(--tone-1, var(--accent, #2540d8)); outline-offset: 2px; }
 
 /* A caixinha: vazia quando não marcada, preenchida com ✓ quando marcada.
    O estado também aparece na forma (o ✓), não só na cor. */
@@ -36,21 +41,21 @@
   place-items: center;
   width: 1.15rem;
   height: 1.15rem;
-  border: 2px solid var(--tone-1, #2f5f96);
+  border: 2px solid var(--tone-1, var(--accent, #2540d8));
   border-radius: 4px;
   font-size: .85rem;
   line-height: 1;
 }
 
-.mk-progresso__botao[aria-pressed="true"] { border-color: var(--tone-1, #2f5f96); }
+.mk-progresso__botao[aria-pressed="true"] { border-color: var(--tone-1, var(--accent, #2540d8)); }
 .mk-progresso__botao[aria-pressed="true"] .mk-progresso__caixa {
-  background: var(--tone-1, #2f5f96);
-  color: var(--surface, #fff);
+  background: var(--tone-1, var(--accent, #2540d8));
+  color: var(--surface, var(--accent-ink, #fff));
 }
 .mk-progresso__botao[aria-pressed="true"] .mk-progresso__caixa::before { content: "✓"; font-weight: 700; }
 
 .mk-progresso__link {
-  color: var(--text-muted, #6e6e6e);
+  color: var(--text-muted, var(--ink-soft, #6e6e6e));
   font-size: .9rem;
 }
 
@@ -58,7 +63,7 @@
   flex-basis: 100%;
   min-height: 1.2em;
   margin: 0;
-  color: var(--text-muted, #6e6e6e);
+  color: var(--text-muted, var(--ink-soft, #6e6e6e));
   font-size: .85rem;
 }
 

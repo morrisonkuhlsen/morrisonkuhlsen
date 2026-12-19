@@ -9,8 +9,12 @@
 {%- assign lang = page.lang | default: site.lang -%}
 {%- if lang == "en" -%}
   {%- assign grupos = "/en/elementary-math/|Elementary math;/en/calculus/|Calculus" | split: ";" -%}
+  {%- assign grupos_est = "estatistica-descritiva|/en/descriptive-statistics/|Descriptive statistics|/en/descriptive-statistics;probabilidade|/en/probability/|Probability|/en/probability;inferencia-estatistica|/en/statistical-inference/|Statistical inference|/en/statistical-inference;analise-de-dados|/en/data-analysis/|Data analysis|/en/data-analysis" | split: ";" -%}
+  {%- assign url_glossario = "/en/glossary" -%}
 {%- else -%}
   {%- assign grupos = "/matematica-basica/|Matemática elementar;/calculo/|Cálculo" | split: ";" -%}
+  {%- assign grupos_est = "estatistica-descritiva|/pt/estatistica-descritiva/|Estatística descritiva|/pt/estatistica-descritiva;probabilidade|/pt/probabilidade/|Probabilidade|/pt/probabilidade;inferencia-estatistica|/pt/inferencia-estatistica/|Inferência estatística|/pt/inferencia-estatistica;analise-de-dados|/pt/analise-de-dados/|Análise de dados|/pt/analise-de-dados" | split: ";" -%}
+  {%- assign url_glossario = "/pt/glossario" -%}
 {%- endif -%}
 {%- assign total = 0 -%}
 
@@ -107,7 +111,10 @@
         <div class="painel__ola">
           <p class="painel__sobre">{% if lang == "en" %}My account{% else %}Minha conta{% endif %}</p>
           <h1 id="conta-titulo" class="painel__titulo">{% if lang == "en" %}Welcome back{% else %}Que bom ver você de novo{% endif %}</h1>
-          <p class="painel__email" data-conta-email></p>
+          <div class="painel__identidade">
+            <p class="painel__email" data-conta-email></p>
+            <a class="painel__retomar" data-conta-retomar hidden href="#"></a>
+          </div>
           <div class="painel__estado" data-estado-logado></div>
         </div>
         <div class="painel__metrica">
@@ -155,6 +162,7 @@
             {%- if lang == "en" -%}{%- assign url_e = e.url_en -%}{%- assign txt = e.en -%}{%- else -%}{%- assign url_e = e.url_pt -%}{%- assign txt = e.pt -%}{%- endif -%}
             {%- assign da_area = false -%}
             {%- for g in grupos -%}{%- assign pre = g | split: "|" | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
+            {%- for g in grupos_est -%}{%- assign pre = g | split: "|" | slice: 1, 1 | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
             {%- if da_area -%}
               {%- unless primeira %},{% endunless -%}
               {"url": {{ url_e | jsonify }}, "data": {{ e.data | date: "%Y-%m-%d" | jsonify }}, "itens": {{ txt.itens | jsonify | replace: "</", "<\/" }}}
@@ -201,11 +209,42 @@
             </article>
               {%- endif -%}
             {%- endfor %}
+            {%- for g in grupos_est -%}
+              {%- assign partes = g | split: "|" -%}
+              {%- assign pai = partes[0] -%}
+              {%- assign prefixo = partes[1] -%}
+              {%- assign titulo_area = partes[2] -%}
+              {%- assign link_area = partes[3] -%}
+              {%- assign caps = site.pages | where: "lang", lang | where: "parent", pai | sort: "order" -%}
+              {%- if caps.size > 0 %}
+            <article class="area" data-area="{{ prefixo }}">
+              <div class="area__cabeca">
+                <div class="area__topo">
+                  <h3 class="area__titulo"><a href="{{ link_area }}">{{ titulo_area }}</a></h3>
+                  <p class="area__conta" data-area-conta></p>
+                </div>
+                <div class="area__ticker" aria-hidden="true">
+                  <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-area-spark></svg>
+                  <div class="area__ticker-nums">
+                    <span class="area__pct" data-area-pct>0%</span>
+                    <span class="area__delta" data-area-delta></span>
+                  </div>
+                </div>
+              </div>
+              <div class="area__barra" role="progressbar" aria-label="{{ titulo_area }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
+              <a class="area__seguir" href="{{ caps.first.url }}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
+              <div class="area__caminho" data-area-caminho hidden>
+                <p class="area__caminho-titulo">{% if lang == "en" %}Next on the path{% else %}Próximos passos{% endif %}</p>
+                <ol></ol>
+              </div>
+            </article>
+              {%- endif -%}
+            {%- endfor %}
           </div>
 
           <article class="area area--faixa" data-problemas-semanais>
             <div class="area__faixa-info">
-              <span class="area__indice">03</span>
+              <span class="area__indice">07</span>
               <div class="area__faixa-texto">
                 <h3 class="area__titulo"><a href="/problema-semanal/">{% if lang == "en" %}Weekly Problem{% else %}Problema Semanal{% endif %}</a></h3>
                 <p class="area__conta" data-problemas-conta></p>
@@ -277,6 +316,56 @@
           </div>
         </section>
 
+        <section class="painel__bloco painel__bloco--cards" aria-labelledby="conta-cards-titulo" data-conta-flashcards>
+          {%- assign verbetes_c = site.data.glossario[lang] -%}
+          <script type="application/json" data-conta-cards data-glossario-base="{{ url_glossario }}">[
+            {%- assign prim_c = true -%}
+            {%- for v in verbetes_c -%}
+              {%- if v.termo and v.def and v.slug -%}
+                {%- unless prim_c %},{% endunless -%}
+                {"t":{{ v.termo | jsonify | replace: "</", "<\/" }},"d":{{ v.def | jsonify | replace: "</", "<\/" }},"s":{{ v.slug | jsonify }},"u":[{%- for r in v.veja -%}{%- unless forloop.first %},{% endunless -%}{{ r.u | jsonify }}{%- endfor -%}]}
+                {%- assign prim_c = false -%}
+              {%- endif -%}
+            {%- endfor -%}
+          ]</script>
+          <div class="cards__faixa" data-cards-intro>
+            <div class="cards__intro-texto">
+              <p class="cards__etiqueta">{% if lang == "en" %}Active recall{% else %}Revisão ativa{% endif %}</p>
+              <h2 id="conta-cards-titulo" class="cards__titulo">{% if lang == "en" %}Quick drill · 5 glossary cards{% else %}Treino rápido · 5 flashcards do glossário{% endif %}</h2>
+              <p class="cards__sub" data-cards-origem></p>
+            </div>
+            <button type="button" class="area__seguir area__seguir--compacto" data-cards-iniciar>{% if lang == "en" %}Start 5-card drill{% else %}Iniciar treino{% endif %}</button>
+          </div>
+          <div class="cards__palco" data-cards-palco hidden>
+            <div class="cards__topo">
+              <div class="cards__pontos" data-cards-pontos aria-hidden="true"></div>
+              <span class="cards__contador" data-cards-contador>1 / 5</span>
+              <button type="button" class="painel__meta-btn" data-cards-fechar>{% if lang == "en" %}Close{% else %}Fechar{% endif %}</button>
+            </div>
+            <div class="cards__carta" data-cards-carta>
+              <p class="cards__termo" data-cards-termo></p>
+              <div class="cards__verso" data-cards-verso hidden>
+                <p class="cards__def" data-cards-def></p>
+                <a class="cards__link" data-cards-link href="#" target="_blank" rel="noopener">{% if lang == "en" %}Open in glossary →{% else %}Ver no glossário →{% endif %}</a>
+              </div>
+            </div>
+            <div class="cards__acoes" data-cards-acoes-frente>
+              <button type="button" class="conta__acao conta__acao--tactil" data-cards-virar>{% if lang == "en" %}Reveal definition{% else %}Mostrar definição{% endif %}</button>
+            </div>
+            <div class="cards__acoes cards__acoes--par" data-cards-acoes-verso hidden>
+              <button type="button" class="conta__acao conta__acao--tactil" data-cards-rever>{% if lang == "en" %}Review again{% else %}Preciso rever{% endif %}</button>
+              <button type="button" class="area__seguir area__seguir--compacto cards__lembrei" data-cards-lembrei>{% if lang == "en" %}Got it ✓{% else %}Lembrei ✓{% endif %}</button>
+            </div>
+            <div class="cards__fim" data-cards-fim hidden>
+              <p class="cards__resultado" data-cards-resultado></p>
+              <div class="cards__acoes cards__acoes--par">
+                <button type="button" class="area__seguir area__seguir--compacto" data-cards-nova>{% if lang == "en" %}New round{% else %}Nova rodada{% endif %}</button>
+                <button type="button" class="conta__acao conta__acao--tactil" data-cards-fechar-fim>{% if lang == "en" %}Done{% else %}Concluir{% endif %}</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="painel__bloco" aria-labelledby="conta-revisar-titulo" data-conta-revisar hidden>
           <h2 id="conta-revisar-titulo" class="painel__h2">{% if lang == "en" %}Time to review{% else %}Hora de revisar{% endif %}</h2>
           <p class="painel__texto">{% if lang == "en" %}Lessons you finished or last reviewed more than 30 days ago, oldest first. Coming back to a topic after a while helps it stick.{% else %}Lições que você concluiu ou revisou há mais de 30 dias, das mais antigas para as mais recentes. Voltar a um assunto depois de um tempo ajuda a fixá-lo.{% endif %}</p>
@@ -319,6 +408,21 @@
               {%- assign total = total | plus: 1 %}
             <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
               {%- endunless -%}
+            {%- endfor %}
+          </ul>
+            {%- endif -%}
+          {%- endfor %}
+          {%- for g in grupos_est -%}
+            {%- assign partes = g | split: "|" -%}
+            {%- assign pai = partes[0] -%}
+            {%- assign titulo_area = partes[2] -%}
+            {%- assign caps = site.pages | where: "lang", lang | where: "parent", pai | sort: "order" -%}
+            {%- if caps.size > 0 %}
+          <h3 class="painel__h3">{{ titulo_area }}</h3>
+          <ul class="conta__lista painel__lista">
+            {%- for l in caps -%}
+              {%- assign total = total | plus: 1 %}
+            <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
             {%- endfor %}
           </ul>
             {%- endif -%}
@@ -403,6 +507,36 @@
                 <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
               </div>
             </form>
+          </section>
+
+          <section class="cartao cartao--secao" aria-labelledby="cartao-prefs">
+            <h2 id="cartao-prefs" class="cartao__titulo">{% if lang == "en" %}Preferences{% else %}Preferências{% endif %}</h2>
+            <div class="prefs">
+              <div class="prefs__grupo">
+                <span class="prefs__rotulo">{% if lang == "en" %}Theme{% else %}Tema{% endif %}</span>
+                <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Theme{% else %}Tema{% endif %}">
+                  <button type="button" data-pref-tema="light" aria-pressed="false">{% if lang == "en" %}Light{% else %}Claro{% endif %}</button>
+                  <button type="button" data-pref-tema="dark" aria-pressed="false">{% if lang == "en" %}Dark{% else %}Escuro{% endif %}</button>
+                </div>
+              </div>
+              <div class="prefs__grupo">
+                <span class="prefs__rotulo">{% if lang == "en" %}Code tabs{% else %}Código{% endif %}</span>
+                <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Preferred code language{% else %}Linguagem de código preferida{% endif %}">
+                  <button type="button" data-pref-codigo="julia" aria-pressed="false">Julia</button>
+                  <button type="button" data-pref-codigo="r" aria-pressed="false">R</button>
+                  <button type="button" data-pref-codigo="python" aria-pressed="false">Python</button>
+                </div>
+              </div>
+              <div class="prefs__grupo">
+                <span class="prefs__rotulo">{% if lang == "en" %}Text size{% else %}Leitura{% endif %}</span>
+                <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Reading text size{% else %}Tamanho de leitura{% endif %}">
+                  <button type="button" data-pref-escala="0" aria-pressed="false">90%</button>
+                  <button type="button" data-pref-escala="1" aria-pressed="false">100%</button>
+                  <button type="button" data-pref-escala="2" aria-pressed="false">110%</button>
+                  <button type="button" data-pref-escala="3" aria-pressed="false">125%</button>
+                </div>
+              </div>
+            </div>
           </section>
 
           <section class="cartao cartao--secao" aria-labelledby="conta-dados-titulo">

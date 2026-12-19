@@ -256,14 +256,19 @@
     resumoPadrao();
 
     if (legendaEl) {
-      const partes = [];
-      for (const area of raiz.querySelectorAll("[data-area]")) {
+      const areas = Array.from(raiz.querySelectorAll("[data-area]"));
+      const ativas = [];
+      for (const area of areas) {
         const daArea = itens.filter(li => li.dataset.pagina.startsWith(area.dataset.area));
         const feitasArea = daArea.filter(li => li.dataset.pagina in prog).length;
-        const nome = area.querySelector(".area__titulo").textContent.trim();
-        partes.push(`${nome}: ${feitasArea}/${daArea.length}`);
+        if (feitasArea > 0) {
+          const nome = area.querySelector(".area__titulo").textContent.trim();
+          ativas.push(`${nome}: ${feitasArea}/${daArea.length}`);
+        }
       }
-      legendaEl.textContent = partes.join(" · ");
+      legendaEl.textContent = ativas.length
+        ? (ativas.length <= 3 ? ativas.join(" · ") : t(`${ativas.length} de ${areas.length} áreas em andamento`, `${ativas.length} of ${areas.length} areas in progress`))
+        : t(`${areas.length} áreas disponíveis`, `${areas.length} areas available`);
     }
     if (vazioEl) vazioEl.hidden = serie.atual > 0;
 
@@ -554,6 +559,240 @@
     }
   }
 
+  // ─── Retomar leitura (última lição aberta) ───────────────────────────────
+  function pintarRetomar() {
+    const link = $("[data-conta-retomar]");
+    if (!link || !P.lerUltima) return;
+    const u = P.lerUltima();
+    if (!u || !P.paginaValida(u.url)) { link.hidden = true; return; }
+    const item = itens.find(li => li.dataset.pagina === u.url);
+    const nome = (item ? item.querySelector("a").textContent.split(" — ")[0] : u.titulo) || u.url;
+    link.href = u.y > 0.05 ? `${u.url}?retomar=1` : u.url;
+    link.textContent = t(`Retomar: ${nome}`, `Resume: ${nome}`);
+    link.hidden = false;
+  }
+
+  // ─── Preferências sincronizadas (user_metadata.prefs + localStorage) ────
+  const TEMAS_OK = ["light", "dark"];
+  const CODIGOS_OK = ["julia", "r", "python"];
+  const ESCALAS_OK = [0, 1, 2, 3];
+
+  function lerPrefsLocais() {
+    let tema = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    let codigo = "julia";
+    let escala = 1;
+    try {
+      const tm = localStorage.getItem("mk-theme");
+      if (TEMAS_OK.includes(tm)) tema = tm;
+      const cd = localStorage.getItem("mk-code-lang");
+      if (CODIGOS_OK.includes(cd)) codigo = cd;
+      const es = parseInt(localStorage.getItem("mk-prose-scale"), 10);
+      if (ESCALAS_OK.includes(es)) escala = es;
+    } catch (e) {}
+    return { tema, codigo, escala };
+  }
+
+  function pintarPrefs(prefs) {
+    for (const b of raiz.querySelectorAll("[data-pref-tema]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.prefTema === prefs.tema));
+    }
+    for (const b of raiz.querySelectorAll("[data-pref-codigo]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.prefCodigo === prefs.codigo));
+    }
+    for (const b of raiz.querySelectorAll("[data-pref-escala]")) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.prefEscala) === prefs.escala));
+    }
+  }
+
+  function aplicarPrefsLocais(prefs) {
+    const root = document.documentElement;
+    if (TEMAS_OK.includes(prefs.tema)) {
+      if (prefs.tema === "dark") root.dataset.theme = "dark";
+      else delete root.dataset.theme;
+      root.classList.toggle("dark-mode", prefs.tema === "dark");
+      const btTopo = document.querySelector("[data-theme-toggle]");
+      if (btTopo) btTopo.setAttribute("aria-pressed", String(prefs.tema === "dark"));
+      try { localStorage.setItem("mk-theme", prefs.tema); } catch (e) {}
+    }
+    if (CODIGOS_OK.includes(prefs.codigo)) {
+      try { localStorage.setItem("mk-code-lang", prefs.codigo); } catch (e) {}
+    }
+    if (ESCALAS_OK.includes(prefs.escala)) {
+      try { localStorage.setItem("mk-prose-scale", String(prefs.escala)); } catch (e) {}
+    }
+    pintarPrefs(lerPrefsLocais());
+  }
+
+  async function salvarPrefs(parcial) {
+    const atual = { ...lerPrefsLocais(), ...parcial };
+    aplicarPrefsLocais(atual);
+    if (usuarioAtual && P.configurado()) {
+      try {
+        const c = await P.cliente();
+        if (c) await c.auth.updateUser({ data: { prefs: atual } });
+      } catch (e) {}
+    }
+  }
+
+  for (const b of raiz.querySelectorAll("[data-pref-tema]")) {
+    b.addEventListener("click", () => salvarPrefs({ tema: b.dataset.prefTema }));
+  }
+  for (const b of raiz.querySelectorAll("[data-pref-codigo]")) {
+    b.addEventListener("click", () => salvarPrefs({ codigo: b.dataset.prefCodigo }));
+  }
+  for (const b of raiz.querySelectorAll("[data-pref-escala]")) {
+    b.addEventListener("click", () => salvarPrefs({ escala: Number(b.dataset.prefEscala) }));
+  }
+  pintarPrefs(lerPrefsLocais());
+  if ("MutationObserver" in window) {
+    new MutationObserver(() => pintarPrefs(lerPrefsLocais()))
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
+  // ─── Treino rápido (5 flashcards do glossário) ──────────────────────────
+  const CARDS_DATA = (() => {
+    const el = $("[data-conta-cards]");
+    if (!el) return { base: P.EN ? "/en/glossary" : "/pt/glossario", lista: [] };
+    try {
+      const arr = JSON.parse(el.textContent || "[]");
+      return {
+        base: el.dataset.glossarioBase || (P.EN ? "/en/glossary" : "/pt/glossario"),
+        lista: Array.isArray(arr) ? arr.filter(x => x && typeof x.t === "string" && typeof x.d === "string") : [],
+      };
+    } catch (e) {
+      return { base: P.EN ? "/en/glossary" : "/pt/glossario", lista: [] };
+    }
+  })();
+
+  function embaralhar(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  {
+    const secaoC = $("[data-conta-flashcards]");
+    const introC = $("[data-cards-intro]");
+    const palcoC = $("[data-cards-palco]");
+    const origemC = $("[data-cards-origem]");
+    const pontosC = $("[data-cards-pontos]");
+    const contC = $("[data-cards-contador]");
+    const cartaC = $("[data-cards-carta]");
+    const termoC = $("[data-cards-termo]");
+    const versoC = $("[data-cards-verso]");
+    const defC = $("[data-cards-def]");
+    const linkC = $("[data-cards-link]");
+    const acFrente = $("[data-cards-acoes-frente]");
+    const acVerso = $("[data-cards-acoes-verso]");
+    const fimC = $("[data-cards-fim]");
+    const resC = $("[data-cards-resultado]");
+
+    if (secaoC && CARDS_DATA.lista.length === 0) secaoC.hidden = true;
+
+    let baralho = [];
+    let idxCard = 0;
+    let acertos = 0;
+    let notasCards = [];
+
+    function atualizarOrigemCards(prog) {
+      if (!origemC) return;
+      const relacionados = CARDS_DATA.lista.filter(c => Array.isArray(c.u) && c.u.some(u => u in prog));
+      origemC.textContent = relacionados.length >= 3
+        ? t(`Priorizando ${relacionados.length} conceitos ligados às lições que você já estudou.`,
+            `Prioritizing ${relacionados.length} concepts linked to lessons you already studied.`)
+        : t("Teste a memória com 5 termos aleatórios de matemática e estatística.",
+            "Test your recall with 5 random math and statistics terms.");
+    }
+
+    function montarBaralho() {
+      const prog = P.ler();
+      const rel = embaralhar(CARDS_DATA.lista.filter(c => Array.isArray(c.u) && c.u.some(u => u in prog)));
+      const resto = embaralhar(CARDS_DATA.lista.filter(c => !rel.includes(c)));
+      baralho = rel.concat(resto).slice(0, 5);
+      idxCard = 0;
+      acertos = 0;
+      notasCards = [];
+    }
+
+    function pintarPontos() {
+      if (!pontosC) return;
+      pontosC.replaceChildren(...baralho.map((_, i) => {
+        const s = document.createElement("span");
+        const st = notasCards[i];
+        s.className = `cards__ponto${st === true ? " is-ok" : st === false ? " is-rever" : i === idxCard ? " is-atual" : ""}`;
+        return s;
+      }));
+    }
+
+    function mostrarCard() {
+      if (idxCard >= baralho.length) {
+        if (cartaC) cartaC.hidden = true;
+        if (acFrente) acFrente.hidden = true;
+        if (acVerso) acVerso.hidden = true;
+        if (fimC) fimC.hidden = false;
+        if (contC) contC.textContent = `${baralho.length} / ${baralho.length}`;
+        if (resC) {
+          resC.textContent = t(`Rodada concluída: ${acertos} de ${baralho.length} lembrados.`,
+            `Round finished: ${acertos} of ${baralho.length} recalled.`);
+        }
+        pintarPontos();
+        return;
+      }
+      const c = baralho[idxCard];
+      if (cartaC) cartaC.hidden = false;
+      if (fimC) fimC.hidden = true;
+      if (versoC) versoC.hidden = true;
+      if (acFrente) acFrente.hidden = false;
+      if (acVerso) acVerso.hidden = true;
+      if (termoC) termoC.textContent = c.t;
+      if (defC) defC.textContent = c.d;
+      if (linkC) linkC.href = `${CARDS_DATA.base}#${encodeURIComponent(c.s || "")}`;
+      if (contC) contC.textContent = `${idxCard + 1} / ${baralho.length}`;
+      pintarPontos();
+    }
+
+    function iniciarRodada() {
+      montarBaralho();
+      if (!baralho.length) return;
+      if (introC) introC.hidden = true;
+      if (palcoC) palcoC.hidden = false;
+      mostrarCard();
+    }
+
+    function fecharRodada() {
+      if (palcoC) palcoC.hidden = true;
+      if (introC) introC.hidden = false;
+    }
+
+    $("[data-cards-iniciar]")?.addEventListener("click", iniciarRodada);
+    $("[data-cards-nova]")?.addEventListener("click", iniciarRodada);
+    $("[data-cards-fechar]")?.addEventListener("click", fecharRodada);
+    $("[data-cards-fechar-fim]")?.addEventListener("click", fecharRodada);
+    $("[data-cards-virar]")?.addEventListener("click", () => {
+      if (versoC) versoC.hidden = false;
+      if (acFrente) acFrente.hidden = true;
+      if (acVerso) acVerso.hidden = false;
+    });
+    $("[data-cards-lembrei]")?.addEventListener("click", () => {
+      acertos += 1;
+      notasCards[idxCard] = true;
+      idxCard += 1;
+      mostrarCard();
+    });
+    $("[data-cards-rever]")?.addEventListener("click", () => {
+      notasCards[idxCard] = false;
+      idxCard += 1;
+      mostrarCard();
+    });
+
+    // Atualiza texto de origem conforme o progresso muda.
+    document.addEventListener("mk-progresso", () => atualizarOrigemCards(P.ler()));
+    atualizarOrigemCards(P.ler());
+  }
+
   // ─── Lista ───────────────────────────────────────────────────────────────
   function pintarLista() {
     const prog = P.ler();
@@ -636,6 +875,7 @@
       }));
       caminho.hidden = depois.length === 0;
     }
+    pintarRetomar();
     pintarProblemasSemanais(prog);
     pintarEvolucao(prog);
     pintarHeatmapERitmo(prog, rev);
@@ -852,6 +1092,14 @@
       metaSemanal = metaValida(u.user_metadata.meta_semanal);
       gravarMetaLocal(metaSemanal);
       pintarMetaSemanal(P.ler(), P.lerRevisoes());
+    }
+    if (u && u.user_metadata && u.user_metadata.prefs && typeof u.user_metadata.prefs === "object") {
+      const rp = u.user_metadata.prefs;
+      const limpo = {};
+      if (TEMAS_OK.includes(rp.tema)) limpo.tema = rp.tema;
+      if (CODIGOS_OK.includes(rp.codigo)) limpo.codigo = rp.codigo;
+      if (ESCALAS_OK.includes(Number(rp.escala))) limpo.escala = Number(rp.escala);
+      if (Object.keys(limpo).length) aplicarPrefsLocais(limpo);
     }
     if (u) dizer("");
     // Sem login, o cartão já diz o que fazer; a mensagem fica para avisos e erros.

@@ -37,6 +37,8 @@ window.Progresso = (() => {
   const CHAVE_LOCAL = "mk-progresso";
   // Data da última revisão de cada lição ("Já revisei" no painel).
   const CHAVE_REVISOES = "mk-revisoes";
+  // Última lição aberta (para "Retomar leitura" na página da conta).
+  const CHAVE_ULTIMA = "mk-ultima";
   const CHAVE_SESSAO = "mk-sessao";
   // O mesmo formato do check pagina_formato em supabase/schema.sql.
   const FORMATO = /^\/[a-z0-9/_.-]+$/;
@@ -234,11 +236,59 @@ window.Progresso = (() => {
     if (r.error) throw r.error;
   }
 
+  function lerUltima() {
+    try {
+      const u = JSON.parse(localStorage.getItem(CHAVE_ULTIMA) || "null");
+      if (!u || typeof u !== "object" || !paginaValida(u.url)) return null;
+      const y = typeof u.y === "number" && u.y >= 0 && u.y <= 1 ? u.y : 0;
+      const titulo = typeof u.titulo === "string" ? u.titulo.slice(0, 140) : "";
+      return { url: u.url, titulo, y, em: Number(u.em) || 0 };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function registrarUltima(pagina) {
+    const h1 = document.querySelector("h1");
+    const titulo = ((h1 && h1.textContent) || document.title || "").trim().split(" | ")[0].slice(0, 140);
+    const ratio = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, Math.round((window.scrollY / max) * 100) / 100));
+    };
+    const salvar = () => {
+      try {
+        localStorage.setItem(CHAVE_ULTIMA, JSON.stringify({ url: pagina, titulo, y: ratio(), em: Date.now() }));
+      } catch (e) {}
+    };
+    // Se veio de "Retomar leitura" (?retomar=1), restaura a altura aproximada da leitura.
+    const q = new URLSearchParams(location.search);
+    if (q.get("retomar") === "1") {
+      const prev = lerUltima();
+      q.delete("retomar");
+      const qs = q.toString();
+      history.replaceState(null, "", qs ? `${location.pathname}?${qs}${location.hash}` : `${location.pathname}${location.hash}`);
+      if (prev && prev.url === pagina && prev.y > 0.05) {
+        requestAnimationFrame(() => {
+          const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          window.scrollTo({ top: Math.round(prev.y * max), behavior: "instant" });
+        });
+      }
+    }
+    salvar();
+    let tmr = 0;
+    window.addEventListener("scroll", () => {
+      clearTimeout(tmr);
+      tmr = setTimeout(salvar, 800);
+    }, { passive: true });
+    window.addEventListener("pagehide", salvar);
+  }
+
   // ─── Botão nas lições ────────────────────────────────────────────────────
   function botao() {
-    const main = document.querySelector("main.card");
+    const main = document.querySelector("main.card") || document.querySelector(".reading > .prose");
     const pagina = location.pathname;
     if (!main || !paginaValida(pagina) || main.querySelector(".mk-progresso")) return;
+    registrarUltima(pagina);
 
     if (!document.querySelector(`link[href="${CSS}"]`)) {
       const css = document.createElement("link");
@@ -290,7 +340,7 @@ window.Progresso = (() => {
     if (temSessao()) sincronizar().catch(() => {});
   }
 
-  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, revisar, paginaValida, dataValida, sincronizar, marcar, botao };
+  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, lerUltima, revisar, paginaValida, dataValida, sincronizar, marcar, botao };
 })();
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => Progresso.botao());
