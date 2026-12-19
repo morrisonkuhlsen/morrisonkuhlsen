@@ -1,8 +1,10 @@
 {%- comment -%}
   Página da área do usuário (protótipo), a mesma nas duas línguas.
-  A lista de lições vem de _data/standalone.yml: as páginas de Matemática
-  elementar e de Cálculo na língua da página, sem os índices. O JavaScript
-  (assets/js/minha-conta.js) só marca quais estão concluídas.
+  A lista de lições segue _data/trilhas.yml (ordem do índice de cada área,
+  gerada por scripts/gera-trilhas.py); títulos de _data/standalone.yml.
+  Lição que estiver no standalone e faltar na trilha entra no fim.
+  O JavaScript (assets/js/minha-conta.js) marca quais estão concluídas e
+  monta correções, revisão e caminho sugerido.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- if lang == "en" -%}
@@ -121,23 +123,59 @@
 
     <div class="painel__grade">
       <div class="painel__principal">
-        <section class="painel__bloco" aria-labelledby="conta-areas-titulo">
+        {%- comment -%}
+          Correções (_data/erratas.yml) das lições desta língua, para o JS
+          cruzar com as datas de conclusão e de revisão. Bloco de dados: não
+          é executado, então a CSP da página não se aplica a ele.
+        {%- endcomment %}
+        <script type="application/json" data-conta-erratas>[
+          {%- assign primeira = true -%}
+          {%- for e in site.data.erratas -%}
+            {%- if lang == "en" -%}{%- assign url_e = e.url_en -%}{%- assign txt = e.en -%}{%- else -%}{%- assign url_e = e.url_pt -%}{%- assign txt = e.pt -%}{%- endif -%}
+            {%- assign da_area = false -%}
+            {%- for g in grupos -%}{%- assign pre = g | split: "|" | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
+            {%- if da_area -%}
+              {%- unless primeira %},{% endunless -%}
+              {"url": {{ url_e | jsonify }}, "data": {{ e.data | date: "%Y-%m-%d" | jsonify }}, "itens": {{ txt.itens | jsonify | replace: "</", "<\/" }}}
+              {%- assign primeira = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]</script>
+
+        <section class="painel__bloco painel__aviso" aria-labelledby="conta-erratas-titulo" data-conta-correcoes hidden>
+          <h2 id="conta-erratas-titulo" class="painel__h2">{% if lang == "en" %}Corrections to lessons you studied{% else %}Correções nas lições que você estudou{% endif %}</h2>
+          <p class="painel__texto">{% if lang == "en" %}These lessons were corrected after you last studied them. Here is what changed; the full list is on the <a href="/en/errata">Errata</a> page.{% else %}Estas lições foram corrigidas depois da última vez que você as estudou. Veja o que mudou; a lista completa está na página <a href="/pt/erratas">Errata</a>.{% endif %}</p>
+          <div class="painel__correcoes" data-conta-correcoes-lista></div>
+        </section>
+
+        <section class="painel__bloco painel__bloco--areas" aria-labelledby="conta-areas-titulo">
           <h2 id="conta-areas-titulo" class="painel__h2">{% if lang == "en" %}Your areas{% else %}Suas áreas{% endif %}</h2>
           <div class="painel__areas">
             {%- for g in grupos -%}
               {%- assign partes = g | split: "|" -%}
               {%- assign prefixo = partes[0] -%}
               {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+              {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
               {%- if licoes.size > 0 %}
             <article class="area" data-area="{{ prefixo }}">
               <h3 class="area__titulo">{% if lang == "en" %}{{ partes[1] }}{% else %}<a href="{{ prefixo }}">{{ partes[1] }}</a>{% endif %}</h3>
               <p class="area__conta" data-area-conta></p>
               <div class="area__barra" role="progressbar" aria-label="{{ partes[1] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
-              <a class="area__seguir" href="{{ licoes.first.url }}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
+              <a class="area__seguir" href="{% if trilha %}{{ trilha.first }}{% else %}{{ licoes.first.url }}{% endif %}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
+              <div class="area__caminho" data-area-caminho hidden>
+                <p class="area__caminho-titulo">{% if lang == "en" %}Next on the path{% else %}Próximos passos{% endif %}</p>
+                <ol></ol>
+              </div>
             </article>
               {%- endif -%}
             {%- endfor %}
           </div>
+        </section>
+
+        <section class="painel__bloco" aria-labelledby="conta-revisar-titulo" data-conta-revisar hidden>
+          <h2 id="conta-revisar-titulo" class="painel__h2">{% if lang == "en" %}Time to review{% else %}Hora de revisar{% endif %}</h2>
+          <p class="painel__texto">{% if lang == "en" %}Lessons you finished or last reviewed more than 30 days ago, oldest first. Coming back to a topic after a while helps it stick.{% else %}Lições que você concluiu ou revisou há mais de 30 dias, das mais antigas para as mais recentes. Voltar a um assunto depois de um tempo ajuda a fixá-lo.{% endif %}</p>
+          <ul class="painel__revisar" data-conta-revisar-lista></ul>
         </section>
 
         <section class="painel__bloco" aria-labelledby="conta-progresso-titulo">
@@ -153,12 +191,22 @@
             {%- assign partes = g | split: "|" -%}
             {%- assign prefixo = partes[0] -%}
             {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+            {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
             {%- if licoes.size > 0 %}
           <h3 class="painel__h3">{{ partes[1] }}</h3>
           <ul class="conta__lista painel__lista">
-            {%- for l in licoes -%}
+            {%- for u in trilha -%}
+              {%- assign l = licoes | where: "url", u | first -%}
+              {%- if l -%}
               {%- assign total = total | plus: 1 %}
             <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for l in licoes -%}
+              {%- unless trilha contains l.url -%}
+              {%- assign total = total | plus: 1 %}
+            <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+              {%- endunless -%}
             {%- endfor %}
           </ul>
             {%- endif -%}
@@ -180,7 +228,26 @@
           <h2 id="cartao-seg" class="cartao__titulo">{% if lang == "en" %}Security{% else %}Segurança{% endif %}</h2>
           <div class="conta__linha">
             <button class="btn btn--outline" type="button" data-conta-trocar-senha>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</button>
+            <button class="btn btn--outline" type="button" data-conta-trocar-email>{% if lang == "en" %}Change email{% else %}Trocar e-mail{% endif %}</button>
             <button class="btn btn--outline" type="button" data-conta-sair>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</button>
+            <button class="btn btn--outline" type="button" data-conta-sair-todos>{% if lang == "en" %}Sign out everywhere{% else %}Sair de todos os aparelhos{% endif %}</button>
+          </div>
+          <form class="conta__form" data-conta-novo-email hidden novalidate>
+            <h3>{% if lang == "en" %}New email{% else %}Novo e-mail{% endif %}</h3>
+            <label for="conta-email-novo">{% if lang == "en" %}New email address{% else %}Novo endereço de e-mail{% endif %}</label>
+            <input id="conta-email-novo" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="conta-email-nota">
+            <p class="conta__nota" id="conta-email-nota">{% if lang == "en" %}We send a confirmation link to the current address and to the new one. The change only happens after you open both.{% else %}Mandamos um link de confirmação para o endereço atual e para o novo. A troca só acontece depois que você abrir os dois.{% endif %}</p>
+            <div class="conta__linha">
+              <button class="btn btn--primary" type="submit">{% if lang == "en" %}Send confirmation{% else %}Enviar confirmação{% endif %}</button>
+              <button class="btn btn--outline" type="button" data-email-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+            </div>
+          </form>
+          <div class="conta__confirmar" data-sair-todos-confirmar hidden>
+            <p>{% if lang == "en" %}This ends your session on every device where you are signed in, including this one. Devices may take up to 1 hour to notice.{% else %}Isto encerra a sua sessão em todos os aparelhos em que você entrou, inclusive neste. Os outros aparelhos podem levar até 1 hora para perceber.{% endif %}</p>
+            <div class="conta__linha">
+              <button class="btn btn--primary" type="button" data-sair-todos-sim>{% if lang == "en" %}Yes, sign out everywhere{% else %}Sim, sair de todos{% endif %}</button>
+              <button class="btn btn--outline" type="button" data-sair-todos-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+            </div>
           </div>
           <form class="conta__form" data-conta-nova-senha hidden novalidate>
             <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
@@ -201,7 +268,7 @@
 
         <section class="cartao" aria-labelledby="conta-dados-titulo">
           <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
-          <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked and the date, plus your email (used only to sign in) and the language of your emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou e a data, mais o seu e-mail (usado só para o login) e o idioma dos e-mails.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
+          <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked, the date you finished it and, if you mark it, the date of your last review, plus your email (used only to sign in) and the language of your emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou, a data em que a concluiu e, se você marcar, a data da última revisão, mais o seu e-mail (usado só para o login) e o idioma dos e-mails.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
           <div class="conta__linha">
             <button class="btn btn--outline" type="button" data-conta-exportar>{% if lang == "en" %}Export (JSON){% else %}Exportar (JSON){% endif %}</button>
             <label class="btn btn--outline conta__arquivo">

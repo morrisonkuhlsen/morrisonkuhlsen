@@ -6,7 +6,8 @@
 -- pública daria acesso à tabela inteira.
 --
 -- O que se guarda: o endereço da lição (ex.: /matematica-basica/potencias.html)
--- e quando ela foi marcada como concluída. Nada além disso; o e-mail fica só
+-- quando ela foi marcada como concluída e, se o leitor marcar "Já revisei",
+-- a data da última revisão. Nada além disso; o e-mail fica só
 -- na tabela de usuários do próprio Supabase (auth.users).
 
 create table if not exists public.progresso (
@@ -26,6 +27,14 @@ create table if not exists public.progresso (
   -- Data no futuro não faz sentido (folga de 1 dia para relógio adiantado).
   constraint data_valida check (concluida_em <= now() + interval '1 day')
 );
+
+-- Última revisão (botão "Já revisei" do painel). Fica vazia até a primeira
+-- revisão; some junto com a linha quando a lição é desmarcada.
+-- Em projeto que já existia (19/12/2026), estes dois comandos bastam.
+alter table public.progresso add column if not exists revisada_em timestamptz;
+alter table public.progresso drop constraint if exists revisada_valida;
+alter table public.progresso add constraint revisada_valida
+  check (revisada_em is null or revisada_em <= now() + interval '1 day');
 
 alter table public.progresso enable row level security;
 

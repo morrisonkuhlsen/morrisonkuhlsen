@@ -23,7 +23,7 @@ Algumas preferências ficam salvas no armazenamento local do seu navegador (`loc
 *   o tamanho do texto;
 *   a linguagem escolhida nos blocos de código (Julia, R ou Python);
 *   a sua escolha no aviso de cookies e se você já fechou outros avisos do site;
-*   as lições que você marcou como concluídas, com a data;
+*   as lições que você marcou como concluídas, com a data, e a data da última revisão das que você marcar como revisadas;
 *   se você entrou numa conta, a sessão de login (item 3).
 
 Você pode apagar esses dados a qualquer momento limpando os dados do site nas configurações do navegador.
@@ -37,6 +37,7 @@ Você pode marcar as lições de Matemática elementar e de Cálculo como conclu
 *   o seu e-mail;
 *   a sua senha, se você escolher entrar com senha. Ela é guardada só em forma embaralhada (hash): nem nós conseguimos lê-la;
 *   as lições que você marcou como concluídas e a data de cada uma;
+*   a data da última revisão de cada lição, quando você usa o botão "Já revisei" no painel da conta;
 *   o idioma em que você criou a conta (português ou inglês), para os e-mails de acesso saírem nessa língua;
 *   registros técnicos de acesso que o serviço de login mantém por segurança, como datas de entrada e endereço IP.
 

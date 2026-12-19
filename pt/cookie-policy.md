@@ -21,7 +21,7 @@ O próprio site não cria cookies. As suas preferências ficam no armazenamento 
 *   tamanho do texto;
 *   linguagem escolhida nos blocos de código (Julia, R ou Python);
 *   a sua escolha no aviso de cookies (aceitar ou recusar o Google Analytics) e se você já fechou outros avisos;
-*   as lições que você marcou como concluídas.
+*   as lições que você marcou como concluídas e as datas em que as revisou.
 
 Se você entrar numa [conta](/pt/minha-conta), a sessão de login também fica no `localStorage` e é usada só para falar com o Supabase, o serviço que guarda a conta. Veja o item 3 da [Política de Privacidade](/pt/privacy-policy).
 

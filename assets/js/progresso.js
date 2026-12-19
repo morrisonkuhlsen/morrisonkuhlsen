@@ -35,6 +35,8 @@ window.Progresso = (() => {
   const SDK = "/assets/vendor/supabase/supabase-2.120.1.js";
   const CSS = "/assets/css/progresso.css";
   const CHAVE_LOCAL = "mk-progresso";
+  // Data da última revisão de cada lição ("Já revisei" no painel).
+  const CHAVE_REVISOES = "mk-revisoes";
   const CHAVE_SESSAO = "mk-sessao";
   // O mesmo formato do check pagina_formato em supabase/schema.sql.
   const FORMATO = /^\/[a-z0-9/_.-]+$/;
@@ -60,6 +62,38 @@ window.Progresso = (() => {
     } catch (e) {
       return {};
     }
+  }
+
+  function lerRevisoes() {
+    try {
+      const bruto = JSON.parse(localStorage.getItem(CHAVE_REVISOES) || "{}");
+      const limpo = {};
+      if (bruto && typeof bruto === "object" && !Array.isArray(bruto)) {
+        for (const [p, d] of Object.entries(bruto)) if (paginaValida(p) && dataValida(d)) limpo[p] = d;
+      }
+      return limpo;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function gravarRevisoes(revisoes) {
+    try {
+      localStorage.setItem(CHAVE_REVISOES, JSON.stringify(revisoes));
+    } catch (e) {
+      return false;
+    }
+    document.dispatchEvent(new CustomEvent("mk-progresso"));
+    return true;
+  }
+
+  // Revisões: numa lição que está nas duas listas, fica a data mais recente.
+  function unirRevisoes(a, b) {
+    const r = { ...a };
+    for (const [p, d] of Object.entries(b)) {
+      if (!(p in r) || Date.parse(d) > Date.parse(r[p])) r[p] = d;
+    }
+    return r;
   }
 
   function gravar(progresso) {
@@ -135,20 +169,34 @@ window.Progresso = (() => {
   async function sincronizar() {
     const c = await cliente();
     if (!c || !(await usuario())) return { conectado: false };
-    const { data, error } = await c.from("progresso").select("pagina, concluida_em");
+    const { data, error } = await c.from("progresso").select("pagina, concluida_em, revisada_em");
     if (error) throw error;
     const remoto = {};
-    for (const r of data) if (paginaValida(r.pagina)) remoto[r.pagina] = r.concluida_em;
+    const remotoRev = {};
+    for (const r of data) {
+      if (!paginaValida(r.pagina)) continue;
+      remoto[r.pagina] = r.concluida_em;
+      if (r.revisada_em) remotoRev[r.pagina] = r.revisada_em;
+    }
     const local = ler();
-    const enviar = Object.entries(local)
-      .filter(([p, d]) => !(p in remoto) || Date.parse(d) < Date.parse(remoto[p]))
-      .map(([pagina, concluida_em]) => ({ pagina, concluida_em }));
+    const juntos = unir(remoto, local);
+    // Revisão só vale para lição concluída.
+    const revisoes = {};
+    for (const [p, d] of Object.entries(unirRevisoes(remotoRev, lerRevisoes()))) if (p in juntos) revisoes[p] = d;
+    // Envia a linha inteira (conclusão mais antiga, revisão mais recente)
+    // de cada lição em que a conta está atrasada em relação a este navegador.
+    const enviar = Object.keys(juntos)
+      .filter(p => !(p in remoto)
+        || Date.parse(juntos[p]) < Date.parse(remoto[p])
+        || (revisoes[p] && (!remotoRev[p] || Date.parse(revisoes[p]) > Date.parse(remotoRev[p]))))
+      .map(pagina => ({ pagina, concluida_em: juntos[pagina], revisada_em: revisoes[pagina] || null }));
     if (enviar.length) {
       const { error: e2 } = await c.from("progresso").upsert(enviar, { onConflict: "user_id,pagina" });
       if (e2) throw e2;
     }
-    gravar(unir(remoto, local));
-    return { conectado: true, enviados: enviar.length, total: Object.keys(unir(remoto, local)).length };
+    gravarRevisoes(revisoes);
+    gravar(juntos);
+    return { conectado: true, enviados: enviar.length, total: Object.keys(juntos).length };
   }
 
   // Marca ou desmarca. O navegador é atualizado primeiro; a conta, depois.
@@ -158,6 +206,10 @@ window.Progresso = (() => {
     const local = ler();
     if (feito) local[pagina] = local[pagina] || new Date().toISOString();
     else delete local[pagina];
+    if (!feito) {
+      const rev = lerRevisoes();
+      if (pagina in rev) { delete rev[pagina]; gravarRevisoes(rev); }
+    }
     if (!gravar(local)) throw new Error("local");
     if (!temSessao()) return;
     const c = await cliente();
@@ -165,6 +217,20 @@ window.Progresso = (() => {
     const r = feito
       ? await c.from("progresso").upsert({ pagina, concluida_em: local[pagina] }, { onConflict: "user_id,pagina" })
       : await c.from("progresso").delete().eq("pagina", pagina);
+    if (r.error) throw r.error;
+  }
+
+  // "Já revisei": grava agora como data da última revisão. Só para lição
+  // concluída; o navegador primeiro, a conta depois (como marcar).
+  async function revisar(pagina) {
+    if (!paginaValida(pagina) || !(pagina in ler())) return;
+    const rev = lerRevisoes();
+    rev[pagina] = new Date().toISOString();
+    if (!gravarRevisoes(rev)) throw new Error("local");
+    if (!temSessao()) return;
+    const c = await cliente();
+    if (!c || !(await usuario())) return;
+    const r = await c.from("progresso").update({ revisada_em: rev[pagina] }).eq("pagina", pagina);
     if (r.error) throw r.error;
   }
 
@@ -224,7 +290,7 @@ window.Progresso = (() => {
     if (temSessao()) sincronizar().catch(() => {});
   }
 
-  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, paginaValida, dataValida, sincronizar, marcar, botao };
+  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, revisar, paginaValida, dataValida, sincronizar, marcar, botao };
 })();
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => Progresso.botao());

@@ -608,7 +608,7 @@
   padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(3rem, 2rem + 3vw, 5rem);
 }
 
-.painel__bloco + .painel__bloco { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.painel__bloco:not([hidden]) ~ .painel__bloco { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
 
 .painel__h2 {
   margin: 0 0 1rem;
@@ -782,9 +782,12 @@
      longa de lições (senão "Sair" ficaria a milhares de pixels). */
   .painel__grade { display: flex; flex-direction: column; align-items: stretch; }
   .painel__principal { display: contents; }
-  .painel__principal > .painel__bloco:first-child { order: 1; }
+  /* No celular: correções e áreas primeiro, depois os cartões da conta,
+     depois revisão e lista. */
+  .painel__principal > .painel__bloco { order: 3; margin-top: 0; }
+  .painel__principal > .painel__aviso,
+  .painel__principal > .painel__bloco--areas { order: 1; }
   .painel__lado { order: 2; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .painel__principal > .painel__bloco + .painel__bloco { order: 3; margin-top: 0; }
   .painel__topo-grade { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
@@ -805,4 +808,114 @@
   .conta__ver { border-radius: 12px; }
   .conta__linha { margin-top: 1rem; display: flex; gap: 0.5rem; }
   .conta__linha .btn { flex: 1; border-radius: 999px; justify-content: center; }
+}
+
+/* ═══ Correções, revisão e caminho (19/12/2026) ═════════════════════════ */
+.painel__bloco[hidden],
+.area__caminho[hidden],
+.conta__confirmar[hidden] { display: none; }
+
+.painel__texto {
+  margin: -0.4rem 0 1rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  max-width: 42rem;
+}
+
+/* Correções nas lições estudadas: caixa com faixa lateral, como os avisos
+   do site; uma por lição. */
+.painel__correcoes { display: grid; gap: 1rem; }
+
+.correcao {
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--mk-tint-warn);
+}
+.correcao__titulo {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+.correcao__quando {
+  margin: 0 0 0.6rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.correcao__itens {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+
+  li + li { margin-top: 0.4rem; }
+}
+.correcao .conta__linha .btn,
+.revisar .btn { border-radius: 999px; }
+
+/* Caminho sugerido dentro do cartão da área: lista numerada com pontos. */
+.area__caminho {
+  margin-top: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.area__caminho-titulo {
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--2, 0.75rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.area__caminho ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+
+  li {
+    position: relative;
+    padding: 0.2rem 0 0.2rem 1.6rem;
+    counter-increment: passo;
+    font-size: var(--step--1);
+  }
+  li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink-soft);
+    font-size: 0.7rem;
+    line-height: 1.05rem;
+    text-align: center;
+  }
+  a { color: var(--ink); }
+}
+
+/* Hora de revisar */
+.painel__revisar {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.revisar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+
+  > div { display: flex; flex-direction: column; min-width: 0; }
+  .btn { flex: none; }
+}
+@media (max-width: 34rem) {
+  .revisar { flex-direction: column; align-items: stretch; }
 }

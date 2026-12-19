@@ -21,7 +21,7 @@ The site itself sets no cookies. Your preferences are kept in your browser's loc
 *   text size;
 *   the language chosen in code blocks (Julia, R or Python);
 *   your choice in the cookie notice (accept or decline Google Analytics) and whether you have already closed other notices;
-*   the lessons you marked as finished.
+*   the lessons you marked as finished and the dates you reviewed them.
 
 If you sign in to an [account](/en/my-account), the sign-in session is also kept in `localStorage` and is used only to talk to Supabase, the service that stores the account. See item 3 of the [Privacy Policy](/en/privacy-policy).
 

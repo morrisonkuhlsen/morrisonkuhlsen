@@ -46,12 +46,16 @@
   // ─── Lista ───────────────────────────────────────────────────────────────
   function pintarLista() {
     const prog = P.ler();
+    const rev = P.lerRevisoes();
     let feitas = 0;
     for (const li of itens) {
       const d = prog[li.dataset.pagina];
+      const dr = d && rev[li.dataset.pagina];
       li.classList.toggle("is-feita", Boolean(d));
       // Leitor de tela: o ✓ é decorativo, então o estado vai em texto.
-      li.querySelector(".conta__data").textContent = d ? `${t("concluída em", "finished on")} ${dataCurta(d)}` : "";
+      li.querySelector(".conta__data").textContent = d
+        ? `${t("concluída em", "finished on")} ${dataCurta(d)}${dr ? ` · ${t("revisada em", "reviewed on")} ${dataCurta(dr)}` : ""}`
+        : "";
       if (d) feitas += 1;
     }
     const n = itens.length;
@@ -91,8 +95,147 @@
           ? t(`Revisar: ${titulo}`, `Review: ${titulo}`)
           : feitasArea === 0 ? t(`Começar: ${titulo}`, `Start: ${titulo}`) : t(`Continuar: ${titulo}`, `Continue: ${titulo}`);
       }
+      // Caminho sugerido: as três lições não feitas que vêm depois da
+      // indicada no botão, na ordem do índice da área.
+      const caminho = area.querySelector("[data-area-caminho]");
+      const depois = proxima ? daArea.filter(li => !li.classList.contains("is-feita") && li !== proxima).slice(0, 3) : [];
+      const ol = caminho.querySelector("ol");
+      ol.replaceChildren(...depois.map(li => {
+        const item = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = li.querySelector("a").getAttribute("href");
+        a.textContent = li.querySelector("a").textContent.split(" — ")[0];
+        item.appendChild(a);
+        return item;
+      }));
+      caminho.hidden = depois.length === 0;
     }
+    const corrigidas = pintarCorrecoes(prog, rev);
+    pintarRevisar(prog, rev, corrigidas);
     aplicarFiltro();
+  }
+
+  // ─── Correções e revisão ─────────────────────────────────────────────────
+  // Correções de _data/erratas.yml (bloco JSON da página) das lições desta
+  // língua. Aparece a de uma lição concluída quando a correção é do mesmo dia
+  // ou posterior à última vez que o leitor a estudou (conclusão ou revisão).
+  const ERRATAS = (() => {
+    try {
+      const d = JSON.parse(($("[data-conta-erratas]") || {}).textContent || "[]");
+      return Array.isArray(d) ? d.filter(e => e && typeof e.url === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.data) && Array.isArray(e.itens)) : [];
+    } catch (e) {
+      return [];
+    }
+  })();
+  const DIA = 864e5;
+  // Dia local (AAAA-MM-DD) de uma data ISO, para comparar com a data da errata.
+  const diaLocal = iso => {
+    const d = new Date(iso);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const dataDoDia = dia => dataCurta(`${dia}T12:00:00`);
+  const ultimoEstudo = (prog, rev, p) => (rev[p] && Date.parse(rev[p]) > Date.parse(prog[p]) ? rev[p] : prog[p]);
+  const tituloDe = p => {
+    const li = itens.find(x => x.dataset.pagina === p);
+    return li ? li.querySelector("a").textContent.split(" — ")[0] : p;
+  };
+
+  function botaoRevisei(pagina) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn--outline";
+    b.textContent = t("Já revisei", "I reviewed it");
+    b.addEventListener("click", async () => {
+      b.disabled = true;
+      try {
+        await P.revisar(pagina);
+        dizer(t(`Revisão de “${tituloDe(pagina)}” registrada.`, `Review of “${tituloDe(pagina)}” saved.`));
+      } catch (e) {
+        dizer(e && e.message === "local"
+          ? t("Não deu para salvar neste navegador.", "Could not save in this browser.")
+          : t("Revisão salva neste navegador, mas a conta não respondeu. Ela vai na próxima sincronização.", "Review saved in this browser, but your account did not respond. It will go at the next sync."));
+      }
+      b.disabled = false;
+      pintarLista();
+    });
+    return b;
+  }
+
+  function linkLicao(pagina, texto) {
+    const a = document.createElement("a");
+    a.className = "btn btn--primary";
+    a.href = pagina;
+    a.textContent = texto;
+    return a;
+  }
+
+  function pintarCorrecoes(prog, rev) {
+    const secao = $("[data-conta-correcoes]");
+    const lista = $("[data-conta-correcoes-lista]");
+    const porPagina = new Map();
+    for (const e of ERRATAS) {
+      if (!(e.url in prog) || !itens.some(li => li.dataset.pagina === e.url)) continue;
+      if (e.data < diaLocal(ultimoEstudo(prog, rev, e.url))) continue;
+      if (!porPagina.has(e.url)) porPagina.set(e.url, []);
+      porPagina.get(e.url).push(e);
+    }
+    lista.replaceChildren(...[...porPagina].map(([pagina, lista]) => {
+      const art = document.createElement("article");
+      art.className = "correcao";
+      const h = document.createElement("h3");
+      h.className = "correcao__titulo";
+      h.textContent = tituloDe(pagina);
+      const quando = document.createElement("p");
+      quando.className = "correcao__quando";
+      const datas = [...new Set(lista.map(e => e.data))].map(dataDoDia).join(", ");
+      quando.textContent = t(`Você estudou em ${dataCurta(ultimoEstudo(prog, rev, pagina))}. Corrigida em ${datas}.`,
+        `You studied it on ${dataCurta(ultimoEstudo(prog, rev, pagina))}. Corrected on ${datas}.`);
+      const ul = document.createElement("ul");
+      ul.className = "correcao__itens";
+      for (const e of lista) for (const item of e.itens) {
+        const li = document.createElement("li");
+        li.textContent = String(item);
+        ul.appendChild(li);
+      }
+      const acoes = document.createElement("div");
+      acoes.className = "conta__linha";
+      acoes.append(linkLicao(pagina, t("Rever a lição", "Go to the lesson")), botaoRevisei(pagina));
+      art.append(h, quando, ul, acoes);
+      return art;
+    }));
+    secao.hidden = porPagina.size === 0;
+    return new Set(porPagina.keys());
+  }
+
+  // Concluídas ou revisadas há mais de 30 dias, das mais antigas; até 5.
+  // As que já estão em "Correções" não se repetem aqui.
+  function pintarRevisar(prog, rev, corrigidas) {
+    const secao = $("[data-conta-revisar]");
+    const ul = $("[data-conta-revisar-lista]");
+    const agora = Date.now();
+    const velhas = itens
+      .map(li => li.dataset.pagina)
+      .filter(p => p in prog && !corrigidas.has(p))
+      .map(p => ({ p, quando: ultimoEstudo(prog, rev, p) }))
+      .filter(x => agora - Date.parse(x.quando) > 30 * DIA)
+      .sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando))
+      .slice(0, 5);
+    ul.replaceChildren(...velhas.map(({ p, quando }) => {
+      const li = document.createElement("li");
+      li.className = "revisar";
+      const texto = document.createElement("div");
+      const a = document.createElement("a");
+      a.href = p;
+      a.textContent = tituloDe(p);
+      const dias = Math.floor((agora - Date.parse(quando)) / DIA);
+      const quandoEl = document.createElement("span");
+      quandoEl.className = "conta__data";
+      quandoEl.textContent = t(`estudada há ${dias} dias`, `studied ${dias} days ago`);
+      texto.append(a, quandoEl);
+      li.append(texto, botaoRevisei(p));
+      return li;
+    }));
+    secao.hidden = velhas.length === 0;
   }
 
   // ─── Filtro da lista (Todas / Concluídas / A fazer) ──────────────────────
@@ -380,6 +523,12 @@
         ? t("Este link foi aberto num navegador diferente daquele em que foi pedido. Peça outro aqui.", "This link was opened in a different browser from the one where it was requested. Ask for another here.")
         : t("O link não funcionou: ele vale uma vez só e por 1 hora, e um pedido novo cancela o anterior. Peça outro.", "The link did not work: it can be used once, for 1 hour, and a new request cancels the previous one. Ask for another."));
     }
+    // Troca de e-mail: cada endereço recebe um link; o primeiro aberto só
+    // registra a confirmação, e a troca vale depois do segundo.
+    if (tipoLink === "email_change" && tokenHash && !falhaLink) {
+      dizer(t("Link de troca de e-mail aceito. Se o e-mail da conta ainda não mudou, abra também o link enviado ao outro endereço.",
+        "Email change link accepted. If your account email has not changed yet, also open the link sent to the other address."));
+    }
     // Tira o ?code= do endereço, para não ficar no histórico.
     if (temCodigo) history.replaceState(null, "", location.pathname);
     if (sessao) await sincronizar(true);
@@ -536,6 +685,61 @@
       await c.auth.signOut({ scope: "local" });
       mostrarConta(null);
     });
+
+    // Sair de todos os aparelhos: scope "global" revoga todas as sessões da
+    // conta no servidor. Um aparelho já aberto percebe quando o token de
+    // acesso dele vence (até 1 hora).
+    const sairTodos = $("[data-sair-todos-confirmar]");
+    $("[data-conta-sair-todos]").addEventListener("click", () => {
+      sairTodos.hidden = false;
+      $("[data-sair-todos-nao]").focus();
+    });
+    $("[data-sair-todos-nao]").addEventListener("click", () => { sairTodos.hidden = true; });
+    $("[data-sair-todos-sim]").addEventListener("click", async () => {
+      sairTodos.hidden = true;
+      const { error } = await c.auth.signOut({ scope: "global" }).catch(() => ({ error: {} }));
+      if (error) {
+        dizer(t("Não foi possível encerrar as sessões agora. Tente de novo.", "Could not end the sessions now. Try again."));
+        return;
+      }
+      setRecup(false);
+      mostrarConta(null);
+      dizer(t("Sessão encerrada em todos os aparelhos.", "Signed out on every device."));
+    });
+
+    // Trocar e-mail: o Supabase manda um link ao endereço atual e outro ao
+    // novo ("Secure email change"); a troca só vale depois dos dois.
+    const novoEmail = $("[data-conta-novo-email]");
+    $("[data-conta-trocar-email]").addEventListener("click", () => {
+      novoEmail.reset();
+      novoEmail.hidden = false;
+      novoEmail.email.focus();
+    });
+    $("[data-email-cancelar]").addEventListener("click", () => { novoEmail.hidden = true; });
+    novoEmail.addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = novoEmail.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        dizer(t("Digite um endereço de e-mail válido.", "Enter a valid email address."));
+        novoEmail.email.focus();
+        return;
+      }
+      if (usuarioAtual && email.toLowerCase() === String(usuarioAtual.email || "").toLowerCase()) {
+        dizer(t("Esse já é o e-mail da conta.", "That is already your account's email."));
+        return;
+      }
+      const bt = novoEmail.querySelector("button[type=submit]");
+      bt.disabled = true;
+      const { error } = await c.auth.updateUser({ email }, { emailRedirectTo: volta }).catch(() => ({ error: {} }));
+      bt.disabled = false;
+      if (error) {
+        dizer(mensagemErro(error, t("Não foi possível pedir a troca agora. Tente de novo.", "Could not request the change now. Try again.")));
+        return;
+      }
+      novoEmail.hidden = true;
+      dizer(t(`Mandamos um link para ${usuarioAtual ? usuarioAtual.email : "o e-mail atual"} e outro para ${email}. Abra os dois para concluir a troca.`,
+        `We sent a link to ${usuarioAtual ? usuarioAtual.email : "your current email"} and another to ${email}. Open both to finish the change.`));
+    });
   }
 
   // ─── Confirmação na página ───────────────────────────────────────────────
@@ -563,6 +767,7 @@
         ? t("Apagar as marcações deste navegador? As da conta continuam lá e voltam na próxima sincronização.", "Erase the marks in this browser? Those in your account stay there and come back at the next sync.")
         : t("Apagar todas as marcações deste navegador? Não dá para desfazer, a não ser que você tenha exportado antes.", "Erase all marks in this browser? This cannot be undone unless you exported first."),
       async () => {
+        P.gravarRevisoes({});
         P.gravar({});
         dizer(t("Progresso deste navegador apagado.", "This browser's progress was erased."));
       });
@@ -590,7 +795,7 @@
 
   // ─── Exportar e importar ─────────────────────────────────────────────────
   $("[data-conta-exportar]").addEventListener("click", () => {
-    const corpo = JSON.stringify({ site: "morrisonkuhlsen.com", versao: 1, exportado_em: new Date().toISOString(), progresso: P.ler() }, null, 2);
+    const corpo = JSON.stringify({ site: "morrisonkuhlsen.com", versao: 2, exportado_em: new Date().toISOString(), progresso: P.ler(), revisoes: P.lerRevisoes() }, null, 2);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([corpo], { type: "application/json" }));
     a.download = "morrisonkuhlsen-progresso.json";
@@ -627,7 +832,15 @@
       if (P.paginaValida(p) && P.dataValida(d) && Date.parse(d) <= Date.now() + 864e5) novo[p] = new Date(d).toISOString();
       else ignoradas += 1;
     }
-    P.gravar(P.unir(P.ler(), novo));
+    // Revisões (arquivo da versão 2): só de lições concluídas.
+    const juntos = P.unir(P.ler(), novo);
+    const revBruto = dados && typeof dados.revisoes === "object" && !Array.isArray(dados.revisoes) ? dados.revisoes : {};
+    const revNovo = {};
+    for (const [p, d] of Object.entries(revBruto)) {
+      if (p in juntos && P.paginaValida(p) && P.dataValida(d) && Date.parse(d) <= Date.now() + 864e5) revNovo[p] = new Date(d).toISOString();
+    }
+    P.gravarRevisoes(P.unirRevisoes(P.lerRevisoes(), revNovo));
+    P.gravar(juntos);
     const n = Object.keys(novo).length;
     const pt = `${n === 1 ? "Importada 1 marcação" : `Importadas ${n} marcações`}${ignoradas ? ` (${ignoradas === 1 ? "1 ignorada" : `${ignoradas} ignoradas`} por formato inválido)` : ""}.`;
     const en = `Imported ${n} mark${n === 1 ? "" : "s"}${ignoradas ? ` (${ignoradas} skipped, invalid format)` : ""}.`;
@@ -636,7 +849,7 @@
   });
 
   // ─── Início ──────────────────────────────────────────────────────────────
-  window.addEventListener("storage", e => { if (e.key === "mk-progresso") pintarLista(); });
+  window.addEventListener("storage", e => { if (e.key === "mk-progresso" || e.key === "mk-revisoes") pintarLista(); });
   document.addEventListener("mk-progresso", pintarLista);
   pintarLista();
 

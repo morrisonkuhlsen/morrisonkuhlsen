@@ -23,7 +23,7 @@ A few preferences are saved in your browser's local storage (`localStorage`) and
 *   the text size;
 *   the language chosen in code blocks (Julia, R or Python);
 *   your choice in the cookie notice and whether you have already closed other site notices;
-*   the lessons you marked as finished, with the date;
+*   the lessons you marked as finished, with the date, and the date of your last review of those you mark as reviewed;
 *   if you signed in to an account, the sign-in session (item 3).
 
 You can delete this data at any time by clearing the site's data in your browser settings.
@@ -37,6 +37,7 @@ You can mark the Elementary Math and Calculus lessons as finished without an acc
 *   your email address;
 *   your password, if you choose to sign in with one. It is stored only in scrambled form (a hash): not even we can read it;
 *   the lessons you marked as finished and the date of each;
+*   the date of your last review of each lesson, when you use the "I reviewed it" button on the account dashboard;
 *   the language you signed up in (Portuguese or English), so that sign-in emails are sent in that language;
 *   technical access records that the sign-in service keeps for security, such as sign-in dates and IP address.
 
