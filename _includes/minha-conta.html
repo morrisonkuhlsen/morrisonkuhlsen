@@ -8,12 +8,12 @@
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- if lang == "en" -%}
-  {%- assign grupos = "/en/elementary-math/|Elementary math;/en/calculus/|Calculus" | split: ";" -%}
-  {%- assign grupos_est = "estatistica-descritiva|/en/descriptive-statistics/|Descriptive statistics|/en/descriptive-statistics;probabilidade|/en/probability/|Probability|/en/probability;inferencia-estatistica|/en/statistical-inference/|Statistical inference|/en/statistical-inference;analise-de-dados|/en/data-analysis/|Data analysis|/en/data-analysis" | split: ";" -%}
+  {%- assign grupos = "/en/elementary-math/|Elementary math|/assets/images/capa-formula-euler.avif;/en/calculus/|Calculus|/assets/images/capa-riemann.avif" | split: ";" -%}
+  {%- assign grupos_est = "estatistica-descritiva|/en/descriptive-statistics/|Descriptive statistics|/en/descriptive-statistics|/assets/images/capa-boxplot.avif;probabilidade|/en/probability/|Probability|/en/probability|/assets/images/capa-100-dados.avif;inferencia-estatistica|/en/statistical-inference/|Statistical inference|/en/statistical-inference|/assets/images/capa-baixo-peso-funil.avif;analise-de-dados|/en/data-analysis/|Data analysis|/en/data-analysis|/assets/images/capa-ciclo-vida-dados.avif" | split: ";" -%}
   {%- assign url_glossario = "/en/glossary" -%}
 {%- else -%}
-  {%- assign grupos = "/matematica-basica/|Matemática elementar;/calculo/|Cálculo" | split: ";" -%}
-  {%- assign grupos_est = "estatistica-descritiva|/pt/estatistica-descritiva/|Estatística descritiva|/pt/estatistica-descritiva;probabilidade|/pt/probabilidade/|Probabilidade|/pt/probabilidade;inferencia-estatistica|/pt/inferencia-estatistica/|Inferência estatística|/pt/inferencia-estatistica;analise-de-dados|/pt/analise-de-dados/|Análise de dados|/pt/analise-de-dados" | split: ";" -%}
+  {%- assign grupos = "/matematica-basica/|Matemática elementar|/assets/images/capa-formula-euler.avif;/calculo/|Cálculo|/assets/images/capa-riemann.avif" | split: ";" -%}
+  {%- assign grupos_est = "estatistica-descritiva|/pt/estatistica-descritiva/|Estatística descritiva|/pt/estatistica-descritiva|/assets/images/capa-boxplot.avif;probabilidade|/pt/probabilidade/|Probabilidade|/pt/probabilidade|/assets/images/capa-100-dados.avif;inferencia-estatistica|/pt/inferencia-estatistica/|Inferência estatística|/pt/inferencia-estatistica|/assets/images/capa-baixo-peso-funil.avif;analise-de-dados|/pt/analise-de-dados/|Análise de dados|/pt/analise-de-dados|/assets/images/capa-ciclo-vida-dados.avif" | split: ";" -%}
   {%- assign url_glossario = "/pt/glossario" -%}
 {%- endif -%}
 {%- assign total = 0 -%}
@@ -183,10 +183,14 @@
             {%- for g in grupos -%}
               {%- assign partes = g | split: "|" -%}
               {%- assign prefixo = partes[0] -%}
+              {%- assign capa_area = partes[2] -%}
               {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
               {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
               {%- if licoes.size > 0 %}
-            <article class="area" data-area="{{ prefixo }}">
+            <article class="area area--capa" data-area="{{ prefixo }}">
+              <div class="area__capa" aria-hidden="true">
+                <img src="{{ capa_area }}" alt="" decoding="async">
+              </div>
               <div class="area__cabeca">
                 <div class="area__topo">
                   <h3 class="area__titulo">{% if lang == "en" %}{{ partes[1] }}{% else %}<a href="{{ prefixo }}">{{ partes[1] }}</a>{% endif %}</h3>
@@ -215,9 +219,13 @@
               {%- assign prefixo = partes[1] -%}
               {%- assign titulo_area = partes[2] -%}
               {%- assign link_area = partes[3] -%}
+              {%- assign capa_area = partes[4] -%}
               {%- assign caps = site.pages | where: "lang", lang | where: "parent", pai | sort: "order" -%}
               {%- if caps.size > 0 %}
-            <article class="area" data-area="{{ prefixo }}">
+            <article class="area area--capa" data-area="{{ prefixo }}">
+              <div class="area__capa" aria-hidden="true">
+                <img src="{{ capa_area }}" alt="" decoding="async">
+              </div>
               <div class="area__cabeca">
                 <div class="area__topo">
                   <h3 class="area__titulo"><a href="{{ link_area }}">{{ titulo_area }}</a></h3>
@@ -308,10 +316,21 @@
                   <dd data-ritmo-semanas>0 / 12</dd>
                 </div>
                 <div class="ritmo__item">
+                  <dt>{% if lang == "en" %}Best week{% else %}Melhor semana{% endif %}</dt>
+                  <dd data-ritmo-recorde>—</dd>
+                </div>
+                <div class="ritmo__item">
                   <dt>{% if lang == "en" %}Estimate{% else %}Estimativa{% endif %}</dt>
                   <dd data-ritmo-estimativa>—</dd>
                 </div>
               </dl>
+            </div>
+            <div class="evolucao__dias" data-evolucao-dias>
+              <div class="dias__topo">
+                <span class="heatmap__rotulo">{% if lang == "en" %}By weekday{% else %}Por dia da semana{% endif %}</span>
+                <span class="heatmap__leitura" data-dias-resumo></span>
+              </div>
+              <div class="dias__barras" data-dias-barras aria-hidden="true"></div>
             </div>
           </div>
         </section>
@@ -330,9 +349,10 @@
           ]</script>
           <div class="cards__faixa" data-cards-intro>
             <div class="cards__intro-texto">
-              <p class="cards__etiqueta">{% if lang == "en" %}Active recall{% else %}Revisão ativa{% endif %}</p>
+              <p class="cards__etiqueta">{% if lang == "en" %}Spaced repetition{% else %}Repetição espaçada{% endif %}</p>
               <h2 id="conta-cards-titulo" class="cards__titulo">{% if lang == "en" %}Quick drill · 5 glossary cards{% else %}Treino rápido · 5 flashcards do glossário{% endif %}</h2>
               <p class="cards__sub" data-cards-origem></p>
+              <p class="cards__stats" data-cards-stats></p>
             </div>
             <button type="button" class="area__seguir area__seguir--compacto" data-cards-iniciar>{% if lang == "en" %}Start 5-card drill{% else %}Iniciar treino{% endif %}</button>
           </div>
@@ -350,11 +370,11 @@
               </div>
             </div>
             <div class="cards__acoes" data-cards-acoes-frente>
-              <button type="button" class="conta__acao conta__acao--tactil" data-cards-virar>{% if lang == "en" %}Reveal definition{% else %}Mostrar definição{% endif %}</button>
+              <button type="button" class="conta__acao conta__acao--tactil" data-cards-virar>{% if lang == "en" %}Reveal definition{% else %}Mostrar definição{% endif %} <kbd class="cards__kbd">{% if lang == "en" %}Space{% else %}Espaço{% endif %}</kbd></button>
             </div>
             <div class="cards__acoes cards__acoes--par" data-cards-acoes-verso hidden>
-              <button type="button" class="conta__acao conta__acao--tactil" data-cards-rever>{% if lang == "en" %}Review again{% else %}Preciso rever{% endif %}</button>
-              <button type="button" class="area__seguir area__seguir--compacto cards__lembrei" data-cards-lembrei>{% if lang == "en" %}Got it ✓{% else %}Lembrei ✓{% endif %}</button>
+              <button type="button" class="conta__acao conta__acao--tactil" data-cards-rever><kbd class="cards__kbd">←</kbd> {% if lang == "en" %}Review again{% else %}Preciso rever{% endif %}</button>
+              <button type="button" class="area__seguir area__seguir--compacto cards__lembrei" data-cards-lembrei>{% if lang == "en" %}Got it ✓{% else %}Lembrei ✓{% endif %} <kbd class="cards__kbd">→</kbd></button>
             </div>
             <div class="cards__fim" data-cards-fim hidden>
               <p class="cards__resultado" data-cards-resultado></p>
@@ -432,6 +452,45 @@
       </div>
 
       <aside class="painel__lado" aria-label="{% if lang == "en" %}Account settings{% else %}Configurações da conta{% endif %}">
+        <section class="braila-card" aria-labelledby="cartao-braila" data-braila>
+          <div class="braila-card__topo">
+            <h2 id="cartao-braila" class="cartao__titulo">Brai.la · {% if lang == "en" %}Focus{% else %}Foco{% endif %}</h2>
+            <a class="braila-card__abrir" href="/braila/" target="_blank" rel="noopener" title="{% if lang == "en" %}Open full-screen Brai.la{% else %}Abrir Brai.la em tela cheia{% endif %}">{% if lang == "en" %}Full screen ↗{% else %}Tela cheia ↗{% endif %}</a>
+          </div>
+          <div class="braila-card__fase" data-braila-fase>
+            <span class="braila-card__ponto" aria-hidden="true"></span>
+            <span data-braila-fase-txt>{% if lang == "en" %}Study session{% else %}Sessão de estudo{% endif %}</span>
+          </div>
+          <div class="braila-card__relogio" role="timer" aria-live="off" data-braila-display>30:00</div>
+          <div class="braila-card__barra" aria-hidden="true"><span data-braila-barra></span></div>
+          <div class="braila-card__controles" role="group" aria-label="{% if lang == "en" %}Timer controls{% else %}Controles do timer{% endif %}">
+            <button type="button" class="area__seguir area__seguir--compacto braila-card__play" data-braila-toggle>{% if lang == "en" %}Start{% else %}Iniciar{% endif %}</button>
+            <button type="button" class="braila-card__ico-btn" data-braila-stop disabled aria-label="{% if lang == "en" %}Stop{% else %}Parar{% endif %}" title="{% if lang == "en" %}Stop{% else %}Parar{% endif %}">
+              <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+            </button>
+            <button type="button" class="braila-card__ico-btn" data-braila-reset aria-label="{% if lang == "en" %}Reset timer and cycles{% else %}Zerar timer e ciclos{% endif %}" title="{% if lang == "en" %}Reset{% else %}Zerar{% endif %}">
+              <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button type="button" class="braila-card__ico-btn" data-braila-mute aria-pressed="false" aria-label="{% if lang == "en" %}Mute sound{% else %}Silenciar som{% endif %}" title="{% if lang == "en" %}Sound{% else %}Som{% endif %}">
+              <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+          <div class="braila-card__rodape">
+            <span class="braila-card__ciclos" data-braila-ciclos>{% if lang == "en" %}Completed cycles: 0{% else %}Ciclos concluídos: 0{% endif %}</span>
+            <button type="button" class="painel__meta-btn" data-braila-cfg-btn aria-expanded="false">{% if lang == "en" %}Adjust{% else %}Ajustar{% endif %}</button>
+          </div>
+          <div class="braila-card__cfg" data-braila-cfg hidden>
+            <label class="braila-card__slider">
+              <span>{% if lang == "en" %}Study{% else %}Estudo{% endif %} <strong data-braila-estudo-val>30 min</strong></span>
+              <input type="range" min="1" max="60" value="30" data-braila-estudo>
+            </label>
+            <label class="braila-card__slider">
+              <span>{% if lang == "en" %}Break{% else %}Pausa{% endif %} <strong data-braila-pausa-val>10 min</strong></span>
+              <input type="range" min="1" max="30" value="10" data-braila-pausa>
+            </label>
+          </div>
+        </section>
+
         <div class="painel__config">
           <section class="cartao cartao--secao" aria-labelledby="cartao-sinc">
             <h2 id="cartao-sinc" class="cartao__titulo">{% if lang == "en" %}Sync{% else %}Sincronização{% endif %}</h2>
@@ -552,6 +611,14 @@
                 <span>{% if lang == "en" %}Import{% else %}Importar{% endif %}</span>
                 <input type="file" accept="application/json,.json" data-conta-importar>
               </label>
+            </div>
+            <div class="conta__acoes-lista">
+              <button class="conta__acao conta__acao--tactil" type="button" data-conta-cartao-svg>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7 15 11 11 14 14 18 9"/></svg>
+                  <span>{% if lang == "en" %}Download progress card (SVG){% else %}Baixar cartão resumo (SVG){% endif %}</span>
+                </span>
+              </button>
             </div>
           </section>
         </div>

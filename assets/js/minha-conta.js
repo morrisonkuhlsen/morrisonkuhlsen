@@ -402,7 +402,10 @@
     const leitura = $("[data-heatmap-leitura]");
     const velEl = $("[data-ritmo-velocidade]");
     const semEl = $("[data-ritmo-semanas]");
+    const recEl = $("[data-ritmo-recorde]");
     const estEl = $("[data-ritmo-estimativa]");
+    const diasBarras = $("[data-dias-barras]");
+    const diasResumo = $("[data-dias-resumo]");
     if (!grade) return;
 
     const agora = new Date();
@@ -480,6 +483,52 @@
         : "—";
     }
     if (semEl) semEl.textContent = `${semanasAtivas} / 12`;
+
+    // Melhor semana (recorde de atividades numa única semana) + distribuição Seg–Dom.
+    const porSemana = new Map();
+    const porDiaSem = [0, 0, 0, 0, 0, 0, 0];
+    for (const ms of atividades) {
+      const dObj = new Date(ms);
+      const s0 = inicioSemana(dObj);
+      porSemana.set(s0, (porSemana.get(s0) || 0) + 1);
+      porDiaSem[(dObj.getDay() + 6) % 7] += 1;
+    }
+    const maxSemana = porSemana.size ? Math.max(...porSemana.values()) : 0;
+    if (recEl) {
+      recEl.textContent = maxSemana > 0
+        ? (maxSemana === 1 ? t("1 atividade", "1 activity") : t(`${maxSemana} ativ.`, `${maxSemana} acts`))
+        : "—";
+    }
+    if (diasBarras) {
+      const rotCurto = P.EN ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+      const rotLongo = P.EN
+        ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        : ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
+      const pico = Math.max(...porDiaSem);
+      diasBarras.replaceChildren(...porDiaSem.map((v, i) => {
+        const col = document.createElement("div");
+        col.className = `dias__col${pico > 0 && v === pico ? " is-pico" : ""}`;
+        col.title = `${rotLongo[i]}: ${v}`;
+        const trilha = document.createElement("div");
+        trilha.className = "dias__trilha";
+        const barra = document.createElement("span");
+        barra.style.height = pico > 0 ? `${Math.max(v > 0 ? 18 : 0, Math.round((100 * v) / pico))}%` : "0%";
+        trilha.appendChild(barra);
+        const lbl = document.createElement("span");
+        lbl.className = "dias__lbl";
+        lbl.textContent = rotCurto[i];
+        col.append(trilha, lbl);
+        return col;
+      }));
+      if (diasResumo) {
+        if (pico === 0) {
+          diasResumo.textContent = t("ainda sem dados", "no data yet");
+        } else {
+          const iPico = porDiaSem.indexOf(pico);
+          diasResumo.textContent = t(`mais ativo: ${rotLongo[iPico]} (${pico})`, `most active: ${rotLongo[iPico]} (${pico})`);
+        }
+      }
+    }
     if (estEl) {
       if (faltam === 0 && licoes.length > 0) {
         estEl.textContent = t("Tudo concluído!", "All finished!");
@@ -673,11 +722,55 @@
     return a;
   }
 
+  // ─── Repetição espaçada (Leitner leve: localStorage + user_metadata.cards)
+  const CHAVE_CARDS = "mk-cards";
+  const SLUGS_VALIDOS = new Set(CARDS_DATA.lista.map(c => c.s).filter(Boolean));
+  const limparSlugs = arr => Array.isArray(arr) ? [...new Set(arr.filter(s => typeof s === "string" && SLUGS_VALIDOS.has(s)))].slice(0, 350) : [];
+  function lerMemoriaCards() {
+    try {
+      const m = JSON.parse(localStorage.getItem(CHAVE_CARDS) || "{}");
+      const r = limparSlugs(m && m.r);
+      const d = limparSlugs(m && m.d).filter(s => !r.includes(s));
+      return { r, d };
+    } catch (e) {
+      return { r: [], d: [] };
+    }
+  }
+  function gravarMemoriaCardsLocal(mem) {
+    try { localStorage.setItem(CHAVE_CARDS, JSON.stringify({ r: mem.r, d: mem.d })); } catch (e) {}
+  }
+  let memCards = lerMemoriaCards();
+  let atualizarStatsCards = () => {};
+
+  function mesclarMemoriaCardsRemota(rem) {
+    if (!rem || typeof rem !== "object") return;
+    const rr = limparSlugs(rem.r);
+    const rd = limparSlugs(rem.d);
+    const revSet = new Set([...memCards.r, ...rr]);
+    const domSet = new Set([...memCards.d, ...rd]);
+    for (const s of revSet) domSet.delete(s);
+    memCards = { r: [...revSet].slice(0, 350), d: [...domSet].slice(0, 350) };
+    gravarMemoriaCardsLocal(memCards);
+    atualizarStatsCards();
+  }
+
+  async function sincronizarMemoriaCards() {
+    gravarMemoriaCardsLocal(memCards);
+    atualizarStatsCards();
+    if (usuarioAtual && P.configurado()) {
+      try {
+        const c = await P.cliente();
+        if (c) await c.auth.updateUser({ data: { cards: { r: memCards.r, d: memCards.d } } });
+      } catch (e) {}
+    }
+  }
+
   {
     const secaoC = $("[data-conta-flashcards]");
     const introC = $("[data-cards-intro]");
     const palcoC = $("[data-cards-palco]");
     const origemC = $("[data-cards-origem]");
+    const statsC = $("[data-cards-stats]");
     const pontosC = $("[data-cards-pontos]");
     const contC = $("[data-cards-contador]");
     const cartaC = $("[data-cards-carta]");
@@ -697,21 +790,42 @@
     let acertos = 0;
     let notasCards = [];
 
+    atualizarStatsCards = () => {
+      if (!statsC) return;
+      const dom = memCards.d.length;
+      const rev = memCards.r.length;
+      if (dom === 0 && rev === 0) {
+        statsC.textContent = t(`${CARDS_DATA.lista.length} termos no banco de revisão`, `${CARDS_DATA.lista.length} terms in the review deck`);
+        return;
+      }
+      const pDom = dom === 1 ? t("1 dominado", "1 mastered") : t(`${dom} dominados`, `${dom} mastered`);
+      const pRev = rev === 0 ? "" : (rev === 1 ? t(" · 1 para rever", " · 1 to review") : t(` · ${rev} para rever`, ` · ${rev} to review`));
+      statsC.textContent = `${pDom}${pRev}`;
+    };
+
     function atualizarOrigemCards(prog) {
       if (!origemC) return;
       const relacionados = CARDS_DATA.lista.filter(c => Array.isArray(c.u) && c.u.some(u => u in prog));
-      origemC.textContent = relacionados.length >= 3
-        ? t(`Priorizando ${relacionados.length} conceitos ligados às lições que você já estudou.`,
-            `Prioritizing ${relacionados.length} concepts linked to lessons you already studied.`)
-        : t("Teste a memória com 5 termos aleatórios de matemática e estatística.",
-            "Test your recall with 5 random math and statistics terms.");
+      origemC.textContent = memCards.r.length > 0
+        ? t("Conceitos marcados para rever voltam primeiro, seguidos das lições estudadas.",
+            "Cards marked for review come back first, followed by lessons you studied.")
+        : relacionados.length >= 3
+          ? t(`Priorizando ${relacionados.length} conceitos ligados às lições que você já estudou.`,
+              `Prioritizing ${relacionados.length} concepts linked to lessons you already studied.`)
+          : t("Teste a memória com 5 termos aleatórios de matemática e estatística.",
+              "Test your recall with 5 random math and statistics terms.");
+      atualizarStatsCards();
     }
 
     function montarBaralho() {
       const prog = P.ler();
-      const rel = embaralhar(CARDS_DATA.lista.filter(c => Array.isArray(c.u) && c.u.some(u => u in prog)));
-      const resto = embaralhar(CARDS_DATA.lista.filter(c => !rel.includes(c)));
-      baralho = rel.concat(resto).slice(0, 5);
+      const setRev = new Set(memCards.r);
+      const setDom = new Set(memCards.d);
+      const filaRev = embaralhar(CARDS_DATA.lista.filter(c => setRev.has(c.s)));
+      const filaRel = embaralhar(CARDS_DATA.lista.filter(c => !setRev.has(c.s) && !setDom.has(c.s) && Array.isArray(c.u) && c.u.some(u => u in prog)));
+      const filaNovos = embaralhar(CARDS_DATA.lista.filter(c => !setRev.has(c.s) && !setDom.has(c.s) && !filaRel.includes(c)));
+      const filaDom = embaralhar(CARDS_DATA.lista.filter(c => setDom.has(c.s)));
+      baralho = filaRev.concat(filaRel, filaNovos, filaDom).slice(0, 5);
       idxCard = 0;
       acertos = 0;
       notasCards = [];
@@ -739,6 +853,7 @@
             `Round finished: ${acertos} of ${baralho.length} recalled.`);
         }
         pintarPontos();
+        sincronizarMemoriaCards();
         return;
       }
       const c = baralho[idxCard];
@@ -765,32 +880,311 @@
     function fecharRodada() {
       if (palcoC) palcoC.hidden = true;
       if (introC) introC.hidden = false;
+      atualizarOrigemCards(P.ler());
+    }
+
+    function virarCard() {
+      if (!versoC || !versoC.hidden) return;
+      versoC.hidden = false;
+      if (acFrente) acFrente.hidden = true;
+      if (acVerso) acVerso.hidden = false;
+    }
+
+    function registrarCard(lembrou) {
+      const atual = baralho[idxCard];
+      if (atual && atual.s && SLUGS_VALIDOS.has(atual.s)) {
+        memCards.r = memCards.r.filter(s => s !== atual.s);
+        memCards.d = memCards.d.filter(s => s !== atual.s);
+        if (lembrou) memCards.d.push(atual.s);
+        else memCards.r.push(atual.s);
+        gravarMemoriaCardsLocal(memCards);
+      }
+      if (lembrou) acertos += 1;
+      notasCards[idxCard] = lembrou;
+      idxCard += 1;
+      mostrarCard();
     }
 
     $("[data-cards-iniciar]")?.addEventListener("click", iniciarRodada);
     $("[data-cards-nova]")?.addEventListener("click", iniciarRodada);
     $("[data-cards-fechar]")?.addEventListener("click", fecharRodada);
     $("[data-cards-fechar-fim]")?.addEventListener("click", fecharRodada);
-    $("[data-cards-virar]")?.addEventListener("click", () => {
-      if (versoC) versoC.hidden = false;
-      if (acFrente) acFrente.hidden = true;
-      if (acVerso) acVerso.hidden = false;
-    });
-    $("[data-cards-lembrei]")?.addEventListener("click", () => {
-      acertos += 1;
-      notasCards[idxCard] = true;
-      idxCard += 1;
-      mostrarCard();
-    });
-    $("[data-cards-rever]")?.addEventListener("click", () => {
-      notasCards[idxCard] = false;
-      idxCard += 1;
-      mostrarCard();
+    $("[data-cards-virar]")?.addEventListener("click", virarCard);
+    $("[data-cards-lembrei]")?.addEventListener("click", () => registrarCard(true));
+    $("[data-cards-rever]")?.addEventListener("click", () => registrarCard(false));
+
+    // Atalhos de teclado: nos flashcards (Espaço/←/→/Esc) e `f` para buscar lições.
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (palcoC && !palcoC.hidden) {
+        if (e.key === "Escape") { e.preventDefault(); fecharRodada(); return; }
+        if (idxCard < baralho.length) {
+          if (versoC && versoC.hidden && (e.key === " " || e.key === "Enter")) {
+            e.preventDefault(); virarCard(); return;
+          }
+          if (versoC && !versoC.hidden) {
+            if (e.key === "ArrowLeft" || e.key === "1") { e.preventDefault(); registrarCard(false); return; }
+            if (e.key === "ArrowRight" || e.key === "2") { e.preventDefault(); registrarCard(true); return; }
+          }
+        }
+        return;
+      }
+      if (e.key === "f" && !corpo.hidden && campoBusca) {
+        e.preventDefault();
+        campoBusca.focus();
+      }
     });
 
     // Atualiza texto de origem conforme o progresso muda.
     document.addEventListener("mk-progresso", () => atualizarOrigemCards(P.ler()));
     atualizarOrigemCards(P.ler());
+  }
+
+  // ─── Timer de foco Brai.la integrado (compartilha braila.timer.v1 com /braila/)
+  const CHAVE_BRAILA = "braila.timer.v1";
+  let mesclarBrailaRemoto = () => {};
+  {
+    const box = $("[data-braila]");
+    if (box) {
+      const disp = $("[data-braila-display]");
+      const barra = $("[data-braila-barra]");
+      const faseBox = $("[data-braila-fase]");
+      const faseTxt = $("[data-braila-fase-txt]");
+      const btPlay = $("[data-braila-toggle]");
+      const btStop = $("[data-braila-stop]");
+      const btReset = $("[data-braila-reset]");
+      const btMute = $("[data-braila-mute]");
+      const ciclosEl = $("[data-braila-ciclos]");
+      const btCfg = $("[data-braila-cfg-btn]");
+      const cfgBox = $("[data-braila-cfg]");
+      const inEstudo = $("[data-braila-estudo]");
+      const valEstudo = $("[data-braila-estudo-val]");
+      const inPausa = $("[data-braila-pausa]");
+      const valPausa = $("[data-braila-pausa-val]");
+      const tituloOriginal = document.title;
+
+      const clampInt = (v, lo, hi, fb) => {
+        const n = parseInt(v, 10);
+        return Number.isNaN(n) ? fb : Math.min(hi, Math.max(lo, n));
+      };
+
+      const st = {
+        studyTimeMin: 30,
+        breakTimeMin: 10,
+        cyclesCompleted: 0,
+        muted: false,
+        notificationsEnabled: false,
+        running: false,
+        paused: false,
+        isBreak: false,
+        remMs: 30 * 60 * 1000,
+        endAt: 0,
+        tickId: 0,
+      };
+
+      const sons = {
+        wolf: new Audio("/braila/assets/wolf-DeRfEwxl.mp3"),
+        beep: new Audio("/braila/assets/beep-BjcmDGxU.mp3"),
+      };
+      function tocarSom(nome) {
+        if (st.muted) return;
+        try {
+          const a = sons[nome];
+          if (!a) return;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (e) {}
+      }
+
+      function lerBrailaLocal() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(CHAVE_BRAILA) || "null");
+          if (!raw || typeof raw !== "object") return;
+          st.studyTimeMin = clampInt(raw.studyTimeMin, 1, 60, st.studyTimeMin);
+          st.breakTimeMin = clampInt(raw.breakTimeMin, 1, 30, st.breakTimeMin);
+          st.cyclesCompleted = clampInt(raw.cyclesCompleted, 0, 9999, st.cyclesCompleted);
+          if (typeof raw.muted === "boolean") st.muted = raw.muted;
+          if (typeof raw.notificationsEnabled === "boolean") st.notificationsEnabled = raw.notificationsEnabled;
+        } catch (e) {}
+      }
+
+      function salvarBrailaLocal() {
+        try {
+          localStorage.setItem(CHAVE_BRAILA, JSON.stringify({
+            studyTimeMin: st.studyTimeMin,
+            breakTimeMin: st.breakTimeMin,
+            cyclesCompleted: st.cyclesCompleted,
+            muted: st.muted,
+            notificationsEnabled: st.notificationsEnabled,
+          }));
+        } catch (e) {}
+      }
+
+      async function sincronizarBrailaConta() {
+        if (!usuarioAtual || !P.configurado()) return;
+        try {
+          const c = await P.cliente();
+          if (c) {
+            await c.auth.updateUser({
+              data: {
+                braila: {
+                  studyTimeMin: st.studyTimeMin,
+                  breakTimeMin: st.breakTimeMin,
+                  cyclesCompleted: st.cyclesCompleted,
+                },
+              },
+            });
+          }
+        } catch (e) {}
+      }
+
+      function fmtRelogio(ms) {
+        const totS = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(totS / 60);
+        const s = totS % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function pintarBraila() {
+        const totalMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
+        const rel = fmtRelogio(st.remMs);
+        if (disp) disp.textContent = rel;
+        if (barra) {
+          const frac = totalMs > 0 ? Math.max(0, Math.min(100, ((totalMs - st.remMs) / totalMs) * 100)) : 0;
+          barra.style.width = `${frac.toFixed(1)}%`;
+        }
+        if (faseBox) {
+          faseBox.classList.toggle("is-pausa", st.isBreak);
+          faseBox.classList.toggle("is-ativo", st.running);
+          faseBox.classList.toggle("is-pausado", st.paused);
+        }
+        if (faseTxt) {
+          faseTxt.textContent = st.paused
+            ? (st.isBreak ? t("Pausa pausada", "Break paused") : t("Pausado", "Paused"))
+            : (st.isBreak ? t("Hora da pausa", "Break time") : t("Sessão de estudo", "Study session"));
+        }
+        if (btPlay) btPlay.textContent = st.running ? t("Pausar", "Pause") : (st.paused ? t("Retomar", "Resume") : t("Iniciar", "Start"));
+        if (btStop) btStop.disabled = !st.running && !st.paused;
+        if (btMute) {
+          btMute.setAttribute("aria-pressed", String(st.muted));
+          btMute.classList.toggle("is-mudo", st.muted);
+        }
+        if (ciclosEl) ciclosEl.textContent = t(`Ciclos concluídos: ${st.cyclesCompleted}`, `Completed cycles: ${st.cyclesCompleted}`);
+        if (inEstudo) inEstudo.value = String(st.studyTimeMin);
+        if (valEstudo) valEstudo.textContent = `${st.studyTimeMin} min`;
+        if (inPausa) inPausa.value = String(st.breakTimeMin);
+        if (valPausa) valPausa.textContent = `${st.breakTimeMin} min`;
+        document.title = st.running || st.paused
+          ? `${rel} · ${st.isBreak ? t("Pausa", "Break") : t("Foco", "Focus")} — ${tituloOriginal}`
+          : tituloOriginal;
+      }
+
+      function limparTick() {
+        if (st.tickId) { clearInterval(st.tickId); st.tickId = 0; }
+      }
+
+      function iniciarTimer() {
+        limparTick();
+        if (st.remMs <= 0) st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
+        st.endAt = Date.now() + st.remMs;
+        st.running = true;
+        st.paused = false;
+        st.tickId = setInterval(() => {
+          const left = st.endAt - Date.now();
+          if (left <= 0) {
+            st.isBreak = !st.isBreak;
+            if (st.isBreak) {
+              st.cyclesCompleted += 1;
+              salvarBrailaLocal();
+              sincronizarBrailaConta();
+              tocarSom("wolf");
+            } else {
+              tocarSom("beep");
+            }
+            st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
+            st.endAt = Date.now() + st.remMs;
+            pintarBraila();
+            return;
+          }
+          st.remMs = left;
+          pintarBraila();
+        }, 250);
+        pintarBraila();
+      }
+
+      function pausarTimer() {
+        limparTick();
+        st.remMs = Math.max(0, st.endAt - Date.now());
+        st.running = false;
+        st.paused = true;
+        pintarBraila();
+      }
+
+      function pararTimer() {
+        limparTick();
+        st.running = false;
+        st.paused = false;
+        st.isBreak = false;
+        st.remMs = st.studyTimeMin * 60 * 1000;
+        pintarBraila();
+      }
+
+      btPlay?.addEventListener("click", () => (st.running ? pausarTimer() : iniciarTimer()));
+      btStop?.addEventListener("click", pararTimer);
+      btReset?.addEventListener("click", () => {
+        pararTimer();
+        st.cyclesCompleted = 0;
+        salvarBrailaLocal();
+        sincronizarBrailaConta();
+        pintarBraila();
+      });
+      btMute?.addEventListener("click", () => {
+        st.muted = !st.muted;
+        salvarBrailaLocal();
+        pintarBraila();
+      });
+      btCfg?.addEventListener("click", () => {
+        if (!cfgBox) return;
+        const abrir = cfgBox.hidden;
+        cfgBox.hidden = !abrir;
+        btCfg.setAttribute("aria-expanded", String(abrir));
+      });
+      const aoMudarTempos = () => {
+        st.studyTimeMin = clampInt(inEstudo && inEstudo.value, 1, 60, 30);
+        st.breakTimeMin = clampInt(inPausa && inPausa.value, 1, 30, 10);
+        if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
+        salvarBrailaLocal();
+        pintarBraila();
+      };
+      inEstudo?.addEventListener("input", aoMudarTempos);
+      inPausa?.addEventListener("input", aoMudarTempos);
+      inEstudo?.addEventListener("change", sincronizarBrailaConta);
+      inPausa?.addEventListener("change", sincronizarBrailaConta);
+
+      window.addEventListener("storage", e => {
+        if (e.key !== CHAVE_BRAILA) return;
+        lerBrailaLocal();
+        if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
+        pintarBraila();
+      });
+
+      mesclarBrailaRemoto = rem => {
+        if (!rem || typeof rem !== "object") return;
+        st.studyTimeMin = clampInt(rem.studyTimeMin, 1, 60, st.studyTimeMin);
+        st.breakTimeMin = clampInt(rem.breakTimeMin, 1, 30, st.breakTimeMin);
+        const cRem = clampInt(rem.cyclesCompleted, 0, 9999, 0);
+        if (cRem > st.cyclesCompleted) st.cyclesCompleted = cRem;
+        if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
+        salvarBrailaLocal();
+        pintarBraila();
+      };
+
+      lerBrailaLocal();
+      st.remMs = st.studyTimeMin * 60 * 1000;
+      pintarBraila();
+    }
   }
 
   // ─── Lista ───────────────────────────────────────────────────────────────
@@ -1100,6 +1494,12 @@
       if (CODIGOS_OK.includes(rp.codigo)) limpo.codigo = rp.codigo;
       if (ESCALAS_OK.includes(Number(rp.escala))) limpo.escala = Number(rp.escala);
       if (Object.keys(limpo).length) aplicarPrefsLocais(limpo);
+    }
+    if (u && u.user_metadata && u.user_metadata.cards) {
+      mesclarMemoriaCardsRemota(u.user_metadata.cards);
+    }
+    if (u && u.user_metadata && u.user_metadata.braila) {
+      mesclarBrailaRemoto(u.user_metadata.braila);
     }
     if (u) dizer("");
     // Sem login, o cartão já diz o que fazer; a mensagem fica para avisos e erros.
@@ -1604,6 +2004,85 @@
         mostrarConta(null);
         dizer(t("Conta apagada.", "Account deleted."));
       });
+  });
+
+  // ─── Exportar cartão resumo editorial (SVG 1200×630) ────────────────────
+  const escXml = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  $("[data-conta-cartao-svg]")?.addEventListener("click", () => {
+    const prog = P.ler();
+    const escuro = document.documentElement.dataset.theme === "dark";
+    const C = escuro
+      ? { bg: "#14161c", bg2: "#1c1f27", line: "#2b2f3a", ink: "#e8eaf0", soft: "#a8aebd", faint: "#757c8c", acc: "#8ba4ff", ok: "#4ade80" }
+      : { bg: "#ffffff", bg2: "#f5f6f8", line: "#e2e5ea", ink: "#14161c", soft: "#575d6b", faint: "#8b91a0", acc: "#2540d8", ok: "#15803d" };
+
+    const todas = itens.map(li => li.dataset.pagina);
+    const serie = serieEvolucao(prog, todas, 30);
+    const areasInfo = Array.from(raiz.querySelectorAll("[data-area]")).map(a => {
+      const da = itens.filter(li => li.dataset.pagina.startsWith(a.dataset.area));
+      const f = da.filter(li => li.dataset.pagina in prog).length;
+      return { nome: a.querySelector(".area__titulo").textContent.trim(), f, tot: da.length, p: da.length ? Math.round((100 * f) / da.length) : 0 };
+    });
+
+    // Curva de 30 dias em 500×130
+    const pts = serie.pontos;
+    const maxN = Math.max(1, ...pts.map(p => p.n));
+    const gx = 640, gy = 185, gw = 490, gh = 135;
+    const coords = pts.map((p, i) => [gx + (pts.length > 1 ? (gw * i) / (pts.length - 1) : gw), gy + gh - (p.n / maxN) * gh]);
+    const pathD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(" ");
+    const areaD = `${pathD} L${coords[coords.length - 1][0].toFixed(1)} ${(gy + gh).toFixed(1)} L${coords[0][0].toFixed(1)} ${(gy + gh).toFixed(1)} Z`;
+    const ult = coords[coords.length - 1];
+
+    const barrasSvg = areasInfo.map((a, i) => {
+      const y = 215 + i * 58;
+      const bw = 510;
+      const fillW = Math.round((bw * a.p) / 100);
+      return `<text x="70" y="${y}" fill="${C.ink}" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="700">${escXml(a.nome)}</text>`
+        + `<text x="580" y="${y}" text-anchor="end" fill="${C.soft}" font-family="'JetBrains Mono', monospace" font-size="15">${a.f}/${a.tot} (${a.p}%)</text>`
+        + `<rect x="70" y="${y + 12}" width="${bw}" height="8" rx="4" fill="${C.bg2}" stroke="${C.line}" stroke-width="1"/>`
+        + (fillW > 0 ? `<rect x="70" y="${y + 12}" width="${fillW}" height="8" rx="4" fill="${C.acc}"/>` : "");
+    }).join("\n");
+
+    const hojeTxt = dataCurta(new Date().toISOString());
+    const tituloCard = escXml(t("Resumo de estudos", "Study summary"));
+    const subCard = escXml(P.EN ? `${serie.atual} of ${serie.total} lessons finished` : `${serie.atual} de ${serie.total} lições concluídas`);
+    const deltaTxt = escXml(`${fmtDeltaPct(serie.deltaPct)} (30d)`);
+    const probN = Object.keys(prog).filter(p => p.startsWith(PREFIXO_PROB)).length;
+    const rodapeCard = escXml(t(
+      `morrisonkuhlsen.com · ${probN} problemas semanais · ${memCards.d.length} termos dominados · gerado em ${hojeTxt}`,
+      `morrisonkuhlsen.com · ${probN} weekly problems · ${memCards.d.length} terms mastered · generated ${hojeTxt}`
+    ));
+
+    const svgStr = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${C.acc}" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="${C.acc}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="${C.bg}"/>
+  <rect x="28" y="28" width="1144" height="574" rx="20" fill="${C.bg}" stroke="${C.line}" stroke-width="1.5"/>
+  <text x="70" y="92" fill="${C.acc}" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" letter-spacing="2">MORRISONKÜHLSEN · ${escXml(t("MINHA CONTA", "MY ACCOUNT"))}</text>
+  <text x="70" y="142" fill="${C.ink}" font-family="'JetBrains Mono', monospace" font-size="38" font-weight="700">${tituloCard}</text>
+  <text x="640" y="102" fill="${C.faint}" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.5">${escXml(t("EVOLUÇÃO · 30 DIAS", "PROGRESS · 30 DAYS"))}</text>
+  <text x="640" y="146" fill="${C.ink}" font-family="'JetBrains Mono', monospace" font-size="36" font-weight="700">${escXml(fmtPct(serie.atualPct))}</text>
+  <text x="765" y="144" fill="${serie.delta > 0 ? C.ok : C.faint}" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700">${deltaTxt}</text>
+  <text x="1130" y="144" text-anchor="end" fill="${C.soft}" font-family="'Source Sans 3', sans-serif" font-size="18">${subCard}</text>
+  <rect x="640" y="170" width="490" height="170" rx="12" fill="${C.bg2}" stroke="${C.line}" stroke-width="1"/>
+  <path d="${areaD}" fill="url(#g)"/>
+  <path d="${pathD}" fill="none" stroke="${C.acc}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${ult[0].toFixed(1)}" cy="${ult[1].toFixed(1)}" r="5" fill="${C.acc}"/>
+  ${barrasSvg}
+  <line x1="70" y1="548" x2="1130" y2="548" stroke="${C.line}" stroke-width="1"/>
+  <text x="70" y="578" fill="${C.faint}" font-family="'JetBrains Mono', monospace" font-size="14">${rodapeCard}</text>
+</svg>`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+    a.download = "morrisonkuhlsen-resumo.svg";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
   // ─── Exportar e importar ─────────────────────────────────────────────────

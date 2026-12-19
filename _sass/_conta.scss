@@ -957,7 +957,84 @@
   }
 }
 
+.area--capa {
+  overflow: hidden;
+  padding-top: 0;
+}
+
+.area__capa {
+  position: relative;
+  height: 8rem;
+  margin: 0 -1.4rem -0.25rem;
+  overflow: hidden;
+  background: var(--paper-alt);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 54%;
+    filter: contrast(1.03);
+    transition: transform 0.6s var(--ease), filter var(--speed) var(--ease);
+  }
+
+  &::before {
+    content: "0" counter(trilha);
+    position: absolute;
+    top: 0.7rem;
+    left: 0.85rem;
+    z-index: 2;
+    padding: 0.16rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 8%) 0%,
+      transparent 52%,
+      color-mix(in srgb, var(--paper) 65%, transparent) 84%,
+      var(--paper) 100%
+    );
+    pointer-events: none;
+  }
+}
+
+:root[data-theme="dark"] .area__capa img {
+  filter: brightness(0.84) contrast(1.06);
+}
+
+.area--capa:hover .area__capa img {
+  transform: scale(1.035);
+}
+
+:root[data-theme="dark"] .area--capa:hover .area__capa img {
+  filter: brightness(0.92) contrast(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area__capa img { transition: none; }
+  .area--capa:hover .area__capa img { transform: none; }
+}
+
 .area__cabeca {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -978,6 +1055,10 @@
     font-weight: 700;
     letter-spacing: 0.1em;
   }
+}
+
+.area--capa .area__topo::before {
+  display: none;
 }
 
 .area__ticker {
@@ -1359,9 +1440,8 @@
 
 .ritmo {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 0.75rem 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
   margin: 0;
   padding-left: 1.5rem;
   border-left: 1px solid var(--line);
@@ -1387,11 +1467,69 @@
     margin: 0;
     color: var(--ink);
     font-family: var(--font-display);
-    font-size: 0.86rem;
+    font-size: 0.9rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+}
+
+/* Distribuição por dia da semana (Seg–Dom) */
+.evolucao__dias {
+  margin-top: 0.95rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.dias__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.dias__barras {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dias__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+
+  &.is-pico .dias__trilha span { background: var(--accent); }
+  &.is-pico .dias__lbl { color: var(--ink); font-weight: 700; }
+}
+
+.dias__trilha {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 28px;
+  padding: 2px;
+  border-radius: 5px;
+  background: var(--paper-alt);
+
+  span {
+    display: block;
+    width: 100%;
+    height: 0;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--accent) 45%, var(--paper));
+    transition: height 0.5s var(--ease);
+  }
+}
+
+.dias__lbl {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
 }
 
 @media (max-width: 48rem) {
@@ -1416,6 +1554,7 @@
   background: var(--paper);
 
   &[hidden] { display: none; }
+  > .area__seguir { flex: none; width: auto; }
 }
 
 .cards__intro-texto { min-width: 0; }
@@ -1444,6 +1583,31 @@
   color: var(--ink-soft);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+.cards__stats {
+  margin: 0.35rem 0 0;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards__kbd {
+  display: inline-block;
+  margin-inline: 0.25rem;
+  padding: 0.08rem 0.36rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0.65;
+}
+
+@media (hover: none) {
+  .cards__kbd { display: none; }
 }
 
 .cards__palco {
@@ -1844,12 +2008,190 @@
 }
 .painel__vazio[hidden] { display: none; }
 
-/* ── Coluna lateral: painel unificado de configurações ──────────────────── */
+/* ── Coluna lateral: timer Brai.la + painel unificado de configurações ──── */
 .painel__lado {
   position: sticky;
   top: calc(var(--headerbar-compact) + 1.25rem);
   display: grid;
   gap: 0.9rem;
+}
+
+.braila-card {
+  padding: 1.05rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius: 12px;
+  background-color: var(--paper);
+  background-image: radial-gradient(85% 90% at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+}
+
+.braila-card__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.braila-card__abrir {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+}
+
+.braila-card__fase {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  &.is-ativo .braila-card__ponto {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  &.is-pausa {
+    border-color: color-mix(in srgb, var(--conta-positivo) 35%, var(--line));
+    color: var(--conta-positivo);
+
+    .braila-card__ponto { background: var(--conta-positivo); }
+  }
+  &.is-pausado .braila-card__ponto { background: var(--ink-faint); }
+}
+
+.braila-card__ponto {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.braila-card__relogio {
+  margin: 0.45rem 0 0.55rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.braila-card__barra {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--paper-alt);
+
+  span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.35s linear;
+  }
+}
+
+.braila-card__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+
+.braila-card__play {
+  flex: 1;
+  justify-content: center;
+  padding: 0.48rem 0.7rem;
+  font-size: 0.82rem;
+
+  &::after { content: none; }
+}
+
+.braila-card__ico-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color var(--speed) var(--ease), color var(--speed) var(--ease), opacity var(--speed) var(--ease);
+
+  .conta__ico { color: currentColor; }
+  &:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  &:disabled { opacity: 0.38; cursor: not-allowed; }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  &.is-mudo { opacity: 0.55; border-style: dashed; }
+}
+
+.braila-card__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.braila-card__ciclos {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.braila-card__cfg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-alt);
+
+  &[hidden] { display: none; }
+}
+
+.braila-card__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+
+  > span {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
 }
 
 .painel__config {
