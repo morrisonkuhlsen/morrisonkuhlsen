@@ -796,3 +796,13 @@
 @media print {
   .painel__lado, .painel__filtro, .area__seguir { display: none; }
 }
+
+/* Nova senha dentro do cartão de entrada (volta do link do e-mail). */
+.conta__form--cartao {
+  margin-top: 0.5rem;
+  h3 { display: none; }
+  input { width: 100%; border-radius: 12px; }
+  .conta__ver { border-radius: 12px; }
+  .conta__linha { margin-top: 1rem; display: flex; gap: 0.5rem; }
+  .conta__linha .btn { flex: 1; border-radius: 999px; justify-content: center; }
+}

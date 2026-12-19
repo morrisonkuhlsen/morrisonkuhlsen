@@ -121,6 +121,7 @@
 
   function mostrarConta(u) {
     usuarioAtual = u;
+    if (telaRecuperacao && u) return;
     form.hidden = Boolean(u);
     entrada.hidden = Boolean(u);
     corpo.hidden = !u;
@@ -219,7 +220,42 @@
     });
   }
 
-  function abrirNovaSenha(texto) {
+  // Volta do link de nova senha: o Supabase já abriu uma sessão (só quem
+  // está logado troca a senha), mas o leitor vê só o cartão "Crie uma nova
+  // senha", no lugar do de entrada. O painel aparece depois de salvar;
+  // "Cancelar" encerra a sessão.
+  const casaNovaSenha = { pai: novaSenha.parentNode, depois: novaSenha.nextSibling };
+  let telaRecuperacao = false;
+  function abrirRecuperacao(u) {
+    telaRecuperacao = true;
+    entrada.hidden = false;
+    corpo.hidden = true;
+    logado.hidden = true;
+    form.hidden = true;
+    const topo = document.querySelector("[data-conta-topo] .topbar-conta__rotulo");
+    if (topo) topo.textContent = t("Entrar", "Sign in");
+    titulo.textContent = t("Crie uma nova senha", "Choose a new password");
+    $("[data-conta-intro]").textContent = u && u.email
+      ? t(`Para a conta ${u.email}. Depois de salvar, você já entra com ela.`, `For the account ${u.email}. Once saved, you are signed in with it.`)
+      : "";
+    lugarEstado.fora.after(novaSenha);
+    novaSenha.classList.add("conta__form--cartao");
+    lugarEstado.fora.appendChild(estado);
+    novaSenha.reset();
+    novaSenha.hidden = false;
+    dizer("");
+    novaSenha.nova.focus();
+  }
+  function fecharRecuperacao() {
+    telaRecuperacao = false;
+    novaSenha.classList.remove("conta__form--cartao");
+    casaNovaSenha.pai.insertBefore(novaSenha, casaNovaSenha.depois);
+    novaSenha.hidden = true;
+    irPara("entrar");
+  }
+
+  function abrirNovaSenha(texto, recuperacao) {
+    if (recuperacao) return abrirRecuperacao(usuarioAtual);
     novaSenha.hidden = false;
     form.hidden = true;
     entrada.hidden = true;
@@ -296,7 +332,7 @@
         mostrarConta(u);
         if (u) sincronizar(true);
       }
-      if (recuperando && u) abrirNovaSenha(t("Escolha a sua nova senha.", "Choose your new password."));
+      if (recuperando && u) abrirNovaSenha("", true);
     });
 
     // Links dos e-mails: ?token_hash=…&type=… (modelos em supabase/emails/).
@@ -327,7 +363,7 @@
     // Tira o código, a marca e os erros do endereço, para não ficarem no histórico.
     if (q.has("code") || q.has("error") || erroUrl || voltouRecuperacao || tokenHash) history.replaceState(null, "", location.pathname);
     if (sessao) await sincronizar(true);
-    if (sessao && (voltouRecuperacao || recuperando)) abrirNovaSenha(t("Escolha a sua nova senha.", "Choose your new password."));
+    if (sessao && (voltouRecuperacao || recuperando)) abrirNovaSenha("", true);
 
     // Provedores OAuth configurados.
     const caixa = $("[data-conta-provedores]");
@@ -358,7 +394,7 @@
       b.textContent = ver ? t("Ocultar", "Hide") : t("Mostrar", "Show");
     }));
     // Link de nova senha que falhou: já abre em "Esqueceu a senha?".
-    irPara((falhaLink || erroUrl || codigoPerdido) && pediuSenha ? "esqueci" : "entrar");
+    if (!telaRecuperacao) irPara((falhaLink || erroUrl || codigoPerdido) && pediuSenha ? "esqueci" : "entrar");
 
     const volta = location.origin + location.pathname;
     form.addEventListener("submit", async e => {
@@ -450,13 +486,23 @@
         dizer(mensagemErro(error, t("Não foi possível salvar a senha. Tente de novo.", "Could not save the password. Try again.")));
         return;
       }
+      const eraRecuperacao = telaRecuperacao;
       recuperando = false;
+      if (eraRecuperacao) fecharRecuperacao();
       novaSenha.hidden = true;
       mostrarConta(usuarioAtual);
       dizer(t("Senha nova salva. Use-a da próxima vez que entrar.", "New password saved. Use it next time you sign in."));
     });
-    $("[data-nova-cancelar]").addEventListener("click", () => {
+    $("[data-nova-cancelar]").addEventListener("click", async () => {
       recuperando = false;
+      if (telaRecuperacao) {
+        // Desistiu da senha nova: a sessão aberta pelo link não fica para trás.
+        fecharRecuperacao();
+        await c.auth.signOut().catch(() => {});
+        mostrarConta(null);
+        dizer(t("Nada mudou: a senha continua a antiga.", "Nothing changed: your password is still the old one."));
+        return;
+      }
       novaSenha.hidden = true;
       mostrarConta(usuarioAtual);
     });
