@@ -123,6 +123,21 @@
             </div>
           </div>
           <p class="painel__resumo" data-conta-resumo aria-live="polite"></p>
+          <div class="painel__meta" data-conta-meta>
+            <div class="painel__meta-linha">
+              <span class="painel__meta-texto" data-meta-texto></span>
+              <button type="button" class="painel__meta-btn" data-meta-editar aria-expanded="false">{% if lang == "en" %}Set goal{% else %}Meta{% endif %}</button>
+            </div>
+            <div class="painel__meta-barra" data-meta-barra hidden><span></span></div>
+            <div class="painel__meta-opcoes" data-meta-opcoes hidden role="group" aria-label="{% if lang == "en" %}Weekly goal (activities per week){% else %}Meta semanal (atividades por semana){% endif %}">
+              <button type="button" data-meta-valor="0">{% if lang == "en" %}Off{% else %}Off{% endif %}</button>
+              <button type="button" data-meta-valor="1">1</button>
+              <button type="button" data-meta-valor="2">2</button>
+              <button type="button" data-meta-valor="3">3</button>
+              <button type="button" data-meta-valor="5">5</button>
+              <button type="button" data-meta-valor="7">7</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -187,6 +202,23 @@
               {%- endif -%}
             {%- endfor %}
           </div>
+
+          <article class="area area--faixa" data-problemas-semanais>
+            <div class="area__faixa-info">
+              <span class="area__indice">03</span>
+              <div class="area__faixa-texto">
+                <h3 class="area__titulo"><a href="/problema-semanal/">{% if lang == "en" %}Weekly Problem{% else %}Problema Semanal{% endif %}</a></h3>
+                <p class="area__conta" data-problemas-conta></p>
+              </div>
+            </div>
+            <div class="area__faixa-direita">
+              <div class="area__ticker area__ticker--linha" aria-hidden="true">
+                <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-problemas-spark></svg>
+                <span class="area__delta" data-problemas-delta></span>
+              </div>
+              <a class="area__seguir area__seguir--compacto" href="/problema-semanal/">{% if lang == "en" %}Open this week's problem{% else %}Abrir problema da semana{% endif %}</a>
+            </div>
+          </article>
         </section>
 
         <section class="painel__bloco painel__bloco--evolucao" aria-labelledby="conta-evolucao-titulo">
@@ -214,6 +246,34 @@
               <svg class="evolucao__svg" viewBox="0 0 680 190" role="img" aria-labelledby="conta-evolucao-titulo" data-evolucao-svg></svg>
             </div>
             <p class="evolucao__vazio" data-evolucao-vazio hidden>{% if lang == "en" %}Finish your first lesson to see your learning curve take shape here.{% else %}Conclua sua primeira lição para acompanhar sua curva de evolução aqui.{% endif %}</p>
+            <div class="evolucao__ritmo">
+              <div class="heatmap">
+                <div class="heatmap__topo">
+                  <span class="heatmap__rotulo">{% if lang == "en" %}Consistency · 12 weeks{% else %}Consistência · 12 semanas{% endif %}</span>
+                  <span class="heatmap__leitura" data-heatmap-leitura></span>
+                </div>
+                <div class="heatmap__grade" data-conta-heatmap role="img" aria-label="{% if lang == "en" %}Activity over the last 12 weeks{% else %}Atividade nas últimas 12 semanas{% endif %}"></div>
+                <div class="heatmap__legenda" aria-hidden="true">
+                  <span>{% if lang == "en" %}Less{% else %}Menos{% endif %}</span>
+                  <i class="hm-0"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i>
+                  <span>{% if lang == "en" %}More{% else %}Mais{% endif %}</span>
+                </div>
+              </div>
+              <dl class="ritmo" data-evolucao-ritmo>
+                <div class="ritmo__item">
+                  <dt>{% if lang == "en" %}Recent pace{% else %}Ritmo recente{% endif %}</dt>
+                  <dd data-ritmo-velocidade>—</dd>
+                </div>
+                <div class="ritmo__item">
+                  <dt>{% if lang == "en" %}Active weeks{% else %}Semanas ativas{% endif %}</dt>
+                  <dd data-ritmo-semanas>0 / 12</dd>
+                </div>
+                <div class="ritmo__item">
+                  <dt>{% if lang == "en" %}Estimate{% else %}Estimativa{% endif %}</dt>
+                  <dd data-ritmo-estimativa>—</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </section>
 
@@ -226,10 +286,17 @@
         <section class="painel__bloco" aria-labelledby="conta-progresso-titulo">
           <div class="painel__cabeca">
             <h2 id="conta-progresso-titulo" class="painel__h2">{% if lang == "en" %}Lessons{% else %}Lições{% endif %}</h2>
-            <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Show{% else %}Mostrar{% endif %}">
-              <button type="button" data-filtro="todas" aria-pressed="true">{% if lang == "en" %}All{% else %}Todas{% endif %}</button>
-              <button type="button" data-filtro="feitas" aria-pressed="false">{% if lang == "en" %}Finished{% else %}Concluídas{% endif %}</button>
-              <button type="button" data-filtro="faltam" aria-pressed="false">{% if lang == "en" %}To do{% else %}A fazer{% endif %}</button>
+            <div class="painel__controles">
+              <div class="painel__busca">
+                <svg class="painel__busca-ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" data-conta-busca placeholder="{% if lang == "en" %}Filter lessons…{% else %}Filtrar lições…{% endif %}" aria-label="{% if lang == "en" %}Filter lessons{% else %}Filtrar lições{% endif %}" autocomplete="off">
+                <button type="button" class="painel__busca-limpar" data-conta-busca-limpar hidden aria-label="{% if lang == "en" %}Clear search{% else %}Limpar busca{% endif %}">×</button>
+              </div>
+              <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Show{% else %}Mostrar{% endif %}">
+                <button type="button" data-filtro="todas" aria-pressed="true">{% if lang == "en" %}All{% else %}Todas{% endif %}</button>
+                <button type="button" data-filtro="feitas" aria-pressed="false">{% if lang == "en" %}Finished{% else %}Concluídas{% endif %}</button>
+                <button type="button" data-filtro="faltam" aria-pressed="false">{% if lang == "en" %}To do{% else %}A fazer{% endif %}</button>
+              </div>
             </div>
           </div>
           {%- for g in grupos -%}

@@ -80,21 +80,46 @@
     }
   }
 
-  // Progresso só neste navegador: a lista de ids resolvidos fica no
-  // localStorage, que pode estar bloqueado (aba anônima, cookies desligados).
+  // Progresso local + sincronização opcional com a conta (window.Progresso).
+  // Cada problema vira /problema-semanal/w01 (formato aceito por pagina_formato).
   const SOLVED_KEY = "dailystats.solved";
+  const PROBLEM_PREFIX = "/problema-semanal/";
+  const problemPath = id => `${PROBLEM_PREFIX}${String(id).toLowerCase()}`;
 
   function loadSolved() {
+    const set = new Set();
     try {
       const list = JSON.parse(localStorage.getItem(SOLVED_KEY) || "[]");
-      return new Set(Array.isArray(list) ? list : []);
-    } catch (e) {
-      return new Set();
+      if (Array.isArray(list)) list.forEach(id => { if (typeof id === "string" && id) set.add(id.toUpperCase()); });
+    } catch (e) {}
+    if (window.Progresso) {
+      for (const p of Object.keys(window.Progresso.ler())) {
+        if (p.startsWith(PROBLEM_PREFIX)) {
+          const id = p.slice(PROBLEM_PREFIX.length).toUpperCase();
+          if (id) set.add(id);
+        }
+      }
     }
+    return set;
   }
 
   function saveSolved(solved) {
     try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...solved])); } catch (e) {}
+  }
+
+  function syncLegacySolvedToProgresso(solved) {
+    if (!window.Progresso || !solved.size) return;
+    const local = window.Progresso.ler();
+    let changed = false;
+    const agora = new Date().toISOString();
+    for (const id of solved) {
+      const path = problemPath(id);
+      if (window.Progresso.paginaValida(path) && !(path in local)) {
+        local[path] = agora;
+        changed = true;
+      }
+    }
+    if (changed) window.Progresso.gravar(local);
   }
 
   function renderSolvedToggle(problem, solved) {
@@ -201,16 +226,34 @@
     const problem = pickProblemForDate(problemDate);
     renderProblem(problem, dateStr);
 
-    const solved = loadSolved();
-    renderSolvedToggle(problem, solved);
-    renderArchive(maxAllowed, problemDate, solved);
-    document.getElementById("solvedToggle").addEventListener("click", function () {
-      if (solved.has(problem.id)) solved.delete(problem.id);
-      else solved.add(problem.id);
+    let solved = loadSolved();
+    syncLegacySolvedToProgresso(solved);
+    const refreshSolved = () => {
+      solved = loadSolved();
       saveSolved(solved);
       renderSolvedToggle(problem, solved);
       renderArchive(maxAllowed, problemDate, solved);
+    };
+    renderSolvedToggle(problem, solved);
+    renderArchive(maxAllowed, problemDate, solved);
+    document.getElementById("solvedToggle").addEventListener("click", function () {
+      const done = !solved.has(problem.id);
+      if (done) solved.add(problem.id);
+      else solved.delete(problem.id);
+      saveSolved(solved);
+      renderSolvedToggle(problem, solved);
+      renderArchive(maxAllowed, problemDate, solved);
+      if (window.Progresso) {
+        window.Progresso.marcar(problemPath(problem.id), done).catch(() => {});
+      }
     });
+    if (window.Progresso) {
+      document.addEventListener("mk-progresso", refreshSolved);
+      window.addEventListener("storage", e => { if (e.key === "mk-progresso") refreshSolved(); });
+      if (window.Progresso.temSessao()) {
+        window.Progresso.sincronizar().then(refreshSolved).catch(() => {});
+      }
+    }
 
     updateTimeLeft();
     setInterval(updateTimeLeft, 1000);

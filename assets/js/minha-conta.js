@@ -47,7 +47,60 @@
     return `${new Intl.NumberFormat(P.EN ? "en-US" : "pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(v)}%`;
   };
   const fmtDeltaPct = v => (v > 0 ? `+${fmtPct(v)}` : fmtPct(0));
+  const fmtDec = v => new Intl.NumberFormat(P.EN ? "en-US" : "pt-BR", { maximumFractionDigits: 1 }).format(v);
+  const dobrar = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const dizer = msg => { estado.textContent = msg; };
+
+  // ─── Meta semanal (user_metadata.meta_semanal + localStorage) ────────────
+  const CHAVE_META = "mk-meta";
+  const PREFIXO_PROB = "/problema-semanal/";
+  const metaValida = v => {
+    const n = Number(v);
+    return Number.isInteger(n) && n >= 0 && n <= 14 ? n : null;
+  };
+  const lerMeta = () => {
+    try {
+      const m = metaValida(localStorage.getItem(CHAVE_META));
+      return m === null ? 0 : m;
+    } catch (e) { return 0; }
+  };
+  const gravarMetaLocal = n => {
+    try { localStorage.setItem(CHAVE_META, String(n)); } catch (e) {}
+  };
+  let metaSemanal = lerMeta();
+
+  // Segunda-feira 00:00 da semana local que contém `d`.
+  function inicioSemana(d) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const dia = x.getDay();
+    x.setDate(x.getDate() + (dia === 0 ? -6 : 1 - dia));
+    return x.getTime();
+  }
+
+  // Coleta todos os timestamps válidos de atividade (conclusões + revisões + problemas semanais).
+  function timestampsAtividades(prog, rev) {
+    const lista = [];
+    const chaveDia = ms => {
+      const d = new Date(ms);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    const vistos = new Set();
+    for (const [p, iso] of Object.entries(prog)) {
+      const ms = Date.parse(iso);
+      if (Number.isNaN(ms)) continue;
+      vistos.add(`${p}|${chaveDia(ms)}`);
+      lista.push(ms);
+    }
+    for (const [p, iso] of Object.entries(rev)) {
+      const ms = Date.parse(iso);
+      if (Number.isNaN(ms)) continue;
+      const k = `${p}|${chaveDia(ms)}`;
+      if (vistos.has(k)) continue;
+      vistos.add(k);
+      lista.push(ms);
+    }
+    return lista;
+  }
 
   // ─── Gráficos de evolução (SVG puro, sem dependências externas) ──────────
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -315,6 +368,192 @@
     });
   }
 
+  // ─── Problema Semanal (sincronizado via /problema-semanal/<id>) ──────────
+  function pintarProblemasSemanais(prog) {
+    const bloco = $("[data-problemas-semanais]");
+    if (!bloco) return;
+    const paginas = Object.keys(prog).filter(p => p.startsWith(PREFIXO_PROB));
+    const n = paginas.length;
+    const conta = bloco.querySelector("[data-problemas-conta]");
+    if (conta) {
+      conta.textContent = n === 0
+        ? t("Nenhum resolvido ainda · sincronizado", "None solved yet · synced")
+        : P.EN
+          ? `${n} problem${n === 1 ? "" : "s"} solved · synced`
+          : `${n} ${n === 1 ? "problema resolvido" : "problemas resolvidos"} · sincronizado`;
+    }
+    const serie = serieEvolucao(prog, paginas, 30);
+    const deltaEl = bloco.querySelector("[data-problemas-delta]");
+    if (deltaEl) {
+      deltaEl.textContent = serie.delta > 0 ? `+${serie.delta}` : "";
+      deltaEl.classList.toggle("is-positivo", serie.delta > 0);
+    }
+    desenharSpark(bloco.querySelector("[data-problemas-spark]"), serie, "mk-spark-prob");
+  }
+
+  // ─── Heatmap de consistência (12 semanas) + ritmo médio e estimativa ─────
+  function pintarHeatmapERitmo(prog, rev) {
+    const grade = $("[data-conta-heatmap]");
+    const leitura = $("[data-heatmap-leitura]");
+    const velEl = $("[data-ritmo-velocidade]");
+    const semEl = $("[data-ritmo-semanas]");
+    const estEl = $("[data-ritmo-estimativa]");
+    if (!grade) return;
+
+    const agora = new Date();
+    const hoje0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime();
+    const semAtual = inicioSemana(agora);
+    const semInicio = semAtual - 11 * 7 * 864e5; // 12 semanas completas (segunda a domingo)
+
+    const porDia = new Map();
+    const chaveDeMs = ms => {
+      const d = new Date(ms);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    const atividades = timestampsAtividades(prog, rev);
+    for (const ms of atividades) {
+      const k = chaveDeMs(ms);
+      porDia.set(k, (porDia.get(k) || 0) + 1);
+    }
+
+    let semanasAtivas = 0;
+    const celulas = [];
+    for (let s = 0; s < 12; s++) {
+      let teveNaSemana = false;
+      for (let d = 0; d < 7; d++) {
+        const diaMs = semInicio + (s * 7 + d) * 864e5;
+        const futuro = diaMs > hoje0;
+        const n = futuro ? 0 : (porDia.get(chaveDeMs(diaMs)) || 0);
+        if (n > 0) teveNaSemana = true;
+        const nivel = n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : 3;
+        const cell = document.createElement("span");
+        cell.className = `hm__cel hm-${nivel}${futuro ? " is-futuro" : ""}`;
+        if (!futuro) {
+          const rotulo = n === 0
+            ? t(`${dataCurta(diaMs)} · sem atividade`, `${dataCurta(diaMs)} · no activity`)
+            : n === 1
+              ? t(`${dataCurta(diaMs)} · 1 atividade`, `${dataCurta(diaMs)} · 1 activity`)
+              : t(`${dataCurta(diaMs)} · ${n} atividades`, `${dataCurta(diaMs)} · ${n} activities`);
+          cell.title = rotulo;
+          cell.addEventListener("pointerenter", () => { if (leitura) leitura.textContent = rotulo; });
+        }
+        celulas.push(cell);
+      }
+      if (teveNaSemana) semanasAtivas += 1;
+    }
+    grade.replaceChildren(...celulas);
+
+    const textoPadrao = semanasAtivas === 0
+      ? t("nenhuma semana ativa", "no active weeks yet")
+      : semanasAtivas === 1
+        ? t("1 semana ativa", "1 active week")
+        : t(`${semanasAtivas} semanas ativas`, `${semanasAtivas} active weeks`);
+    if (leitura) leitura.textContent = textoPadrao;
+    grade.onpointerleave = () => { if (leitura) leitura.textContent = textoPadrao; };
+
+    // Ritmo recente: lições curriculares concluídas nos últimos 28 dias (4 semanas).
+    const licoes = itens.map(li => li.dataset.pagina);
+    const feitas = licoes.filter(p => p in prog).length;
+    const faltam = Math.max(0, licoes.length - feitas);
+    const ha28d = hoje0 - 27 * 864e5;
+    let recentes = 0;
+    let primRecente = Infinity;
+    for (const p of licoes) {
+      if (!(p in prog)) continue;
+      const ms = Date.parse(prog[p]);
+      if (!Number.isNaN(ms) && ms >= ha28d) {
+        recentes += 1;
+        if (ms < primRecente) primRecente = ms;
+      }
+    }
+    const semanasJanela = recentes > 0 ? Math.max(1, Math.min(4, Math.ceil((hoje0 - primRecente + 864e5) / (7 * 864e5)))) : 4;
+    const ritmo = recentes / semanasJanela;
+
+    if (velEl) {
+      velEl.textContent = ritmo > 0
+        ? t(`${fmtDec(ritmo)} lições/sem`, `${fmtDec(ritmo)} lessons/wk`)
+        : "—";
+    }
+    if (semEl) semEl.textContent = `${semanasAtivas} / 12`;
+    if (estEl) {
+      if (faltam === 0 && licoes.length > 0) {
+        estEl.textContent = t("Tudo concluído!", "All finished!");
+      } else if (ritmo > 0) {
+        const semRestantes = Math.max(1, Math.ceil(faltam / ritmo));
+        estEl.textContent = semRestantes === 1
+          ? t("~1 semana", "~1 week")
+          : t(`~${semRestantes} semanas`, `~${semRestantes} weeks`);
+      } else {
+        estEl.textContent = "—";
+      }
+    }
+  }
+
+  // ─── Meta semanal ────────────────────────────────────────────────────────
+  function pintarMetaSemanal(prog, rev) {
+    const texto = $("[data-meta-texto]");
+    const btn = $("[data-meta-editar]");
+    const barra = $("[data-meta-barra]");
+    const opcoes = $("[data-meta-opcoes]");
+    if (!texto || !btn) return;
+
+    const sem0 = inicioSemana(new Date());
+    const naSemana = timestampsAtividades(prog, rev).filter(ms => ms >= sem0).length;
+
+    if (metaSemanal <= 0) {
+      texto.textContent = t("Meta semanal: desligada", "Weekly goal: off");
+      texto.classList.remove("is-cumprida");
+      btn.textContent = t("Definir", "Set");
+      if (barra) barra.hidden = true;
+    } else {
+      const cumpriu = naSemana >= metaSemanal;
+      texto.textContent = cumpriu
+        ? t(`✓ ${naSemana}/${metaSemanal} esta semana`, `✓ ${naSemana}/${metaSemanal} this week`)
+        : t(`Meta: ${naSemana}/${metaSemanal} esta semana`, `Goal: ${naSemana}/${metaSemanal} this week`);
+      texto.classList.toggle("is-cumprida", cumpriu);
+      btn.textContent = t("Alterar", "Edit");
+      if (barra) {
+        barra.hidden = false;
+        barra.firstElementChild.style.width = `${Math.min(100, Math.round((100 * naSemana) / metaSemanal))}%`;
+        barra.classList.toggle("is-cumprida", cumpriu);
+      }
+    }
+    if (opcoes) {
+      for (const o of opcoes.querySelectorAll("[data-meta-valor]")) {
+        o.setAttribute("aria-pressed", String(Number(o.dataset.metaValor) === metaSemanal));
+      }
+    }
+  }
+
+  {
+    const btnMeta = $("[data-meta-editar]");
+    const opcoesMeta = $("[data-meta-opcoes]");
+    if (btnMeta && opcoesMeta) {
+      btnMeta.addEventListener("click", () => {
+        const abrir = opcoesMeta.hidden;
+        opcoesMeta.hidden = !abrir;
+        btnMeta.setAttribute("aria-expanded", String(abrir));
+      });
+      for (const b of opcoesMeta.querySelectorAll("[data-meta-valor]")) {
+        b.addEventListener("click", async () => {
+          const novo = metaValida(b.dataset.metaValor);
+          if (novo === null) return;
+          metaSemanal = novo;
+          gravarMetaLocal(novo);
+          opcoesMeta.hidden = true;
+          btnMeta.setAttribute("aria-expanded", "false");
+          pintarMetaSemanal(P.ler(), P.lerRevisoes());
+          if (usuarioAtual && P.configurado()) {
+            try {
+              const c = await P.cliente();
+              if (c) await c.auth.updateUser({ data: { meta_semanal: novo } });
+            } catch (e) {}
+          }
+        });
+      }
+    }
+  }
+
   // ─── Lista ───────────────────────────────────────────────────────────────
   function pintarLista() {
     const prog = P.ler();
@@ -397,7 +636,10 @@
       }));
       caminho.hidden = depois.length === 0;
     }
+    pintarProblemasSemanais(prog);
     pintarEvolucao(prog);
+    pintarHeatmapERitmo(prog, rev);
+    pintarMetaSemanal(prog, rev);
     const corrigidas = pintarCorrecoes(prog, rev);
     pintarRevisar(prog, rev, corrigidas);
     aplicarFiltro();
@@ -526,13 +768,21 @@
     secao.hidden = velhas.length === 0;
   }
 
-  // ─── Filtro da lista (Todas / Concluídas / A fazer) ──────────────────────
+  // ─── Filtro e busca da lista (Todas / Concluídas / A fazer + texto) ──────
   let filtro = "todas";
+  let termoBusca = "";
+  const textosItens = new Map(itens.map(li => [li, dobrar(li.querySelector("a").textContent)]));
+  const campoBusca = $("[data-conta-busca]");
+  const btLimparBusca = $("[data-conta-busca-limpar]");
+
   function aplicarFiltro() {
+    const termos = dobrar(termoBusca).split(/\s+/).filter(Boolean);
     let visiveis = 0;
     for (const li of itens) {
       const feita = li.classList.contains("is-feita");
-      const mostra = filtro === "todas" || (filtro === "feitas" ? feita : !feita);
+      const passaEstado = filtro === "todas" || (filtro === "feitas" ? feita : !feita);
+      const passaTexto = !termos.length || termos.every(tk => textosItens.get(li).includes(tk));
+      const mostra = passaEstado && passaTexto;
       li.hidden = !mostra;
       if (mostra) visiveis += 1;
     }
@@ -544,12 +794,34 @@
     }
     const vazio = $("[data-filtro-vazio]");
     if (vazio) vazio.hidden = visiveis > 0;
+    if (btLimparBusca) btLimparBusca.hidden = termoBusca.length === 0;
   }
   for (const b of raiz.querySelectorAll("[data-filtro]")) {
     b.addEventListener("click", () => {
       filtro = b.dataset.filtro;
       for (const o of raiz.querySelectorAll("[data-filtro]")) o.setAttribute("aria-pressed", String(o === b));
       aplicarFiltro();
+    });
+  }
+  if (campoBusca) {
+    campoBusca.addEventListener("input", () => {
+      termoBusca = campoBusca.value;
+      aplicarFiltro();
+    });
+    campoBusca.addEventListener("keydown", e => {
+      if (e.key === "Escape" && campoBusca.value) {
+        campoBusca.value = "";
+        termoBusca = "";
+        aplicarFiltro();
+      }
+    });
+  }
+  if (btLimparBusca && campoBusca) {
+    btLimparBusca.addEventListener("click", () => {
+      campoBusca.value = "";
+      termoBusca = "";
+      aplicarFiltro();
+      campoBusca.focus();
     });
   }
 
@@ -576,6 +848,11 @@
     // O e-mail fica no topo do painel; a linha de estado é para avisos.
     const emailEl = $("[data-conta-email]");
     if (emailEl) emailEl.textContent = u ? u.email : "";
+    if (u && u.user_metadata && metaValida(u.user_metadata.meta_semanal) !== null) {
+      metaSemanal = metaValida(u.user_metadata.meta_semanal);
+      gravarMetaLocal(metaSemanal);
+      pintarMetaSemanal(P.ler(), P.lerRevisoes());
+    }
     if (u) dizer("");
     // Sem login, o cartão já diz o que fazer; a mensagem fica para avisos e erros.
     else dizer("");
