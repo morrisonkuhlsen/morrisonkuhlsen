@@ -1169,13 +1169,33 @@
         }
       }
 
-      function iniciarTimer() {
+      function salvarRunWidget() {
+        const br = P.braila;
+        if (!br) return;
+        if (!st.running && !st.paused) {
+          br.limparRun();
+          return;
+        }
+        const agora = Date.now();
+        br.gravarRun({
+          status: st.running ? "running" : "paused",
+          isBreak: st.isBreak,
+          studyTimeMin: st.studyTimeMin,
+          breakTimeMin: st.breakTimeMin,
+          endAt: st.running ? st.endAt : 0,
+          remMs: st.running ? Math.max(0, st.endAt - agora) : st.remMs,
+          lastAccountedAt: st.lastStatsAt || agora,
+        });
+      }
+
+      function iniciarTimer(semGravar = false) {
         limparTick();
         if (st.remMs <= 0) st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
         st.endAt = Date.now() + st.remMs;
         st.lastStatsAt = Date.now();
         st.running = true;
         st.paused = false;
+        if (!semGravar) salvarRunWidget();
         st.tickId = setInterval(() => {
           const left = st.endAt - Date.now();
           if (left <= 0) {
@@ -1195,6 +1215,7 @@
             st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
             st.endAt = Date.now() + st.remMs;
             st.lastStatsAt = Date.now();
+            salvarRunWidget();
             pintarBraila();
             return;
           }
@@ -1212,6 +1233,7 @@
         st.remMs = Math.max(0, st.endAt - Date.now());
         st.running = false;
         st.paused = true;
+        salvarRunWidget();
         sincronizarBrailaConta();
         pintarBraila();
       }
@@ -1224,8 +1246,42 @@
         st.paused = false;
         st.isBreak = false;
         st.remMs = st.studyTimeMin * 60 * 1000;
+        salvarRunWidget();
         sincronizarBrailaConta();
         pintarBraila();
+      }
+
+      function restaurarRunWidget() {
+        const br = P.braila;
+        if (!br) return false;
+        const res = br.avancarRun();
+        lerBrailaLocal();
+        if (!res || !res.run) {
+          if (st.running || st.paused) {
+            limparTick();
+            st.running = false;
+            st.paused = false;
+            st.isBreak = false;
+            st.lastStatsAt = 0;
+            st.remMs = st.studyTimeMin * 60 * 1000;
+            pintarBraila();
+          }
+          return false;
+        }
+        const r = res.run;
+        st.isBreak = Boolean(r.isBreak);
+        st.remMs = r.status === "running" ? Math.max(1000, r.endAt - Date.now()) : r.remMs;
+        if (r.status === "running") {
+          iniciarTimer(true);
+          salvarRunWidget();
+        } else {
+          limparTick();
+          st.running = false;
+          st.paused = true;
+          st.lastStatsAt = 0;
+          pintarBraila();
+        }
+        return true;
       }
 
       btPlay?.addEventListener("click", () => (st.running ? pausarTimer() : iniciarTimer()));
@@ -1253,6 +1309,7 @@
         st.breakTimeMin = clampInt(inPausa && inPausa.value, 1, 30, 10);
         if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
         salvarBrailaLocal();
+        if (st.running || st.paused) salvarRunWidget();
         pintarBraila();
       };
       inEstudo?.addEventListener("input", aoMudarTempos);
@@ -1260,11 +1317,21 @@
       inEstudo?.addEventListener("change", sincronizarBrailaConta);
       inPausa?.addEventListener("change", sincronizarBrailaConta);
 
+      window.addEventListener("pagehide", () => {
+        if (st.running) {
+          drenarTempoStats(true);
+          salvarRunWidget();
+        }
+      });
+
       window.addEventListener("storage", e => {
-        if (e.key !== CHAVE_BRAILA) return;
-        lerBrailaLocal();
-        if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
-        pintarBraila();
+        if (e.key === CHAVE_BRAILA) {
+          lerBrailaLocal();
+          if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
+          pintarBraila();
+        } else if (e.key === "braila.run.v1") {
+          restaurarRunWidget();
+        }
       });
 
       mesclarBrailaRemoto = rem => {
@@ -1282,7 +1349,7 @@
 
       lerBrailaLocal();
       st.remMs = st.studyTimeMin * 60 * 1000;
-      pintarBraila();
+      if (!restaurarRunWidget()) pintarBraila();
     }
   }
 

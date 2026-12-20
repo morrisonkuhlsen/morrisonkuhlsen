@@ -917,9 +917,21 @@
     if (logado) link.querySelector('.topbar-conta__rotulo').textContent = link.getAttribute('data-rotulo-logado');
   }
 
+  function initBrailaFlutuante() {
+    try {
+      if (!localStorage.getItem('braila.run.v1')) return;
+    } catch (e) { return; }
+    if (window.Progresso || document.querySelector('script[src*="/assets/js/progresso.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/assets/js/progresso.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
   function init() {
     initHeader();
     initContaTopo();
+    initBrailaFlutuante();
     initBrandRipple();
     initMegaMenu();
     initDrawer();

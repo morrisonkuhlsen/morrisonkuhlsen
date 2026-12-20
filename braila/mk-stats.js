@@ -266,19 +266,93 @@
     }
   }
 
+  function lerRestanteMsDOM() {
+    const inst = window.__brailaTimer;
+    if (inst && typeof inst.minutes === "number" && typeof inst.seconds === "number") {
+      return Math.max(0, (inst.minutes * 60 + inst.seconds) * 1000);
+    }
+    const mEl = document.getElementById("minutes");
+    const sEl = document.getElementById("seconds");
+    const m = parseInt(mEl && mEl.textContent, 10);
+    const s = parseInt(sEl && sEl.textContent, 10);
+    if (!Number.isNaN(m) && !Number.isNaN(s)) return Math.max(0, (m * 60 + s) * 1000);
+    const disp = document.querySelector(".time-display");
+    const parts = (disp && disp.textContent || "").trim().split(":");
+    if (parts.length === 2) {
+      const dm = parseInt(parts[0], 10), ds = parseInt(parts[1], 10);
+      if (!Number.isNaN(dm) && !Number.isNaN(ds)) return Math.max(0, (dm * 60 + ds) * 1000);
+    }
+    return 0;
+  }
+
+  let restaurandoRun = false;
+
+  function persistirEstadoRun(running, paused, isBreak) {
+    const br = window.Progresso && window.Progresso.braila;
+    if (!br || restaurandoRun) return;
+    if (!running && !paused) {
+      br.limparRun();
+      return;
+    }
+    const tm = lerTimerLocal();
+    const remMs = lerRestanteMsDOM();
+    const agora = Date.now();
+    br.gravarRun({
+      status: running ? "running" : "paused",
+      isBreak: Boolean(isBreak),
+      studyTimeMin: tm.studyTimeMin,
+      breakTimeMin: tm.breakTimeMin,
+      endAt: running ? agora + remMs : 0,
+      remMs,
+      lastAccountedAt: agora,
+    });
+  }
+
+  function restaurarSessaoAtiva() {
+    const br = window.Progresso && window.Progresso.braila;
+    const inst = window.__brailaTimer;
+    if (!br || !inst || typeof inst.restore !== "function") return;
+    const res = br.avancarRun();
+    // Recarrega stats locais após o catch-up (pode ter creditado tempo/ciclos enquanto fora)
+    stats = mesclarStats(stats, lerStatsLocal());
+    if (!res || !res.run) {
+      renderizarTudo();
+      return;
+    }
+    const tm = lerTimerLocal();
+    restaurandoRun = true;
+    try {
+      inst.restore({
+        status: res.run.status,
+        isBreak: res.run.isBreak,
+        remMs: res.run.remMs,
+        cyclesCompleted: tm.cyclesCompleted,
+      });
+    } finally {
+      restaurandoRun = false;
+    }
+    ativo = res.run.status === "running";
+    emPausa = Boolean(res.run.isBreak);
+    ultimaMarcaMs = ativo ? Date.now() : 0;
+    persistirEstadoRun(ativo, res.run.status === "paused", emPausa);
+    renderizarTudo();
+  }
+
   function conectarObservadorTimer() {
     const phaseEl = document.getElementById("phase");
     const stopBtn = document.getElementById("stop");
     if (!phaseEl || !stopBtn) return;
 
     const lerEstadoDOM = () => {
-      const running = !stopBtn.disabled && !phaseEl.classList.contains("is-paused");
+      const paused = !stopBtn.disabled && phaseEl.classList.contains("is-paused");
+      const running = !stopBtn.disabled && !paused;
       const isBreak = phaseEl.classList.contains("is-break");
-      return { running, isBreak };
+      return { running, paused, isBreak };
     };
 
     const sincronizarEstado = () => {
-      const { running, isBreak } = lerEstadoDOM();
+      if (restaurandoRun) return;
+      const { running, paused, isBreak } = lerEstadoDOM();
 
       // Primeiro fecha o tempo decorrido na fase anterior
       if (ativo) coletarDelta(true);
@@ -307,13 +381,16 @@
       ativo = running;
       emPausa = isBreak;
       ultimaMarcaMs = running ? Date.now() : 0;
+      persistirEstadoRun(running, paused, isBreak);
     };
 
     const obs = new MutationObserver(sincronizarEstado);
     obs.observe(phaseEl, { attributes: true, attributeFilter: ["class"] });
     obs.observe(stopBtn, { attributes: true, attributeFilter: ["disabled"] });
 
-    sincronizarEstado();
+    // Restaura sessão em andamento se veio de outra página (ex.: Minha Conta ou lição)
+    if (window.__brailaTimer) restaurarSessaoAtiva();
+    else document.addEventListener("braila:ready", restaurarSessaoAtiva, { once: true });
 
     setInterval(() => {
       const hoje = chaveDia();
@@ -324,6 +401,8 @@
       }
       if (ativo) {
         coletarDelta(false);
+        const stDom = lerEstadoDOM();
+        persistirEstadoRun(stDom.running, stDom.paused, stDom.isBreak);
         if (usuarioAtual && Date.now() - ultimoSyncEm >= 60000) {
           sincronizarRemoto(false);
         }
@@ -332,11 +411,15 @@
 
     window.addEventListener("pagehide", () => {
       coletarDelta(true);
+      const stDom = lerEstadoDOM();
+      persistirEstadoRun(stDom.running, stDom.paused, stDom.isBreak);
       if (usuarioAtual && (stats.s > 0 || stats.b > 0)) sincronizarRemoto(true);
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
         coletarDelta(true);
+        const stDom = lerEstadoDOM();
+        persistirEstadoRun(stDom.running, stDom.paused, stDom.isBreak);
       } else if (ativo) {
         coletarDelta(false);
       }
@@ -686,6 +769,7 @@
       renderizarTudo();
       ui.backdrop.hidden = false;
       ui.drawer.hidden = false;
+      if (window.innerWidth <= 720) document.body.style.overflow = "hidden";
       requestAnimationFrame(() => {
         ui.backdrop.classList.add("is-open");
         ui.drawer.classList.add("is-open");
@@ -694,6 +778,7 @@
     } else {
       ui.backdrop.classList.remove("is-open");
       ui.drawer.classList.remove("is-open");
+      document.body.style.overflow = "";
       setTimeout(() => {
         if (!aberto) {
           ui.backdrop.hidden = true;
@@ -876,11 +961,25 @@
     }
   });
 
-  // Atualização em tempo real entre abas (ex.: widget do painel Minha Conta)
+  // Atualização em tempo real entre abas (ex.: widget do painel Minha Conta ou pílula nas lições)
   window.addEventListener("storage", e => {
     if (e.key === CHAVE_STATS) {
       stats = mesclarStats(stats, lerStatsLocal());
       renderizarTudo();
+    } else if (e.key === "braila.run.v1") {
+      const br = window.Progresso && window.Progresso.braila;
+      const inst = window.__brailaTimer;
+      if (!br || !inst) return;
+      const run = br.lerRun();
+      if (!run) {
+        if (ativo || (inst && inst.isPaused)) {
+          restaurandoRun = true;
+          try { inst.stop(); } finally { restaurandoRun = false; }
+          ativo = false; emPausa = false; ultimaMarcaMs = 0;
+        }
+      } else {
+        restaurarSessaoAtiva();
+      }
     }
   });
 

@@ -181,7 +181,7 @@
   display: flex;
   flex-direction: column;
   width: min(396px, calc(100vw - 24px));
-  padding: 18px 18px 16px;
+  padding: 18px 18px max(16px, env(safe-area-inset-bottom));
   border: 1px solid #a8cefa4d;
   border-radius: 10px;
   background: #060d22eb;
@@ -191,6 +191,7 @@
   color: var(--text-primary);
   text-align: left;
   overflow-y: auto;
+  overscroll-behavior: contain;
   transform: translateX(calc(100% + 24px));
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -608,9 +609,37 @@
     bottom: 8px;
     width: auto;
     max-height: 86dvh;
+    padding-top: 12px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
     transform: translateY(calc(100% + 20px));
   }
+  .mk-drawer::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin: 0 auto 10px;
+    border-radius: 999px;
+    background: #a8cefa52;
+    flex: none;
+  }
   .mk-drawer.is-open { transform: translateY(0); }
+}
+
+@media (width <= 420px) {
+  .mk-hud {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .mk-hud__pill,
+  .mk-hud__stats-btn {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+  .mk-hud__user { max-width: 100px; }
+  .mk-hud__badge { padding: 2px 5px; font-size: 0.68rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

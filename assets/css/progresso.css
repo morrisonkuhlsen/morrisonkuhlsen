@@ -67,4 +67,92 @@
   font-size: .85rem;
 }
 
-@media print { .mk-progresso { display: none; } }
+@media print { .mk-progresso, .mk-braila-pill { display: none !important; } }
+
+/* Pílula flutuante do timer Brai.la em execução em outras páginas do site.
+   Só aparece quando existe sessão ativa/pausada em braila.run.v1. */
+.mk-braila-pill {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--border, var(--line, #d4d8e2));
+  border-radius: 999px;
+  background: var(--surface, var(--paper, #ffffff));
+  color: var(--text-strong, var(--ink, #1c1c1c));
+  box-shadow: 0 10px 28px -10px rgb(0 0 0 / 35%);
+  font-family: var(--font-ui, system-ui, -apple-system, sans-serif);
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.mk-braila-pill__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mk-braila-pill__link:hover { color: var(--tone-1, var(--accent, #2540d8)); }
+.mk-braila-pill__link:focus-visible { outline: 2px solid var(--tone-1, var(--accent, #2540d8)); outline-offset: 2px; border-radius: 6px; }
+
+.mk-braila-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone-1, var(--accent, #2540d8));
+  flex: none;
+}
+
+.mk-braila-pill.is-break .mk-braila-pill__dot { background: #16a34a; }
+.mk-braila-pill.is-paused .mk-braila-pill__dot { background: #d97706; }
+
+:root[data-theme="dark"] .mk-braila-pill.is-break .mk-braila-pill__dot { background: #4ade80; }
+:root[data-theme="dark"] .mk-braila-pill.is-paused .mk-braila-pill__dot { background: #fcd34d; }
+
+.mk-braila-pill__time {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-braila-pill__fase {
+  color: var(--text-muted, var(--ink-soft, #666));
+  font-size: 0.76rem;
+}
+
+.mk-braila-pill__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border, var(--line, #d4d8e2));
+  border-radius: 50%;
+  background: var(--paper-alt, transparent);
+  color: inherit;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mk-braila-pill__btn:hover {
+  border-color: var(--tone-1, var(--accent, #2540d8));
+  color: var(--tone-1, var(--accent, #2540d8));
+}
+
+.mk-braila-pill__btn:focus-visible {
+  outline: 2px solid var(--tone-1, var(--accent, #2540d8));
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .mk-braila-pill { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .mk-braila-pill__fase { display: none; }
+}

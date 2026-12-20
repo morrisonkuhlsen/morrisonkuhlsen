@@ -340,8 +340,326 @@ window.Progresso = (() => {
     if (temSessao()) sincronizar().catch(() => {});
   }
 
-  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, lerUltima, revisar, paginaValida, dataValida, sincronizar, marcar, botao };
+  // ─── Persistência do timer Brai.la entre páginas (braila.run.v1) ─────────
+  // Mantém o cronômetro correndo quando o leitor navega entre /braila/,
+  // /pt/minha-conta e as lições, ancorando o fim da fase em timestamp real.
+  const braila = (() => {
+    const CHAVE_TIMER = "braila.timer.v1";
+    const CHAVE_STATS = "braila.stats.v1";
+    const CHAVE_RUN = "braila.run.v1";
+    const DIA_RE = /^\d{4}-\d{2}-\d{2}$/;
+    const MAX_AUSENCIA_MS = 6 * 3600 * 1000;
+
+    const clampInt = (v, lo, hi, fb) => {
+      const n = Math.floor(Number(v));
+      return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fb;
+    };
+
+    const chaveDia = (ms = Date.now()) => {
+      const d = new Date(ms);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+
+    function lerTimer() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CHAVE_TIMER) || "{}");
+        return {
+          studyTimeMin: clampInt(raw.studyTimeMin, 1, 60, 30),
+          breakTimeMin: clampInt(raw.breakTimeMin, 1, 30, 10),
+          cyclesCompleted: clampInt(raw.cyclesCompleted, 0, 9999, 0),
+          muted: Boolean(raw.muted),
+          notificationsEnabled: Boolean(raw.notificationsEnabled),
+        };
+      } catch (e) {
+        return { studyTimeMin: 30, breakTimeMin: 10, cyclesCompleted: 0, muted: false, notificationsEnabled: false };
+      }
+    }
+
+    function gravarTimer(obj) {
+      try { localStorage.setItem(CHAVE_TIMER, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function lerStats() {
+      const res = { s: 0, b: 0, sc: 0, bc: 0, d: {} };
+      try {
+        const bruto = JSON.parse(localStorage.getItem(CHAVE_STATS) || "{}");
+        if (bruto && typeof bruto === "object" && !Array.isArray(bruto)) {
+          if (bruto.d && typeof bruto.d === "object" && !Array.isArray(bruto.d)) {
+            for (const k of Object.keys(bruto.d).filter(x => DIA_RE.test(x)).sort().slice(-30)) {
+              const a = bruto.d[k];
+              if (!Array.isArray(a)) continue;
+              const s = clampInt(a[0], 0, 86400, 0);
+              const b = clampInt(a[1], 0, 86400, 0);
+              const c = clampInt(a[2], 0, 500, 0);
+              if (s > 0 || b > 0 || c > 0) res.d[k] = [s, b, c];
+            }
+          }
+          let ss = 0, sb = 0, sc = 0;
+          for (const [s, b, c] of Object.values(res.d)) { ss += s; sb += b; sc += c; }
+          res.s = Math.max(clampInt(bruto.s, 0, 1e9, 0), ss);
+          res.b = Math.max(clampInt(bruto.b, 0, 1e9, 0), sb);
+          res.sc = Math.max(clampInt(bruto.sc, 0, 1e6, 0), sc);
+          res.bc = clampInt(bruto.bc, 0, 1e6, 0);
+        }
+      } catch (e) {}
+      return res;
+    }
+
+    function creditarStats(isBreak, segs, ciclo, refMs = Date.now()) {
+      if (segs <= 0 && !ciclo) return;
+      const cur = lerStats();
+      const k = chaveDia(refMs);
+      if (!cur.d[k]) cur.d[k] = [0, 0, 0];
+      if (segs > 0) {
+        if (isBreak) { cur.b += segs; cur.d[k][1] += segs; }
+        else { cur.s += segs; cur.d[k][0] += segs; }
+      }
+      if (ciclo) {
+        if (isBreak) cur.bc += 1;
+        else { cur.sc += 1; cur.d[k][2] += 1; }
+      }
+      const ks = Object.keys(cur.d).sort();
+      while (ks.length > 30) delete cur.d[ks.shift()];
+      try { localStorage.setItem(CHAVE_STATS, JSON.stringify(cur)); } catch (e) {}
+    }
+
+    function lerRun() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CHAVE_RUN) || "null");
+        if (!raw || typeof raw !== "object") return null;
+        if (raw.status !== "running" && raw.status !== "paused") return null;
+        const studyTimeMin = clampInt(raw.studyTimeMin, 1, 60, 30);
+        const breakTimeMin = clampInt(raw.breakTimeMin, 1, 30, 10);
+        const isBreak = Boolean(raw.isBreak);
+        const endAt = Number(raw.endAt) || 0;
+        const remMs = clampInt(raw.remMs, 0, 3600000, (isBreak ? breakTimeMin : studyTimeMin) * 60000);
+        const lastAccountedAt = Number(raw.lastAccountedAt) || Date.now();
+        return { status: raw.status, isBreak, studyTimeMin, breakTimeMin, endAt, remMs, lastAccountedAt };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function gravarRun(obj) {
+      try {
+        if (!obj) localStorage.removeItem(CHAVE_RUN);
+        else localStorage.setItem(CHAVE_RUN, JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    function limparRun() { gravarRun(null); }
+
+    // Avança o estado em execução até o instante atual, creditando segundos e
+    // ciclos concluídos enquanto o leitor estava fora ou em outra página.
+    function avancarRun(agora = Date.now()) {
+      const run = lerRun();
+      if (!run) return null;
+      if (run.status === "paused") return { run, trocouFase: false, faseAtualBreak: run.isBreak };
+
+      let cursor = Math.min(run.lastAccountedAt || agora, agora);
+      if (run.endAt <= 0) {
+        run.endAt = agora + run.remMs;
+      }
+
+      // Sessão esquecida aberta por mais de 6h: fecha só a fase em curso e encerra.
+      if (agora - cursor > MAX_AUSENCIA_MS) {
+        const fim = Math.min(run.endAt, cursor + 3600000);
+        const segs = Math.max(0, Math.round((fim - cursor) / 1000));
+        const fechou = run.endAt <= agora;
+        creditarStats(run.isBreak, segs, fechou, fim);
+        if (fechou && !run.isBreak) {
+          const tm = lerTimer();
+          tm.cyclesCompleted += 1;
+          gravarTimer(tm);
+        }
+        limparRun();
+        return null;
+      }
+
+      let trocouFase = false;
+      let guard = 0;
+      while (run.endAt <= agora && guard < 16) {
+        guard++;
+        const segs = Math.max(0, Math.round((run.endAt - cursor) / 1000));
+        creditarStats(run.isBreak, segs, true, run.endAt);
+        if (!run.isBreak) {
+          const tm = lerTimer();
+          tm.cyclesCompleted += 1;
+          gravarTimer(tm);
+        }
+        cursor = run.endAt;
+        run.isBreak = !run.isBreak;
+        run.endAt = cursor + (run.isBreak ? run.breakTimeMin : run.studyTimeMin) * 60000;
+        trocouFase = true;
+      }
+
+      const deltaSec = Math.floor((agora - cursor) / 1000);
+      if (deltaSec >= 1) {
+        creditarStats(run.isBreak, deltaSec, false, agora);
+        cursor += deltaSec * 1000;
+      }
+
+      run.lastAccountedAt = cursor;
+      run.remMs = Math.max(0, run.endAt - agora);
+      gravarRun(run);
+      return { run, trocouFase, faseAtualBreak: run.isBreak };
+    }
+
+    async function sincronizarNuvemSeLogado() {
+      if (!temSessao() || !configurado()) return;
+      try {
+        const c = await cliente();
+        if (!c) return;
+        const tm = lerTimer();
+        const st = lerStats();
+        await c.auth.updateUser({
+          data: {
+            braila: {
+              studyTimeMin: tm.studyTimeMin,
+              breakTimeMin: tm.breakTimeMin,
+              cyclesCompleted: tm.cyclesCompleted,
+              s: st.s, b: st.b, sc: st.sc, bc: st.bc, d: st.d,
+            },
+          },
+        });
+      } catch (e) {}
+    }
+
+    function tocarAlerta(isBreak) {
+      const tm = lerTimer();
+      if (tm.muted) return;
+      try {
+        const a = new Audio(isBreak ? "/braila/assets/wolf-DeRfEwxl.mp3" : "/braila/assets/beep-BjcmDGxU.mp3");
+        a.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function fmtMMSS(ms) {
+      const tot = Math.max(0, Math.ceil(ms / 1000));
+      return `${String(Math.floor(tot / 60)).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+    }
+
+    // Pílula flutuante discreta em páginas de estudo / blog / início enquanto
+    // há uma sessão ativa ou pausada no Brai.la.
+    let pill = null;
+    let tickId = 0;
+
+    function removerPilula() {
+      if (tickId) { clearInterval(tickId); tickId = 0; }
+      if (pill) { pill.remove(); pill = null; }
+    }
+
+    function atualizarPilula() {
+      const res = avancarRun();
+      if (!res) { removerPilula(); return; }
+      const { run, trocouFase, faseAtualBreak } = res;
+      if (trocouFase) {
+        tocarAlerta(faseAtualBreak);
+        sincronizarNuvemSeLogado();
+      }
+      if (!pill) {
+        if (!document.querySelector(`link[href="${CSS}"]`)) {
+          const css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.href = CSS;
+          document.head.appendChild(css);
+        }
+        pill = document.createElement("div");
+        pill.className = "mk-braila-pill";
+        pill.setAttribute("role", "region");
+        pill.setAttribute("aria-label", t("Timer de foco Brai.la", "Brai.la focus timer"));
+
+        const link = document.createElement("a");
+        link.className = "mk-braila-pill__link";
+        link.href = "/braila/";
+        link.title = t("Abrir Brai.la em tela cheia", "Open full-screen Brai.la");
+        const dot = document.createElement("span");
+        dot.className = "mk-braila-pill__dot";
+        dot.setAttribute("aria-hidden", "true");
+        const timeEl = document.createElement("span");
+        timeEl.className = "mk-braila-pill__time";
+        const faseEl = document.createElement("span");
+        faseEl.className = "mk-braila-pill__fase";
+        link.append(dot, timeEl, faseEl);
+
+        const btToggle = document.createElement("button");
+        btToggle.type = "button";
+        btToggle.className = "mk-braila-pill__btn";
+        btToggle.addEventListener("click", () => {
+          const cur = avancarRun();
+          if (!cur) { removerPilula(); return; }
+          const r = cur.run;
+          if (r.status === "running") {
+            r.status = "paused";
+            r.remMs = Math.max(0, r.endAt - Date.now());
+            r.endAt = 0;
+            r.lastAccountedAt = Date.now();
+            gravarRun(r);
+            sincronizarNuvemSeLogado();
+          } else {
+            r.status = "running";
+            r.endAt = Date.now() + r.remMs;
+            r.lastAccountedAt = Date.now();
+            gravarRun(r);
+          }
+          atualizarPilula();
+        });
+
+        const btStop = document.createElement("button");
+        btStop.type = "button";
+        btStop.className = "mk-braila-pill__btn";
+        btStop.textContent = "■";
+        btStop.setAttribute("aria-label", t("Parar timer", "Stop timer"));
+        btStop.title = t("Parar", "Stop");
+        btStop.addEventListener("click", () => {
+          avancarRun();
+          limparRun();
+          sincronizarNuvemSeLogado();
+          removerPilula();
+        });
+
+        pill.append(link, btToggle, btStop);
+        document.body.appendChild(pill);
+      }
+
+      const rem = run.status === "running" ? Math.max(0, run.endAt - Date.now()) : run.remMs;
+      pill.classList.toggle("is-break", run.isBreak);
+      pill.classList.toggle("is-paused", run.status === "paused");
+      pill.querySelector(".mk-braila-pill__time").textContent = fmtMMSS(rem);
+      pill.querySelector(".mk-braila-pill__fase").textContent = run.status === "paused"
+        ? t("Pausado", "Paused")
+        : (run.isBreak ? t("Pausa", "Break") : t("Foco", "Focus"));
+      const bt = pill.querySelector(".mk-braila-pill__btn");
+      bt.textContent = run.status === "running" ? "❚❚" : "▶";
+      bt.setAttribute("aria-label", run.status === "running" ? t("Pausar", "Pause") : t("Retomar", "Resume"));
+      bt.title = run.status === "running" ? t("Pausar", "Pause") : t("Retomar", "Resume");
+
+      if (run.status === "running" && !tickId) {
+        tickId = setInterval(atualizarPilula, 500);
+      } else if (run.status !== "running" && tickId) {
+        clearInterval(tickId);
+        tickId = 0;
+      }
+    }
+
+    function montarPilulaSeNecessario() {
+      // Páginas com o timer completo (/braila/ e /pt/minha-conta) controlam a própria UI.
+      if (document.querySelector("[data-braila]") || document.getElementById("timer")) return;
+      if (lerRun()) atualizarPilula();
+      window.addEventListener("storage", e => {
+        if (e.key === CHAVE_RUN) {
+          if (lerRun()) atualizarPilula();
+          else removerPilula();
+        }
+      });
+    }
+
+    return { CHAVE_RUN, lerRun, gravarRun, limparRun, avancarRun, montarPilulaSeNecessario };
+  })();
+
+  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, lerUltima, revisar, paginaValida, dataValida, sincronizar, marcar, botao, braila };
 })();
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => Progresso.botao());
-else Progresso.botao();
+const _initProgresso = () => { Progresso.botao(); Progresso.braila.montarPilulaSeNecessario(); };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _initProgresso);
+else _initProgresso();
