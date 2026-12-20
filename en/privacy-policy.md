@@ -42,12 +42,12 @@ You can mark the Elementary Math and Calculus lessons as finished without an acc
 *   your acceptance of the [Terms of Use](/en/terms-of-use) and your choice about news emails, each with the date and the version of the terms. We also keep the history of these choices (each time you tick or untick), so that we can prove consent, as the LGPD requires;
 *   technical access records that the sign-in service keeps for security, such as sign-in dates and IP address.
 
-We do not ask for your name or any other data. Your email is used to sign in, confirm the sign-up, reset the password and send important notices about the account. We only send **news** (new lessons and posts, the Weekly Problem) if you tick that option, which starts unticked; you can untick it at any time in My account → Preferences, and nothing else about the account changes.
+We do not ask for your name or any other data. Your email is used to sign in, confirm the sign-up, reset the password and send important notices about the account. We only send **news** (new lessons and posts, the Weekly Problem) if you tick that option, which starts unticked; you can untick it at any time in My account → Preferences or with the "Unsubscribe" link at the end of each email, and nothing else about the account changes.
 
 **Who processes this data:**
 
 *   **Supabase**, which handles sign-in and stores the account and progress on a server in São Paulo, Brazil. See the [Supabase privacy policy](https://supabase.com/privacy).
-*   **Resend**, which sends the confirmation, sign-in link and new-password emails, from `nao-responda@morrisonkuhlsen.com`. It receives your email address and the message content. See the [Resend privacy policy](https://resend.com/legal/privacy-policy).
+*   **Resend**, which sends the confirmation, sign-in link and new-password emails, from `nao-responda@morrisonkuhlsen.com`, and the news emails, from `novidades@morrisonkuhlsen.com`. It receives your email address and the message content. If you ticked the news option, it also keeps your email address and language in a mailing list; when you untick the option or delete your account, your address leaves that list before the next sending. See the [Resend privacy policy](https://resend.com/legal/privacy-policy).
 *   **Cloudflare Turnstile**, the anti-bot check on the account forms. It loads only on the account page, when the sign-in form is shown, and analyzes technical browser signals (such as IP address and browser type) to tell people from bots. See the [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 **Why we process this data (legal bases):**

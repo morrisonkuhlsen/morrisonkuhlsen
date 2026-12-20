@@ -215,3 +215,23 @@ drop trigger if exists consentimentos_do_cadastro on auth.users;
 create trigger consentimentos_do_cadastro
   after insert on auth.users
   for each row execute function public.consentimentos_do_cadastro();
+
+-- ─── Newsletter (20/12/2026) ──────────────────────────────────────────────
+-- Usado só por scripts/newsletter.py (GitHub Actions), com a chave secreta.
+-- 1) Descadastro pelo link do e-mail volta para a conta com origem "email".
+alter table public.consentimentos drop constraint if exists consentimentos_origem_check;
+alter table public.consentimentos add constraint consentimentos_origem_check
+  check (origem in ('cadastro', 'painel', 'preferencias', 'email'));
+grant select, insert on public.consentimentos to service_role;
+
+-- 2) Um registro por post enviado; a chave primária impede envio duplo.
+--    Nenhum privilégio para anon/authenticated: só a chave secreta lê e grava.
+create table if not exists public.newsletter_envios (
+  post         text        primary key,
+  idioma       text        not null check (idioma in ('pt', 'en')),
+  broadcast_id text,
+  enviado_em   timestamptz not null default now()
+);
+alter table public.newsletter_envios enable row level security;
+revoke all on public.newsletter_envios from anon, authenticated;
+grant select, insert, update, delete on public.newsletter_envios to service_role;

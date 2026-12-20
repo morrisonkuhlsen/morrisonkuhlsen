@@ -42,12 +42,12 @@ Você pode marcar as lições de Matemática elementar e de Cálculo como conclu
 *   o seu aceite dos [Termos de Uso](/pt/terms-of-use) e a sua escolha sobre os e-mails de novidades, cada um com a data e a versão dos termos. Guardamos também o histórico dessas escolhas (cada vez que você marca ou desmarca), para poder comprovar o consentimento, como a LGPD exige;
 *   registros técnicos de acesso que o serviço de login mantém por segurança, como datas de entrada e endereço IP.
 
-Não pedimos nome nem outro dado. O e-mail serve para entrar, confirmar o cadastro, recuperar a senha e mandar avisos importantes sobre a conta. Só mandamos **novidades** (lições e posts novos, o Problema Semanal) se você marcar essa opção, que começa desmarcada; você pode desmarcá-la a qualquer momento em Minha conta → Preferências, e o resto da conta continua igual.
+Não pedimos nome nem outro dado. O e-mail serve para entrar, confirmar o cadastro, recuperar a senha e mandar avisos importantes sobre a conta. Só mandamos **novidades** (lições e posts novos, o Problema Semanal) se você marcar essa opção, que começa desmarcada; você pode desmarcá-la a qualquer momento em Minha conta → Preferências ou pelo link "Cancelar a inscrição" no fim de cada e-mail, e o resto da conta continua igual.
 
 **Quem trata esses dados:**
 
 *   **Supabase**, que faz o login e guarda a conta e o progresso num servidor em São Paulo. Veja a [política de privacidade do Supabase](https://supabase.com/privacy).
-*   **Resend**, que envia os e-mails de confirmação, de link de acesso e de nova senha, a partir de `nao-responda@morrisonkuhlsen.com`. Ele recebe o seu e-mail e o conteúdo da mensagem. Veja a [política de privacidade do Resend](https://resend.com/legal/privacy-policy).
+*   **Resend**, que envia os e-mails de confirmação, de link de acesso e de nova senha, a partir de `nao-responda@morrisonkuhlsen.com`, e os e-mails de novidades, a partir de `novidades@morrisonkuhlsen.com`. Ele recebe o seu e-mail e o conteúdo da mensagem. Se você marcou as novidades, ele também guarda o seu e-mail e o idioma numa lista de envio; quando você desmarca a opção ou apaga a conta, o seu e-mail sai dessa lista antes do envio seguinte. Veja a [política de privacidade do Resend](https://resend.com/legal/privacy-policy).
 *   **Cloudflare Turnstile**, a verificação anti-robô dos formulários da conta. Ela só é carregada na página da conta, quando o formulário de login aparece, e analisa sinais técnicos do navegador (como endereço IP e tipo de navegador) para separar pessoas de robôs. Veja o [adendo de privacidade do Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 **Por que tratamos esses dados (bases legais):**

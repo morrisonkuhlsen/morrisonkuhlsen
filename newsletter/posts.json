@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /newsletter/posts.json
+sitemap: false
+---
+{%- comment -%}
+  Lista dos posts publicados mais recentes, lida por scripts/newsletter.py
+  depois de cada deploy para mandar a newsletter dos posts novos. Só entram
+  posts já publicados (site.posts não traz os agendados para o futuro).
+  A capa vai em JPG (assets/images/social/), porque os clientes de e-mail não
+  mostram AVIF; sem o JPG, o e-mail sai sem imagem.
+{%- endcomment -%}
+[
+{%- for post in site.posts limit: 40 -%}
+  {%- assign capa = nil -%}
+  {%- if post.image contains '.avif' -%}
+    {%- assign base = post.image | split: '/' | last | replace: '.avif', '' -%}
+    {%- assign jpg = '/assets/images/social/' | append: base | append: '.jpg' -%}
+    {%- assign arquivo = site.static_files | where: 'path', jpg | first -%}
+    {%- if arquivo -%}{%- assign capa = jpg | absolute_url -%}{%- endif -%}
+  {%- elsif post.image -%}
+    {%- assign capa = post.image | absolute_url -%}
+  {%- endif %}
+  {
+    "url": {{ post.url | absolute_url | jsonify }},
+    "titulo": {{ post.title | strip_html | jsonify }},
+    "descricao": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | jsonify }},
+    "lang": {{ post.lang | default: "pt" | jsonify }},
+    "ref": {{ post.ref | jsonify }},
+    "data": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    "capa": {{ capa | jsonify }},
+    "newsletter": {% if post.newsletter == false %}false{% else %}true{% endif %}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

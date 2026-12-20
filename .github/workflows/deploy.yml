@@ -56,3 +56,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Newsletter: depois de cada deploy, manda um e-mail aos inscritos para cada
+  # post que acabou de entrar no ar (scripts/newsletter.py). Sem os secrets,
+  # não faz nada; sem a variável NEWSLETTER_ATIVA=true, só simula. Uma falha
+  # aqui não desfaz o deploy do site.
+  newsletter:
+    runs-on: ubuntu-latest
+    needs: deploy
+    permissions:
+      contents: read
+    concurrency:
+      group: newsletter
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Enviar newsletter dos posts novos
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NEWSLETTER_ATIVA: ${{ vars.NEWSLETTER_ATIVA }}
+        run: python3 scripts/newsletter.py ${{ github.event_name == 'workflow_dispatch' && '--sincronizar' || '' }}
