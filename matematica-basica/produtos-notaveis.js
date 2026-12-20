@@ -1,9 +1,12 @@
 /* Produtos notáveis: os quadrados desenhados por área — (a + b)², (a − b)²
  * e (a + b)(a − b) —, os cards de regra com os números do leitor e as
- * contas de cabeça. Os utilitários vêm de licao.js.
+ * contas de cabeça. Os utilitários vêm de licao.js; as frases saem na língua
+ * da página (Licao.t, aqui T), para servir também à versão em inglês
+ * (en/elementary-math/special-products.html).
  */
 (() => {
   const { tone, math, svg, saveParams } = Licao;
+  const T = Licao.t;
 
   /* ---------------------------------------------------------------- desenhos */
 
@@ -70,17 +73,23 @@
     soma: {
       draw: drawSoma,
       tex: (a, b) => `(${tone(a, 2)} + ${tone(b, 5)})^2 = ${tone(a, 2)}^2 + 2 \\cdot ${tone(a, 2)} \\cdot ${tone(b, 5)} + ${tone(b, 5)}^2 = ${a * a} + ${2 * a * b} + ${b * b} = ${tone((a + b) ** 2, 1)}`,
-      txt: (a, b) => `<p>O quadrado de lado a + b = ${a + b} tem área ${(a + b) ** 2}. Dividido nas linhas de a e b, ele mostra quatro pedaços: o quadrado a², o quadrado b² e <strong>dois retângulos a × b</strong>. São eles o “2ab” — o termo que some quando se escreve, errado, (a + b)² = a² + b².</p>`,
+      txt: (a, b) => T(
+        `<p>O quadrado de lado a + b = ${a + b} tem área ${(a + b) ** 2}. Dividido nas linhas de a e b, ele mostra quatro pedaços: o quadrado a², o quadrado b² e <strong>dois retângulos a × b</strong>. São eles o “2ab”, o termo que some quando se escreve, errado, (a + b)² = a² + b².</p>`,
+        `<p>The square with side a + b = ${a + b} has area ${(a + b) ** 2}. Cut along the lines of a and b, it shows four pieces: the square a², the square b² and <strong>two a × b rectangles</strong>. They are the “2ab”, the term that disappears when people write, wrongly, (a + b)² = a² + b².</p>`),
     },
     dif: {
       draw: drawDif,
       tex: (a, b) => `(${tone(a, 2)} - ${tone(b, 5)})^2 = ${tone(a, 2)}^2 - 2 \\cdot ${tone(a, 2)} \\cdot ${tone(b, 5)} + ${tone(b, 5)}^2 = ${a * a} - ${2 * a * b} + ${b * b} = ${tone((a - b) ** 2, 1)}`,
-      txt: (a, b) => `<p>Do quadrado a² = ${a * a} tiram-se duas faixas a × b (as apagadas), ${2 * a * b} ao todo, para sobrar o quadrado (a − b)². Mas as duas faixas se cruzam no canto: o quadradinho b² foi tirado <strong>duas vezes</strong>. Por isso ele volta somando: ${a * a} − ${2 * a * b} + ${b * b} = ${(a - b) ** 2}.</p>`,
+      txt: (a, b) => T(
+        `<p>Do quadrado a² = ${a * a} tiram-se duas faixas a × b (as apagadas), ${2 * a * b} ao todo, para sobrar o quadrado (a − b)². Mas as duas faixas se cruzam no canto: o quadradinho b² foi tirado <strong>duas vezes</strong>. Por isso ele volta somando: ${a * a} − ${2 * a * b} + ${b * b} = ${(a - b) ** 2}.</p>`,
+        `<p>From the square a² = ${a * a}, take away two a × b strips (the faded ones), ${2 * a * b} in all, to leave the square (a − b)². But the two strips overlap in the corner: the small square b² was taken away <strong>twice</strong>. That is why it comes back with a plus: ${a * a} − ${2 * a * b} + ${b * b} = ${(a - b) ** 2}.</p>`),
     },
     prod: {
       draw: drawProd,
       tex: (a, b) => `(${tone(a, 2)} + ${tone(b, 5)})(${tone(a, 2)} - ${tone(b, 5)}) = ${tone(a, 2)}^2 - ${tone(b, 5)}^2 = ${a * a} - ${b * b} = ${tone(a * a - b * b, 1)}`,
-      txt: (a, b) => `<p>Tire o canto b² do quadrado a²: sobra um L de área ${a * a} − ${b * b}. Corte a faixa da direita e cole-a embaixo, deitada: o L vira um retângulo de lados a + b = ${a + b} e a − b = ${a - b}. A área não mudou — então (a + b)(a − b) = a² − b². Os termos do meio, +ab e −ab, se cancelam.</p>`,
+      txt: (a, b) => T(
+        `<p>Tire o canto b² do quadrado a²: sobra um L de área ${a * a} − ${b * b} = ${a * a - b * b}, feito de duas peças. A da esquerda mede a − b = ${a - b} de largura por a = ${a} de altura; a da direita, b = ${b} por a − b = ${a - b}. Deite a peça da esquerda e encoste a da direita na ponta dela: as duas ficam com a mesma altura, a − b, e formam um retângulo de lados a + b = ${a + b} e a − b = ${a - b}. A área não mudou, então (a + b)(a − b) = a² − b². Na conta, os termos do meio, +ab e −ab, se cancelam.</p>`,
+        `<p>Take the corner b² away from the square a²: what is left is an L with area ${a * a} − ${b * b} = ${a * a - b * b}, made of two pieces. The left one is a − b = ${a - b} wide and a = ${a} tall; the right one is b = ${b} by a − b = ${a - b}. Lay the left piece on its side and put the right one against its end: both now have the same height, a − b, and together they make a rectangle with sides a + b = ${a + b} and a − b = ${a - b}. The area did not change, so (a + b)(a − b) = a² − b². In the algebra, the middle terms, +ab and −ab, cancel out.</p>`),
     },
   };
 
@@ -108,7 +117,8 @@
       outA.textContent = a;
       outB.textContent = b;
       btns.forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.modo === modo));
-      const g = svg("svg", { class: "tri pn-svg", role: "img", "aria-label": `Desenho por área de ${modo === "soma" ? "(a + b)²" : modo === "dif" ? "(a − b)²" : "(a + b)(a − b)"} com a = ${a} e b = ${b}` });
+      const nome = modo === "soma" ? "(a + b)²" : modo === "dif" ? "(a − b)²" : "(a + b)(a − b)";
+      const g = svg("svg", { class: "tri pn-svg", role: "img", "aria-label": T(`Desenho por área de ${nome} com a = ${a} e b = ${b}`, `Area drawing of ${nome} with a = ${a} and b = ${b}`) });
       g.setAttribute("viewBox", M.draw(g, a, b));
       g.classList.toggle("is-largo", modo === "prod");
       fig.replaceChildren(g);
@@ -136,35 +146,38 @@
       return {
         lhs: [`(${a} + ${b})^2 = ${a + b}^2 = ${(a + b) ** 2}`, (a + b) ** 2],
         rhs: [`${a}^2 + 2 \\cdot ${a} \\cdot ${b} + ${b}^2 = ${a * a} + ${2 * a * b} + ${b * b} = ${a * a + 2 * a * b + b * b}`, a * a + 2 * a * b + b * b],
-        note: "“O quadrado do primeiro, mais duas vezes o primeiro pelo segundo, mais o quadrado do segundo.”",
+        note: T("O quadrado do primeiro, mais duas vezes o primeiro pelo segundo, mais o quadrado do segundo.",
+          "The square of the first, plus twice the first times the second, plus the square of the second."),
       };
     },
     quadDif({ a, b }) {
       return {
         lhs: [`(${a} - ${b})^2 = ${Licao.paren(a - b)}^2 = ${(a - b) ** 2}`, (a - b) ** 2],
         rhs: [`${a}^2 - 2 \\cdot ${a} \\cdot ${b} + ${b}^2 = ${a * a} - ${2 * a * b} + ${b * b} = ${a * a - 2 * a * b + b * b}`, a * a - 2 * a * b + b * b],
-        note: a < b ? "Com b maior que a, (a − b) é negativo, mas o quadrado é positivo — e a fórmula continua valendo." : "Só o sinal do termo do meio muda em relação ao quadrado da soma.",
+        note: a < b
+          ? T("Com b maior que a, a − b é negativo, mas o quadrado é positivo, e a fórmula continua valendo.", "With b larger than a, a − b is negative, but its square is positive, and the formula still holds.")
+          : T("Em relação ao quadrado da soma, só muda o sinal do termo do meio.", "Compared with the square of a sum, only the sign of the middle term changes."),
       };
     },
     prodSD({ a, b }) {
       return {
         lhs: [`(${a} + ${b})(${a} - ${b}) = ${a + b} \\cdot ${Licao.paren(a - b)} = ${(a + b) * (a - b)}`, (a + b) * (a - b)],
         rhs: [`${a}^2 - ${b}^2 = ${a * a} - ${b * b} = ${a * a - b * b}`, a * a - b * b],
-        note: "Distribuindo: a² − ab + ab − b². Os termos do meio se anulam.",
+        note: T("Distribuindo: a² − ab + ab − b². Os termos do meio se anulam.", "Distributing: a² − ab + ab − b². The middle terms cancel out."),
       };
     },
     cubo({ a, b }) {
       return {
         lhs: [`(${a} + ${b})^3 = ${a + b}^3 = ${(a + b) ** 3}`, (a + b) ** 3],
         rhs: [`${a}^3 + 3 \\cdot ${a}^2 \\cdot ${b} + 3 \\cdot ${a} \\cdot ${b}^2 + ${b}^3 = ${a ** 3} + ${3 * a * a * b} + ${3 * a * b * b} + ${b ** 3}`, a ** 3 + 3 * a * a * b + 3 * a * b * b + b ** 3],
-        note: "Os coeficientes 1, 3, 3, 1 são uma linha do triângulo de Pascal — veja o binômio de Newton.",
+        note: T("Os coeficientes 1, 3, 3, 1 são uma linha do triângulo de Pascal; o binômio de Newton dá as outras potências.", "The coefficients 1, 3, 3, 1 are a row of Pascal’s triangle; the binomial theorem gives the other powers."),
       };
     },
     errado({ a, b }) {
       return {
         lhs: [`(${a} + ${b})^2 = ${(a + b) ** 2}`, (a + b) ** 2],
         rhs: [`${a}^2 + ${b}^2 = ${a * a + b * b}`, a * a + b * b],
-        note: `Faltam os dois retângulos: 2 · ${a} · ${b} = ${2 * a * b}, exatamente a diferença.`,
+        note: T(`Faltam os dois retângulos: 2 · ${a} · ${b} = ${2 * a * b}, exatamente a diferença.`, `The two rectangles are missing: 2 · ${a} · ${b} = ${2 * a * b}, exactly the difference.`),
       };
     },
     cabeca({ t, u }) {
@@ -172,7 +185,7 @@
       return {
         lhs: [`${n}^2 = ${n * n}`, n * n],
         rhs: [`(${10 * t} + ${u})^2 = ${100 * t * t} + ${20 * t * u} + ${u * u} = ${n * n}`, (10 * t) ** 2 + 2 * 10 * t * u + u * u],
-        note: `De cabeça: ${10 * t}² é fácil (${100 * t * t}), 2 · ${10 * t} · ${u} = ${20 * t * u} também, e ${u}² = ${u * u}.`,
+        note: T(`De cabeça: ${10 * t}² é fácil (${100 * t * t}), 2 · ${10 * t} · ${u} = ${20 * t * u} também, e ${u}² = ${u * u}.`, `In your head: ${10 * t}² is easy (${100 * t * t}), so is 2 · ${10 * t} · ${u} = ${20 * t * u}, and ${u}² = ${u * u}.`),
       };
     },
     vizinhos({ t, u }) {
@@ -180,7 +193,7 @@
       return {
         lhs: [`${m - u} \\times ${m + u} = ${(m - u) * (m + u)}`, (m - u) * (m + u)],
         rhs: [`${m}^2 - ${u}^2 = ${m * m} - ${u * u} = ${m * m - u * u}`, m * m - u * u],
-        note: `Dois números à mesma distância de ${m}: o produto é ${m}² menos o quadrado da distância.`,
+        note: T(`Dois números à mesma distância de ${m}: o produto é ${m}² menos o quadrado da distância.`, `Two numbers the same distance from ${m}: their product is ${m}² minus the square of the distance.`),
       };
     },
   };

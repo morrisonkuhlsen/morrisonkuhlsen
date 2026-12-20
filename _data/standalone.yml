@@ -1416,8 +1416,8 @@
 
 - title: "Produtos Notáveis e Fatoração"
   url: "/matematica-basica/produtos-notaveis.html"
-  description: "Produtos notáveis explicados do zero: o quadrado da soma, o da diferença e o produto da soma pela diferença desenhados como áreas, testados com os seus números, as contas de cabeça, a fatoração e o atalho da variância."
-  tags: "produtos notáveis quadrado da soma quadrado da diferença diferença de quadrados fatoração trinômio quadrado perfeito álgebra"
+  description: "Produtos notáveis do zero: o quadrado da soma, o da diferença e a soma pela diferença vistos como áreas, contas de cabeça, fatoração e o atalho da variância."
+  tags: "produtos notáveis quadrado da soma quadrado da diferença diferença de quadrados produto da soma pela diferença fatoração trinômio quadrado perfeito fator comum contas de cabeça cubo da soma atalho da variância soma dos quadrados dos desvios cancelamento catastrófico álgebra"
   lang: pt
 
 - title: "Frações Algébricas — Simplificar, Somar e o Buraco no Gráfico"
@@ -1658,6 +1658,12 @@
   url: "/en/elementary-math/matrices.html"
   description: "Matrices from scratch: rows and columns, the row-by-column product with the sum behind each cell, why AB ≠ BA, the determinant and the 2 × 2 inverse."
   tags: "matrices matrix matrix multiplication row by column matrix product identity matrix determinant inverse matrix 2x2 transpose solving systems with inverses data matrix regression normal equations"
+  lang: en
+
+- title: "Special Products and Factoring"
+  url: "/en/elementary-math/special-products.html"
+  description: "Special products from scratch: the square of a sum and of a difference, sum times difference as areas, mental math, factoring and the variance shortcut."
+  tags: "special products square of a sum square of a difference difference of squares sum times difference conjugates factoring perfect square trinomial common factor mental math cube of a sum variance shortcut sum of squared deviations catastrophic cancellation algebra"
   lang: en
 
 - title: "Absolute Value — Distance on the Number Line"

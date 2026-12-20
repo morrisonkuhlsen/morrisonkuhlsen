@@ -674,6 +674,7 @@ mesmo commit, sem esperar pedido:
 | fatoração | factoring |
 | diferença de quadrados | difference of squares |
 | completar quadrados | completing the square |
+| trinômio quadrado perfeito | perfect square trinomial |
 | polinômio mônico | monic polynomial |
 | relações de Girard (Viète) | Vieta's formulas |
 | triângulo de Pascal | Pascal's triangle |

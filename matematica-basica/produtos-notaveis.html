@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Produtos Notáveis e Fatoração</title>
-  <meta name="description" content="Produtos notáveis explicados do zero: o quadrado da soma, o da diferença e o produto da soma pela diferença desenhados como áreas, testados com os seus números, as contas de cabeça, a fatoração e o atalho da variância.">
+  <meta name="description" content="Produtos notáveis do zero: o quadrado da soma, o da diferença e a soma pela diferença vistos como áreas, contas de cabeça, fatoração e o atalho da variância.">
   <link rel="canonical" href="https://morrisonkuhlsen.com/matematica-basica/produtos-notaveis.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/produtos-notaveis.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/special-products.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/produtos-notaveis.html">
   <!-- OpenGraph / Twitter -->
   <meta property="og:site_name" content="MorrisonKühlsen">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://morrisonkuhlsen.com/matematica-basica/produtos-notaveis.html">
   <meta property="og:title" content="Produtos Notáveis e Fatoração">
-  <meta property="og:description" content="Produtos notáveis explicados do zero: o quadrado da soma, o da diferença e o produto da soma pela diferença desenhados como áreas, testados com os seus números, as contas de cabeça, a fatoração e o atalho da variância.">
+  <meta property="og:description" content="Produtos notáveis do zero: o quadrado da soma, o da diferença e a soma pela diferença vistos como áreas, contas de cabeça, fatoração e o atalho da variância.">
   <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@morrisonkuhlsen">
   <meta name="twitter:title" content="Produtos Notáveis e Fatoração">
-  <meta name="twitter:description" content="Produtos notáveis explicados do zero: o quadrado da soma, o da diferença e o produto da soma pela diferença desenhados como áreas, testados com os seus números, as contas de cabeça, a fatoração e o atalho da variância.">
+  <meta name="twitter:description" content="Produtos notáveis do zero: o quadrado da soma, o da diferença e a soma pela diferença vistos como áreas, contas de cabeça, fatoração e o atalho da variância.">
   <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
   <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
@@ -43,6 +46,7 @@
 </head>
 <body>
   <a href="./" class="back-link" aria-label="Matemática elementar" title="Matemática elementar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/en/elementary-math/special-products.html" hreflang="en" lang="en">English</a>
   <main class="card" aria-labelledby="title">
     <h1 id="title" class="formula-title">Produtos Notáveis e Fatoração</h1>
     <p class="page-lede">Alguns produtos aparecem tanto que ganharam nome e fórmula pronta: o quadrado da soma, o quadrado da diferença e o produto da soma pela diferença. Vistos como áreas, eles deixam de ser fórmulas para decorar.</p>
@@ -52,8 +56,10 @@
       <a href="#regras">As fórmulas</a>
       <a href="#cabeca">Contas de cabeça</a>
       <a href="#fatorar">Fatoração</a>
+      <a href="#cuidados">Cuidados</a>
       <a href="#estatistica">Na estatística</a>
       <a href="#exercicios">Exercícios</a>
+      <a href="#referencias">Referências</a>
     </nav>
 
     <span class="rule-tex" data-tex="(a + b)^2 = a^2 + 2ab + b^2"></span>
@@ -155,16 +161,47 @@
         </div>
         <div class="fact">
           <span class="rule-tex" data-tex="x^2 - 5x + 6 = (x - 2)(x - 3)"></span>
-          <p><strong>Soma e produto:</strong> dois números que somam 5 e multiplicam 6. Daí as raízes da <a href="equacao-2grau.html">equação do 2º grau</a> saem sem fórmula.</p>
+          <p><strong>Soma e produto:</strong> procure dois números que multiplicam +6 e somam −5: são −2 e −3. Daí as raízes da <a href="equacao-2grau.html">equação do 2º grau</a> x² − 5x + 6 = 0 saem sem a fórmula quadrática: x = 2 ou x = 3.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="cuidados" aria-labelledby="cuidados-title">
+      <h2 id="cuidados-title">Cuidados</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="(a + b)^2 \ne a^2 + b^2"></span>
+          <p><strong>O quadrado não se distribui na soma.</strong> Com a = 3 e b = 4: (3 + 4)² = 49, mas 3² + 4² = 25. Faltam os dois retângulos, 2 · 3 · 4 = 24. A igualdade só vale quando a = 0 ou b = 0.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(a - b)^2 \ne a^2 - b^2"></span>
+          <p><strong>Nem na diferença.</strong> Com a = 5 e b = 2: (5 − 2)² = 9, mas 5² − 2² = 21. O a² − b² é o produto (a + b)(a − b), outra conta. As duas só coincidem quando b = 0 ou a = b.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="(2x)^2 = 4x^2"></span>
+          <p><strong>O coeficiente também vai ao quadrado.</strong> (2x)² = 2x · 2x = 4x², e não 2x². É o erro mais comum ao desenvolver (2x − 3)².</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x^2 + 4 \ \text{não fatora nos reais}"></span>
+          <p><strong>Soma de quadrados não vira produto.</strong> A diferença x² − 4 = (x + 2)(x − 2) fatora; a soma x² + 4 não se escreve como (x + r)(x + s) com r e s reais, porque nunca dá zero: x² + 4 ≥ 4 para todo x.</p>
         </div>
       </div>
     </section>
 
     <section class="lesson" id="estatistica" aria-labelledby="est-title">
       <h2 id="est-title">Onde os produtos notáveis aparecem na estatística</h2>
-      <p>O atalho da variância, que calcula a soma dos quadrados dos desvios sem calcular desvio nenhum, é o quadrado da diferença aplicado a cada termo de um <a href="somatorio.html">somatório</a>:</p>
+      <p>Para medir a dispersão de n valores x<sub>1</sub>, …, x<sub>n</sub> com média x̄, a <a href="/pt/estatistica-descritiva/dispersao">variância</a> soma os quadrados dos desvios, (x<sub>i</sub> − x̄)². O atalho que calcula essa soma sem calcular desvio nenhum é o quadrado da diferença aplicado a cada termo de um <a href="somatorio.html">somatório</a>:</p>
       <span class="tex-block" data-tex="\sum (x_i - \bar{x})^2 = \sum \left(x_i^2 - 2x_i\bar{x} + \bar{x}^2\right) = \sum x_i^2 - 2\bar{x}\sum x_i + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2"></span>
-      <p>No último passo, Σxᵢ = n x̄, e −2n x̄² + n x̄² = −n x̄². A mesma ideia mostra que a variância é “a média dos quadrados menos o quadrado da média”.</p>
+      <p>No terceiro passo, x̄ sai da soma porque é o mesmo em todos os termos, e somar x̄² n vezes dá n x̄². No último, Σx<sub>i</sub> = n x̄ (é a definição da média), então −2x̄ · n x̄ + n x̄² = −2n x̄² + n x̄² = −n x̄².</p>
+      <p><strong>Exemplo, com os valores 2, 4 e 6</strong> (n = 3). A média:</p>
+      <span class="tex-block" data-tex="\bar{x} = \frac{2 + 4 + 6}{3} = \frac{12}{3} = 4"></span>
+      <p>A soma dos quadrados dos desvios pelos dois caminhos:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \text{pelos desvios:}\quad &amp; (2 - 4)^2 + (4 - 4)^2 + (6 - 4)^2 = 4 + 0 + 4 = 8 \\ \text{pelo atalho:}\quad &amp; (2^2 + 4^2 + 6^2) - 3 \cdot 4^2 = (4 + 16 + 36) - 3 \cdot 16 = 56 - 48 = 8 \end{aligned}"></span>
+      <p>O mesmo valor, 8. Dividindo por n = 3, sai a variância da população; dividindo por n − 1 = 2, a variância da amostra, s²:</p>
+      <span class="tex-block" data-tex="\sigma^2 = \frac{8}{3} \approx 2{,}67 \qquad s^2 = \frac{8}{2} = 4"></span>
+      <p>Dividida por n, a fórmula vira “a média dos quadrados menos o quadrado da média”:</p>
+      <span class="tex-block" data-tex="\frac{56}{3} - 4^2 = \frac{56}{3} - \frac{48}{3} = \frac{8}{3}"></span>
+      <p><strong>Cuidado no computador.</strong> No papel, os dois caminhos dão sempre o mesmo resultado (é uma identidade). No computador, com números grandes e próximos, o atalho pode errar feio: com 1.000.000.002, 1.000.000.004 e 1.000.000.006, os desvios são os mesmos −2, 0 e 2 e a soma correta é 8, mas Σx<sub>i</sub>² e n x̄² são dois números perto de 3 · 10¹⁸ que, em ponto flutuante de 64 bits, ficam iguais, e o atalho dá 0. Conferido em Julia, R e Python. É o <a href="/pt/glossario#cancelamento-catastrofico">cancelamento catastrófico</a>; por isso os programas de estatística calculam primeiro a média e depois os desvios.</p>
     </section>
 
     <section class="lesson" id="exercicios" aria-labelledby="ex-title">
@@ -203,12 +240,38 @@
       </div>
 
       <div class="exercise">
-        <p><strong>5.</strong> Simplifique (x² − 9)/(x + 3), para x ≠ −3.</p>
+        <p><strong>5.</strong> Simplifique a fração abaixo, para x ≠ −3.</p>
+        <span class="tex-block" data-tex="\frac{x^2 - 9}{x + 3}"></span>
         <details>
           <summary>Ver resposta</summary>
-          <div><p>(x + 3)(x − 3)/(x + 3) = <strong>x − 3</strong>.</p></div>
+          <div>
+            <p>O numerador é uma diferença de quadrados, x² − 3² = (x + 3)(x − 3). Como x ≠ −3, o fator x + 3 não é zero e pode ser cortado:</p>
+            <span class="tex-block" data-tex="\frac{x^2 - 9}{x + 3} = \frac{(x + 3)(x - 3)}{x + 3} = x - 3"></span>
+            <p>Resposta: <strong>x − 3</strong>. Em x = −3 a fração original não existe (dá 0 sobre 0).</p>
+          </div>
         </details>
       </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Os valores 1, 3, 5 e 7 têm média 4. Calcule a soma dos quadrados dos desvios pelos dois caminhos.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div>
+            <p>Pelos desvios: (1 − 4)² + (3 − 4)² + (5 − 4)² + (7 − 4)² = 9 + 1 + 1 + 9 = <strong>20</strong>.</p>
+            <p>Pelo atalho: Σx<sub>i</sub>² = 1 + 9 + 25 + 49 = 84 e n x̄² = 4 · 4² = 64, então 84 − 64 = <strong>20</strong>. As variâncias da amostra e da população:</p>
+            <span class="tex-block" data-tex="s^2 = \frac{20}{3} \approx 6{,}67 \qquad \sigma^2 = \frac{20}{4} = 5"></span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">Referências</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Em inglês. Seção 6.4, “Special Products” (o quadrado da soma e o da diferença, o produto da soma pela diferença e o seu uso para multiplicar números de cabeça). <a href="https://openstax.org/books/elementary-algebra-2e/pages/6-4-special-products">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M. e Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Em inglês. Seções 7.1, “Greatest Common Factor and Factor by Grouping” (fator comum), 7.2, “Factor Trinomials of the Form x² + bx + c” (dois números que multiplicam c e somam b) e 7.4, “Factor Special Products” (trinômio quadrado perfeito, diferença de quadrados e a soma de quadrados que não fatora). <a href="https://openstax.org/books/elementary-algebra-2e/pages/7-4-factor-special-products">openstax.org</a></li>
+      </ul>
+      <p>As três fórmulas, o cubo da soma, as contas de cabeça, as fatorações, os cuidados (quando (a + b)² = a² + b² e quando (a − b)² = a² − b², e que x² + 4 não fatora nos reais), o atalho Σ(x<sub>i</sub> − x̄)² = Σx<sub>i</sub>² − n x̄² e as respostas dos exercícios estão provados no assistente de provas Lean (<code>provas/Provas/ProdutosNotaveis.lean</code>, no repositório do site). O exemplo do cancelamento no computador foi conferido rodando a conta em Julia, R e Python.</p>
     </section>
 
     <nav class="pager" aria-label="Outros assuntos">

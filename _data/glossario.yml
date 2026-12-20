@@ -1378,6 +1378,7 @@ pt:
     def: "Identidade algébrica que dá diretamente a forma expandida de certas multiplicações, como (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b² e (a + b)(a − b) = a² − b²."
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+      - { t: "Produtos Notáveis e Fatoração", u: "/matematica-basica/produtos-notaveis.html" }
 
   - termo: "Fatoração"
     slug: fatoracao
@@ -1386,6 +1387,7 @@ pt:
     def: "Reescrever uma soma ou polinômio como produto de fatores mais simples, como x² − 7x + 12 = (x − 3)(x − 4). É o caminho inverso da expansão."
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
+      - { t: "Produtos Notáveis e Fatoração", u: "/matematica-basica/produtos-notaveis.html" }
 
   - termo: "Diferença de quadrados"
     slug: diferenca-de-quadrados
@@ -1394,6 +1396,7 @@ pt:
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
       - { t: "Limites no Cálculo", u: "/limites/" }
+      - { t: "Produtos Notáveis e Fatoração", u: "/matematica-basica/produtos-notaveis.html" }
 
   - termo: "Completar quadrados"
     slug: completar-quadrados
@@ -1403,6 +1406,13 @@ pt:
     veja:
       - { t: "Binômio ao quadrado", u: "/binomio-quadrado/" }
       - { t: "Equação do 2º Grau — Fórmula Quadrática e Parábola", u: "/matematica-basica/equacao-2grau.html" }
+
+  - termo: "Trinômio quadrado perfeito"
+    slug: trinomio-quadrado-perfeito
+    ordem: "trinomio quadrado perfeito"
+    def: "Trinômio que é o quadrado de um binômio, como x² + 6x + 9 = (x + 3)². O termo do meio é o dobro do produto das raízes quadradas dos outros dois."
+    veja:
+      - { t: "Produtos Notáveis e Fatoração", u: "/matematica-basica/produtos-notaveis.html#fatorar" }
 
   - termo: "Polinômio mônico"
     slug: polinomio-monico
@@ -3814,6 +3824,7 @@ en:
     def: "An algebraic identity that gives the expanded form of common products directly, such as (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², and (a + b)(a − b) = a² − b²."
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
+      - { t: "Special Products and Factoring", u: "/en/elementary-math/special-products.html" }
 
   - termo: "Factoring"
     slug: factoring
@@ -3823,6 +3834,7 @@ en:
     def: "Rewriting a sum or polynomial as a product of simpler factors, such as x² − 7x + 12 = (x − 3)(x − 4). It is the reverse of expanding."
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
+      - { t: "Special Products and Factoring", u: "/en/elementary-math/special-products.html" }
 
   - termo: "Difference of squares"
     slug: difference-of-squares
@@ -3831,6 +3843,7 @@ en:
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
       - { t: "Limits in Calculus", u: "/limits/" }
+      - { t: "Special Products and Factoring", u: "/en/elementary-math/special-products.html" }
 
   - termo: "Completing the square"
     slug: completing-the-square
@@ -3839,6 +3852,13 @@ en:
     veja:
       - { t: "Binomial squared", u: "/binomial-squared/" }
       - { t: "Quadratic Equations — Quadratic Formula and Parabola", u: "/en/elementary-math/quadratic-equations.html" }
+
+  - termo: "Perfect square trinomial"
+    slug: perfect-square-trinomial
+    ordem: "perfect square trinomial"
+    def: "A trinomial that is the square of a binomial, such as x² + 6x + 9 = (x + 3)². Its middle term is twice the product of the square roots of the other two."
+    veja:
+      - { t: "Special Products and Factoring", u: "/en/elementary-math/special-products.html#fatorar" }
 
   - termo: "Monic polynomial"
     slug: monic-polynomial

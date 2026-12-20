@@ -3,9 +3,9 @@
  "lean": "leanprover/lean4:v4.37.0-rc1",
  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
  "arquivos": 62,
- "teoremas": 1162,
- "teoremas_pt": "1.162",
- "teoremas_en": "1,162",
+ "teoremas": 1174,
+ "teoremas_pt": "1.174",
+ "teoremas_en": "1,174",
  "itens": [
   {
    "arquivo": "provas/Provas/Drake.lean",
@@ -4423,7 +4423,7 @@
    "arquivo": "provas/Provas/ProdutosNotaveis.lean",
    "titulo": "Produtos notáveis",
    "grupo": "posts",
-   "n": 12,
+   "n": 24,
    "pt": [
     {
      "url": "/binomio-quadrado/",
@@ -4438,6 +4438,10 @@
     {
      "url": "/binomial-squared/",
      "titulo": "Binomial Squared: the geometric proof of (a+b)² = a² + 2ab + b²"
+    },
+    {
+     "url": "/en/elementary-math/special-products.html",
+     "titulo": "Special Products and Factoring"
     }
    ],
    "teoremas": [
@@ -4488,6 +4492,54 @@
     {
      "nome": "fatoracoes_exemplos",
      "doc": "Identidades dos Exemplos 6 a 12 de fatoração algébrica. Página: /binomio-quadrado/ (Fatoração algébrica)."
+    },
+    {
+     "nome": "quadrado_dois_algarismos",
+     "doc": "Quadrado de um número de dois algarismos: (10t + u)² = 100t² + 20tu + u². Página: matematica-basica/produtos-notaveis.html (Contas de cabeça)."
+    },
+    {
+     "nome": "vizinhos_numero_redondo",
+     "doc": "Vizinhos de um número redondo: (10t − u)(10t + u) = (10t)² − u². Página: matematica-basica/produtos-notaveis.html (Contas de cabeça)."
+    },
+    {
+     "nome": "contas_de_cabeca",
+     "doc": "As contas de cabeça da página e do exercício 3: 49 × 51 = 2499, 31² = 961, 39 × 41 = 1599. Página: matematica-basica/produtos-notaveis.html (Contas de cabeça, exercício 3)."
+    },
+    {
+     "nome": "fatoracoes_da_licao",
+     "doc": "As quatro fatorações da seção \"O caminho de volta\". Página: matematica-basica/produtos-notaveis.html (Fatoração)."
+    },
+    {
+     "nome": "quadrado_de_2x",
+     "doc": "O quadrado de 2x é 4x², não 2x². Página: matematica-basica/produtos-notaveis.html (Cuidados, exercício 2)."
+    },
+    {
+     "nome": "erro_quadrado_diferenca",
+     "doc": "Quando vale (a − b)² = a² − b² em ℝ: só se b = 0 ou a = b. Página: matematica-basica/produtos-notaveis.html (Cuidados)."
+    },
+    {
+     "nome": "soma_quadrados_nao_fatora",
+     "doc": "Uma soma de quadrados como x² + 4 não vira produto (x + r)(x + s) com r, s reais. Página: matematica-basica/produtos-notaveis.html (Cuidados)."
+    },
+    {
+     "nome": "exercicios_expandir_fatorar",
+     "doc": "Respostas dos exercícios 1, 2 e 4. Página: matematica-basica/produtos-notaveis.html (Teste você mesmo)."
+    },
+    {
+     "nome": "exercicio_simplificar",
+     "doc": "Exercício 5: (x² − 9)/(x + 3) = x − 3 para x ≠ −3. Página: matematica-basica/produtos-notaveis.html (Teste você mesmo)."
+    },
+    {
+     "nome": "atalho_soma_quadrados",
+     "doc": "Atalho da soma dos quadrados dos desvios: com n ≥ 1 valores e média x̄ = (Σxᵢ)/n, Σ(xᵢ − x̄)² = Σxᵢ² − n·x̄². Página: matematica-basica/produtos-notaveis.html (Na estatística)."
+    },
+    {
+     "nome": "variancia_populacional_atalho",
+     "doc": "Dividindo por n (população): a variância é a média dos quadrados menos o quadrado da média. Página: matematica-basica/produtos-notaveis.html (Na estatística)."
+    },
+    {
+     "nome": "atalho_exemplos",
+     "doc": "Os exemplos numéricos do atalho: 2, 4, 6 (Σ(x − 4)² = 8 = 56 − 3·4²) e o exercício 6 com 1, 3, 5, 7 (Σ(x − 4)² = 20 = 84 − 4·4²). Página: matematica-basica/produtos-notaveis.html (Na estatística, exercício 6)."
     }
    ]
   },
