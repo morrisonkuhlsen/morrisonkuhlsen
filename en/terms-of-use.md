@@ -41,7 +41,7 @@ An account used this way may be suspended or deleted, and such a comment may be 
 ### 5. Emails
 
 *   **Account emails**: sign-up confirmation, sign-in link, new password, email change and important notices about the account (for example, a change to these terms). They are part of the service and go to every account.
-*   **News emails**: new lessons and posts, and the Weekly Problem. You only get them if you tick that option, when you create the account or later in **My account → Preferences**. You can untick it at any time, there or with the "Unsubscribe" link at the end of each email, and nothing else about your account changes.
+*   **News emails**: one email for each new post on the site. You only get them if you tick that option, when you create the account or later in **My account → Preferences**. You can untick it at any time, there or with the "Unsubscribe" link at the end of each email, and nothing else about your account changes.
 
 ### 6. Comments
 

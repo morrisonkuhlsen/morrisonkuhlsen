@@ -17,20 +17,26 @@ The site does not ask for your name, phone number, ID number or address. It only
 
 ### 2. What is stored in your browser
 
-A few preferences are saved in your browser's local storage (`localStorage`) and never leave your device:
+Some data is saved in your browser's local storage (`localStorage`):
 
 *   the light or dark theme;
 *   the text size;
 *   the language chosen in code blocks (Julia, R or Python);
 *   your choice in the cookie notice and whether you have already closed other site notices;
-*   the lessons you marked as finished, with the date, and the date of your last review of those you mark as reviewed;
+*   the lessons and Weekly Problems you marked as finished, with the date, and the date of your last review of the lessons you mark as reviewed;
+*   the last page you read and where you stopped, for the "Resume" button;
+*   your weekly lesson goal;
+*   your glossary flashcard results: the terms you remembered and those left to review;
+*   if you use the Brai.la timer: the study and break lengths you chose, the cycles completed and the study and break time of each day (up to the last 30 days);
 *   if you signed in to an account, the sign-in session (item 3).
+
+Without an account, none of this leaves your device. With an account, part of this data is copied to it, so that it applies on your other devices (item 3).
 
 You can delete this data at any time by clearing the site's data in your browser settings.
 
 ### 3. Account and lesson progress (optional)
 
-You can mark the Elementary Math and Calculus lessons as finished without an account: in that case your progress stays only in your browser (item 2). The account exists only to carry that progress to your other devices.
+You can mark lessons as finished and use the study dashboard without an account: in that case everything stays only in your browser (item 2). The account carries your progress and preferences to your other devices.
 
 **What we keep if you create an account:**
 
@@ -38,11 +44,15 @@ You can mark the Elementary Math and Calculus lessons as finished without an acc
 *   your password, if you choose to sign in with one. It is stored only in scrambled form (a hash): not even we can read it;
 *   the lessons you marked as finished and the date of each;
 *   the date of your last review of each lesson, when you use the "I reviewed it" button on the account dashboard;
+*   the Weekly Problems you marked as solved;
+*   your reading preferences (theme, text size and code-block language) and your weekly lesson goal;
+*   your glossary flashcard results: the list of terms you remembered and of those left to review;
+*   if you use the Brai.la timer: the study and break lengths you chose, the cycles completed, the total study and break time, and the same figures per day for the last 30 days;
 *   the language you signed up in (Portuguese or English), so that sign-in emails are sent in that language;
 *   your acceptance of the [Terms of Use](/en/terms-of-use) and your choice about news emails, each with the date and the version of the terms. We also keep the history of these choices (each time you tick or untick), so that we can prove consent, as the LGPD requires;
 *   technical access records that the sign-in service keeps for security, such as sign-in dates and IP address.
 
-We do not ask for your name or any other data. Your email is used to sign in, confirm the sign-up, reset the password and send important notices about the account. We only send **news** (new lessons and posts, the Weekly Problem) if you tick that option, which starts unticked; you can untick it at any time in My account → Preferences or with the "Unsubscribe" link at the end of each email, and nothing else about the account changes.
+We do not ask for your name or any other data. Your email is used to sign in, confirm the sign-up, reset the password and send important notices about the account. We only send **news** (one email for each new post) if you tick that option, which starts unticked; you can untick it at any time in My account → Preferences or with the "Unsubscribe" link at the end of each email, and nothing else about the account changes.
 
 **Who processes this data:**
 

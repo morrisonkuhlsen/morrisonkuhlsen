@@ -41,7 +41,7 @@ Uma conta usada assim pode ser suspensa ou apagada, e um comentário assim pode 
 ### 5. E-mails
 
 *   **E-mails da conta**: confirmação do cadastro, link de acesso, nova senha, troca de e-mail e avisos importantes sobre a conta (por exemplo, uma mudança nestes termos). Eles fazem parte do serviço e chegam a todas as contas.
-*   **E-mails de novidades**: lições e posts novos e o Problema Semanal. Você só os recebe se marcar essa opção, ao criar a conta ou depois, em **Minha conta → Preferências**. Pode desmarcar a qualquer momento, ali ou pelo link "Cancelar a inscrição" no fim de cada e-mail, e isso não muda nada no resto da conta.
+*   **E-mails de novidades**: um e-mail a cada post novo do site. Você só os recebe se marcar essa opção, ao criar a conta ou depois, em **Minha conta → Preferências**. Pode desmarcar a qualquer momento, ali ou pelo link "Cancelar a inscrição" no fim de cada e-mail, e isso não muda nada no resto da conta.
 
 ### 6. Comentários
 

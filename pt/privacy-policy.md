@@ -17,20 +17,26 @@ O site não pede seu nome, telefone, CPF ou endereço. Ele só recebe um dado pe
 
 ### 2. O que fica guardado no seu navegador
 
-Algumas preferências ficam salvas no armazenamento local do seu navegador (`localStorage`), e não saem do seu aparelho:
+Alguns dados ficam salvos no armazenamento local do seu navegador (`localStorage`):
 
 *   o tema claro ou escuro;
 *   o tamanho do texto;
 *   a linguagem escolhida nos blocos de código (Julia, R ou Python);
 *   a sua escolha no aviso de cookies e se você já fechou outros avisos do site;
-*   as lições que você marcou como concluídas, com a data, e a data da última revisão das que você marcar como revisadas;
+*   as lições e os problemas do Problema Semanal que você marcou como concluídos, com a data, e a data da última revisão das lições que você marcar como revisadas;
+*   a última página que você leu e o ponto em que parou, para o botão "Retomar";
+*   a sua meta semanal de lições;
+*   o resultado dos flashcards do glossário: os termos que você lembrou e os que ficaram para rever;
+*   se você usa o temporizador Brai.la: a duração escolhida para estudo e pausa, os ciclos concluídos e o tempo de estudo e de pausa de cada dia (até os últimos 30 dias);
 *   se você entrou numa conta, a sessão de login (item 3).
+
+Sem conta, nada disso sai do seu aparelho. Com conta, parte desses dados é copiada para ela, para valer nos seus outros aparelhos (item 3).
 
 Você pode apagar esses dados a qualquer momento limpando os dados do site nas configurações do navegador.
 
 ### 3. Conta e progresso nas lições (opcional)
 
-Você pode marcar as lições de Matemática elementar e de Cálculo como concluídas sem criar conta: nesse caso, o progresso fica só no seu navegador (item 2). A conta serve apenas para levar esse progresso para outros aparelhos.
+Você pode marcar as lições como concluídas e usar o painel de estudo sem criar conta: nesse caso, tudo fica só no seu navegador (item 2). A conta serve para levar o seu progresso e as suas preferências para outros aparelhos.
 
 **O que guardamos se você criar uma conta:**
 
@@ -38,11 +44,15 @@ Você pode marcar as lições de Matemática elementar e de Cálculo como conclu
 *   a sua senha, se você escolher entrar com senha. Ela é guardada só em forma embaralhada (hash): nem nós conseguimos lê-la;
 *   as lições que você marcou como concluídas e a data de cada uma;
 *   a data da última revisão de cada lição, quando você usa o botão "Já revisei" no painel da conta;
+*   os problemas do Problema Semanal que você marcou como resolvidos;
+*   as suas preferências de leitura (tema, tamanho do texto e linguagem dos blocos de código) e a sua meta semanal de lições;
+*   o resultado dos flashcards do glossário: a lista dos termos que você lembrou e dos que ficaram para rever;
+*   se você usa o temporizador Brai.la: a duração escolhida para estudo e pausa, os ciclos concluídos, os totais de tempo de estudo e de pausa e esses mesmos números por dia, dos últimos 30 dias;
 *   o idioma em que você criou a conta (português ou inglês), para os e-mails de acesso saírem nessa língua;
 *   o seu aceite dos [Termos de Uso](/pt/terms-of-use) e a sua escolha sobre os e-mails de novidades, cada um com a data e a versão dos termos. Guardamos também o histórico dessas escolhas (cada vez que você marca ou desmarca), para poder comprovar o consentimento, como a LGPD exige;
 *   registros técnicos de acesso que o serviço de login mantém por segurança, como datas de entrada e endereço IP.
 
-Não pedimos nome nem outro dado. O e-mail serve para entrar, confirmar o cadastro, recuperar a senha e mandar avisos importantes sobre a conta. Só mandamos **novidades** (lições e posts novos, o Problema Semanal) se você marcar essa opção, que começa desmarcada; você pode desmarcá-la a qualquer momento em Minha conta → Preferências ou pelo link "Cancelar a inscrição" no fim de cada e-mail, e o resto da conta continua igual.
+Não pedimos nome nem outro dado. O e-mail serve para entrar, confirmar o cadastro, recuperar a senha e mandar avisos importantes sobre a conta. Só mandamos **novidades** (um e-mail a cada post novo) se você marcar essa opção, que começa desmarcada; você pode desmarcá-la a qualquer momento em Minha conta → Preferências ou pelo link "Cancelar a inscrição" no fim de cada e-mail, e o resto da conta continua igual.
 
 **Quem trata esses dados:**
 

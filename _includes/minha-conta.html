@@ -87,7 +87,7 @@
             </label>
             <label class="aceite">
               <input type="checkbox" name="novidades" data-aceite-novidades>
-              <span>{% if lang == "en" %}I want to receive news by email: new lessons and posts, and the Weekly Problem. I can cancel at any time. (optional){% else %}Quero receber novidades por e-mail: lições e posts novos e o Problema Semanal. Posso cancelar quando quiser. (opcional){% endif %}</span>
+              <span>{% if lang == "en" %}I want to receive news by email: one email for each new post. I can cancel at any time. (optional){% else %}Quero receber novidades por e-mail: um e-mail a cada post novo. Posso cancelar quando quiser. (opcional){% endif %}</span>
             </label>
           </div>
 
@@ -126,7 +126,7 @@
             </label>
             <label class="aceite">
               <input type="checkbox" name="novidades" data-aceite-novidades>
-              <span>{% if lang == "en" %}I want to receive news by email: new lessons and posts, and the Weekly Problem. I can cancel at any time. (optional){% else %}Quero receber novidades por e-mail: lições e posts novos e o Problema Semanal. Posso cancelar quando quiser. (opcional){% endif %}</span>
+              <span>{% if lang == "en" %}I want to receive news by email: one email for each new post. I can cancel at any time. (optional){% else %}Quero receber novidades por e-mail: um e-mail a cada post novo. Posso cancelar quando quiser. (opcional){% endif %}</span>
             </label>
           </div>
           <button class="entrada__botao entrada__botao--cheio" type="submit">{% if lang == "en" %}Accept and continue{% else %}Aceitar e continuar{% endif %}</button>
@@ -640,13 +640,13 @@
                   <button type="button" data-pref-novidades="0" aria-pressed="false">{% if lang == "en" %}No{% else %}Não{% endif %}</button>
                 </div>
               </div>
-              <p class="prefs__nota">{% if lang == "en" %}New lessons and posts, and the Weekly Problem. Account emails (sign-in, password) always arrive. <a href="/en/terms-of-use">Terms of Use</a>{% else %}Lições e posts novos e o Problema Semanal. Os e-mails da conta (acesso, senha) chegam sempre. <a href="/pt/terms-of-use">Termos de Uso</a>{% endif %}</p>
+              <p class="prefs__nota">{% if lang == "en" %}One email for each new post. Account emails (sign-in, password) always arrive. <a href="/en/terms-of-use">Terms of Use</a>{% else %}Um e-mail a cada post novo. Os e-mails da conta (acesso, senha) chegam sempre. <a href="/pt/terms-of-use">Termos de Uso</a>{% endif %}</p>
             </div>
           </section>
 
           <section class="cartao cartao--secao" aria-labelledby="conta-dados-titulo">
             <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
-            <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked, the date you finished it and, if you mark it, the date of your last review, plus your email, the language of your emails, your acceptance of the Terms of Use and your choice about news emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou, a data em que a concluiu e, se você marcar, a data da última revisão, mais o seu e-mail, o idioma dos e-mails, o seu aceite dos Termos de Uso e a sua escolha sobre os e-mails de novidades.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
+            <p class="cartao__texto">{% if lang == "en" %}What is stored: the lessons and Weekly Problems you marked, with the dates of completion and of your last review; your reading preferences and weekly goal; your flashcard results; your Brai.la timer statistics; and your email, the language of your emails, your acceptance of the Terms of Use and your choice about news emails.{% else %}O que fica guardado: as lições e os problemas do Problema Semanal que você marcou, com as datas de conclusão e da última revisão; as suas preferências de leitura e a meta semanal; o resultado dos flashcards; as estatísticas do temporizador Brai.la; e o seu e-mail, o idioma dos e-mails, o seu aceite dos Termos de Uso e a sua escolha sobre os e-mails de novidades.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
             <div class="conta__par">
               <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-exportar>
                 <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
