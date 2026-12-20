@@ -47,7 +47,7 @@ SUPABASE_KEY = os.environ.get("SUPABASE_SECRET_KEY", "").strip()
 RESEND_KEY = os.environ.get("RESEND_API_KEY", "").strip()
 ATIVA = os.environ.get("NEWSLETTER_ATIVA", "").strip().lower() == "true"
 # Posts com data anterior a esta nunca disparam envio (a newsletter começou aqui).
-DESDE = os.environ.get("NEWSLETTER_DESDE", "2026-12-21")
+DESDE = os.environ.get("NEWSLETTER_DESDE", "2026-12-18")
 JANELA_DIAS = 7
 REMETENTE = "MorrisonKühlsen <novidades@morrisonkuhlsen.com>"
 SEGMENTOS = {"pt": "Novidades (PT)", "en": "News (EN)"}
@@ -278,6 +278,8 @@ def sincronizar(seg):
         if ATIVA:
             st, r = resend("DELETE", f"/contacts/{por_email[email]['id']}")
             ok(st, r, "apagar contato")
+    for idioma in SEGMENTOS:
+        conta[idioma] = sum(1 for i in querem.values() if i == idioma)
     return conta
 
 
@@ -382,6 +384,11 @@ def main():
         log(f"Post {p['lang']}: {p['url']}")
         if not esperar_no_ar(p["url"]):
             raise Falha(f"a página não respondeu 200 em 15 minutos: {p['url']}")
+        if conta[p["lang"]] == 0:
+            # Segmento sem ninguém: não envia nem registra (se alguém se
+            # inscrever dentro da janela de 7 dias, ainda recebe o post).
+            log(f"  segmento {SEGMENTOS[p['lang']]} vazio: nada a enviar")
+            continue
         if ATIVA:
             enviar(p, seg)
         else:
