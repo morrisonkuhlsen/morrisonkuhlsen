@@ -308,14 +308,34 @@
     });
   }
 
-  function restaurarSessaoAtiva() {
+  function restaurarSessaoAtiva(deEventoStorage = false) {
     const br = window.Progresso && window.Progresso.braila;
     const inst = window.__brailaTimer;
     if (!br || !inst || typeof inst.restore !== "function") return;
-    const res = br.avancarRun();
-    // Recarrega stats locais após o catch-up (pode ter creditado tempo/ciclos enquanto fora)
+    // Em evento `storage` de outra aba, só lemos sem regravar para nunca gerar eco.
+    const res = br.avancarRun(Date.now(), {
+      persistir: false,
+      creditar: !deEventoStorage && document.visibilityState === "visible",
+    });
     stats = mesclarStats(stats, lerStatsLocal());
     if (!res || !res.run) {
+      if (ativo || inst.isPaused) {
+        restaurandoRun = true;
+        try { inst.stop(); } finally { restaurandoRun = false; }
+        ativo = false; emPausa = false; ultimaMarcaMs = 0;
+      }
+      renderizarTudo();
+      return;
+    }
+    const r = res.run;
+    const remAtual = lerRestanteMsDOM();
+    const remAlvo = r.status === "running" ? Math.max(0, r.endAt - Date.now()) : r.remMs;
+    const mesmoEstado =
+      (r.status === "running") === ativo &&
+      (r.status === "paused") === Boolean(inst.isPaused) &&
+      Boolean(r.isBreak) === Boolean(inst.isBreak) &&
+      Math.abs(remAtual - remAlvo) < 2500;
+    if (deEventoStorage && mesmoEstado) {
       renderizarTudo();
       return;
     }
@@ -323,18 +343,17 @@
     restaurandoRun = true;
     try {
       inst.restore({
-        status: res.run.status,
-        isBreak: res.run.isBreak,
-        remMs: res.run.remMs,
+        status: r.status,
+        isBreak: r.isBreak,
+        remMs: remAlvo,
         cyclesCompleted: tm.cyclesCompleted,
       });
     } finally {
       restaurandoRun = false;
     }
-    ativo = res.run.status === "running";
-    emPausa = Boolean(res.run.isBreak);
+    ativo = r.status === "running";
+    emPausa = Boolean(r.isBreak);
     ultimaMarcaMs = ativo ? Date.now() : 0;
-    persistirEstadoRun(ativo, res.run.status === "paused", emPausa);
     renderizarTudo();
   }
 
@@ -389,8 +408,8 @@
     obs.observe(stopBtn, { attributes: true, attributeFilter: ["disabled"] });
 
     // Restaura sessão em andamento se veio de outra página (ex.: Minha Conta ou lição)
-    if (window.__brailaTimer) restaurarSessaoAtiva();
-    else document.addEventListener("braila:ready", restaurarSessaoAtiva, { once: true });
+    if (window.__brailaTimer) restaurarSessaoAtiva(false);
+    else document.addEventListener("braila:ready", () => restaurarSessaoAtiva(false), { once: true });
 
     setInterval(() => {
       const hoje = chaveDia();
@@ -399,10 +418,8 @@
         diaSelecionado = hoje;
         renderizarTudo();
       }
-      if (ativo) {
+      if (ativo && document.visibilityState === "visible") {
         coletarDelta(false);
-        const stDom = lerEstadoDOM();
-        persistirEstadoRun(stDom.running, stDom.paused, stDom.isBreak);
         if (usuarioAtual && Date.now() - ultimoSyncEm >= 60000) {
           sincronizarRemoto(false);
         }
@@ -410,7 +427,7 @@
     }, 1000);
 
     window.addEventListener("pagehide", () => {
-      coletarDelta(true);
+      if (document.visibilityState === "visible") coletarDelta(true);
       const stDom = lerEstadoDOM();
       persistirEstadoRun(stDom.running, stDom.paused, stDom.isBreak);
       if (usuarioAtual && (stats.s > 0 || stats.b > 0)) sincronizarRemoto(true);
@@ -418,10 +435,9 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
         coletarDelta(true);
-        const stDom = lerEstadoDOM();
-        persistirEstadoRun(stDom.running, stDom.paused, stDom.isBreak);
       } else if (ativo) {
-        coletarDelta(false);
+        ultimaMarcaMs = Date.now();
+        restaurarSessaoAtiva(true);
       }
     });
   }
@@ -967,19 +983,7 @@
       stats = mesclarStats(stats, lerStatsLocal());
       renderizarTudo();
     } else if (e.key === "braila.run.v1") {
-      const br = window.Progresso && window.Progresso.braila;
-      const inst = window.__brailaTimer;
-      if (!br || !inst) return;
-      const run = br.lerRun();
-      if (!run) {
-        if (ativo || (inst && inst.isPaused)) {
-          restaurandoRun = true;
-          try { inst.stop(); } finally { restaurandoRun = false; }
-          ativo = false; emPausa = false; ultimaMarcaMs = 0;
-        }
-      } else {
-        restaurarSessaoAtiva();
-      }
+      restaurarSessaoAtiva(true);
     }
   });
 

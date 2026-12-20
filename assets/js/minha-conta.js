@@ -1161,6 +1161,10 @@
 
       function drenarTempoStats(forcar = false) {
         if (!st.lastStatsAt) return;
+        if (!forcar && document.visibilityState !== "visible") {
+          st.lastStatsAt = Date.now();
+          return;
+        }
         const agora = Date.now();
         const segs = Math.floor((agora - st.lastStatsAt) / 1000);
         if (segs >= (forcar ? 1 : 10)) {
@@ -1188,10 +1192,10 @@
         });
       }
 
-      function iniciarTimer(semGravar = false) {
+      function iniciarTimer(semGravar = false, endAtFixo = 0) {
         limparTick();
         if (st.remMs <= 0) st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
-        st.endAt = Date.now() + st.remMs;
+        st.endAt = endAtFixo > Date.now() ? endAtFixo : (Date.now() + st.remMs);
         st.lastStatsAt = Date.now();
         st.running = true;
         st.paused = false;
@@ -1199,6 +1203,16 @@
         st.tickId = setInterval(() => {
           const left = st.endAt - Date.now();
           if (left <= 0) {
+            // Se esta aba está em segundo plano (ex.: usuário abriu /braila/ em outra aba),
+            // evita duplicar ciclo, som e gravação de storage.
+            if (document.visibilityState !== "visible") {
+              st.isBreak = !st.isBreak;
+              st.remMs = (st.isBreak ? st.breakTimeMin : st.studyTimeMin) * 60 * 1000;
+              st.endAt = Date.now() + st.remMs;
+              st.lastStatsAt = Date.now();
+              pintarBraila();
+              return;
+            }
             drenarTempoStats(true);
             const eraPausa = st.isBreak;
             registrarTempoBraila(eraPausa, 0, true);
@@ -1251,10 +1265,13 @@
         pintarBraila();
       }
 
-      function restaurarRunWidget() {
+      function restaurarRunWidget(deEventoStorage = false) {
         const br = P.braila;
         if (!br) return false;
-        const res = br.avancarRun();
+        const res = br.avancarRun(Date.now(), {
+          persistir: false,
+          creditar: !deEventoStorage && document.visibilityState === "visible",
+        });
         lerBrailaLocal();
         if (!res || !res.run) {
           if (st.running || st.paused) {
@@ -1269,11 +1286,19 @@
           return false;
         }
         const r = res.run;
+        const mesmoEstado =
+          (r.status === "running") === st.running &&
+          (r.status === "paused") === st.paused &&
+          Boolean(r.isBreak) === st.isBreak &&
+          (r.status !== "running" || Math.abs(r.endAt - st.endAt) < 2500);
+        if (deEventoStorage && mesmoEstado) {
+          pintarBraila();
+          return true;
+        }
         st.isBreak = Boolean(r.isBreak);
         st.remMs = r.status === "running" ? Math.max(1000, r.endAt - Date.now()) : r.remMs;
         if (r.status === "running") {
-          iniciarTimer(true);
-          salvarRunWidget();
+          iniciarTimer(true, r.endAt);
         } else {
           limparTick();
           st.running = false;
@@ -1324,13 +1349,21 @@
         }
       });
 
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          if (st.running) drenarTempoStats(true);
+        } else {
+          restaurarRunWidget(true);
+        }
+      });
+
       window.addEventListener("storage", e => {
         if (e.key === CHAVE_BRAILA) {
           lerBrailaLocal();
           if (!st.running && !st.paused) st.remMs = st.studyTimeMin * 60 * 1000;
           pintarBraila();
         } else if (e.key === "braila.run.v1") {
-          restaurarRunWidget();
+          restaurarRunWidget(true);
         }
       });
 
@@ -1638,7 +1671,11 @@
     // O link do topo do site troca "Entrar" por "Minha conta" na hora.
     const topo = document.querySelector("[data-conta-topo] .topbar-conta__rotulo");
     const rotulo = document.querySelector("[data-conta-topo]");
-    if (topo && rotulo) topo.textContent = u ? rotulo.dataset.rotuloLogado : t("Entrar", "Sign in");
+    if (topo && rotulo) {
+      const txtTopo = u ? rotulo.dataset.rotuloLogado : t("Entrar", "Sign in");
+      topo.textContent = txtTopo;
+      rotulo.title = txtTopo;
+    }
     acoes.hidden = false;
     (u ? lugarEstado.dentro : lugarEstado.fora).appendChild(estado);
     btApagar.hidden = !u;

@@ -451,7 +451,9 @@ window.Progresso = (() => {
 
     // Avança o estado em execução até o instante atual, creditando segundos e
     // ciclos concluídos enquanto o leitor estava fora ou em outra página.
-    function avancarRun(agora = Date.now()) {
+    // Só regrava braila.run.v1 quando há troca de fase, corte >6h ou persistir=true,
+    // evitando tempestade de eventos `storage` quando duas abas estão abertas.
+    function avancarRun(agora = Date.now(), { persistir = false, creditar = true } = {}) {
       const run = lerRun();
       if (!run) return null;
       if (run.status === "paused") return { run, trocouFase: false, faseAtualBreak: run.isBreak };
@@ -466,11 +468,13 @@ window.Progresso = (() => {
         const fim = Math.min(run.endAt, cursor + 3600000);
         const segs = Math.max(0, Math.round((fim - cursor) / 1000));
         const fechou = run.endAt <= agora;
-        creditarStats(run.isBreak, segs, fechou, fim);
-        if (fechou && !run.isBreak) {
-          const tm = lerTimer();
-          tm.cyclesCompleted += 1;
-          gravarTimer(tm);
+        if (creditar) {
+          creditarStats(run.isBreak, segs, fechou, fim);
+          if (fechou && !run.isBreak) {
+            const tm = lerTimer();
+            tm.cyclesCompleted += 1;
+            gravarTimer(tm);
+          }
         }
         limparRun();
         return null;
@@ -481,11 +485,13 @@ window.Progresso = (() => {
       while (run.endAt <= agora && guard < 16) {
         guard++;
         const segs = Math.max(0, Math.round((run.endAt - cursor) / 1000));
-        creditarStats(run.isBreak, segs, true, run.endAt);
-        if (!run.isBreak) {
-          const tm = lerTimer();
-          tm.cyclesCompleted += 1;
-          gravarTimer(tm);
+        if (creditar) {
+          creditarStats(run.isBreak, segs, true, run.endAt);
+          if (!run.isBreak) {
+            const tm = lerTimer();
+            tm.cyclesCompleted += 1;
+            gravarTimer(tm);
+          }
         }
         cursor = run.endAt;
         run.isBreak = !run.isBreak;
@@ -494,14 +500,18 @@ window.Progresso = (() => {
       }
 
       const deltaSec = Math.floor((agora - cursor) / 1000);
-      if (deltaSec >= 1) {
+      let creditouParcial = false;
+      if (creditar && deltaSec >= (persistir || trocouFase ? 1 : 10)) {
         creditarStats(run.isBreak, deltaSec, false, agora);
         cursor += deltaSec * 1000;
+        creditouParcial = true;
       }
 
       run.lastAccountedAt = cursor;
       run.remMs = Math.max(0, run.endAt - agora);
-      gravarRun(run);
+      if (trocouFase || persistir || creditouParcial) {
+        gravarRun(run);
+      }
       return { run, trocouFase, faseAtualBreak: run.isBreak };
     }
 
@@ -549,11 +559,12 @@ window.Progresso = (() => {
       if (pill) { pill.remove(); pill = null; }
     }
 
-    function atualizarPilula() {
-      const res = avancarRun();
+    function atualizarPilula(deStorage = false) {
+      const visivel = document.visibilityState === "visible";
+      const res = avancarRun(Date.now(), { persistir: false, creditar: !deStorage && visivel });
       if (!res) { removerPilula(); return; }
       const { run, trocouFase, faseAtualBreak } = res;
-      if (trocouFase) {
+      if (trocouFase && visivel) {
         tocarAlerta(faseAtualBreak);
         sincronizarNuvemSeLogado();
       }
@@ -586,7 +597,7 @@ window.Progresso = (() => {
         btToggle.type = "button";
         btToggle.className = "mk-braila-pill__btn";
         btToggle.addEventListener("click", () => {
-          const cur = avancarRun();
+          const cur = avancarRun(Date.now(), { persistir: true, creditar: true });
           if (!cur) { removerPilula(); return; }
           const r = cur.run;
           if (r.status === "running") {
@@ -602,7 +613,7 @@ window.Progresso = (() => {
             r.lastAccountedAt = Date.now();
             gravarRun(r);
           }
-          atualizarPilula();
+          atualizarPilula(false);
         });
 
         const btStop = document.createElement("button");
@@ -612,7 +623,7 @@ window.Progresso = (() => {
         btStop.setAttribute("aria-label", t("Parar timer", "Stop timer"));
         btStop.title = t("Parar", "Stop");
         btStop.addEventListener("click", () => {
-          avancarRun();
+          avancarRun(Date.now(), { persistir: true, creditar: true });
           limparRun();
           sincronizarNuvemSeLogado();
           removerPilula();
@@ -645,10 +656,10 @@ window.Progresso = (() => {
     function montarPilulaSeNecessario() {
       // Páginas com o timer completo (/braila/ e /pt/minha-conta) controlam a própria UI.
       if (document.querySelector("[data-braila]") || document.getElementById("timer")) return;
-      if (lerRun()) atualizarPilula();
+      if (lerRun()) atualizarPilula(false);
       window.addEventListener("storage", e => {
         if (e.key === CHAVE_RUN) {
-          if (lerRun()) atualizarPilula();
+          if (lerRun()) atualizarPilula(true);
           else removerPilula();
         }
       });

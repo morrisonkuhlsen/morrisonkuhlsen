@@ -96,33 +96,29 @@
 
 
 
-/* Link da área do usuário, à esquerda do idioma. Mesma tipografia do
-   alternador de idioma; no celular estreito fica só o ícone (o rótulo
-   continua para o leitor de tela). */
+/* Link da área do usuário, à esquerda do idioma: só o ícone (mesma proporção
+   dos botões de tema e busca); o rótulo continua acessível para leitores de tela. */
 .topbar-conta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
   text-decoration: none;
-  white-space: nowrap;
+  transition: opacity var(--speed) var(--ease);
 
-  svg { width: 1.05rem; height: 1.05rem; fill: currentColor; flex: none; }
-  &:hover .topbar-conta__rotulo { text-decoration: underline; }
-  &[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  svg { width: 1.15rem; height: 1.15rem; fill: currentColor; flex: none; }
+  &:hover { opacity: 0.6; }
+  &[aria-current="page"] { color: var(--accent); }
 }
 
-@media (max-width: 26rem) {
-  .topbar-conta { padding-inline: 0.5rem; }
-  .topbar-conta__rotulo {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+.topbar-conta__rotulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .lang-toggle { display: inline-flex; align-items: center; gap: 0.15rem; }
