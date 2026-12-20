@@ -28,6 +28,20 @@
   const entrada = $("[data-conta-entrada]");
   const acoes = $("[data-conta-acoes]");
   const titulo = $("[data-conta-titulo]");
+  const formTermos = $("[data-conta-termos]");
+
+  // Versão dos Termos de Uso = data da "Última atualização" de
+  // pt/terms-of-use.md. Mudança importante nos termos: troque a data aqui e
+  // lá, e todo mundo vê o cartão de aceite na próxima entrada.
+  const TERMOS_VERSAO = "2026-12-20";
+  const metaDe = u => (u && u.user_metadata) || {};
+  const termosOk = u => Boolean(metaDe(u).termos && metaDe(u).termos.versao === TERMOS_VERSAO);
+  const querNovidades = u => Boolean(metaDe(u).novidades && metaDe(u).novidades.ativo === true);
+  // Histórico com a hora do servidor (tabela consentimentos, supabase/schema.sql).
+  // Se a tabela ainda não existir, o aceite continua valendo pelo user_metadata.
+  async function registrarConsentimento(c, linhas) {
+    try { await c.from("consentimentos").insert(linhas); } catch (e) {}
+  }
   // Conta, progresso e "Seus dados": só com login. Sem login, a página é só
   // a tela de entrada.
   const corpo = $("[data-conta-corpo]");
@@ -693,6 +707,36 @@
     b.addEventListener("click", () => salvarPrefs({ escala: Number(b.dataset.prefEscala) }));
   }
   pintarPrefs(lerPrefsLocais());
+
+  // E-mails de novidades: consentimento (LGPD art. 7º, I), só na conta, sem
+  // cópia no navegador. Mudar a escolha grava o estado no user_metadata e
+  // uma linha nova no histórico de consentimentos.
+  function pintarNovidades(u) {
+    const sim = querNovidades(u);
+    for (const b of raiz.querySelectorAll("[data-pref-novidades]")) {
+      b.setAttribute("aria-pressed", String((b.dataset.prefNovidades === "1") === sim));
+    }
+  }
+  for (const b of raiz.querySelectorAll("[data-pref-novidades]")) {
+    b.addEventListener("click", async () => {
+      const ativo = b.dataset.prefNovidades === "1";
+      if (!usuarioAtual || !P.configurado() || ativo === querNovidades(usuarioAtual)) return;
+      try {
+        const c = await P.cliente();
+        const { data, error } = await c.auth.updateUser({ data: { novidades: { ativo, em: new Date().toISOString() } } });
+        if (error) throw error;
+        usuarioAtual = data.user;
+        pintarNovidades(usuarioAtual);
+        await registrarConsentimento(c, [{ tipo: "novidades", valor: ativo, origem: "preferencias" }]);
+        dizer(ativo
+          ? t("Pronto: você vai receber as novidades por e-mail.", "Done: you will get news by email.")
+          : t("Pronto: você não vai mais receber e-mails de novidades.", "Done: you will no longer get news emails."));
+      } catch (e) {
+        dizer(t("Não foi possível salvar a escolha agora. Tente de novo.", "Could not save your choice now. Try again."));
+      }
+    });
+  }
+
   if ("MutationObserver" in window) {
     new MutationObserver(() => pintarPrefs(lerPrefsLocais()))
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -1664,10 +1708,21 @@
   function mostrarConta(u) {
     usuarioAtual = u;
     if (telaRecuperacao && u) return;
+    // Logado sem ter aceitado a versão atual dos termos: fica no cartão de
+    // entrada, com o aceite no lugar do formulário, até aceitar ou sair.
+    const pendente = Boolean(u) && !termosOk(u);
     form.hidden = Boolean(u);
-    entrada.hidden = Boolean(u);
-    corpo.hidden = !u;
-    logado.hidden = !u;
+    formTermos.hidden = !pendente;
+    entrada.hidden = Boolean(u) && !pendente;
+    corpo.hidden = !u || pendente;
+    logado.hidden = !u || pendente;
+    if (pendente) {
+      titulo.textContent = t("Falta um passo", "One more step");
+      $("[data-conta-intro]").textContent = u.email || "";
+    } else if (!u) {
+      irPara(form.dataset.modo || "entrar");
+    }
+    pintarNovidades(u);
     // O link do topo do site troca "Entrar" por "Minha conta" na hora.
     const topo = document.querySelector("[data-conta-topo] .topbar-conta__rotulo");
     const rotulo = document.querySelector("[data-conta-topo]");
@@ -1677,7 +1732,7 @@
       rotulo.title = txtTopo;
     }
     acoes.hidden = false;
-    (u ? lugarEstado.dentro : lugarEstado.fora).appendChild(estado);
+    (u && !pendente ? lugarEstado.dentro : lugarEstado.fora).appendChild(estado);
     btApagar.hidden = !u;
     if (!u) novaSenha.hidden = true;
     // O desafio anti-robô só é carregado quando o formulário aparece.
@@ -2006,6 +2061,12 @@
           form.senha2.focus();
           return;
         }
+        if (!form.termos.checked) {
+          dizer(t("Para criar a conta, marque que você leu e aceita os Termos de Uso e a Política de Privacidade.",
+            "To create the account, tick that you have read and accept the Terms of Use and the Privacy Policy."));
+          form.termos.focus();
+          return;
+        }
       }
 
       const captchaToken = tokenRobo();
@@ -2023,7 +2084,15 @@
           else form.reset();
           // Com sucesso, o onAuthStateChange mostra a conta e sincroniza.
         } else if (modo === "criar") {
-          const { data: d, error } = await c.auth.signUp({ email, password: senha, options: { emailRedirectTo: volta, captchaToken, data: { idioma: P.EN ? "en" : "pt" } } });
+          // O aceite vai no user_metadata; o gatilho consentimentos_do_cadastro
+          // (supabase/schema.sql) copia para o histórico com a hora do servidor.
+          const agora = new Date().toISOString();
+          const metaCadastro = {
+            idioma: P.EN ? "en" : "pt",
+            termos: { versao: TERMOS_VERSAO, aceito_em: agora },
+            novidades: { ativo: form.novidades.checked, em: agora },
+          };
+          const { data: d, error } = await c.auth.signUp({ email, password: senha, options: { emailRedirectTo: volta, captchaToken, data: metaCadastro } });
           if (error) dizer(mensagemErro(error, t("Não foi possível criar a conta agora. Tente de novo.", "Could not create the account now. Try again.")));
           else if (d && d.session) form.reset(); // confirmação de e-mail desligada no painel
           else {
@@ -2094,6 +2163,41 @@
     $("[data-conta-trocar-senha]").addEventListener("click", () => abrirNovaSenha(""));
 
     $("[data-conta-sincronizar]").addEventListener("click", () => sincronizar(false));
+
+    formTermos.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!formTermos.termos.checked) {
+        dizer(t("Marque que você leu e aceita os Termos de Uso e a Política de Privacidade.",
+          "Tick that you have read and accept the Terms of Use and the Privacy Policy."));
+        formTermos.termos.focus();
+        return;
+      }
+      const bt = formTermos.querySelector("[type=submit]");
+      bt.disabled = true;
+      try {
+        const agora = new Date().toISOString();
+        const novidades = formTermos.novidades.checked;
+        const { data, error } = await c.auth.updateUser({ data: {
+          termos: { versao: TERMOS_VERSAO, aceito_em: agora },
+          novidades: { ativo: novidades, em: agora },
+        } });
+        if (error) throw error;
+        await registrarConsentimento(c, [
+          { tipo: "termos", valor: true, versao: TERMOS_VERSAO, origem: "painel" },
+          { tipo: "novidades", valor: novidades, origem: "painel" },
+        ]);
+        formTermos.reset();
+        mostrarConta(data.user);
+      } catch (err) {
+        dizer(t("Não foi possível salvar o aceite agora. Tente de novo.", "Could not save your acceptance now. Try again."));
+      } finally {
+        bt.disabled = false;
+      }
+    });
+    $("[data-termos-sair]").addEventListener("click", async () => {
+      await c.auth.signOut({ scope: "local" }).catch(() => {});
+      mostrarConta(null);
+    });
 
     $("[data-conta-sair]").addEventListener("click", async () => {
       // scope "local": sai só deste navegador; outros aparelhos continuam logados.

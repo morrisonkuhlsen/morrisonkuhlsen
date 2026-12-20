@@ -7,7 +7,7 @@ ref: privacy-policy
 permalink: /pt/privacy-policy
 ---
 
-**Última atualização: 19 de dezembro de 2026**
+**Última atualização: 20 de dezembro de 2026**
 
 Esta página explica que dados o site Morrison Kuhlsen (morrisonkuhlsen.com) coleta quando você o visita, para que eles servem e o que você pode fazer para limitar essa coleta.
 
@@ -39,9 +39,10 @@ Você pode marcar as lições de Matemática elementar e de Cálculo como conclu
 *   as lições que você marcou como concluídas e a data de cada uma;
 *   a data da última revisão de cada lição, quando você usa o botão "Já revisei" no painel da conta;
 *   o idioma em que você criou a conta (português ou inglês), para os e-mails de acesso saírem nessa língua;
+*   o seu aceite dos [Termos de Uso](/pt/terms-of-use) e a sua escolha sobre os e-mails de novidades, cada um com a data e a versão dos termos. Guardamos também o histórico dessas escolhas (cada vez que você marca ou desmarca), para poder comprovar o consentimento, como a LGPD exige;
 *   registros técnicos de acesso que o serviço de login mantém por segurança, como datas de entrada e endereço IP.
 
-Não pedimos nome nem outro dado, e não usamos o e-mail para propaganda: ele serve só para entrar, confirmar o cadastro e recuperar a senha.
+Não pedimos nome nem outro dado. O e-mail serve para entrar, confirmar o cadastro, recuperar a senha e mandar avisos importantes sobre a conta. Só mandamos **novidades** (lições e posts novos, o Problema Semanal) se você marcar essa opção, que começa desmarcada; você pode desmarcá-la a qualquer momento em Minha conta → Preferências, e o resto da conta continua igual.
 
 **Quem trata esses dados:**
 
@@ -52,6 +53,7 @@ Não pedimos nome nem outro dado, e não usamos o e-mail para propaganda: ele se
 **Por que tratamos esses dados (bases legais):**
 
 *   e-mail, senha e progresso: para prestar o serviço que você pediu ao criar a conta (LGPD, art. 7º, V; no GDPR europeu, art. 6(1)(b));
+*   e-mails de novidades: o seu consentimento, que você pode retirar a qualquer momento (LGPD, art. 7º, I, e art. 8º, § 5º; GDPR, art. 6(1)(a));
 *   registros de acesso e verificação anti-robô: para proteger a conta e o site contra abuso, que é um interesse legítimo (LGPD, art. 7º, IX; GDPR, art. 6(1)(f)).
 
 **Por quanto tempo:** enquanto a conta existir. Não há prazo de inatividade: a conta só some quando você a apaga ou pede a exclusão.

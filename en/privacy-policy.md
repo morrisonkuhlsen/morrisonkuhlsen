@@ -7,7 +7,7 @@ ref: privacy-policy
 permalink: /en/privacy-policy
 ---
 
-**Last updated: December 19, 2026**
+**Last updated: December 20, 2026**
 
 This page explains what data the Morrison Kuhlsen website (morrisonkuhlsen.com) collects when you visit it, what that data is used for, and what you can do to limit it.
 
@@ -39,9 +39,10 @@ You can mark the Elementary Math and Calculus lessons as finished without an acc
 *   the lessons you marked as finished and the date of each;
 *   the date of your last review of each lesson, when you use the "I reviewed it" button on the account dashboard;
 *   the language you signed up in (Portuguese or English), so that sign-in emails are sent in that language;
+*   your acceptance of the [Terms of Use](/en/terms-of-use) and your choice about news emails, each with the date and the version of the terms. We also keep the history of these choices (each time you tick or untick), so that we can prove consent, as the LGPD requires;
 *   technical access records that the sign-in service keeps for security, such as sign-in dates and IP address.
 
-We do not ask for your name or any other data, and we do not use your email for marketing: it is used only to sign in, confirm the sign-up and reset the password.
+We do not ask for your name or any other data. Your email is used to sign in, confirm the sign-up, reset the password and send important notices about the account. We only send **news** (new lessons and posts, the Weekly Problem) if you tick that option, which starts unticked; you can untick it at any time in My account → Preferences, and nothing else about the account changes.
 
 **Who processes this data:**
 
@@ -52,6 +53,7 @@ We do not ask for your name or any other data, and we do not use your email for 
 **Why we process this data (legal bases):**
 
 *   email, password and progress: to provide the service you asked for when you created the account (LGPD, art. 7, V; under the European GDPR, art. 6(1)(b));
+*   news emails: your consent, which you can withdraw at any time (LGPD, art. 7, I, and art. 8, § 5; GDPR, art. 6(1)(a));
 *   access records and the anti-bot check: to protect the account and the site against abuse, which is a legitimate interest (LGPD, art. 7, IX; GDPR, art. 6(1)(f)).
 
 **How long:** for as long as the account exists. There is no inactivity deadline: the account is removed only when you delete it or ask us to.

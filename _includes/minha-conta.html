@@ -75,6 +75,22 @@
 
           <p class="entrada__esqueci" data-so-modos="entrar"><button type="button" class="conta__link" data-modo-ir="esqueci">{% if lang == "en" %}Forgot your password?{% else %}Esqueceu a senha?{% endif %}</button></p>
 
+          {%- comment -%}
+            Só no modo "criar": o aceite dos termos é obrigatório; o dos
+            e-mails de novidades é opcional e começa desmarcado (consentimento
+            livre, LGPD art. 8º). O JS grava os dois em user_metadata.
+          {%- endcomment %}
+          <div class="entrada__aceites" data-so-modos="criar" hidden>
+            <label class="aceite">
+              <input type="checkbox" name="termos" data-aceite-termos>
+              <span>{% if lang == "en" %}I have read and accept the <a href="/en/terms-of-use" target="_blank" rel="noopener">Terms of Use</a> and the <a href="/en/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.{% else %}Li e aceito os <a href="/pt/terms-of-use" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="/pt/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a>.{% endif %} <span class="aceite__obrig">{% if lang == "en" %}(required){% else %}(obrigatório){% endif %}</span></span>
+            </label>
+            <label class="aceite">
+              <input type="checkbox" name="novidades" data-aceite-novidades>
+              <span>{% if lang == "en" %}I want to receive news by email: new lessons and posts, and the Weekly Problem. I can cancel at any time. (optional){% else %}Quero receber novidades por e-mail: lições e posts novos e o Problema Semanal. Posso cancelar quando quiser. (opcional){% endif %}</span>
+            </label>
+          </div>
+
           <div class="conta__robo" data-conta-robo hidden></div>
           <button class="entrada__botao entrada__botao--cheio" type="submit" data-conta-enviar>{% if lang == "en" %}Sign in{% else %}Entrar{% endif %}</button>
 
@@ -92,7 +108,29 @@
           <p class="entrada__troca" data-so-modos="entrar">{% if lang == "en" %}Don't have an account?{% else %}Ainda não tem conta?{% endif %} <button type="button" class="conta__link" data-modo-ir="criar">{% if lang == "en" %}Create one{% else %}Criar conta{% endif %}</button></p>
           <p class="entrada__troca" data-so-modos="criar">{% if lang == "en" %}Already have an account?{% else %}Já tem conta?{% endif %} <button type="button" class="conta__link" data-modo-ir="entrar">{% if lang == "en" %}Sign in{% else %}Entrar{% endif %}</button></p>
 
-          <p class="entrada__legal">{% if lang == "en" %}By continuing, you agree to the{% else %}Ao continuar, você concorda com a{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}privacy policy{% else %}política de privacidade{% endif %}</a>.</p>
+          <p class="entrada__legal" data-so-modos="entrar link esqueci">{% if lang == "en" %}By continuing, you agree to the <a href="/en/terms-of-use">Terms of Use</a> and the <a href="/en/privacy-policy">Privacy Policy</a>.{% else %}Ao continuar, você concorda com os <a href="/pt/terms-of-use">Termos de Uso</a> e a <a href="/pt/privacy-policy">Política de Privacidade</a>.{% endif %}</p>
+        </form>
+
+        {%- comment -%}
+          Aceite pendente: aparece para quem já está logado mas ainda não
+          aceitou a versão atual dos termos (contas anteriores aos termos,
+          contas criadas pelo link por e-mail, ou depois de uma mudança
+          importante nos termos). O painel só abre depois do aceite.
+        {%- endcomment %}
+        <form class="entrada__form" data-conta-termos hidden novalidate>
+          <p class="entrada__regra">{% if lang == "en" %}To keep using your account, accept the Terms of Use. Your progress is safe in the meantime.{% else %}Para continuar usando a conta, aceite os Termos de Uso. O seu progresso fica guardado enquanto isso.{% endif %}</p>
+          <div class="entrada__aceites">
+            <label class="aceite">
+              <input type="checkbox" name="termos" data-aceite-termos>
+              <span>{% if lang == "en" %}I have read and accept the <a href="/en/terms-of-use" target="_blank" rel="noopener">Terms of Use</a> and the <a href="/en/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.{% else %}Li e aceito os <a href="/pt/terms-of-use" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="/pt/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a>.{% endif %} <span class="aceite__obrig">{% if lang == "en" %}(required){% else %}(obrigatório){% endif %}</span></span>
+            </label>
+            <label class="aceite">
+              <input type="checkbox" name="novidades" data-aceite-novidades>
+              <span>{% if lang == "en" %}I want to receive news by email: new lessons and posts, and the Weekly Problem. I can cancel at any time. (optional){% else %}Quero receber novidades por e-mail: lições e posts novos e o Problema Semanal. Posso cancelar quando quiser. (opcional){% endif %}</span>
+            </label>
+          </div>
+          <button class="entrada__botao entrada__botao--cheio" type="submit">{% if lang == "en" %}Accept and continue{% else %}Aceitar e continuar{% endif %}</button>
+          <p class="entrada__voltar"><button type="button" class="conta__link" data-termos-sair>{% if lang == "en" %}Not now, sign out{% else %}Agora não, sair da conta{% endif %}</button></p>
         </form>
       </div>
     </div>
@@ -595,12 +633,20 @@
                   <button type="button" data-pref-escala="3" aria-pressed="false">125%</button>
                 </div>
               </div>
+              <div class="prefs__grupo">
+                <span class="prefs__rotulo" id="pref-novidades-rotulo">{% if lang == "en" %}News by email{% else %}Novidades por e-mail{% endif %}</span>
+                <div class="prefs__opcoes" role="group" aria-labelledby="pref-novidades-rotulo">
+                  <button type="button" data-pref-novidades="1" aria-pressed="false">{% if lang == "en" %}Yes{% else %}Sim{% endif %}</button>
+                  <button type="button" data-pref-novidades="0" aria-pressed="false">{% if lang == "en" %}No{% else %}Não{% endif %}</button>
+                </div>
+              </div>
+              <p class="prefs__nota">{% if lang == "en" %}New lessons and posts, and the Weekly Problem. Account emails (sign-in, password) always arrive. <a href="/en/terms-of-use">Terms of Use</a>{% else %}Lições e posts novos e o Problema Semanal. Os e-mails da conta (acesso, senha) chegam sempre. <a href="/pt/terms-of-use">Termos de Uso</a>{% endif %}</p>
             </div>
           </section>
 
           <section class="cartao cartao--secao" aria-labelledby="conta-dados-titulo">
             <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
-            <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked, the date you finished it and, if you mark it, the date of your last review, plus your email (used only to sign in) and the language of your emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou, a data em que a concluiu e, se você marcar, a data da última revisão, mais o seu e-mail (usado só para o login) e o idioma dos e-mails.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
+            <p class="cartao__texto">{% if lang == "en" %}What is stored: the address of each lesson you marked, the date you finished it and, if you mark it, the date of your last review, plus your email, the language of your emails, your acceptance of the Terms of Use and your choice about news emails.{% else %}O que fica guardado: o endereço de cada lição que você marcou, a data em que a concluiu e, se você marcar, a data da última revisão, mais o seu e-mail, o idioma dos e-mails, o seu aceite dos Termos de Uso e a sua escolha sobre os e-mails de novidades.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
             <div class="conta__par">
               <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-exportar>
                 <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>

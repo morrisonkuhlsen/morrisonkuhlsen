@@ -370,6 +370,41 @@
   &:hover { background: var(--paper-alt); }
 }
 
+/* Aceite dos termos e dos e-mails de novidades (modo "criar" e cartão de
+   aceite pendente). A caixa nativa ganha a cor de destaque; o texto inteiro
+   é o alvo do clique (label envolve o input). */
+.entrada__aceites {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0.25rem;
+
+  &[hidden] { display: none; }
+}
+
+.aceite {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  cursor: pointer;
+
+  input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0.1rem 0 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--accent); }
+}
+
+.aceite__obrig { white-space: nowrap; }
+
 .entrada__regra {
   margin: 0.5rem 0 0;
   font-size: var(--step--1);
@@ -1778,6 +1813,15 @@
     }
     &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   }
+}
+
+.prefs__nota {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.45;
+
+  a { color: var(--accent); }
 }
 
 /* ── Lista de lições: grade curricular unificada por filetes ────────────── */

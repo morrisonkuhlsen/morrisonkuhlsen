@@ -102,6 +102,8 @@ footer_links:
   pt:
     - { name: "Política de privacidade", url: "/pt/privacy-policy" }
     - { name: "Política de cookies",     url: "/pt/cookie-policy" }
+    - { name: "Termos de uso",           url: "/pt/terms-of-use" }
   en:
     - { name: "Privacy policy", url: "/en/privacy-policy" }
     - { name: "Cookie policy",  url: "/en/cookie-policy" }
+    - { name: "Terms of use",   url: "/en/terms-of-use" }

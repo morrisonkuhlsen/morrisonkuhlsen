@@ -120,3 +120,98 @@ grant execute on function public.apagar_conta() to authenticated;
 -- recebe só o GRANT que precisar, como a de cima.
 alter default privileges for role postgres in schema public
   revoke all on tables from anon, authenticated;
+
+-- ─── Registro de consentimentos (20/12/2026) ─────────────────────────────
+-- Aceite dos Termos de Uso (obrigatório para ter conta) e escolha sobre os
+-- e-mails de novidades (opcional). O user_metadata guarda o estado atual,
+-- para o site saber na hora; esta tabela guarda o HISTÓRICO, com a hora do
+-- servidor, porque a LGPD (art. 8º, § 2º) põe no controlador o ônus de provar
+-- o consentimento. Só se acrescentam linhas: ninguém do site altera nem apaga
+-- uma linha; elas somem só com a conta (on delete cascade).
+-- Em projeto que já existia, rodar só este bloco.
+create table if not exists public.consentimentos (
+  id        bigint generated always as identity primary key,
+  user_id   uuid        not null default auth.uid()
+                        references auth.users (id) on delete cascade,
+  tipo      text        not null check (tipo in ('termos', 'novidades')),
+  valor     boolean     not null,
+  -- Versão dos termos aceita (data da "Última atualização"); vazia em "novidades".
+  versao    text        check (versao is null or versao ~ '^\d{4}-\d{2}-\d{2}$'),
+  -- De onde veio: cadastro, aceite pendente no painel ou Preferências.
+  origem    text        not null check (origem in ('cadastro', 'painel', 'preferencias')),
+  criado_em timestamptz not null default now()
+);
+
+alter table public.consentimentos enable row level security;
+
+revoke all on public.consentimentos from anon, authenticated;
+grant select, insert on public.consentimentos to authenticated;
+
+drop policy if exists "le os proprios consentimentos" on public.consentimentos;
+create policy "le os proprios consentimentos" on public.consentimentos
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- A hora é sempre a do servidor (o insert não pode mandar criado_em antigo).
+drop policy if exists "registra os proprios consentimentos" on public.consentimentos;
+create policy "registra os proprios consentimentos" on public.consentimentos
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create or replace function public.consentimentos_hora()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.criado_em := now();
+  -- Teto contra abuso: 500 registros por conta é muito mais do que alguém
+  -- marcando e desmarcando a opção de e-mails.
+  if (select count(*) from public.consentimentos where user_id = new.user_id) >= 500 then
+    raise exception 'limite de registros de consentimento';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists consentimentos_hora on public.consentimentos;
+create trigger consentimentos_hora
+  before insert on public.consentimentos
+  for each row execute function public.consentimentos_hora();
+
+-- No cadastro ainda não há sessão (o e-mail precisa ser confirmado), então o
+-- site não consegue gravar a linha. Este gatilho copia do raw_user_meta_data
+-- do novo usuário o que o formulário mandou. Um erro aqui nunca impede o
+-- cadastro (exception when others): o aceite também fica no user_metadata.
+create or replace function public.consentimentos_do_cadastro()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
+  v text := meta #>> '{termos,versao}';
+begin
+  begin
+    if v ~ '^\d{4}-\d{2}-\d{2}$' then
+      insert into public.consentimentos (user_id, tipo, valor, versao, origem)
+      values (new.id, 'termos', true, v, 'cadastro');
+    end if;
+    if jsonb_typeof(meta #> '{novidades,ativo}') = 'boolean' then
+      insert into public.consentimentos (user_id, tipo, valor, origem)
+      values (new.id, 'novidades', (meta #>> '{novidades,ativo}')::boolean, 'cadastro');
+    end if;
+  exception when others then
+    null;
+  end;
+  return new;
+end;
+$$;
+
+revoke all on function public.consentimentos_do_cadastro() from public, anon, authenticated;
+
+drop trigger if exists consentimentos_do_cadastro on auth.users;
+create trigger consentimentos_do_cadastro
+  after insert on auth.users
+  for each row execute function public.consentimentos_do_cadastro();
