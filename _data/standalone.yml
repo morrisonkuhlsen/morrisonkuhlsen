@@ -1422,7 +1422,7 @@
 
 - title: "Frações Algébricas — Simplificar, Somar e o Buraco no Gráfico"
   url: "/matematica-basica/fracoes-algebricas.html"
-  description: "Frações algébricas explicadas do zero: simplificar fatorando, por que só se corta fator e nunca parcela, a condição de existência e o buraco que ela deixa no gráfico, e as quatro operações com os seus valores de x, com o passo a passo e a conferência numérica."
+  description: "Frações algébricas do zero: simplificar fatorando, por que só se corta fator e não parcela, a condição de existência, o buraco no gráfico e as operações."
   tags: "frações algébricas simplificar fração algébrica fatorar cortar fator condição de existência domínio denominador zero mmc de polinômios soma multiplicação divisão buraco assíntota"
   lang: pt
 
@@ -1664,6 +1664,12 @@
   url: "/en/elementary-math/special-products.html"
   description: "Special products from scratch: the square of a sum and of a difference, sum times difference as areas, mental math, factoring and the variance shortcut."
   tags: "special products square of a sum square of a difference difference of squares sum times difference conjugates factoring perfect square trinomial common factor mental math cube of a sum variance shortcut sum of squared deviations catastrophic cancellation algebra"
+  lang: en
+
+- title: "Algebraic Fractions — Simplify, Add and the Hole in the Graph"
+  url: "/en/elementary-math/algebraic-fractions.html"
+  description: "Algebraic fractions from scratch: simplifying by factoring, why you cancel factors and not terms, when a fraction exists, the hole in the graph and operations."
+  tags: "algebraic fractions rational expressions simplify algebraic fraction factor cancel common factor cancel a term domain restriction excluded values hole in the graph asymptote add subtract multiply divide common denominator reciprocal opposite factors odds probability harmonic mean average speed"
   lang: en
 
 - title: "Absolute Value — Distance on the Number Line"

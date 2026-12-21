@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Algebraic Fractions — Simplify, Add and the Hole in the Graph</title>
+  <meta name="description" content="Algebraic fractions from scratch: simplifying by factoring, why you cancel factors and not terms, when a fraction exists, the hole in the graph and operations.">
+  <link rel="canonical" href="https://morrisonkuhlsen.com/en/elementary-math/algebraic-fractions.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://morrisonkuhlsen.com/matematica-basica/fracoes-algebricas.html">
+  <link rel="alternate" hreflang="en" href="https://morrisonkuhlsen.com/en/elementary-math/algebraic-fractions.html">
+  <link rel="alternate" hreflang="x-default" href="https://morrisonkuhlsen.com/matematica-basica/fracoes-algebricas.html">
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:site_name" content="MorrisonKühlsen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morrisonkuhlsen.com/en/elementary-math/algebraic-fractions.html">
+  <meta property="og:title" content="Algebraic Fractions — Simplify, Add and the Hole in the Graph">
+  <meta property="og:description" content="Algebraic fractions from scratch: simplifying by factoring, why you cancel factors and not terms, when a fraction exists, the hole in the graph and operations.">
+  <meta property="og:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@morrisonkuhlsen">
+  <meta name="twitter:title" content="Algebraic Fractions — Simplify, Add and the Hole in the Graph">
+  <meta name="twitter:description" content="Algebraic fractions from scratch: simplifying by factoring, why you cancel factors and not terms, when a fraction exists, the hole in the graph and operations.">
+  <meta name="twitter:image" content="https://morrisonkuhlsen.com/assets/images/favicons/social-card.png">
+  <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+
+  <!-- The site theme (top button, stored in mk-theme) applies here too.
+       It comes before the stylesheet so the page does not flash in the wrong theme. -->
+  <script>
+    try {
+      var t = localStorage.getItem('mk-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/formulas/style.css">
+  <link rel="stylesheet" href="/matematica-basica/style.css">
+  <!-- Same scripts as the Portuguese page; they read lang="en" and switch language. -->
+  <script defer src="/matematica-basica/licao.js"></script>
+  <script defer src="/matematica-basica/fracoes-algebricas.js"></script>
+</head>
+<body>
+  <a href="/matematica-basica/" class="back-link" aria-label="Elementary math (in Portuguese)" title="Elementary math (in Portuguese)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></svg></a>
+  <a class="lang-link" href="/matematica-basica/fracoes-algebricas.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="formula-title">Algebraic Fractions — Simplify, Add and the Hole in the Graph</h1>
+    <p class="page-lede">An algebraic fraction is a fraction with letters in the denominator, such as (x² − 4)/(x − 2). The rules are the same as for <a href="fractions.html">fractions with numbers</a>, with one extra tool, <strong>factoring</strong>, and one extra care: the denominator can <strong>never be zero</strong>.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#simplificar">Simplify</a>
+      <a href="#existe">When it exists</a>
+      <a href="#regras">Operations</a>
+      <a href="#armadilhas">Traps</a>
+      <a href="#estatistica">In statistics</a>
+      <a href="#exercicios">Exercises</a>
+      <a href="#referencias">References</a>
+    </nav>
+
+    <span class="rule-tex" data-tex="\frac{a\cdot c}{b \cdot c} = \frac{a}{b} \quad (c \ne 0)"></span>
+
+    <!-- 1. Simplify; state in ?ex=&fx=. -->
+    <section class="calc" id="simplificar" aria-labelledby="simp-title">
+      <h2 id="simp-title">Simplify by factoring</h2>
+      <p class="calc-lede">Pick a fraction and a value of x. Each line of the steps shows its value for that x, and the graph marks the point.</p>
+
+      <div class="calc-examples">Fractions: </div>
+      <div class="vars">
+        <label class="var">
+          <i>x</i>
+          <input name="fx" type="range" min="-6" max="6" step="1" value="3" aria-label="Value of x">
+          <output class="out-fx">3</output>
+        </label>
+      </div>
+
+      <output class="calc-result" data-tone="1" aria-live="polite"></output>
+      <div class="intro-figure fa-fig" aria-hidden="true"></div>
+
+      <h3>Step by step</h3>
+      <ol class="calc-steps"></ol>
+      <p class="calc-note"></p>
+    </section>
+
+    <section class="lesson" id="existe" aria-labelledby="existe-title">
+      <h2 id="existe-title">When the fraction exists</h2>
+      <p>Dividing by zero has no result, so an algebraic fraction only exists for the x that <strong>do not make the denominator zero</strong>. To find them, set the denominator equal to zero and solve: in (x² − 4)/(x − 2), x − 2 = 0 gives x = 2, and the condition is <strong>x ≠ 2</strong>.</p>
+      <p>When you simplify, the factor that caused the problem disappears, and the simplified form also works at x = 2: x + 2 gives 4. But the original fraction still has no value there. The two are equal everywhere else, which is why you write:</p>
+      <span class="tex-block" data-tex="\frac{x^2 - 4}{x - 2} = x + 2, \quad \text{for } x \ne 2"></span>
+      <p>On the graph, the original is the line y = x + 2 with <strong>a hole</strong> at (2, 4). In 2/x, on the other hand, the x on the bottom does not cancel: at x = 0 there is no hole but an <strong>asymptote</strong>: the curve shoots up and down. The difference between a hole and an asymptote comes back, in more detail, with <a href="/en/calculus/limit.html">limits</a>.</p>
+    </section>
+
+    <section class="lesson" id="regras" aria-labelledby="regras-title">
+      <h2 id="regras-title">The operations, with your x</h2>
+      <p>Drag x (from 1 to 9, away from the forbidden values of these examples): the same value applies in every card. Each equality holds only for the x that make no denominator zero; the condition sits next to each formula.</p>
+
+      <article class="rule">
+        <header><h3>Cancel a common factor</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{2x + 6}{x + 3} = \frac{2(x + 3)}{x + 3} = 2 \quad (x \ne -3)"></span>
+        <div class="rule-try" data-rule="corta" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Add with a common denominator</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{1}{x} + \frac{1}{x + 1} = \frac{(x + 1) + x}{x(x + 1)} = \frac{2x + 1}{x(x + 1)} \quad (x \ne 0,\ -1)"></span>
+        <div class="rule-try" data-rule="soma" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Multiply: top times top</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{x}{x + 1} \cdot \frac{x + 1}{x + 2} = \frac{x}{x + 2} \quad (x \ne -1,\ -2)"></span>
+        <div class="rule-try" data-rule="mult" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Dividing is multiplying by the reciprocal</h3><span class="badge is-ok">holds</span></header>
+        <span class="rule-tex" data-tex="\frac{x}{x + 1} \div \frac{x}{x + 2} = \frac{x}{x + 1} \cdot \frac{x + 2}{x} = \frac{x + 2}{x + 1} \quad (x \ne 0,\ -1,\ -2)"></span>
+        <div class="rule-try" data-rule="divide" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Cancelling a term</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\frac{x + 6}{x + 2} \ne \frac{6}{2}"></span>
+        <div class="rule-try" data-rule="erroParcela" data-vars="x"></div>
+      </article>
+
+      <article class="rule">
+        <header><h3>Adding tops and bottoms</h3><span class="badge is-bad">does not hold</span></header>
+        <span class="rule-tex" data-tex="\frac{1}{x} + \frac{1}{x + 1} \ne \frac{2}{2x + 1}"></span>
+        <div class="rule-try" data-rule="erroSoma" data-vars="x"></div>
+      </article>
+    </section>
+
+    <section class="lesson" id="armadilhas" aria-labelledby="armadilhas-title">
+      <h2 id="armadilhas-title">Traps</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="rule-tex" data-tex="\frac{x + 6}{x + 2} \ne 3"></span>
+          <p><strong>Only what multiplies cancels.</strong> To cancel, the factor has to multiply the whole numerator and the whole denominator. When in doubt, factor first.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\frac{x - 3}{3 - x} = -1"></span>
+          <p><strong>Opposite factors cancel and leave −1.</strong> 3 − x = −(x − 3), so, for x ≠ 3:</p>
+          <span class="rule-tex" data-tex="\frac{x - 3}{3 - x} = \frac{x - 3}{-(x - 3)} = -1"></span>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="\frac{x^2 + 9}{x + 3}"></span>
+          <p><strong>A sum of squares does not factor.</strong> x² + 9 is not (x + 3)(x − 3): that product gives the <em>difference</em> x² − 9. The sum x² + 9 is never zero (it is at least 9), so it has no factor x + 3, and this fraction does not simplify.</p>
+        </div>
+        <div class="fact">
+          <span class="rule-tex" data-tex="x \ne 2"></span>
+          <p><strong>The condition comes from the original fraction.</strong> Find the forbidden x before simplifying; afterwards, the factor that gave them away is gone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="estatistica" aria-labelledby="est-title">
+      <h2 id="est-title">In statistics</h2>
+      <p><strong>Odds and probability.</strong> The <a href="/en/glossary#odds">odds</a> of an event with probability p, with p ≠ 1, are the probability that it happens divided by the probability that it does not. With p = 0.8:</p>
+      <span class="tex-block" data-tex="c = \frac{p}{1 - p} = \frac{0.8}{1 - 0.8} = \frac{0.8}{0.2} = 4"></span>
+      <p>That is, “4 to 1”: on average, for each time the event does not happen, it happens 4 times. To go back from odds to probability, solve the algebraic fraction for p: multiply both sides by 1 − p, distribute, take p out as a common factor and divide by 1 + c:</p>
+      <span class="tex-block" data-tex="\begin{aligned} c(1 - p) &amp;= p \\ c - cp &amp;= p \\ c &amp;= p + cp = p(1 + c) \\ p &amp;= \frac{c}{1 + c} \end{aligned}"></span>
+      <p>This is the calculation behind the <a href="/en/formulas/odds-ratio.html">odds ratio</a> and logistic regression, which work with odds instead of probabilities. Odds are not a probability: they run from 0 to infinity, and odds of 4 do not mean “4 times as likely” as odds of 1.</p>
+      <p><strong>Harmonic mean.</strong> A car goes out at 60 km/h and comes back along the same road at 40 km/h. The average speed is not 50: it spends more time on the slow leg. With d kilometers each way, the round trip takes d/60 + d/40 hours to cover 2d kilometers. The d cancels, because it is a factor of everything:</p>
+      <span class="tex-block" data-tex="\begin{aligned} \frac{2d}{\frac{d}{60} + \frac{d}{40}} &amp;= \frac{2}{\frac{1}{60} + \frac{1}{40}} = \frac{2}{\frac{40 + 60}{60 \cdot 40}} = \frac{2}{\frac{100}{2400}} \\ &amp;= \frac{2 \cdot 2400}{100} = \frac{4800}{100} = 48 \text{ km/h} \end{aligned}"></span>
+      <p>The calculation works for any distance d &gt; 0: the answer does not depend on it. With letters a and b in place of 60 and 40, you get the formula for the <a href="/en/formulas/harmonic-mean.html">harmonic mean</a> of two positive numbers:</p>
+      <span class="tex-block" data-tex="\frac{2}{\frac{1}{a} + \frac{1}{b}} = \frac{2ab}{a + b}"></span>
+    </section>
+
+    <section class="lesson" id="exercicios" aria-labelledby="ex-title">
+      <h2 id="ex-title">Try it yourself</h2>
+
+      <div class="exercise">
+        <p><strong>1.</strong> Simplify the fraction below.</p>
+        <span class="tex-block" data-tex="\frac{x^2 - 25}{x + 5}"></span>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>First the condition: x + 5 = 0 at x = −5, so x ≠ −5. The numerator is a difference of squares, x² − 25 = (x + 5)(x − 5). Cancelling the factor (x + 5):</p>
+            <span class="tex-block" data-tex="\frac{(x + 5)(x - 5)}{x + 5} = x - 5 \quad (x \ne -5)"></span>
+            <p><a href="?ex=ex1&amp;fx=-5#simplificar">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>2.</strong> Simplify the fraction below.</p>
+        <span class="tex-block" data-tex="\frac{3x^2 - 12x}{x^2 - 4x}"></span>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>On the bottom, x² − 4x = x(x − 4), which is zero at x = 0 and at x = 4. On top, take out 3x: 3x(x − 4). The x cancels and the (x − 4) cancels:</p>
+            <span class="tex-block" data-tex="\frac{3x(x - 4)}{x(x - 4)} = 3 \quad (x \ne 0,\ 4)"></span>
+            <p>The graph is the horizontal line y = 3 with two holes, at (0, 3) and at (4, 3).</p>
+            <p><a href="?ex=ex2&amp;fx=4#simplificar">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>3.</strong> Work out the sum below.</p>
+        <span class="tex-block" data-tex="\frac{1}{x} + \frac{1}{x + 1}"></span>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <p>Condition: x ≠ 0 and x ≠ −1. The common denominator is x(x + 1); the first fraction is multiplied top and bottom by (x + 1), the second by x:</p>
+            <span class="tex-block" data-tex="\frac{x + 1}{x(x + 1)} + \frac{x}{x(x + 1)} = \frac{(x + 1) + x}{x(x + 1)} = \frac{2x + 1}{x(x + 1)}"></span>
+            <p><a href="?ex=ex3#simplificar">See it step by step →</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>4.</strong> For which values of x does the fraction below not exist?</p>
+        <span class="tex-block" data-tex="\frac{x + 1}{x^2 - 9}"></span>
+        <details>
+          <summary>Show answer</summary>
+          <div><p>Set the denominator equal to zero: x² − 9 = 0, that is, x² = 9, which has two solutions: <strong>x = 3 or x = −3</strong>. The numerator does not matter for this.</p></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>5.</strong> A student “simplified” the fraction below to 2. Test it with x = 1 and explain the mistake.</p>
+        <span class="tex-block" data-tex="\frac{x + 8}{x + 4}"></span>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <span class="tex-block" data-tex="\frac{1 + 8}{1 + 4} = \frac{9}{5} = 1.8 \ne 2"></span>
+            <p>With x = 1 it gives 1.8, not 2. The student cancelled the x, which is a term (it is added), and then divided 8 by 4. The fraction <strong>does not simplify</strong>: the numerator and the denominator have no factor in common.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <p><strong>6.</strong> Odds of 3 to 1 (c = 3) correspond to what probability?</p>
+        <details>
+          <summary>Show answer</summary>
+          <div>
+            <span class="tex-block" data-tex="p = \frac{c}{1 + c} = \frac{3}{1 + 3} = \frac{3}{4} = 0.75"></span>
+            <p>The probability is <strong>0.75</strong>. Checking the way back:</p>
+            <span class="tex-block" data-tex="\frac{0.75}{1 - 0.75} = \frac{0.75}{0.25} = 3"></span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="referencias" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul>
+        <li>Marecek, L., Anthony-Smith, M., &amp; Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Section 8.1, “Simplify Rational Expressions” (rational expressions, the values that make the denominator zero, simplifying by factoring and removing common factors, that a term cannot be removed from a sum, and that opposite factors give −1). <a href="https://openstax.org/books/elementary-algebra-2e/pages/8-1-simplify-rational-expressions">openstax.org</a></li>
+        <li>Marecek, L., Anthony-Smith, M., &amp; Honeycutt Mathis, A. (2020). <i>Elementary Algebra 2e</i>. OpenStax. Sections 8.2, “Multiply and Divide Rational Expressions” (multiply the numerators and the denominators; divide by multiplying by the reciprocal), 8.3, “Add and Subtract Rational Expressions with a Common Denominator”, and 8.4, “Add and Subtract Rational Expressions with Unlike Denominators” (the common denominator and each fraction rewritten with it). <a href="https://openstax.org/books/elementary-algebra-2e/pages/8-4-add-and-subtract-rational-expressions-with-unlike-denominators">openstax.org</a></li>
+      </ul>
+      <p>The step-by-step simplifications, the four operations with their conditions, the two mistakes (cancelling a term and adding tops and bottoms), opposite factors, the sum of squares that is never zero, the exercise answers, going back from odds to probability and the harmonic mean are proved in the Lean proof assistant (<code>provas/Provas/FracoesAlgebricas.lean</code>, in the site’s repository).</p>
+    </section>
+
+    <nav class="pager" aria-label="Other topics">
+      <a class="pager-prev" href="special-products.html" rel="prev"><span>Previous</span>Special Products and Factoring</a>
+      <a class="pager-next" href="quadratic-equations.html" rel="next"><span>Next</span>Quadratic Equations — Quadratic Formula and Parabola</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1414,6 +1414,14 @@ pt:
     veja:
       - { t: "Produtos Notáveis e Fatoração", u: "/matematica-basica/produtos-notaveis.html#fatorar" }
 
+  - termo: "Fração algébrica"
+    slug: fracao-algebrica
+    ordem: "fracao algebrica"
+    tambem: ["frações algébricas"]
+    def: "Fração com uma variável no denominador, como (x² − 4)/(x − 2). Só existe para os valores da variável que não zeram o denominador."
+    veja:
+      - { t: "Frações Algébricas — Simplificar, Somar e o Buraco no Gráfico", u: "/matematica-basica/fracoes-algebricas.html" }
+
   - termo: "Polinômio mônico"
     slug: polinomio-monico
     ordem: "polinomio monico"
@@ -1887,6 +1895,7 @@ pt:
     veja:
       - { t: "Razão e Proporção — Na estatística", u: "/matematica-basica/razao-proporcao.html#estatistica" }
       - { t: "Razão de chances", u: "/formulas/razao-chances.html" }
+      - { t: "Frações Algébricas — Na estatística", u: "/matematica-basica/fracoes-algebricas.html#estatistica" }
 
   - termo: "Função exponencial"
     slug: funcao-exponencial
@@ -3860,6 +3869,14 @@ en:
     veja:
       - { t: "Special Products and Factoring", u: "/en/elementary-math/special-products.html#fatorar" }
 
+  - termo: "Algebraic fraction"
+    slug: algebraic-fraction
+    ordem: "algebraic fraction"
+    tambem: ["algebraic fractions", "rational expression"]
+    def: "A fraction with a variable in the denominator, such as (x² − 4)/(x − 2). It only exists for the values of the variable that do not make the denominator zero."
+    veja:
+      - { t: "Algebraic Fractions — Simplify, Add and the Hole in the Graph", u: "/en/elementary-math/algebraic-fractions.html" }
+
   - termo: "Monic polynomial"
     slug: monic-polynomial
     ordem: "monic polynomial"
@@ -4330,6 +4347,7 @@ en:
     def: "The ratio of the cases for an event to the cases against it: “3 to 1”. Unlike probability, which divides the cases for by the total (3/4)."
     veja:
       - { t: "Ratio and Proportion — In statistics", u: "/en/elementary-math/ratio-proportion.html#estatistica" }
+      - { t: "Algebraic Fractions — In statistics", u: "/en/elementary-math/algebraic-fractions.html#estatistica" }
 
   - termo: "Exponential function"
     slug: exponential-function

@@ -2,10 +2,10 @@
 {
  "lean": "leanprover/lean4:v4.37.0-rc1",
  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
- "arquivos": 62,
- "teoremas": 1174,
- "teoremas_pt": "1.174",
- "teoremas_en": "1,174",
+ "arquivos": 63,
+ "teoremas": 1194,
+ "teoremas_pt": "1.194",
+ "teoremas_en": "1,194",
  "itens": [
   {
    "arquivo": "provas/Provas/Drake.lean",
@@ -2076,6 +2076,106 @@
     {
      "nome": "exercicio7",
      "doc": "7. 1/4 = 25/100 = 0,25; 3 não divide nenhuma potência de 10; 6/12 = 1/2."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/FracoesAlgebricas.lean",
+   "titulo": "Frações algébricas — simplificar, operar e a condição de existência",
+   "grupo": "matematica",
+   "n": 20,
+   "pt": [
+    {
+     "url": "/matematica-basica/fracoes-algebricas.html",
+     "titulo": "Frações Algébricas — Simplificar, Somar e o Buraco no Gráfico"
+    }
+   ],
+   "en": [
+    {
+     "url": "/en/elementary-math/algebraic-fractions.html",
+     "titulo": "Algebraic Fractions — Simplify, Add and the Hole in the Graph"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "diferenca_quadrados",
+     "doc": "(x² − 4)/(x − 2) = x + 2, para x ≠ 2. Página: matematica-basica/fracoes-algebricas.html (Simplifique fatorando; A condição de existência)."
+    },
+    {
+     "nome": "evidencia",
+     "doc": "(2x + 6)/(x² + 3x) = 2/x, para x ≠ 0 e x ≠ −3. Página: matematica-basica/fracoes-algebricas.html (Simplifique fatorando)."
+    },
+    {
+     "nome": "quadrado",
+     "doc": "(x² − 2x + 1)/(x² − 1) = (x − 1)/(x + 1), para x ≠ ±1. Página: matematica-basica/fracoes-algebricas.html (Simplifique fatorando)."
+    },
+    {
+     "nome": "subtracao",
+     "doc": "3/(x − 2) − 1/(x + 2) = (2x + 8)/(x² − 4), para x ≠ ±2. Página: matematica-basica/fracoes-algebricas.html (Simplifique fatorando)."
+    },
+    {
+     "nome": "corta_fator",
+     "doc": "Cortar um fator comum: (2x + 6)/(x + 3) = 2, para x ≠ −3. Página: matematica-basica/fracoes-algebricas.html (As operações)."
+    },
+    {
+     "nome": "soma",
+     "doc": "Somar com denominador comum: 1/x + 1/(x + 1) = (2x + 1)/(x(x + 1)), para x ≠ 0 e x ≠ −1. Página: matematica-basica/fracoes-algebricas.html (As operações; exercício 3)."
+    },
+    {
+     "nome": "multiplica",
+     "doc": "Multiplicar: x/(x + 1) · (x + 1)/(x + 2) = x/(x + 2), para x ≠ −1 e x ≠ −2. Página: matematica-basica/fracoes-algebricas.html (As operações)."
+    },
+    {
+     "nome": "divide",
+     "doc": "Dividir: (x/(x + 1)) ÷ (x/(x + 2)) = (x + 2)/(x + 1), para x ≠ 0, x ≠ −1 e x ≠ −2. Página: matematica-basica/fracoes-algebricas.html (As operações)."
+    },
+    {
+     "nome": "erro_parcela",
+     "doc": "Cortar uma parcela não vale: (x + 6)/(x + 2) = 6/2 só quando x = 0 (com x ≠ −2). Página: matematica-basica/fracoes-algebricas.html (As operações; Armadilhas)."
+    },
+    {
+     "nome": "erro_soma",
+     "doc": "Somar em cima e embaixo não vale: 1/x + 1/(x + 1) ≠ 2/(2x + 1) para todo real x com x ≠ 0, x ≠ −1 e x ≠ −1/2. Página: matematica-basica/fracoes-algebricas.html (As operações)."
+    },
+    {
+     "nome": "fatores_opostos",
+     "doc": "Fatores opostos: (x − 3)/(3 − x) = −1, para x ≠ 3. Página: matematica-basica/fracoes-algebricas.html (Armadilhas)."
+    },
+    {
+     "nome": "soma_quadrados",
+     "doc": "Soma de quadrados: x² + 9 não é (x + 3)(x − 3) e nunca dá zero nos reais. Página: matematica-basica/fracoes-algebricas.html (Armadilhas)."
+    },
+    {
+     "nome": "exercicio1",
+     "doc": "Exercício 1: (x² − 25)/(x + 5) = x − 5, para x ≠ −5. Página: matematica-basica/fracoes-algebricas.html (Teste você mesmo)."
+    },
+    {
+     "nome": "exercicio2",
+     "doc": "Exercício 2: (3x² − 12x)/(x² − 4x) = 3, para x ≠ 0 e x ≠ 4. Página: matematica-basica/fracoes-algebricas.html (Teste você mesmo)."
+    },
+    {
+     "nome": "exercicio4",
+     "doc": "Exercício 4: x² − 9 = 0 exatamente quando x = 3 ou x = −3. Página: matematica-basica/fracoes-algebricas.html (Teste você mesmo)."
+    },
+    {
+     "nome": "exercicio5",
+     "doc": "Exercício 5: com x = 1, (x + 8)/(x + 4) = 9/5 = 1,8, e não 2. Página: matematica-basica/fracoes-algebricas.html (Teste você mesmo)."
+    },
+    {
+     "nome": "chance_para_probabilidade",
+     "doc": "Da chance para a probabilidade: se c = p/(1 − p) com p ≠ 1, então p = c/(1 + c). Página: matematica-basica/fracoes-algebricas.html (Na estatística)."
+    },
+    {
+     "nome": "chances_exemplos",
+     "doc": "Os números da página: p = 0,8 dá chance 4; c = 3 dá p = 0,75, e 0,75/0,25 = 3. Página: matematica-basica/fracoes-algebricas.html (Na estatística; exercício 6)."
+    },
+    {
+     "nome": "media_harmonica",
+     "doc": "Média harmônica de dois números positivos: 2/(1/a + 1/b) = 2ab/(a + b). Página: matematica-basica/fracoes-algebricas.html (Na estatística)."
+    },
+    {
+     "nome": "velocidade_media",
+     "doc": "Ida a 60 km/h e volta a 40 km/h, distância d > 0 em cada sentido: velocidade média 48 km/h. Página: matematica-basica/fracoes-algebricas.html (Na estatística)."
     }
    ]
   },

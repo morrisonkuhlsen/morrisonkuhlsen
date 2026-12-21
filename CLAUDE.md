@@ -675,6 +675,7 @@ mesmo commit, sem esperar pedido:
 | diferença de quadrados | difference of squares |
 | completar quadrados | completing the square |
 | trinômio quadrado perfeito | perfect square trinomial |
+| fração algébrica | algebraic fraction |
 | polinômio mônico | monic polynomial |
 | relações de Girard (Viète) | Vieta's formulas |
 | triângulo de Pascal | Pascal's triangle |

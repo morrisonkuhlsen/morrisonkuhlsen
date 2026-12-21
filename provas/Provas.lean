@@ -38,6 +38,7 @@ import Provas.MultiplicacaoMental
 import Provas.DivisaoMental
 import Provas.Logaritmos
 import Provas.Fracoes
+import Provas.FracoesAlgebricas
 import Provas.Porcentagem
 import Provas.EquacaoSegundoGrau
 import Provas.LimiteFormal

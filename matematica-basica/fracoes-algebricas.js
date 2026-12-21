@@ -4,11 +4,14 @@
  * licao.js.
  *
  * Como na página de expressões algébricas, o valor de cada passo sai do
- * próprio TeX exibido (ver `avaliar`).
+ * próprio TeX exibido (ver `avaliar`). As frases saem na língua da página
+ * (Licao.t, aqui TX), para servir também à versão em inglês
+ * (en/elementary-math/algebraic-fractions.html).
  */
 (() => {
   const { fmt, texNum, tone, paren, math, el, svg, saveParams } = Licao;
   const T = (n, s) => tone(s, n);
+  const TX = Licao.t;
 
   /* ---------------------------------------------------------------- avaliar o TeX */
 
@@ -60,10 +63,10 @@
       botao: "(x² − 4)/(x − 2)",
       proibidos: [2],
       passos: [
-        { tex: "\\frac{x^2 - 4}{x - 2}", html: "A fração, como foi escrita. Antes de qualquer coisa: o denominador não pode ser zero, então <strong>x ≠ 2</strong>." },
-        { tag: "Fatore", html: "O numerador é uma diferença de quadrados: x² − 4 = (x + 2)(x − 2). Veja <a href=\"produtos-notaveis.html\">produtos notáveis</a>.",
+        { tex: "\\frac{x^2 - 4}{x - 2}", html: TX("A fração, como foi escrita. Antes de qualquer coisa: o denominador não pode ser zero, então <strong>x ≠ 2</strong>.", "The fraction as written. Before anything else: the denominator cannot be zero, so <strong>x ≠ 2</strong>.") },
+        { tag: TX("Fatore", "Factor"), html: TX("O numerador é uma diferença de quadrados: x² − 4 = (x + 2)(x − 2). Veja <a href=\"produtos-notaveis.html\">produtos notáveis</a>.", "The numerator is a difference of squares: x² − 4 = (x + 2)(x − 2). See <a href=\"special-products.html\">special products</a>."),
           tex: `\\frac{(x + 2)${T(2, "(x - 2)")}}{${T(2, "(x - 2)")}}` },
-        { tag: "Corte o fator comum", html: "(x − 2) multiplica em cima e embaixo: dividir os dois por ele não muda a fração — desde que ele não seja zero.",
+        { tag: TX("Corte o fator comum", "Cancel the common factor"), html: TX("(x − 2) multiplica em cima e embaixo: dividir os dois por ele não muda a fração — desde que ele não seja zero.", "(x − 2) multiplies both the top and the bottom: dividing both by it does not change the fraction, as long as it is not zero."),
           tex: T(1, "x + 2") },
       ],
     },
@@ -71,10 +74,10 @@
       botao: "(2x + 6)/(x² + 3x)",
       proibidos: [0, -3],
       passos: [
-        { tex: "\\frac{2x + 6}{x^2 + 3x}", html: "O denominador x² + 3x = x(x + 3) zera em x = 0 e em x = −3: <strong>x ≠ 0 e x ≠ −3</strong>." },
-        { tag: "Fatore", html: "Ponha em evidência o que se repete: 2 em cima, x embaixo.",
+        { tex: "\\frac{2x + 6}{x^2 + 3x}", html: TX("O denominador x² + 3x = x(x + 3) zera em x = 0 e em x = −3: <strong>x ≠ 0 e x ≠ −3</strong>.", "The denominator x² + 3x = x(x + 3) is zero at x = 0 and at x = −3: <strong>x ≠ 0 and x ≠ −3</strong>.") },
+        { tag: TX("Fatore", "Factor"), html: TX("Ponha em evidência o que se repete: 2 em cima, x embaixo.", "Take out what repeats: 2 on top, x on the bottom."),
           tex: `\\frac{2${T(2, "(x + 3)")}}{x${T(2, "(x + 3)")}}` },
-        { tag: "Corte o fator comum", html: "Sobra 2 em cima e x embaixo. O x de baixo não corta com nada: em cima não há fator x.",
+        { tag: TX("Corte o fator comum", "Cancel the common factor"), html: TX("Sobra 2 em cima e x embaixo. O x de baixo não corta com nada: em cima não há fator x.", "2 is left on top and x on the bottom. The x on the bottom cancels with nothing: there is no factor x on top."),
           tex: T(1, "\\frac{2}{x}") },
       ],
     },
@@ -82,10 +85,10 @@
       botao: "(x² − 2x + 1)/(x² − 1)",
       proibidos: [1, -1],
       passos: [
-        { tex: "\\frac{x^2 - 2x + 1}{x^2 - 1}", html: "x² − 1 zera em x = 1 e em x = −1: <strong>x ≠ ±1</strong>." },
-        { tag: "Fatore", html: "Em cima, o quadrado da diferença: (x − 1)². Embaixo, diferença de quadrados: (x + 1)(x − 1).",
+        { tex: "\\frac{x^2 - 2x + 1}{x^2 - 1}", html: TX("x² − 1 zera em x = 1 e em x = −1: <strong>x ≠ ±1</strong>.", "x² − 1 is zero at x = 1 and at x = −1: <strong>x ≠ ±1</strong>.") },
+        { tag: TX("Fatore", "Factor"), html: TX("Em cima, o quadrado da diferença: (x − 1)². Embaixo, diferença de quadrados: (x + 1)(x − 1).", "On top, the square of a difference: (x − 1)². On the bottom, a difference of squares: (x + 1)(x − 1)."),
           tex: `\\frac{(x - 1)${T(2, "(x - 1)")}}{(x + 1)${T(2, "(x - 1)")}}` },
-        { tag: "Corte o fator comum", html: "Um (x − 1) de cima corta com o de baixo; o outro fica.",
+        { tag: TX("Corte o fator comum", "Cancel the common factor"), html: TX("Um (x − 1) de cima corta com o de baixo; o outro fica.", "One (x − 1) on top cancels with the one on the bottom; the other stays."),
           tex: T(1, "\\frac{x - 1}{x + 1}") },
       ],
     },
@@ -93,12 +96,12 @@
       botao: "3/(x − 2) − 1/(x + 2)",
       proibidos: [2, -2],
       passos: [
-        { tex: "\\frac{3}{x - 2} - \\frac{1}{x + 2}", html: "Uma subtração de frações: <strong>x ≠ 2 e x ≠ −2</strong>. Como nas <a href=\"fracoes.html\">frações numéricas</a>, é preciso um denominador comum." },
-        { tag: "Denominador comum", html: "Os denominadores não têm fator em comum, então o comum é o produto (x − 2)(x + 2). Cada fração é multiplicada em cima e embaixo pelo que falta nela.",
+        { tex: "\\frac{3}{x - 2} - \\frac{1}{x + 2}", html: TX("Uma subtração de frações: <strong>x ≠ 2 e x ≠ −2</strong>. Como nas <a href=\"fracoes.html\">frações numéricas</a>, é preciso um denominador comum.", "A subtraction of fractions: <strong>x ≠ 2 and x ≠ −2</strong>. As with <a href=\"fractions.html\">number fractions</a>, a common denominator is needed.") },
+        { tag: TX("Denominador comum", "Common denominator"), html: TX("Os denominadores não têm fator em comum, então o comum é o produto (x − 2)(x + 2). Cada fração é multiplicada em cima e embaixo pelo que falta nela.", "The denominators share no factor, so the common one is the product (x − 2)(x + 2). Each fraction is multiplied top and bottom by what it is missing."),
           tex: `\\frac{3${T(2, "(x + 2)")}}{(x - 2)(x + 2)} - \\frac{${T(2, "(x - 2)")}}{(x - 2)(x + 2)}` },
-        { tag: "Junte os numeradores", html: "Com o mesmo denominador, subtrai-se só em cima. O − na frente do segundo numerador troca os dois sinais dele.",
+        { tag: TX("Junte os numeradores", "Combine the numerators"), html: TX("Com o mesmo denominador, subtrai-se só em cima. O − na frente do segundo numerador troca os dois sinais dele.", "With the same denominator, you subtract only on top. The − in front of the second numerator flips both of its signs."),
           tex: `\\frac{3x + 6 ${T(5, "- x + 2")}}{(x - 2)(x + 2)}` },
-        { tag: "Simplifique", html: "Junte os semelhantes em cima e multiplique embaixo (é a diferença de quadrados).",
+        { tag: TX("Simplifique", "Simplify"), html: TX("Junte os semelhantes em cima e multiplique embaixo (é a diferença de quadrados).", "Combine like terms on top and multiply out the bottom (it is the difference of squares)."),
           tex: T(1, "\\frac{2x + 8}{x^2 - 4}") },
       ],
     },
@@ -106,25 +109,25 @@
     ex1: {
       proibidos: [-5],
       passos: [
-        { tex: "\\frac{x^2 - 25}{x + 5}", html: "A fração do exercício 1: x ≠ −5." },
-        { tag: "Fatore", html: "x² − 25 = (x + 5)(x − 5).", tex: `\\frac{${T(2, "(x + 5)")}(x - 5)}{${T(2, "(x + 5)")}}` },
-        { tag: "Corte o fator comum", html: "Sobra x − 5.", tex: T(1, "x - 5") },
+        { tex: "\\frac{x^2 - 25}{x + 5}", html: TX("A fração do exercício 1: x ≠ −5.", "The fraction from exercise 1: x ≠ −5.") },
+        { tag: TX("Fatore", "Factor"), html: TX("x² − 25 = (x + 5)(x − 5).", "x² − 25 = (x + 5)(x − 5)."), tex: `\\frac{${T(2, "(x + 5)")}(x - 5)}{${T(2, "(x + 5)")}}` },
+        { tag: TX("Corte o fator comum", "Cancel the common factor"), html: TX("Sobra x − 5.", "x − 5 is left."), tex: T(1, "x - 5") },
       ],
     },
     ex2: {
       proibidos: [0, 4],
       passos: [
-        { tex: "\\frac{3x^2 - 12x}{x^2 - 4x}", html: "A fração do exercício 2: x² − 4x = x(x − 4), então x ≠ 0 e x ≠ 4." },
-        { tag: "Fatore", html: "Em cima, 3x em evidência: 3x(x − 4). Embaixo, x(x − 4).", tex: `\\frac{3${T(2, "x(x - 4)")}}{${T(2, "x(x - 4)")}}` },
-        { tag: "Corte o fator comum", html: "Corta o x e corta o (x − 4): sobra 3, para todo x que não seja 0 nem 4.", tex: T(1, "3") },
+        { tex: "\\frac{3x^2 - 12x}{x^2 - 4x}", html: TX("A fração do exercício 2: x² − 4x = x(x − 4), então x ≠ 0 e x ≠ 4.", "The fraction from exercise 2: x² − 4x = x(x − 4), so x ≠ 0 and x ≠ 4.") },
+        { tag: TX("Fatore", "Factor"), html: TX("Em cima, 3x em evidência: 3x(x − 4). Embaixo, x(x − 4).", "On top, take out 3x: 3x(x − 4). On the bottom, x(x − 4)."), tex: `\\frac{3${T(2, "x(x - 4)")}}{${T(2, "x(x - 4)")}}` },
+        { tag: TX("Corte o fator comum", "Cancel the common factor"), html: TX("Corta o x e corta o (x − 4): sobra 3, para todo x que não seja 0 nem 4.", "The x cancels and the (x − 4) cancels: 3 is left, for every x other than 0 and 4."), tex: T(1, "3") },
       ],
     },
     ex3: {
       proibidos: [0, -1],
       passos: [
-        { tex: "\\frac{1}{x} + \\frac{1}{x + 1}", html: "A soma do exercício 3: x ≠ 0 e x ≠ −1." },
-        { tag: "Denominador comum", html: "O comum é x(x + 1).", tex: `\\frac{${T(2, "x + 1")}}{x(x + 1)} + \\frac{${T(2, "x")}}{x(x + 1)}` },
-        { tag: "Junte os numeradores", html: "x + 1 + x = 2x + 1.", tex: T(1, "\\frac{2x + 1}{x(x + 1)}") },
+        { tex: "\\frac{1}{x} + \\frac{1}{x + 1}", html: TX("A soma do exercício 3: x ≠ 0 e x ≠ −1.", "The sum from exercise 3: x ≠ 0 and x ≠ −1.") },
+        { tag: TX("Denominador comum", "Common denominator"), html: TX("O comum é x(x + 1).", "The common one is x(x + 1)."), tex: `\\frac{${T(2, "x + 1")}}{x(x + 1)} + \\frac{${T(2, "x")}}{x(x + 1)}` },
+        { tag: TX("Junte os numeradores", "Combine the numerators"), html: TX("x + 1 + x = 2x + 1.", "x + 1 + x = 2x + 1."), tex: T(1, "\\frac{2x + 1}{x(x + 1)}") },
       ],
     },
   };
@@ -138,7 +141,7 @@
     const W = 420, H = 420, M = 26, lo = -6, hi = 6;
     const X = v => M + (v - lo) / (hi - lo) * (W - 2 * M);
     const Y = v => H - M - (v - lo) / (hi - lo) * (H - 2 * M);
-    const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "plot reta-plot", role: "img", "aria-label": "Gráfico da fração, com o buraco onde ela não existe" });
+    const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "plot reta-plot", role: "img", "aria-label": TX("Gráfico da fração, com o buraco onde ela não existe", "Graph of the fraction, with the hole where it does not exist") });
     for (let v = lo; v <= hi; v++) {
       svg("line", { x1: X(v), x2: X(v), y1: Y(lo), y2: Y(hi), class: v === 0 ? "plot-axis is-x" : "plot-grid" }, g);
       svg("line", { x1: X(lo), x2: X(hi), y1: Y(v), y2: Y(v), class: v === 0 ? "plot-axis is-x" : "plot-grid" }, g);
@@ -219,15 +222,22 @@
         math(m, `\\displaystyle {${p.tex}}`);
         const v = valor(p.f, x);
         const vs = el("span", "step-val", v === null
-          ? `Com x = ${fmt(x)}, não existe: o denominador dá zero.`
-          : `Com x = ${fmt(x)}, vale ${fmt(v, 4)}.`);
+          ? TX(`Com x = ${fmt(x)}, não existe: o denominador dá zero.`, `With x = ${fmt(x)}, it does not exist: the denominator is zero.`)
+          : TX(`Com x = ${fmt(x)}, vale ${fmt(v, 4)}.`, `With x = ${fmt(x)}, it equals ${fmt(v, 4)}.`));
         li.append(s, m, vs);
         list.appendChild(li);
       });
       const vfim = valor(fim.f, x);
+      const conds = e.proibidos.map(h => `x ≠ ${fmt(h)}`).join(", ");
+      const lista = e.proibidos.map(h => fmt(h)).join(TX(" ou ", " or "));
       note.innerHTML = proibido
-        ? `<strong>x = ${fmt(x)} é proibido na fração original</strong>, mas a forma simplificada dá ${vfim === null ? "também uma divisão por zero" : fmt(vfim, 4)}. As duas são iguais em todo o resto, e diferentes só aí: no gráfico, a curva da original tem um <strong>buraco</strong> nesse ponto (a bolinha aberta). Por isso a resposta completa leva a condição (${e.proibidos.map(h => `x ≠ ${fmt(h)}`).join(", ")}).`
-        : `Todas as linhas valem ${fmt(valor(ini.f, x), 4)} com x = ${fmt(x)}: simplificar não muda o valor. Leve o slider até ${e.proibidos.map(h => fmt(h)).join(" ou ")} para ver o que acontece num x proibido.`;
+        ? (vfim === null
+          ? TX(`<strong>x = ${fmt(x)} é proibido na fração original</strong>, e a forma simplificada também dá uma divisão por zero: aqui não há buraco, há uma <strong>assíntota</strong> (a curva dispara para cima e para baixo). A resposta completa leva a condição (${conds}).`,
+              `<strong>x = ${fmt(x)} is not allowed in the original fraction</strong>, and the simplified form also divides by zero: there is no hole here but an <strong>asymptote</strong> (the curve shoots up and down). The complete answer carries the condition (${conds}).`)
+          : TX(`<strong>x = ${fmt(x)} é proibido na fração original</strong>, mas a forma simplificada dá ${fmt(vfim, 4)}. As duas são iguais em todo o resto, e diferentes só aí: no gráfico, a curva da original tem um <strong>buraco</strong> nesse ponto (a bolinha aberta). Por isso a resposta completa leva a condição (${conds}).`,
+              `<strong>x = ${fmt(x)} is not allowed in the original fraction</strong>, but the simplified form gives ${fmt(vfim, 4)}. The two are equal everywhere else and differ only there: on the graph, the original curve has a <strong>hole</strong> at that point (the open dot). That is why the complete answer carries the condition (${conds}).`))
+        : TX(`Todas as linhas valem ${fmt(valor(ini.f, x), 4)} com x = ${fmt(x)}: simplificar não muda o valor. Leve o slider até ${lista} para ver o que acontece num x proibido.`,
+            `Every line equals ${fmt(valor(ini.f, x), 4)} with x = ${fmt(x)}: simplifying does not change the value. Move the slider to ${lista} to see what happens at a forbidden x.`);
       saveParams({ ex, fx: x });
     }
 
@@ -248,7 +258,7 @@
       return {
         lhs: [`${fr(`2 \\cdot ${x} + 6`, `${x} + 3`)} = ${fr(2 * x + 6, x + 3)} = ${t(L)}`, L],
         rhs: [`2`, 2],
-        note: `2x + 6 = 2(x + 3): o fator (x + 3) está em cima e embaixo, e corta. Com x = ${x}, ${2 * x + 6} ÷ ${x + 3} = 2.`,
+        note: TX(`2x + 6 = 2(x + 3): o fator (x + 3) está em cima e embaixo, e corta. Com x = ${x}, ${2 * x + 6} ÷ ${x + 3} = 2.`, `2x + 6 = 2(x + 3): the factor (x + 3) is on top and on the bottom, and cancels. With x = ${x}, ${2 * x + 6} ÷ ${x + 3} = 2.`),
       };
     },
     soma({ x }) {
@@ -256,7 +266,7 @@
       return {
         lhs: [`${fr(1, x)} + ${fr(1, x + 1)} ${sg(L)} ${t(L)}`, L],
         rhs: [`${fr(`2 \\cdot ${x} + 1`, `${x} \\cdot ${x + 1}`)} = ${fr(2 * x + 1, x * (x + 1))} ${sg(R)} ${t(R)}`, R],
-        note: "O denominador comum é x(x + 1); cada numerador é multiplicado pelo que falta no seu denominador.",
+        note: TX("O denominador comum é x(x + 1); cada numerador é multiplicado pelo que falta no seu denominador.", "The common denominator is x(x + 1); each numerator is multiplied by what its denominator is missing."),
       };
     },
     mult({ x }) {
@@ -264,7 +274,7 @@
       return {
         lhs: [`${fr(x, x + 1)} \\cdot ${fr(x + 1, x + 2)} ${sg(L)} ${t(L)}`, L],
         rhs: [`${fr(x, x + 2)} ${sg(R)} ${t(R)}`, R],
-        note: "Numerador com numerador, denominador com denominador. O (x + 1) aparece em cima e embaixo e corta antes de multiplicar.",
+        note: TX("Numerador com numerador, denominador com denominador. O (x + 1) aparece em cima e embaixo e corta antes de multiplicar.", "Numerator times numerator, denominator times denominator. The (x + 1) appears on top and on the bottom and cancels before multiplying."),
       };
     },
     divide({ x }) {
@@ -272,7 +282,7 @@
       return {
         lhs: [`${fr(x, x + 1)} \\div ${fr(x, x + 2)} ${sg(L)} ${t(L)}`, L],
         rhs: [`${fr(x + 2, x + 1)} ${sg(R)} ${t(R)}`, R],
-        note: "Dividir é multiplicar pelo inverso: x/(x + 1) · (x + 2)/x, e o x corta.",
+        note: TX("Dividir é multiplicar pelo inverso da segunda fração; depois, o x de cima corta com o x de baixo.", "Dividing is multiplying by the reciprocal of the second fraction; then the x on top cancels with the x on the bottom."),
       };
     },
     erroParcela({ x }) {
@@ -280,7 +290,7 @@
       return {
         lhs: [`${fr(`${x} + 6`, `${x} + 2`)} = ${fr(x + 6, x + 2)} ${sg(L)} ${t(L)}`, L],
         rhs: [`${fr(6, 2)} = 3`, 3],
-        note: "O x não é fator: ele está somado. Só se corta o que multiplica o numerador inteiro e o denominador inteiro.",
+        note: TX("O x não é fator: ele está somado. Só se corta o que multiplica o numerador inteiro e o denominador inteiro.", "The x is not a factor: it is added. You can only cancel what multiplies the whole numerator and the whole denominator."),
       };
     },
     erroSoma({ x }) {
@@ -288,7 +298,7 @@
       return {
         lhs: [`${fr(1, x)} + ${fr(1, x + 1)} ${sg(L)} ${t(L)}`, L],
         rhs: [`${fr(2, `${x} + ${paren(x + 1)}`)} = ${fr(2, 2 * x + 1)} ${sg(R)} ${t(R)}`, R],
-        note: "Somar numerador com numerador e denominador com denominador não é somar frações — nem com números: 1/2 + 1/2 não é 2/4.",
+        note: TX("Somar numerador com numerador e denominador com denominador não é somar frações, nem com números: um meio mais um meio dá 1, e não dois quartos.", "Adding numerator to numerator and denominator to denominator is not adding fractions, not even with numbers: one half plus one half is 1, not two quarters."),
       };
     },
   };
