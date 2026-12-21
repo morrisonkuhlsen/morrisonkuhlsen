@@ -1,7 +1,7 @@
 ---
 layout: base
 title: My account — Lesson progress
-description: "Keep track of the Elementary math and Calculus lessons you have finished, save your progress in this browser and take it to other devices."
+description: "Track your progress across Math, Calculus and Statistics lessons, Weekly Problems, glossary flashcards and the Brai.la timer, in this browser or synced to your account."
 lang: en
 ref: minha-conta
 permalink: /en/my-account

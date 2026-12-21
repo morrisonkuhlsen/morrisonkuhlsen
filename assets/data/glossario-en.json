@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /assets/data/glossario-en.json
+sitemap: false
+---
+[{%- assign prim = true -%}{%- for v in site.data.glossario.en -%}{%- if v.termo and v.def and v.slug -%}{%- unless prim %},{% endunless -%}{"t":{{ v.termo | jsonify }},"d":{{ v.def | jsonify }},"s":{{ v.slug | jsonify }},"u":[{%- for r in v.veja -%}{%- unless forloop.first %},{% endunless -%}{{ r.u | jsonify }}{%- endfor -%}]}{%- assign prim = false -%}{%- endif -%}{%- endfor -%}]

@@ -7,7 +7,7 @@ ref: privacy-policy
 permalink: /pt/privacy-policy
 ---
 
-**Última atualização: 20 de dezembro de 2026**
+**Última atualização: 21 de dezembro de 2026**
 
 Esta página explica que dados o site Morrison Kuhlsen (morrisonkuhlsen.com) coleta quando você o visita, para que eles servem e o que você pode fazer para limitar essa coleta.
 
@@ -24,9 +24,10 @@ Alguns dados ficam salvos no armazenamento local do seu navegador (`localStorage
 *   a linguagem escolhida nos blocos de código (Julia, R ou Python);
 *   a sua escolha no aviso de cookies e se você já fechou outros avisos do site;
 *   as lições e os problemas do Problema Semanal que você marcou como concluídos, com a data, e a data da última revisão das lições que você marcar como revisadas;
+*   as páginas (lições, posts e fórmulas) que você salvou para ler depois, com título e data;
 *   a última página que você leu e o ponto em que parou, para o botão "Retomar";
-*   a sua meta semanal de lições;
-*   o resultado dos flashcards do glossário: os termos que você lembrou e os que ficaram para rever;
+*   a sua meta semanal de lições e o prazo escolhido para o bloco "Hora de revisar" (14, 30 ou 60 dias);
+*   o resultado dos flashcards do glossário: os termos lembrados, os marcados para rever e as datas da próxima revisão (repetição espaçada);
 *   se você usa o temporizador Brai.la: a duração escolhida para estudo e pausa, os ciclos concluídos e o tempo de estudo e de pausa de cada dia (até os últimos 30 dias);
 *   se você entrou numa conta, a sessão de login (item 3).
 
@@ -45,8 +46,9 @@ Você pode marcar as lições como concluídas e usar o painel de estudo sem cri
 *   as lições que você marcou como concluídas e a data de cada uma;
 *   a data da última revisão de cada lição, quando você usa o botão "Já revisei" no painel da conta;
 *   os problemas do Problema Semanal que você marcou como resolvidos;
+*   as páginas que você salvou para ler depois (endereço, título e data);
 *   as suas preferências de leitura (tema, tamanho do texto e linguagem dos blocos de código) e a sua meta semanal de lições;
-*   o resultado dos flashcards do glossário: a lista dos termos que você lembrou e dos que ficaram para rever;
+*   o resultado dos flashcards do glossário: a lista dos termos lembrados, dos marcados para rever e as datas de repetição espaçada;
 *   se você usa o temporizador Brai.la: a duração escolhida para estudo e pausa, os ciclos concluídos, os totais de tempo de estudo e de pausa e esses mesmos números por dia, dos últimos 30 dias;
 *   o idioma em que você criou a conta (português ou inglês), para os e-mails de acesso saírem nessa língua;
 *   o seu aceite dos [Termos de Uso](/pt/terms-of-use) e a sua escolha sobre os e-mails de novidades, cada um com a data e a versão dos termos. Guardamos também o histórico dessas escolhas (cada vez que você marca ou desmarca), para poder comprovar o consentimento, como a LGPD exige;

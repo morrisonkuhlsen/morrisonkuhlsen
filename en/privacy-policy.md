@@ -7,7 +7,7 @@ ref: privacy-policy
 permalink: /en/privacy-policy
 ---
 
-**Last updated: December 20, 2026**
+**Last updated: December 21, 2026**
 
 This page explains what data the Morrison Kuhlsen website (morrisonkuhlsen.com) collects when you visit it, what that data is used for, and what you can do to limit it.
 
@@ -24,9 +24,10 @@ Some data is saved in your browser's local storage (`localStorage`):
 *   the language chosen in code blocks (Julia, R or Python);
 *   your choice in the cookie notice and whether you have already closed other site notices;
 *   the lessons and Weekly Problems you marked as finished, with the date, and the date of your last review of the lessons you mark as reviewed;
+*   the pages (lessons, posts and formulas) you saved for later, with title and date;
 *   the last page you read and where you stopped, for the "Resume" button;
-*   your weekly lesson goal;
-*   your glossary flashcard results: the terms you remembered and those left to review;
+*   your weekly lesson goal and the interval chosen for "Time to review" (14, 30 or 60 days);
+*   your glossary flashcard results: the terms remembered, those marked for review and their spaced-repetition due dates;
 *   if you use the Brai.la timer: the study and break lengths you chose, the cycles completed and the study and break time of each day (up to the last 30 days);
 *   if you signed in to an account, the sign-in session (item 3).
 
@@ -45,8 +46,9 @@ You can mark lessons as finished and use the study dashboard without an account:
 *   the lessons you marked as finished and the date of each;
 *   the date of your last review of each lesson, when you use the "I reviewed it" button on the account dashboard;
 *   the Weekly Problems you marked as solved;
+*   the pages you saved for later (URL, title and date);
 *   your reading preferences (theme, text size and code-block language) and your weekly lesson goal;
-*   your glossary flashcard results: the list of terms you remembered and of those left to review;
+*   your glossary flashcard results: the list of terms remembered, those marked for review and their spaced-repetition dates;
 *   if you use the Brai.la timer: the study and break lengths you chose, the cycles completed, the total study and break time, and the same figures per day for the last 30 days;
 *   the language you signed up in (Portuguese or English), so that sign-in emails are sent in that language;
 *   your acceptance of the [Terms of Use](/en/terms-of-use) and your choice about news emails, each with the date and the version of the terms. We also keep the history of these choices (each time you tick or untick), so that we can prove consent, as the LGPD requires;

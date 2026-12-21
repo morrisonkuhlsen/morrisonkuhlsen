@@ -474,6 +474,9 @@ mjx-container[display="true"] {
 .rail__btn.is-done { border-color: var(--accent); color: var(--accent); }
 .rail__btn.is-done .rail__icon-copy { display: none; }
 .rail__btn.is-done .rail__icon-done { display: block; }
+.rail__btn--salvar svg { fill: none; }
+.rail__btn--salvar.is-salvo { border-color: var(--accent); color: var(--accent); }
+.rail__btn--salvar.is-salvo svg { fill: currentColor; }
 
 /* Escala de leitura, controlada pela barra e guardada por visitante. */
 .prose { font-size: calc(var(--step-0) * var(--prose-scale, 1)); }

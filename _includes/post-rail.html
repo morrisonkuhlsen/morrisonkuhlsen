@@ -42,6 +42,12 @@
     <svg class="rail__icon-done" aria-hidden="true"><use href="#i-check"></use></svg>
   </button>
 
+  <button class="rail__btn rail__btn--salvar" type="button" data-rail-salvar aria-pressed="false"
+          title="{% if lang == 'en' %}Save for later{% else %}Salvar para ler depois{% endif %}"
+          aria-label="{% if lang == 'en' %}Save for later{% else %}Salvar para ler depois{% endif %}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+  </button>
+
   <div class="rail__sizes" role="group" aria-label="{{ t_size }}">
     <button class="rail__btn rail__btn--text" type="button" data-rail-font="-1"
             title="{{ t_smaller }}" aria-label="{{ t_smaller }}">A<span>−</span></button>

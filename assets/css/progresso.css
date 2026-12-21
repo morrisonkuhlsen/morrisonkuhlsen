@@ -54,6 +54,50 @@
 }
 .mk-progresso__botao[aria-pressed="true"] .mk-progresso__caixa::before { content: "✓"; font-weight: 700; }
 
+.mk-progresso__salvar {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .52rem .85rem;
+  border: 1px solid var(--border, var(--line, #ccc));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, var(--ink-soft, #6e6e6e));
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mk-progresso__salvar svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mk-progresso__salvar:hover {
+  border-color: var(--tone-1, var(--accent, #2540d8));
+  color: var(--tone-1, var(--accent, #2540d8));
+}
+
+.mk-progresso__salvar:focus-visible {
+  outline: 2px solid var(--tone-1, var(--accent, #2540d8));
+  outline-offset: 2px;
+}
+
+.mk-progresso__salvar[aria-pressed="true"] {
+  border-color: var(--tone-1, var(--accent, #2540d8));
+  color: var(--tone-1, var(--accent, #2540d8));
+}
+
+.mk-progresso__salvar[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
 .mk-progresso__link {
   color: var(--text-muted, var(--ink-soft, #6e6e6e));
   font-size: .9rem;

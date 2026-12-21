@@ -6473,6 +6473,14 @@
   // Exemplos resolvidos fixos, escritos direto no HTML (L'Hôpital).
   document.querySelectorAll(".worked [data-tex]").forEach(el => math(el, "\\displaystyle " + el.dataset.tex));
 
-  if (document.querySelector(".formula-wrap")) initFormula();
+  if (document.querySelector(".formula-wrap")) {
+    initFormula();
+    if (!window.Progresso && !document.querySelector('script[src="/assets/js/progresso.js"]')) {
+      const s = document.createElement("script");
+      s.src = "/assets/js/progresso.js";
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  }
   else if (document.getElementById("filtro")) initIndex();
 })();

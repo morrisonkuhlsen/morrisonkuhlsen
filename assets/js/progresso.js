@@ -39,6 +39,12 @@ window.Progresso = (() => {
   const CHAVE_REVISOES = "mk-revisoes";
   // Última lição aberta (para "Retomar leitura" na página da conta).
   const CHAVE_ULTIMA = "mk-ultima";
+  // Páginas salvas para ler/revisar depois ("Salvos para ler").
+  const CHAVE_SALVOS = "mk-salvos";
+  // Registro de remoções locais e do último conjunto sincronizado, para que
+  // desmarcar uma lição num aparelho não a faça voltar de outro.
+  const CHAVE_REMOVIDAS = "mk-removidas";
+  const CHAVE_SINCRONIZADAS = "mk-sincronizadas";
   const CHAVE_SESSAO = "mk-sessao";
   // O mesmo formato do check pagina_formato em supabase/schema.sql.
   const FORMATO = /^\/[a-z0-9/_.-]+$/;
@@ -166,8 +172,38 @@ window.Progresso = (() => {
     return (data && data.session && data.session.user) || null;
   }
 
-  // Baixa o progresso da conta, junta com o deste navegador e envia o que só
-  // existia aqui (ou tinha data mais antiga aqui).
+  function lerRemovidas() {
+    try {
+      const bruto = JSON.parse(localStorage.getItem(CHAVE_REMOVIDAS) || "{}");
+      const limpo = {};
+      if (bruto && typeof bruto === "object" && !Array.isArray(bruto)) {
+        for (const [p, d] of Object.entries(bruto)) if (paginaValida(p) && dataValida(d)) limpo[p] = d;
+      }
+      return limpo;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function gravarRemovidas(obj) {
+    try { localStorage.setItem(CHAVE_REMOVIDAS, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function lerSincronizadas() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(CHAVE_SINCRONIZADAS) || "[]");
+      return new Set(Array.isArray(arr) ? arr.filter(paginaValida) : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function gravarSincronizadas(setOuArr) {
+    try { localStorage.setItem(CHAVE_SINCRONIZADAS, JSON.stringify([...setOuArr])); } catch (e) {}
+  }
+
+  // Baixa o progresso da conta, concilia remoções locais/remotas, junta o que
+  // só existia aqui e envia as diferenças.
   async function sincronizar() {
     const c = await cliente();
     if (!c || !(await usuario())) return { conectado: false };
@@ -180,7 +216,35 @@ window.Progresso = (() => {
       remoto[r.pagina] = r.concluida_em;
       if (r.revisada_em) remotoRev[r.pagina] = r.revisada_em;
     }
+
+    // 1) Aplica remoções feitas localmente enquanto offline.
+    const removidas = lerRemovidas();
+    const apagarRemoto = [];
+    for (const [p, dDel] of Object.entries(removidas)) {
+      if (p in remoto) {
+        if (Date.parse(remoto[p]) <= Date.parse(dDel)) {
+          apagarRemoto.push(p);
+          delete remoto[p];
+          delete remotoRev[p];
+        }
+      }
+    }
+    if (apagarRemoto.length) {
+      const { error: eDel } = await c.from("progresso").delete().in("pagina", apagarRemoto);
+      if (eDel) throw eDel;
+    }
+    if (Object.keys(removidas).length) gravarRemovidas({});
+
+    // 2) Se uma página estava sincronizada antes e sumiu do servidor, foi
+    //    desmarcada em outro aparelho: remove do local em vez de reenviar.
+    const sincronizadasAntes = lerSincronizadas();
     const local = ler();
+    for (const p of Object.keys(local)) {
+      if (!(p in remoto) && sincronizadasAntes.has(p)) {
+        delete local[p];
+      }
+    }
+
     const juntos = unir(remoto, local);
     // Revisão só vale para lição concluída.
     const revisoes = {};
@@ -196,6 +260,7 @@ window.Progresso = (() => {
       const { error: e2 } = await c.from("progresso").upsert(enviar, { onConflict: "user_id,pagina" });
       if (e2) throw e2;
     }
+    gravarSincronizadas(Object.keys(juntos));
     gravarRevisoes(revisoes);
     gravar(juntos);
     return { conectado: true, enviados: enviar.length, total: Object.keys(juntos).length };
@@ -206,9 +271,17 @@ window.Progresso = (() => {
   async function marcar(pagina, feito) {
     if (!paginaValida(pagina)) return;
     const local = ler();
-    if (feito) local[pagina] = local[pagina] || new Date().toISOString();
-    else delete local[pagina];
-    if (!feito) {
+    const removidas = lerRemovidas();
+    const sincronizadas = lerSincronizadas();
+    if (feito) {
+      local[pagina] = local[pagina] || new Date().toISOString();
+      if (pagina in removidas) { delete removidas[pagina]; gravarRemovidas(removidas); }
+      if (sincronizadas.has(pagina)) { sincronizadas.delete(pagina); gravarSincronizadas(sincronizadas); }
+    } else {
+      delete local[pagina];
+      removidas[pagina] = new Date().toISOString();
+      gravarRemovidas(removidas);
+      if (sincronizadas.has(pagina)) { sincronizadas.delete(pagina); gravarSincronizadas(sincronizadas); }
       const rev = lerRevisoes();
       if (pagina in rev) { delete rev[pagina]; gravarRevisoes(rev); }
     }
@@ -220,6 +293,14 @@ window.Progresso = (() => {
       ? await c.from("progresso").upsert({ pagina, concluida_em: local[pagina] }, { onConflict: "user_id,pagina" })
       : await c.from("progresso").delete().eq("pagina", pagina);
     if (r.error) throw r.error;
+    // Operação confirmada no servidor: atualiza o estado de sincronização.
+    if (feito) {
+      sincronizadas.add(pagina);
+      gravarSincronizadas(sincronizadas);
+    } else if (pagina in removidas) {
+      delete removidas[pagina];
+      gravarRemovidas(removidas);
+    }
   }
 
   // "Já revisei": grava agora como data da última revisão. Só para lição
@@ -283,12 +364,196 @@ window.Progresso = (() => {
     window.addEventListener("pagehide", salvar);
   }
 
-  // ─── Botão nas lições ────────────────────────────────────────────────────
+  // ─── Salvos para ler (favoritos) ─────────────────────────────────────────
+  function sanitizarSalvos(bruto) {
+    const limpo = {};
+    if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) return limpo;
+    const entradas = Object.entries(bruto)
+      .filter(([u, v]) => paginaValida(u) && v && typeof v === "object" && dataValida(v.em))
+      .sort((a, b) => Date.parse(b[1].em) - Date.parse(a[1].em))
+      .slice(0, 100);
+    for (const [u, v] of entradas) {
+      const tit = typeof v.t === "string" && v.t.trim() ? v.t.trim().slice(0, 140) : u;
+      limpo[u] = { t: tit, em: new Date(v.em).toISOString() };
+    }
+    return limpo;
+  }
+
+  function lerSalvos() {
+    try { return sanitizarSalvos(JSON.parse(localStorage.getItem(CHAVE_SALVOS) || "{}")); }
+    catch (e) { return {}; }
+  }
+
+  function gravarSalvos(obj) {
+    try {
+      localStorage.setItem(CHAVE_SALVOS, JSON.stringify(sanitizarSalvos(obj)));
+    } catch (e) {
+      return false;
+    }
+    document.dispatchEvent(new CustomEvent("mk-progresso"));
+    return true;
+  }
+
+  function mesclarSalvos(a, b) {
+    const x = sanitizarSalvos(a);
+    const y = sanitizarSalvos(b);
+    const r = { ...x };
+    for (const [u, v] of Object.entries(y)) {
+      if (!(u in r) || Date.parse(v.em) > Date.parse(r[u].em)) r[u] = v;
+    }
+    return sanitizarSalvos(r);
+  }
+
+  async function alternarSalvo(pagina, titulo) {
+    if (!paginaValida(pagina)) return false;
+    const salvos = lerSalvos();
+    const salvarAgora = !(pagina in salvos);
+    if (salvarAgora) {
+      const h1 = document.querySelector("h1");
+      const tit = (titulo || (h1 && h1.textContent) || document.title || pagina).trim().split(" | ")[0].slice(0, 140);
+      salvos[pagina] = { t: tit, em: new Date().toISOString() };
+    } else {
+      delete salvos[pagina];
+    }
+    if (!gravarSalvos(salvos)) throw new Error("local");
+    if (temSessao() && configurado()) {
+      try { await dados.gravarNuvem({ salvos: lerSalvos() }); } catch (e) {}
+    }
+    return salvarAgora;
+  }
+
+  // ─── Armazenamento em nuvem fora do JWT (tabela public.dados_usuario) ────
+  // Guarda braila, cards e salvos numa tabela própria com RLS, mantendo o JWT
+  // leve. Se a tabela ainda não tiver sido criada no Supabase, cai de volta
+  // para user_metadata automaticamente sem quebrar nada.
+  const dados = (() => {
+    let tabelaOk = null;
+    const limposJwt = new Set();
+    const isTabelaAusente = err => Boolean(err && (
+      err.code === "42P01"
+      || err.code === "PGRST205"
+      || /dados_usuario/i.test(String(err.message || ""))
+    ));
+    const temDadosObj = v => Boolean(v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length > 0);
+
+    async function lerNuvem(uOpt) {
+      if (!configurado()) return null;
+      const c = await cliente();
+      const u = uOpt || (c && (await usuario()));
+      if (!c || !u) return null;
+      const md = u.user_metadata || {};
+      if (tabelaOk !== false) {
+        const { data, error } = await c.from("dados_usuario").select("braila, cards, salvos").maybeSingle();
+        if (!error) {
+          tabelaOk = true;
+          const row = data || {};
+          return {
+            braila: temDadosObj(row.braila) ? row.braila : (temDadosObj(md.braila) ? md.braila : null),
+            cards: temDadosObj(row.cards) ? row.cards : (temDadosObj(md.cards) ? md.cards : null),
+            salvos: temDadosObj(row.salvos) ? row.salvos : (temDadosObj(md.salvos) ? md.salvos : null),
+            legadoJwt: Boolean(md.braila || md.cards || md.salvos),
+            origem: "tabela",
+          };
+        }
+        if (isTabelaAusente(error)) tabelaOk = false;
+      }
+      return {
+        braila: temDadosObj(md.braila) ? md.braila : null,
+        cards: temDadosObj(md.cards) ? md.cards : null,
+        salvos: temDadosObj(md.salvos) ? md.salvos : null,
+        legadoJwt: false,
+        origem: "metadata",
+      };
+    }
+
+    async function gravarNuvem(parcial) {
+      if (!configurado() || !parcial || typeof parcial !== "object") return false;
+      const c = await cliente();
+      const u = c && (await usuario());
+      if (!c || !u) return false;
+      const campos = {};
+      for (const k of ["braila", "cards", "salvos"]) {
+        if (k in parcial && parcial[k] && typeof parcial[k] === "object") campos[k] = parcial[k];
+      }
+      if (!Object.keys(campos).length) return true;
+
+      if (tabelaOk !== false) {
+        const { error } = await c.from("dados_usuario").upsert({ user_id: u.id, ...campos }, { onConflict: "user_id" });
+        if (!error) {
+          tabelaOk = true;
+          const md = u.user_metadata || {};
+          const limpar = {};
+          for (const k of ["braila", "cards", "salvos"]) {
+            if (md[k] && k in campos && !limposJwt.has(k)) {
+              limpar[k] = null;
+              limposJwt.add(k);
+            }
+          }
+          if (Object.keys(limpar).length) {
+            c.auth.updateUser({ data: limpar }).catch(() => {});
+          }
+          return true;
+        }
+        if (isTabelaAusente(error)) tabelaOk = false;
+        else throw error;
+      }
+      const { error: eMeta } = await c.auth.updateUser({ data: campos });
+      if (eMeta) throw eMeta;
+      return true;
+    }
+
+    function _resetEstado() { tabelaOk = null; limposJwt.clear(); }
+
+    return { lerNuvem, gravarNuvem, _resetEstado };
+  })();
+
+  // Lê o caminho da versão na outra língua (PT <-> EN) pelo <link hreflang>.
+  function paginaAlternativa() {
+    const alvo = EN ? "pt-BR" : "en";
+    const link = document.querySelector(`link[rel="alternate"][hreflang="${alvo}"]`)
+      || (!EN ? null : document.querySelector('link[rel="alternate"][hreflang="pt"]'));
+    if (!link) return null;
+    try {
+      const path = new URL(link.getAttribute("href"), location.origin).pathname;
+      return paginaValida(path) && path !== location.pathname ? path : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // ─── Botão nas lições (e salvar em posts) ────────────────────────────────
+  function ligarBotaoSalvarRail() {
+    const bt = document.querySelector("[data-rail-salvar]");
+    const pagina = location.pathname;
+    if (!bt || !paginaValida(pagina) || bt.dataset.salvoLigado) return;
+    bt.dataset.salvoLigado = "1";
+    const pintar = () => {
+      const ativo = pagina in lerSalvos();
+      bt.setAttribute("aria-pressed", String(ativo));
+      bt.classList.toggle("is-salvo", ativo);
+      const lbl = ativo ? t("Remover dos salvos", "Remove bookmark") : t("Salvar para ler depois", "Save for later");
+      bt.title = lbl;
+      bt.setAttribute("aria-label", lbl);
+    };
+    bt.addEventListener("click", async () => {
+      bt.disabled = true;
+      try { await alternarSalvo(pagina); } catch (e) {}
+      bt.disabled = false;
+      pintar();
+    });
+    window.addEventListener("storage", e => { if (e.key === CHAVE_SALVOS) pintar(); });
+    document.addEventListener("mk-progresso", pintar);
+    pintar();
+  }
+
   function botao() {
+    ligarBotaoSalvarRail();
     const main = document.querySelector("main.card") || document.querySelector(".reading > .prose");
     const pagina = location.pathname;
     if (!main || !paginaValida(pagina) || main.querySelector(".mk-progresso")) return;
-    registrarUltima(pagina);
+    const eFormula = pagina.startsWith("/formulas/") || pagina.startsWith("/en/formulas/");
+    if (!eFormula) registrarUltima(pagina);
+    const alt = paginaAlternativa();
 
     if (!document.querySelector(`link[href="${CSS}"]`)) {
       const css = document.createElement("link");
@@ -299,41 +564,80 @@ window.Progresso = (() => {
 
     const caixa = document.createElement("div");
     caixa.className = "mk-progresso";
-    // O rótulo não muda: quem diz se está marcado é o aria-pressed (e o ✓ na tela).
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "mk-progresso__botao";
-    b.innerHTML = `<span class="mk-progresso__caixa" aria-hidden="true"></span><span></span>`;
-    b.lastChild.textContent = t("Concluí esta lição", "I finished this lesson");
+
+    let b = null;
+    if (!eFormula) {
+      // O rótulo não muda: quem diz se está marcado é o aria-pressed (e o ✓ na tela).
+      b = document.createElement("button");
+      b.type = "button";
+      b.className = "mk-progresso__botao";
+      b.innerHTML = `<span class="mk-progresso__caixa" aria-hidden="true"></span><span></span>`;
+      b.lastChild.textContent = t("Concluí esta lição", "I finished this lesson");
+    }
+
+    const bSalvar = document.createElement("button");
+    bSalvar.type = "button";
+    bSalvar.className = "mk-progresso__salvar";
+    bSalvar.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span></span>`;
+
     const aviso = document.createElement("p");
     aviso.className = "mk-progresso__aviso";
     aviso.setAttribute("role", "status");
     const link = document.createElement("a");
     link.className = "mk-progresso__link";
     link.href = CONTA;
-    link.textContent = t("Meu progresso", "My progress");
-    caixa.append(b, link, aviso);
+    link.textContent = eFormula ? t("Minha conta", "My account") : t("Meu progresso", "My progress");
+    if (b) caixa.append(b, bSalvar, link, aviso);
+    else caixa.append(bSalvar, link, aviso);
 
     const pager = main.querySelector("nav.pager");
     if (pager) pager.before(caixa);
     else main.appendChild(caixa);
 
-    const pintar = () => b.setAttribute("aria-pressed", String(pagina in ler()));
-    b.addEventListener("click", async () => {
-      const feito = !(pagina in ler());
+    const estaFeita = () => {
+      const p = ler();
+      return (pagina in p) || Boolean(alt && (alt in p));
+    };
+    const pintar = () => {
+      if (b) b.setAttribute("aria-pressed", String(estaFeita()));
+      const salvo = (pagina in lerSalvos()) || Boolean(alt && (alt in lerSalvos()));
+      bSalvar.setAttribute("aria-pressed", String(salvo));
+      bSalvar.lastChild.textContent = salvo ? t("Salvo", "Saved") : t("Salvar para ler", "Save for later");
+    };
+    if (b) {
+      b.addEventListener("click", async () => {
+        const feito = !estaFeita();
+        aviso.textContent = "";
+        try {
+          await marcar(pagina, feito);
+          if (!feito && alt && (alt in ler())) await marcar(alt, false);
+          aviso.textContent = feito ? t("Lição marcada como concluída.", "Lesson marked as finished.") : t("Marcação retirada.", "Mark removed.");
+        } catch (e) {
+          aviso.textContent = e && e.message === "local"
+            ? t("Não deu para salvar: este navegador não deixa o site guardar dados (navegação privada?).", "Could not save: this browser does not let the site store data (private browsing?).")
+            : t("Salvo neste navegador, mas a conta não respondeu. Abra Meu progresso para sincronizar.", "Saved in this browser, but your account did not respond. Open My progress to sync.");
+        }
+        pintar();
+      });
+    }
+    bSalvar.addEventListener("click", async () => {
       aviso.textContent = "";
       try {
-        await marcar(pagina, feito);
-        aviso.textContent = feito ? t("Lição marcada como concluída.", "Lesson marked as finished.") : t("Marcação retirada.", "Mark removed.");
+        const s = lerSalvos();
+        if (alt && !(pagina in s) && (alt in s)) {
+          await alternarSalvo(alt);
+          aviso.textContent = t("Removido dos salvos.", "Removed from saved.");
+        } else {
+          const salvou = await alternarSalvo(pagina);
+          aviso.textContent = salvou ? t("Salvo na sua lista de leitura.", "Saved to your reading list.") : t("Removido dos salvos.", "Removed from saved.");
+        }
       } catch (e) {
-        aviso.textContent = e && e.message === "local"
-          ? t("Não deu para salvar: este navegador não deixa o site guardar dados (navegação privada?).", "Could not save: this browser does not let the site store data (private browsing?).")
-          : t("Salvo neste navegador, mas a conta não respondeu. Abra Meu progresso para sincronizar.", "Saved in this browser, but your account did not respond. Open My progress to sync.");
+        aviso.textContent = t("Não foi possível salvar neste navegador.", "Could not save in this browser.");
       }
       pintar();
     });
-    // Outra aba marcou ou desmarcou.
-    window.addEventListener("storage", e => { if (e.key === CHAVE_LOCAL) pintar(); });
+    // Outra aba marcou, desmarcou ou salvou.
+    window.addEventListener("storage", e => { if (e.key === CHAVE_LOCAL || e.key === CHAVE_SALVOS) pintar(); });
     document.addEventListener("mk-progresso", pintar);
     pintar();
     // Com sessão aberta, traz o que foi marcado em outro aparelho.
@@ -347,8 +651,25 @@ window.Progresso = (() => {
     const CHAVE_TIMER = "braila.timer.v1";
     const CHAVE_STATS = "braila.stats.v1";
     const CHAVE_RUN = "braila.run.v1";
+    const CHAVE_TEMA = "braila.theme.v1";
+    const CHAVE_META_FOCO = "braila.goal.v1";
+    const TEMAS = ["forest", "rain", "aurora", "city"];
+    const SONS = {
+      wolf: "/braila/assets/wolf-DeRfEwxl.mp3",
+      beep: "/braila/assets/beep-BjcmDGxU.mp3",
+    };
     const DIA_RE = /^\d{4}-\d{2}-\d{2}$/;
     const MAX_AUSENCIA_MS = 6 * 3600 * 1000;
+
+    function formatarDuracao(seg, curto = true) {
+      const total = Math.max(0, Math.floor(seg || 0));
+      if (total === 0) return curto ? "0m" : "0 min";
+      if (total < 60) return `${total}s`;
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      if (h > 0) return m > 0 ? `${h}h ${String(m).padStart(2, "0")}m` : `${h}h`;
+      return curto ? `${m}m` : `${m} min`;
+    }
 
     const clampInt = (v, lo, hi, fb) => {
       const n = Math.floor(Number(v));
@@ -379,30 +700,230 @@ window.Progresso = (() => {
       try { localStorage.setItem(CHAVE_TIMER, JSON.stringify(obj)); } catch (e) {}
     }
 
-    function lerStats() {
-      const res = { s: 0, b: 0, sc: 0, bc: 0, d: {} };
-      try {
-        const bruto = JSON.parse(localStorage.getItem(CHAVE_STATS) || "{}");
-        if (bruto && typeof bruto === "object" && !Array.isArray(bruto)) {
-          if (bruto.d && typeof bruto.d === "object" && !Array.isArray(bruto.d)) {
-            for (const k of Object.keys(bruto.d).filter(x => DIA_RE.test(x)).sort().slice(-30)) {
-              const a = bruto.d[k];
-              if (!Array.isArray(a)) continue;
-              const s = clampInt(a[0], 0, 86400, 0);
-              const b = clampInt(a[1], 0, 86400, 0);
-              const c = clampInt(a[2], 0, 500, 0);
-              if (s > 0 || b > 0 || c > 0) res.d[k] = [s, b, c];
-            }
-          }
-          let ss = 0, sb = 0, sc = 0;
-          for (const [s, b, c] of Object.values(res.d)) { ss += s; sb += b; sc += c; }
-          res.s = Math.max(clampInt(bruto.s, 0, 1e9, 0), ss);
-          res.b = Math.max(clampInt(bruto.b, 0, 1e9, 0), sb);
-          res.sc = Math.max(clampInt(bruto.sc, 0, 1e6, 0), sc);
-          res.bc = clampInt(bruto.bc, 0, 1e6, 0);
+    function sanitizarTopicos(bruto) {
+      const out = {};
+      if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) return out;
+      const entradas = Object.entries(bruto)
+        .filter(([, v]) => v && typeof v === "object" && typeof v.n === "string" && v.n.trim())
+        .map(([k, v]) => {
+          const nome = v.n.trim().slice(0, 48);
+          const chave = (typeof k === "string" && k.trim() ? k : nome)
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "topico";
+          const s = clampInt(v.s, 0, 1e9, 0);
+          const c = clampInt(v.c, 0, 1e6, 0);
+          const d = clampInt(v.d, 1, 9999, 1);
+          const l = clampInt(v.l, 0, 4102444800, 0);
+          const ld = typeof v.ld === "string" && DIA_RE.test(v.ld) ? v.ld : "";
+          return [chave, { n: nome, s, c, d, l, ld }];
+        })
+        .sort((a, b) => (b[1].l - a[1].l) || (b[1].s - a[1].s))
+        .slice(0, 40);
+      for (const [k, v] of entradas) out[k] = v;
+      return out;
+    }
+
+    function mesclarTopicos(a, b) {
+      const x = sanitizarTopicos(a);
+      const y = sanitizarTopicos(b);
+      const ks = [...new Set([...Object.keys(x), ...Object.keys(y)])];
+      const out = {};
+      for (const k of ks) {
+        const xv = x[k], yv = y[k];
+        if (xv && yv) {
+          const maisRec = xv.l >= yv.l ? xv : yv;
+          out[k] = {
+            n: maisRec.n,
+            s: Math.max(xv.s, yv.s),
+            c: Math.max(xv.c, yv.c),
+            d: Math.max(xv.d, yv.d),
+            l: Math.max(xv.l, yv.l),
+            ld: xv.ld >= yv.ld ? xv.ld : yv.ld,
+          };
+        } else {
+          out[k] = xv || yv;
         }
-      } catch (e) {}
+      }
+      return sanitizarTopicos(out);
+    }
+
+    function sanitizarStats(bruto) {
+      const res = { s: 0, b: 0, sc: 0, bc: 0, d: {}, h: new Array(24).fill(0), hd: {}, tp: {} };
+      if (bruto && typeof bruto === "object" && !Array.isArray(bruto)) {
+        if (bruto.d && typeof bruto.d === "object" && !Array.isArray(bruto.d)) {
+          for (const k of Object.keys(bruto.d).filter(x => DIA_RE.test(x)).sort().slice(-30)) {
+            const a = bruto.d[k];
+            if (!Array.isArray(a)) continue;
+            const s = clampInt(a[0], 0, 86400, 0);
+            const b = clampInt(a[1], 0, 86400, 0);
+            const c = clampInt(a[2], 0, 500, 0);
+            if (s > 0 || b > 0 || c > 0) res.d[k] = [s, b, c];
+          }
+        }
+        const somaH = new Array(24).fill(0);
+        if (bruto.hd && typeof bruto.hd === "object" && !Array.isArray(bruto.hd)) {
+          for (const k of Object.keys(bruto.hd).filter(x => DIA_RE.test(x)).sort().slice(-30)) {
+            const mapa = bruto.hd[k];
+            if (!mapa || typeof mapa !== "object" || Array.isArray(mapa)) continue;
+            const limpoDia = {};
+            for (const [hrStr, val] of Object.entries(mapa)) {
+              const hr = parseInt(hrStr, 10);
+              if (!Number.isInteger(hr) || hr < 0 || hr > 23) continue;
+              const seg = clampInt(val, 0, 3600, 0);
+              if (seg > 0) {
+                limpoDia[String(hr)] = seg;
+                somaH[hr] += seg;
+              }
+            }
+            if (Object.keys(limpoDia).length) res.hd[k] = limpoDia;
+          }
+        }
+        for (let hr = 0; hr < 24; hr++) {
+          const brutoH = Array.isArray(bruto.h) ? clampInt(bruto.h[hr], 0, 1e9, 0) : 0;
+          res.h[hr] = Math.max(brutoH, somaH[hr]);
+        }
+        res.tp = sanitizarTopicos(bruto.tp);
+        let ss = 0, sb = 0, sc = 0;
+        for (const [s, b, c] of Object.values(res.d)) { ss += s; sb += b; sc += c; }
+        res.s = Math.max(clampInt(bruto.s, 0, 1e9, 0), ss);
+        res.b = Math.max(clampInt(bruto.b, 0, 1e9, 0), sb);
+        res.sc = Math.max(clampInt(bruto.sc, 0, 1e6, 0), sc);
+        res.bc = clampInt(bruto.bc, 0, 1e6, 0);
+      }
       return res;
+    }
+
+    function mesclarStats(a, b) {
+      const x = sanitizarStats(a);
+      const y = sanitizarStats(b);
+      const ks = [...new Set([...Object.keys(x.d), ...Object.keys(y.d)])].sort().slice(-30);
+      const d = {};
+      let ss = 0, sb = 0, sc = 0;
+      for (const k of ks) {
+        const xa = x.d[k] || [0, 0, 0];
+        const ya = y.d[k] || [0, 0, 0];
+        const s = Math.max(xa[0], ya[0]);
+        const br = Math.max(xa[1], ya[1]);
+        const c = Math.max(xa[2], ya[2]);
+        if (s > 0 || br > 0 || c > 0) { d[k] = [s, br, c]; ss += s; sb += br; sc += c; }
+      }
+      const hks = [...new Set([...Object.keys(x.hd), ...Object.keys(y.hd)])].sort().slice(-30);
+      const hd = {};
+      const somaH = new Array(24).fill(0);
+      for (const k of hks) {
+        const xm = x.hd[k] || {};
+        const ym = y.hd[k] || {};
+        const dia = {};
+        for (let hr = 0; hr < 24; hr++) {
+          const key = String(hr);
+          const v = Math.max(xm[key] || 0, ym[key] || 0);
+          if (v > 0) { dia[key] = Math.min(3600, v); somaH[hr] += dia[key]; }
+        }
+        if (Object.keys(dia).length) hd[k] = dia;
+      }
+      const h = new Array(24).fill(0);
+      for (let hr = 0; hr < 24; hr++) {
+        h[hr] = Math.max(x.h[hr] || 0, y.h[hr] || 0, somaH[hr]);
+      }
+      const tp = mesclarTopicos(x.tp, y.tp);
+      return { s: Math.max(x.s, y.s, ss), b: Math.max(x.b, y.b, sb), sc: Math.max(x.sc, y.sc, sc), bc: Math.max(x.bc, y.bc), d, h, hd, tp };
+    }
+
+    function lerStats() {
+      try { return sanitizarStats(JSON.parse(localStorage.getItem(CHAVE_STATS) || "{}")); }
+      catch (e) { return sanitizarStats(null); }
+    }
+
+    function lerTema() {
+      try {
+        const v = localStorage.getItem(CHAVE_TEMA);
+        return TEMAS.includes(v) ? v : "forest";
+      } catch (e) { return "forest"; }
+    }
+
+    function gravarTema(tm) {
+      if (!TEMAS.includes(tm)) return;
+      try { localStorage.setItem(CHAVE_TEMA, tm); } catch (e) {}
+    }
+
+    function lerMetaFoco() {
+      try { return clampInt(localStorage.getItem(CHAVE_META_FOCO), 0, 3600, 0); }
+      catch (e) { return 0; }
+    }
+
+    function gravarMetaFoco(min) {
+      const limpo = clampInt(min, 0, 3600, 0);
+      try { localStorage.setItem(CHAVE_META_FOCO, String(limpo)); } catch (e) {}
+      return limpo;
+    }
+
+    // Soma segundos de estudo desde segunda-feira 00:00 da semana atual até hoje.
+    function focoSemanaAtual(statsObj, agoraMs = Date.now()) {
+      const st = sanitizarStats(statsObj);
+      const dt = new Date(agoraMs);
+      dt.setHours(12, 0, 0, 0);
+      const diaSem = dt.getDay(); // 0=dom, 1=seg..6=sab
+      const diasDesdeSeg = diaSem === 0 ? 6 : diaSem - 1;
+      let total = 0;
+      for (let i = 0; i <= diasDesdeSeg; i++) {
+        const x = new Date(dt);
+        x.setDate(dt.getDate() - i);
+        const row = st.d[chaveDia(x.getTime())];
+        if (row) total += row[0];
+      }
+      return total;
+    }
+
+    // Retenção estimada por tópico livre via Ebbinghaus R(t) = e^(-t/S),
+    // com S = 7, 21, 45 ou 90 dias conforme dias espaçados estudados (d).
+    function calcularRetencaoTopicos(tpObj, agoraMs = Date.now()) {
+      const limpo = sanitizarTopicos(tpObj);
+      const lista = Object.entries(limpo).map(([chave, tp]) => {
+        const S = tp.d >= 6 ? 90 : tp.d >= 4 ? 45 : tp.d >= 2 ? 21 : 7;
+        const dtDias = tp.l > 0 ? Math.max(0, (agoraMs / 1000 - tp.l) / 86400) : 0;
+        const ret = Math.exp(-dtDias / S);
+        return {
+          chave,
+          nome: tp.n,
+          s: tp.s,
+          c: tp.c,
+          d: tp.d,
+          l: tp.l,
+          ld: tp.ld,
+          S,
+          ret,
+          retPct: Math.round(ret * 100),
+          precisaRevisar: ret < 0.7,
+        };
+      });
+      lista.sort((a, b) => (a.ret - b.ret) || (b.s - a.s));
+      return lista;
+    }
+
+    function gravarStats(obj) {
+      try { localStorage.setItem(CHAVE_STATS, JSON.stringify(sanitizarStats(obj))); } catch (e) {}
+    }
+
+    // Distribui um intervalo de estudo [refMs - segs*1000, refMs] nas horas do relógio.
+    function creditarHoras(cur, segs, refMs) {
+      let restante = Math.max(0, Math.floor(segs));
+      let fim = refMs;
+      let guard = 0;
+      while (restante > 0 && guard < 24) {
+        guard++;
+        const dt = new Date(fim - 1);
+        const hr = dt.getHours();
+        const k = chaveDia(dt.getTime());
+        const inicioHora = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), hr, 0, 0, 0).getTime();
+        const naHora = Math.min(restante, Math.max(1, Math.ceil((fim - inicioHora) / 1000)));
+        cur.h[hr] = (cur.h[hr] || 0) + naHora;
+        if (!cur.hd[k]) cur.hd[k] = {};
+        cur.hd[k][String(hr)] = Math.min(3600, (cur.hd[k][String(hr)] || 0) + naHora);
+        fim -= naHora * 1000;
+        restante -= naHora;
+      }
+      const hks = Object.keys(cur.hd).sort();
+      while (hks.length > 30) delete cur.hd[hks.shift()];
     }
 
     function creditarStats(isBreak, segs, ciclo, refMs = Date.now()) {
@@ -412,7 +933,11 @@ window.Progresso = (() => {
       if (!cur.d[k]) cur.d[k] = [0, 0, 0];
       if (segs > 0) {
         if (isBreak) { cur.b += segs; cur.d[k][1] += segs; }
-        else { cur.s += segs; cur.d[k][0] += segs; }
+        else {
+          cur.s += segs;
+          cur.d[k][0] += segs;
+          creditarHoras(cur, segs, refMs);
+        }
       }
       if (ciclo) {
         if (isBreak) cur.bc += 1;
@@ -518,18 +1043,16 @@ window.Progresso = (() => {
     async function sincronizarNuvemSeLogado() {
       if (!temSessao() || !configurado()) return;
       try {
-        const c = await cliente();
-        if (!c) return;
         const tm = lerTimer();
         const st = lerStats();
-        await c.auth.updateUser({
-          data: {
-            braila: {
-              studyTimeMin: tm.studyTimeMin,
-              breakTimeMin: tm.breakTimeMin,
-              cyclesCompleted: tm.cyclesCompleted,
-              s: st.s, b: st.b, sc: st.sc, bc: st.bc, d: st.d,
-            },
+        await dados.gravarNuvem({
+          braila: {
+            studyTimeMin: tm.studyTimeMin,
+            breakTimeMin: tm.breakTimeMin,
+            cyclesCompleted: tm.cyclesCompleted,
+            s: st.s, b: st.b, sc: st.sc, bc: st.bc, d: st.d, h: st.h, hd: st.hd, tp: st.tp,
+            theme: lerTema(),
+            goalM: lerMetaFoco(),
           },
         });
       } catch (e) {}
@@ -539,7 +1062,7 @@ window.Progresso = (() => {
       const tm = lerTimer();
       if (tm.muted) return;
       try {
-        const a = new Audio(isBreak ? "/braila/assets/wolf-DeRfEwxl.mp3" : "/braila/assets/beep-BjcmDGxU.mp3");
+        const a = new Audio(isBreak ? SONS.wolf : SONS.beep);
         a.play().catch(() => {});
       } catch (e) {}
     }
@@ -665,10 +1188,10 @@ window.Progresso = (() => {
       });
     }
 
-    return { CHAVE_RUN, lerRun, gravarRun, limparRun, avancarRun, montarPilulaSeNecessario };
+    return { CHAVE_TIMER, CHAVE_STATS, CHAVE_RUN, CHAVE_TEMA, CHAVE_META_FOCO, TEMAS, SONS, lerTimer, gravarTimer, lerTema, gravarTema, lerMetaFoco, gravarMetaFoco, focoSemanaAtual, calcularRetencaoTopicos, sanitizarStats, mesclarStats, lerStats, gravarStats, creditarStats, creditarHoras, formatarDuracao, lerRun, gravarRun, limparRun, avancarRun, montarPilulaSeNecessario };
   })();
 
-  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, lerUltima, revisar, paginaValida, dataValida, sincronizar, marcar, botao, braila };
+  return { EN, t, CONTA, PROVEDORES, TURNSTILE_SITEKEY, configurado, temSessao, cliente, usuario, ler, gravar, unir, lerRevisoes, gravarRevisoes, unirRevisoes, lerRemovidas, gravarRemovidas, gravarSincronizadas, lerSalvos, gravarSalvos, sanitizarSalvos, mesclarSalvos, alternarSalvo, lerUltima, revisar, paginaValida, dataValida, sincronizar, marcar, botao, dados, braila };
 })();
 
 const _initProgresso = () => { Progresso.botao(); Progresso.braila.montarPilulaSeNecessario(); };

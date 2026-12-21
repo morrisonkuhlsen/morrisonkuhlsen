@@ -1,20 +1,22 @@
 {%- comment -%}
-  Página da área do usuário (protótipo), a mesma nas duas línguas.
+  Página da área do usuário, a mesma nas duas línguas.
   A lista de lições segue _data/trilhas.yml (ordem do índice de cada área,
   gerada por scripts/gera-trilhas.py); títulos de _data/standalone.yml.
   Lição que estiver no standalone e faltar na trilha entra no fim.
-  O JavaScript (assets/js/minha-conta.js) marca quais estão concluídas e
-  monta correções, revisão e caminho sugerido.
+  Os flashcards do glossário ficam em /assets/data/glossario-{pt,en}.json
+  e são carregados sob demanda pelo JS (assets/js/minha-conta.js).
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- if lang == "en" -%}
   {%- assign grupos = "/en/elementary-math/|Elementary math|/assets/images/capa-formula-euler.avif;/en/calculus/|Calculus|/assets/images/capa-riemann.avif" | split: ";" -%}
   {%- assign grupos_est = "estatistica-descritiva|/en/descriptive-statistics/|Descriptive statistics|/en/descriptive-statistics|/assets/images/capa-boxplot.avif;probabilidade|/en/probability/|Probability|/en/probability|/assets/images/capa-100-dados.avif;inferencia-estatistica|/en/statistical-inference/|Statistical inference|/en/statistical-inference|/assets/images/capa-baixo-peso-funil.avif;analise-de-dados|/en/data-analysis/|Data analysis|/en/data-analysis|/assets/images/capa-ciclo-vida-dados.avif" | split: ";" -%}
   {%- assign url_glossario = "/en/glossary" -%}
+  {%- assign url_cards = "/assets/data/glossario-en.json" -%}
 {%- else -%}
   {%- assign grupos = "/matematica-basica/|Matemática elementar|/assets/images/capa-formula-euler.avif;/calculo/|Cálculo|/assets/images/capa-riemann.avif" | split: ";" -%}
   {%- assign grupos_est = "estatistica-descritiva|/pt/estatistica-descritiva/|Estatística descritiva|/pt/estatistica-descritiva|/assets/images/capa-boxplot.avif;probabilidade|/pt/probabilidade/|Probabilidade|/pt/probabilidade|/assets/images/capa-100-dados.avif;inferencia-estatistica|/pt/inferencia-estatistica/|Inferência estatística|/pt/inferencia-estatistica|/assets/images/capa-baixo-peso-funil.avif;analise-de-dados|/pt/analise-de-dados/|Análise de dados|/pt/analise-de-dados|/assets/images/capa-ciclo-vida-dados.avif" | split: ";" -%}
   {%- assign url_glossario = "/pt/glossario" -%}
+  {%- assign url_cards = "/assets/data/glossario-pt.json" -%}
 {%- endif -%}
 {%- assign total = 0 -%}
 
@@ -22,19 +24,19 @@
 
   {%- comment -%}
     Tela de entrada (sem login): texto à esquerda, cartão com o formulário à
-    direita, sobre uma faixa de fundo claro. Some quando a pessoa entra; aí
-    aparece o bloco "Minha conta" logo abaixo. A mensagem de estado
-    ([data-conta-estado]) é uma só: o JS a move para o cartão ou para o
-    bloco da conta, conforme o caso.
+    direita, sobre uma faixa de fundo claro. Some quando a pessoa entra ou
+    escolhe ver o progresso local sem conta.
   {%- endcomment %}
   <section class="entrada" data-conta-entrada aria-labelledby="entrada-titulo">
-    {%- comment -%} Imagem decorativa (o dado no ar, a mesma de assets/images/dados.avif usada nos posts); some em telas estreitas. {%- endcomment %}
     <img class="entrada__imagem" src="/assets/images/dados.avif" alt="" width="1024" height="1024" decoding="async">
     <div class="entrada__grade">
       <div class="entrada__texto">
         <h1 class="entrada__titulo" id="entrada-titulo">{% if lang == "en" %}Your progress, on any device{% else %}Seu progresso, em qualquer aparelho{% endif %}</h1>
-        <p class="entrada__lede">{% if lang == "en" %}Mark the Elementary Math and Calculus lessons you have finished and pick up where you left off, on your computer or your phone. The account is free and keeps only your email and the list of lessons.{% else %}Marque as lições de Matemática elementar e de Cálculo que você concluiu e continue de onde parou, no computador ou no celular. A conta é gratuita e guarda só o seu e-mail e a lista de lições.{% endif %}</p>
+        <p class="entrada__lede">{% if lang == "en" %}Track your progress across Elementary Math, Calculus, Statistics, Weekly Problems, glossary flashcards and the Brai.la focus timer, and pick up where you left off on any device. The account is free and stores only your email and study data.{% else %}Acompanhe seu progresso em Matemática elementar, Cálculo, Estatística, Problema Semanal, flashcards do glossário e no timer Brai.la, e continue de onde parou no computador ou no celular. A conta é gratuita e guarda só o seu e-mail e seus dados de estudo.{% endif %}</p>
         <p class="entrada__nota">{% if lang == "en" %}*Without an account, your progress is still saved in this browser.{% else %}*Sem conta, o progresso continua salvo neste navegador.{% endif %}</p>
+        <p class="entrada__local-cta">
+          <button type="button" class="conta__link entrada__local-btn" data-conta-usar-local>{% if lang == "en" %}View this browser's progress without signing in →{% else %}Ver o progresso deste navegador sem entrar →{% endif %}</button>
+        </p>
       </div>
 
       <div class="entrada__cartao">
@@ -50,12 +52,6 @@
           <p>{% if lang == "en" %}Signing in is not enabled yet. Your progress is saved <strong>only in this browser</strong>.{% else %}O login ainda não está ativado. O seu progresso fica salvo <strong>só neste navegador</strong>.{% endif %}</p>
         </div>
 
-        {%- comment -%}
-          Um formulário só, em quatro modos (data-modo): entrar com senha,
-          criar conta, receber link por e-mail e esqueci a senha. O JS troca o
-          título, os campos visíveis (data-so-modos), o autocomplete e o texto
-          do botão. A senha vai direto para o Supabase.
-        {%- endcomment %}
         <form class="entrada__form" data-conta-entrar data-modo="entrar" hidden novalidate>
           <div class="campo">
             <input id="conta-email" name="email" type="email" autocomplete="username" required maxlength="254" inputmode="email" placeholder=" ">
@@ -75,11 +71,6 @@
 
           <p class="entrada__esqueci" data-so-modos="entrar"><button type="button" class="conta__link" data-modo-ir="esqueci">{% if lang == "en" %}Forgot your password?{% else %}Esqueceu a senha?{% endif %}</button></p>
 
-          {%- comment -%}
-            Só no modo "criar": o aceite dos termos é obrigatório; o dos
-            e-mails de novidades é opcional e começa desmarcado (consentimento
-            livre, LGPD art. 8º). O JS grava os dois em user_metadata.
-          {%- endcomment %}
           <div class="entrada__aceites" data-so-modos="criar" hidden>
             <label class="aceite">
               <input type="checkbox" name="termos" data-aceite-termos>
@@ -111,12 +102,6 @@
           <p class="entrada__legal" data-so-modos="entrar link esqueci">{% if lang == "en" %}By continuing, you agree to the <a href="/en/terms-of-use">Terms of Use</a> and the <a href="/en/privacy-policy">Privacy Policy</a>.{% else %}Ao continuar, você concorda com os <a href="/pt/terms-of-use">Termos de Uso</a> e a <a href="/pt/privacy-policy">Política de Privacidade</a>.{% endif %}</p>
         </form>
 
-        {%- comment -%}
-          Aceite pendente: aparece para quem já está logado mas ainda não
-          aceitou a versão atual dos termos (contas anteriores aos termos,
-          contas criadas pelo link por e-mail, ou depois de uma mudança
-          importante nos termos). O painel só abre depois do aceite.
-        {%- endcomment %}
         <form class="entrada__form" data-conta-termos hidden novalidate>
           <p class="entrada__regra">{% if lang == "en" %}To keep using your account, accept the Terms of Use. Your progress is safe in the meantime.{% else %}Para continuar usando a conta, aceite os Termos de Uso. O seu progresso fica guardado enquanto isso.{% endif %}</p>
           <div class="entrada__aceites">
@@ -137,18 +122,24 @@
   </section>
 
   {%- comment -%}
-    Painel com login (rework de 19/12/2026): faixa de boas-vindas com o
-    resumo do progresso, um cartão por área com barra e "continuar", a lista
-    de lições com filtro e, ao lado, os cartões da conta (sincronização,
-    segurança, dados e zona de perigo). Os data-* são os que o
-    minha-conta.js usa.
+    Painel principal (disponível com login ou no modo local do navegador).
+    Organizado em duas abas: Estudo (foco diário + Brai.la na lateral) e
+    Conta e configurações (sincronização, segurança, preferências, dados e
+    zona de perigo).
   {%- endcomment %}
   <div class="painel" data-conta-corpo hidden>
+    <div class="painel__banner-local" data-conta-banner-local hidden>
+      <div class="painel__banner-local-inner">
+        <p>{% if lang == "en" %}<strong>Local mode:</strong> your progress is saved only in this browser. Sign in to sync across devices.{% else %}<strong>Modo local:</strong> seu progresso está salvo só neste navegador. Entre na sua conta para sincronizar entre aparelhos.{% endif %}</p>
+        <button type="button" class="area__seguir area__seguir--compacto" data-conta-ir-login>{% if lang == "en" %}Sign in or create account{% else %}Entrar ou criar conta{% endif %}</button>
+      </div>
+    </div>
+
     <section class="painel__topo" data-conta-logado hidden aria-labelledby="conta-titulo">
       <div class="painel__topo-grade">
         <div class="painel__ola">
           <p class="painel__sobre">{% if lang == "en" %}My account{% else %}Minha conta{% endif %}</p>
-          <h1 id="conta-titulo" class="painel__titulo">{% if lang == "en" %}Welcome back{% else %}Que bom ver você de novo{% endif %}</h1>
+          <h1 id="conta-titulo" class="painel__titulo" data-conta-saudacao>{% if lang == "en" %}Welcome back{% else %}Que bom ver você de novo{% endif %}</h1>
           <div class="painel__identidade">
             <p class="painel__email" data-conta-email></p>
             <a class="painel__retomar" data-conta-retomar hidden href="#"></a>
@@ -158,7 +149,7 @@
         <div class="painel__metrica">
           <div class="painel__ticker-topo">
             <span class="painel__metrica-rotulo">{% if lang == "en" %}Overall progress{% else %}Progresso geral{% endif %}</span>
-            <span class="painel__ticker-janela">{% if lang == "en" %}30d{% else %}30d{% endif %}</span>
+            <span class="painel__ticker-janela">30d</span>
           </div>
           <div class="painel__ticker-linha">
             <svg class="painel__spark" viewBox="0 0 96 34" width="96" height="34" aria-hidden="true" data-conta-spark></svg>
@@ -175,7 +166,7 @@
             </div>
             <div class="painel__meta-barra" data-meta-barra hidden><span></span></div>
             <div class="painel__meta-opcoes" data-meta-opcoes hidden role="group" aria-label="{% if lang == "en" %}Weekly goal (activities per week){% else %}Meta semanal (atividades por semana){% endif %}">
-              <button type="button" data-meta-valor="0">{% if lang == "en" %}Off{% else %}Off{% endif %}</button>
+              <button type="button" data-meta-valor="0">Off</button>
               <button type="button" data-meta-valor="1">1</button>
               <button type="button" data-meta-valor="2">2</button>
               <button type="button" data-meta-valor="3">3</button>
@@ -185,517 +176,647 @@
           </div>
         </div>
       </div>
+
+      <nav class="painel__abas-wrap" aria-label="{% if lang == "en" %}Account sections{% else %}Seções da conta{% endif %}">
+        <div class="painel__abas" role="tablist">
+          <button type="button" class="painel__aba" role="tab" id="aba-estudo" aria-controls="secao-estudo" aria-selected="true" data-painel-aba="estudo">
+            <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>{% if lang == "en" %}Study{% else %}Estudo{% endif %}</span>
+          </button>
+          <button type="button" class="painel__aba" role="tab" id="aba-config" aria-controls="secao-config" aria-selected="false" data-painel-aba="config">
+            <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>{% if lang == "en" %}Account &amp; settings{% else %}Conta e configurações{% endif %}</span>
+          </button>
+        </div>
+      </nav>
     </section>
 
-    <div class="painel__grade">
-      <div class="painel__principal">
-        {%- comment -%}
-          Correções (_data/erratas.yml) das lições desta língua, para o JS
-          cruzar com as datas de conclusão e de revisão. Bloco de dados: não
-          é executado, então a CSP da página não se aplica a ele.
-        {%- endcomment %}
-        <script type="application/json" data-conta-erratas>[
-          {%- assign primeira = true -%}
-          {%- for e in site.data.erratas -%}
-            {%- if lang == "en" -%}{%- assign url_e = e.url_en -%}{%- assign txt = e.en -%}{%- else -%}{%- assign url_e = e.url_pt -%}{%- assign txt = e.pt -%}{%- endif -%}
-            {%- assign da_area = false -%}
-            {%- for g in grupos -%}{%- assign pre = g | split: "|" | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
-            {%- for g in grupos_est -%}{%- assign pre = g | split: "|" | slice: 1, 1 | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
-            {%- if da_area -%}
-              {%- unless primeira %},{% endunless -%}
-              {"url": {{ url_e | jsonify }}, "data": {{ e.data | date: "%Y-%m-%d" | jsonify }}, "itens": {{ txt.itens | jsonify | replace: "</", "<\/" }}}
-              {%- assign primeira = false -%}
-            {%- endif -%}
-          {%- endfor -%}
-        ]</script>
+    <div id="secao-estudo" role="tabpanel" aria-labelledby="aba-estudo" data-painel-secao="estudo">
+      <div class="painel__grade">
+        <div class="painel__principal">
+          <script type="application/json" data-conta-pares>{{ site.data.pares | jsonify }}</script>
+          {%- comment -%}
+            Correções (_data/erratas.yml) das lições desta língua, para o JS
+            cruzar com as datas de conclusão e de revisão.
+          {%- endcomment %}
+          <script type="application/json" data-conta-erratas>[
+            {%- assign primeira = true -%}
+            {%- for e in site.data.erratas -%}
+              {%- if lang == "en" -%}{%- assign url_e = e.url_en -%}{%- assign txt = e.en -%}{%- else -%}{%- assign url_e = e.url_pt -%}{%- assign txt = e.pt -%}{%- endif -%}
+              {%- assign da_area = false -%}
+              {%- for g in grupos -%}{%- assign pre = g | split: "|" | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
+              {%- for g in grupos_est -%}{%- assign pre = g | split: "|" | slice: 1, 1 | first -%}{%- if url_e and url_e contains pre -%}{%- assign da_area = true -%}{%- endif -%}{%- endfor -%}
+              {%- if da_area -%}
+                {%- unless primeira %},{% endunless -%}
+                {"url": {{ url_e | jsonify }}, "data": {{ e.data | date: "%Y-%m-%d" | jsonify }}, "itens": {{ txt.itens | jsonify | replace: "</", "<\/" }}}
+                {%- assign primeira = false -%}
+              {%- endif -%}
+            {%- endfor -%}
+          ]</script>
 
-        <section class="painel__bloco painel__aviso" aria-labelledby="conta-erratas-titulo" data-conta-correcoes hidden>
-          <h2 id="conta-erratas-titulo" class="painel__h2">{% if lang == "en" %}Corrections to lessons you studied{% else %}Correções nas lições que você estudou{% endif %}</h2>
-          <p class="painel__texto">{% if lang == "en" %}These lessons were corrected after you last studied them. Here is what changed; the full list is on the <a href="/en/errata">Errata</a> page.{% else %}Estas lições foram corrigidas depois da última vez que você as estudou. Veja o que mudou; a lista completa está na página <a href="/pt/erratas">Errata</a>.{% endif %}</p>
-          <div class="painel__correcoes" data-conta-correcoes-lista></div>
-        </section>
+          <section class="painel__bloco painel__aviso" aria-labelledby="conta-erratas-titulo" data-conta-correcoes hidden>
+            <h2 id="conta-erratas-titulo" class="painel__h2">{% if lang == "en" %}Corrections to lessons you studied{% else %}Correções nas lições que você estudou{% endif %}</h2>
+            <p class="painel__texto">{% if lang == "en" %}These lessons were corrected after you last studied them. Here is what changed; the full list is on the <a href="/en/errata">Errata</a> page.{% else %}Estas lições foram corrigidas depois da última vez que você as estudou. Veja o que mudou; a lista completa está na página <a href="/pt/erratas">Errata</a>.{% endif %}</p>
+            <div class="painel__correcoes" data-conta-correcoes-lista></div>
+          </section>
 
-        <section class="painel__bloco painel__bloco--areas" aria-labelledby="conta-areas-titulo">
-          <h2 id="conta-areas-titulo" class="painel__h2">{% if lang == "en" %}Your areas{% else %}Suas áreas{% endif %}</h2>
-          <div class="painel__areas">
-            {%- for g in grupos -%}
-              {%- assign partes = g | split: "|" -%}
-              {%- assign prefixo = partes[0] -%}
-              {%- assign capa_area = partes[2] -%}
-              {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
-              {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
-              {%- if licoes.size > 0 %}
-            <article class="area area--capa" data-area="{{ prefixo }}">
-              <div class="area__capa" aria-hidden="true">
-                <img src="{{ capa_area }}" alt="" decoding="async">
-              </div>
-              <div class="area__cabeca">
-                <div class="area__topo">
-                  <h3 class="area__titulo">{% if lang == "en" %}{{ partes[1] }}{% else %}<a href="{{ prefixo }}">{{ partes[1] }}</a>{% endif %}</h3>
-                  <p class="area__conta" data-area-conta></p>
+          <section class="painel__bloco painel__bloco--areas" aria-labelledby="conta-areas-titulo">
+            <h2 id="conta-areas-titulo" class="painel__h2">{% if lang == "en" %}Your areas{% else %}Suas áreas{% endif %}</h2>
+            <div class="painel__areas">
+              {%- for g in grupos -%}
+                {%- assign partes = g | split: "|" -%}
+                {%- assign prefixo = partes[0] -%}
+                {%- assign capa_area = partes[2] -%}
+                {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+                {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
+                {%- if licoes.size > 0 %}
+              <article class="area area--capa" data-area="{{ prefixo }}">
+                <div class="area__capa" aria-hidden="true">
+                  <img src="{{ capa_area }}" alt="" decoding="async">
                 </div>
-                <div class="area__ticker" aria-hidden="true">
-                  <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-area-spark></svg>
-                  <div class="area__ticker-nums">
-                    <span class="area__pct" data-area-pct>0%</span>
-                    <span class="area__delta" data-area-delta></span>
+                <div class="area__cabeca">
+                  <div class="area__topo">
+                    <h3 class="area__titulo">{% if lang == "en" %}{{ partes[1] }}{% else %}<a href="{{ prefixo }}">{{ partes[1] }}</a>{% endif %}</h3>
+                    <p class="area__conta" data-area-conta></p>
+                  </div>
+                  <div class="area__ticker" aria-hidden="true">
+                    <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-area-spark></svg>
+                    <div class="area__ticker-nums">
+                      <span class="area__pct" data-area-pct>0%</span>
+                      <span class="area__delta" data-area-delta></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="area__barra" role="progressbar" aria-label="{{ partes[1] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
+                <a class="area__seguir" href="{% if trilha %}{{ trilha.first }}{% else %}{{ licoes.first.url }}{% endif %}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
+                <div class="area__caminho" data-area-caminho hidden>
+                  <p class="area__caminho-titulo">{% if lang == "en" %}Next on the path{% else %}Próximos passos{% endif %}</p>
+                  <ol></ol>
+                </div>
+              </article>
+                {%- endif -%}
+              {%- endfor %}
+              {%- for g in grupos_est -%}
+                {%- assign partes = g | split: "|" -%}
+                {%- assign pai = partes[0] -%}
+                {%- assign prefixo = partes[1] -%}
+                {%- assign titulo_area = partes[2] -%}
+                {%- assign link_area = partes[3] -%}
+                {%- assign capa_area = partes[4] -%}
+                {%- assign caps = site.pages | where: "lang", lang | where: "parent", pai | sort: "order" -%}
+                {%- if caps.size > 0 %}
+              <article class="area area--capa" data-area="{{ prefixo }}">
+                <div class="area__capa" aria-hidden="true">
+                  <img src="{{ capa_area }}" alt="" decoding="async">
+                </div>
+                <div class="area__cabeca">
+                  <div class="area__topo">
+                    <h3 class="area__titulo"><a href="{{ link_area }}">{{ titulo_area }}</a></h3>
+                    <p class="area__conta" data-area-conta></p>
+                  </div>
+                  <div class="area__ticker" aria-hidden="true">
+                    <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-area-spark></svg>
+                    <div class="area__ticker-nums">
+                      <span class="area__pct" data-area-pct>0%</span>
+                      <span class="area__delta" data-area-delta></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="area__barra" role="progressbar" aria-label="{{ titulo_area }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
+                <a class="area__seguir" href="{{ caps.first.url }}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
+                <div class="area__caminho" data-area-caminho hidden>
+                  <p class="area__caminho-titulo">{% if lang == "en" %}Next on the path{% else %}Próximos passos{% endif %}</p>
+                  <ol></ol>
+                </div>
+              </article>
+                {%- endif -%}
+              {%- endfor %}
+            </div>
+
+            <article class="area area--faixa" data-problemas-semanais>
+              <div class="area__faixa-cabeca">
+                <div class="area__faixa-info">
+                  <span class="area__indice">07</span>
+                  <div class="area__faixa-texto">
+                    <h3 class="area__titulo"><a href="/problema-semanal/">{% if lang == "en" %}Weekly Problem{% else %}Problema Semanal{% endif %}</a></h3>
+                    <p class="area__conta" data-problemas-conta></p>
+                  </div>
+                </div>
+                <div class="area__faixa-direita">
+                  <div class="area__ticker area__ticker--linha" aria-hidden="true">
+                    <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-problemas-spark></svg>
+                    <span class="area__delta" data-problemas-delta></span>
+                  </div>
+                  <button type="button" class="painel__meta-btn" data-problemas-toggle aria-expanded="false" hidden>{% if lang == "en" %}Solved{% else %}Resolvidos{% endif %}</button>
+                  <a class="area__seguir area__seguir--compacto" href="/problema-semanal/">{% if lang == "en" %}Open this week's problem{% else %}Abrir problema da semana{% endif %}</a>
+                </div>
+              </div>
+              <ul class="problemas__lista" data-problemas-lista hidden></ul>
+            </article>
+          </section>
+
+          <section class="painel__bloco painel__bloco--evolucao" aria-labelledby="conta-evolucao-titulo">
+            <div class="painel__cabeca">
+              <div class="evolucao__titulo-grupo">
+                <h2 id="conta-evolucao-titulo" class="painel__h2">{% if lang == "en" %}Progress over time{% else %}Evolução{% endif %}</h2>
+                <div class="evolucao__ticker" data-evolucao-ticker>
+                  <svg class="evolucao__icone" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><polyline points="1.5 11.5 6.5 6.5 10.5 9.5 18 2"/><polyline points="13.5 2 18 2 18 6.5"/></svg>
+                  <span class="evolucao__valor" data-evolucao-valor>0%</span>
+                  <span class="evolucao__delta" data-evolucao-delta></span>
+                </div>
+              </div>
+              <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Period{% else %}Período{% endif %}">
+                <button type="button" data-periodo="30" aria-pressed="true">30d</button>
+                <button type="button" data-periodo="90" aria-pressed="false">90d</button>
+                <button type="button" data-periodo="tudo" aria-pressed="false">{% if lang == "en" %}All{% else %}Tudo{% endif %}</button>
+              </div>
+            </div>
+            <div class="evolucao">
+              <div class="evolucao__barra-info">
+                <span class="evolucao__leitura" data-evolucao-leitura aria-live="polite"></span>
+                <span class="evolucao__legenda" data-evolucao-legenda></span>
+              </div>
+              <div class="evolucao__palco">
+                <svg class="evolucao__svg" viewBox="0 0 680 190" role="img" tabindex="0" aria-labelledby="conta-evolucao-titulo" data-evolucao-svg></svg>
+              </div>
+              <p class="evolucao__vazio" data-evolucao-vazio hidden>{% if lang == "en" %}Finish your first lesson to see your learning curve take shape here.{% else %}Conclua sua primeira lição para acompanhar sua curva de evolução aqui.{% endif %}</p>
+              <div class="evolucao__ritmo">
+                <div class="heatmap">
+                  <div class="heatmap__topo">
+                    <span class="heatmap__rotulo">{% if lang == "en" %}Consistency · 12 weeks{% else %}Consistência · 12 semanas{% endif %}</span>
+                    <div class="heatmap__filtro" role="group" aria-label="{% if lang == "en" %}Activity source{% else %}Fonte de atividade{% endif %}">
+                      <button type="button" data-heatmap-modo="tudo" aria-pressed="true">{% if lang == "en" %}All{% else %}Tudo{% endif %}</button>
+                      <button type="button" data-heatmap-modo="licoes" aria-pressed="false">{% if lang == "en" %}Lessons{% else %}Lições{% endif %}</button>
+                      <button type="button" data-heatmap-modo="foco" aria-pressed="false">{% if lang == "en" %}Focus{% else %}Foco{% endif %}</button>
+                    </div>
+                  </div>
+                  <p class="heatmap__leitura" data-heatmap-leitura aria-live="polite"></p>
+                  <div class="heatmap__meses" data-heatmap-meses aria-hidden="true"></div>
+                  <div class="heatmap__corpo">
+                    <div class="heatmap__dias-lbl" aria-hidden="true">
+                      <span>{% if lang == "en" %}Mon{% else %}Seg{% endif %}</span>
+                      <span></span>
+                      <span>{% if lang == "en" %}Wed{% else %}Qua{% endif %}</span>
+                      <span></span>
+                      <span>{% if lang == "en" %}Fri{% else %}Sex{% endif %}</span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="heatmap__grade" data-conta-heatmap role="img" aria-label="{% if lang == "en" %}Activity over the last 12 weeks{% else %}Atividade nas últimas 12 semanas{% endif %}"></div>
+                  </div>
+                  <div class="heatmap__legenda" aria-hidden="true">
+                    <span>{% if lang == "en" %}Less{% else %}Menos{% endif %}</span>
+                    <i class="hm-0"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i>
+                    <span>{% if lang == "en" %}More{% else %}Mais{% endif %}</span>
+                  </div>
+                </div>
+                <dl class="ritmo" data-evolucao-ritmo>
+                  <div class="ritmo__item">
+                    <dt>{% if lang == "en" %}Recent pace{% else %}Ritmo recente{% endif %}</dt>
+                    <dd data-ritmo-velocidade>—</dd>
+                  </div>
+                  <div class="ritmo__item">
+                    <dt>{% if lang == "en" %}Active weeks{% else %}Semanas ativas{% endif %}</dt>
+                    <dd data-ritmo-semanas>0 / 12</dd>
+                  </div>
+                  <div class="ritmo__item">
+                    <dt>{% if lang == "en" %}Best week{% else %}Melhor semana{% endif %}</dt>
+                    <dd data-ritmo-recorde>—</dd>
+                  </div>
+                  <div class="ritmo__item">
+                    <dt>{% if lang == "en" %}Estimate{% else %}Estimativa{% endif %}</dt>
+                    <dd data-ritmo-estimativa>—</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="evolucao__dias" data-evolucao-dias>
+                <div class="dias__topo">
+                  <span class="heatmap__rotulo">{% if lang == "en" %}By weekday{% else %}Por dia da semana{% endif %}</span>
+                  <span class="heatmap__leitura" data-dias-resumo></span>
+                </div>
+                <div class="dias__barras" data-dias-barras aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="painel__bloco painel__bloco--cards" aria-labelledby="conta-cards-titulo" data-conta-flashcards data-cards-url="{{ url_cards }}" data-glossario-base="{{ url_glossario }}">
+            <div class="cards__faixa" data-cards-intro>
+              <div class="cards__intro-texto">
+                <p class="cards__etiqueta">{% if lang == "en" %}Spaced repetition{% else %}Repetição espaçada{% endif %}</p>
+                <h2 id="conta-cards-titulo" class="cards__titulo">{% if lang == "en" %}Quick drill · 5 glossary cards{% else %}Treino rápido · 5 flashcards do glossário{% endif %}</h2>
+                <p class="cards__sub" data-cards-origem></p>
+                <div class="cards__meta-linha">
+                  <p class="cards__stats" data-cards-stats></p>
+                  <div class="cards__filtro" role="group" aria-label="{% if lang == "en" %}Deck focus{% else %}Foco do baralho{% endif %}">
+                    <button type="button" data-cards-modo="auto" aria-pressed="true">{% if lang == "en" %}Smart{% else %}Recomendado{% endif %}</button>
+                    <button type="button" data-cards-modo="rever" aria-pressed="false">{% if lang == "en" %}To review{% else %}Para rever{% endif %}</button>
+                    <button type="button" data-cards-modo="estudadas" aria-pressed="false">{% if lang == "en" %}Studied{% else %}Estudadas{% endif %}</button>
+                  </div>
+                  <button type="button" class="painel__meta-btn cards__zerar" data-cards-zerar hidden>{% if lang == "en" %}Reset deck{% else %}Zerar progresso{% endif %}</button>
+                </div>
+              </div>
+              <button type="button" class="area__seguir area__seguir--compacto" data-cards-iniciar>{% if lang == "en" %}Start 5-card drill{% else %}Iniciar treino{% endif %}</button>
+            </div>
+            <div class="cards__palco" data-cards-palco hidden>
+              <div class="cards__topo">
+                <div class="cards__pontos" data-cards-pontos aria-hidden="true"></div>
+                <span class="cards__contador" data-cards-contador>1 / 5</span>
+                <button type="button" class="painel__meta-btn" data-cards-fechar>{% if lang == "en" %}Close{% else %}Fechar{% endif %}</button>
+              </div>
+              <div class="cards__carta" data-cards-carta>
+                <p class="cards__termo" data-cards-termo></p>
+                <div class="cards__verso" data-cards-verso hidden>
+                  <p class="cards__def" data-cards-def></p>
+                  <div class="cards__rodape-verso">
+                    <a class="cards__link" data-cards-link href="#" target="_blank" rel="noopener">{% if lang == "en" %}Open in glossary →{% else %}Ver no glossário →{% endif %}</a>
+                    <div class="cards__licoes" data-cards-licoes hidden></div>
                   </div>
                 </div>
               </div>
-              <div class="area__barra" role="progressbar" aria-label="{{ partes[1] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
-              <a class="area__seguir" href="{% if trilha %}{{ trilha.first }}{% else %}{{ licoes.first.url }}{% endif %}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
-              <div class="area__caminho" data-area-caminho hidden>
-                <p class="area__caminho-titulo">{% if lang == "en" %}Next on the path{% else %}Próximos passos{% endif %}</p>
-                <ol></ol>
+              <div class="cards__acoes" data-cards-acoes-frente>
+                <button type="button" class="conta__acao conta__acao--tactil" data-cards-virar>{% if lang == "en" %}Reveal definition{% else %}Mostrar definição{% endif %} <kbd class="cards__kbd">{% if lang == "en" %}Space{% else %}Espaço{% endif %}</kbd></button>
               </div>
-            </article>
+              <div class="cards__acoes cards__acoes--par" data-cards-acoes-verso hidden>
+                <button type="button" class="conta__acao conta__acao--tactil" data-cards-rever><kbd class="cards__kbd">←</kbd> {% if lang == "en" %}Review again{% else %}Preciso rever{% endif %}</button>
+                <button type="button" class="area__seguir area__seguir--compacto cards__lembrei" data-cards-lembrei>{% if lang == "en" %}Got it ✓{% else %}Lembrei ✓{% endif %} <kbd class="cards__kbd">→</kbd></button>
+              </div>
+              <div class="cards__fim" data-cards-fim hidden>
+                <p class="cards__resultado" data-cards-resultado></p>
+                <div class="cards__acoes cards__acoes--par">
+                  <button type="button" class="area__seguir area__seguir--compacto" data-cards-nova>{% if lang == "en" %}New round{% else %}Nova rodada{% endif %}</button>
+                  <button type="button" class="conta__acao conta__acao--tactil" data-cards-fechar-fim>{% if lang == "en" %}Done{% else %}Concluir{% endif %}</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="painel__bloco" aria-labelledby="conta-salvos-titulo" data-conta-salvos hidden>
+            <div class="painel__cabeca">
+              <div class="revisar__titulo-grupo">
+                <h2 id="conta-salvos-titulo" class="painel__h2">{% if lang == "en" %}Saved for later{% else %}Salvos para ler{% endif %}</h2>
+                <span class="revisar__contagem" data-salvos-total></span>
+              </div>
+            </div>
+            <ul class="painel__salvos" data-conta-salvos-lista></ul>
+          </section>
+
+          <section class="painel__bloco" aria-labelledby="conta-revisar-titulo" data-conta-revisar hidden>
+            <div class="painel__cabeca">
+              <div class="revisar__titulo-grupo">
+                <h2 id="conta-revisar-titulo" class="painel__h2">{% if lang == "en" %}Time to review{% else %}Hora de revisar{% endif %}</h2>
+                <span class="revisar__contagem" data-revisar-total></span>
+              </div>
+              <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Review interval{% else %}Prazo de revisão{% endif %}">
+                <button type="button" data-revisar-dias="14" aria-pressed="false">14d</button>
+                <button type="button" data-revisar-dias="30" aria-pressed="true">30d</button>
+                <button type="button" data-revisar-dias="60" aria-pressed="false">60d</button>
+              </div>
+            </div>
+            <p class="painel__texto" data-revisar-texto>{% if lang == "en" %}Lessons you finished or last reviewed more than 30 days ago, oldest first. Coming back to a topic after a while helps it stick.{% else %}Lições que você concluiu ou revisou há mais de 30 dias, das mais antigas para as mais recentes. Voltar a um assunto depois de um tempo ajuda a fixá-lo.{% endif %}</p>
+            <ul class="painel__revisar" data-conta-revisar-lista></ul>
+            <p class="revisar__vazio" data-revisar-vazio hidden>{% if lang == "en" %}No lessons overdue for this interval.{% else %}Nenhuma lição vencida para este prazo.{% endif %}</p>
+            <p class="revisar__mais-wrap" data-revisar-mais-wrap hidden>
+              <button type="button" class="painel__meta-btn" data-revisar-mais></button>
+            </p>
+          </section>
+
+          <section class="painel__bloco" aria-labelledby="conta-progresso-titulo">
+            <div class="painel__cabeca">
+              <h2 id="conta-progresso-titulo" class="painel__h2">{% if lang == "en" %}Lessons{% else %}Lições{% endif %}</h2>
+              <div class="painel__controles">
+                <div class="painel__busca">
+                  <svg class="painel__busca-ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" data-conta-busca placeholder="{% if lang == "en" %}Filter lessons… (/){% else %}Filtrar lições… (/){% endif %}" aria-label="{% if lang == "en" %}Filter lessons{% else %}Filtrar lições{% endif %}" autocomplete="off">
+                  <button type="button" class="painel__busca-limpar" data-conta-busca-limpar hidden aria-label="{% if lang == "en" %}Clear search{% else %}Limpar busca{% endif %}">×</button>
+                </div>
+                <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Show{% else %}Mostrar{% endif %}">
+                  <button type="button" data-filtro="todas" aria-pressed="true">{% if lang == "en" %}All{% else %}Todas{% endif %}</button>
+                  <button type="button" data-filtro="feitas" aria-pressed="false">{% if lang == "en" %}Finished{% else %}Concluídas{% endif %}</button>
+                  <button type="button" data-filtro="faltam" aria-pressed="false">{% if lang == "en" %}To do{% else %}A fazer{% endif %}</button>
+                </div>
+              </div>
+            </div>
+            <p class="painel__dica-lista">{% if lang == "en" %}Click the circle next to any lesson to mark or unmark it directly.{% else %}Clique no círculo ao lado de qualquer lição para marcar ou desmarcar direto daqui.{% endif %}</p>
+            {%- for g in grupos -%}
+              {%- assign partes = g | split: "|" -%}
+              {%- assign prefixo = partes[0] -%}
+              {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
+              {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
+              {%- if licoes.size > 0 %}
+            <h3 class="painel__h3">{{ partes[1] }}</h3>
+            <ul class="conta__lista painel__lista">
+              {%- for u in trilha -%}
+                {%- assign l = licoes | where: "url", u | first -%}
+                {%- if l -%}
+                {%- assign total = total | plus: 1 %}
+              <li data-pagina="{{ l.url }}"><button type="button" class="conta__marca" data-marcar-licao aria-pressed="false" aria-label="{% if lang == "en" %}Mark {{ l.title | escape }} as finished{% else %}Marcar {{ l.title | escape }} como concluída{% endif %}"></button><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- for l in licoes -%}
+                {%- unless trilha contains l.url -%}
+                {%- assign total = total | plus: 1 %}
+              <li data-pagina="{{ l.url }}"><button type="button" class="conta__marca" data-marcar-licao aria-pressed="false" aria-label="{% if lang == "en" %}Mark {{ l.title | escape }} as finished{% else %}Marcar {{ l.title | escape }} como concluída{% endif %}"></button><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+                {%- endunless -%}
+              {%- endfor %}
+            </ul>
               {%- endif -%}
             {%- endfor %}
             {%- for g in grupos_est -%}
               {%- assign partes = g | split: "|" -%}
               {%- assign pai = partes[0] -%}
-              {%- assign prefixo = partes[1] -%}
               {%- assign titulo_area = partes[2] -%}
-              {%- assign link_area = partes[3] -%}
-              {%- assign capa_area = partes[4] -%}
               {%- assign caps = site.pages | where: "lang", lang | where: "parent", pai | sort: "order" -%}
               {%- if caps.size > 0 %}
-            <article class="area area--capa" data-area="{{ prefixo }}">
-              <div class="area__capa" aria-hidden="true">
-                <img src="{{ capa_area }}" alt="" decoding="async">
-              </div>
-              <div class="area__cabeca">
-                <div class="area__topo">
-                  <h3 class="area__titulo"><a href="{{ link_area }}">{{ titulo_area }}</a></h3>
-                  <p class="area__conta" data-area-conta></p>
-                </div>
-                <div class="area__ticker" aria-hidden="true">
-                  <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-area-spark></svg>
-                  <div class="area__ticker-nums">
-                    <span class="area__pct" data-area-pct>0%</span>
-                    <span class="area__delta" data-area-delta></span>
-                  </div>
-                </div>
-              </div>
-              <div class="area__barra" role="progressbar" aria-label="{{ titulo_area }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-barra><span></span></div>
-              <a class="area__seguir" href="{{ caps.first.url }}" data-area-seguir>{% if lang == "en" %}Start{% else %}Começar{% endif %}</a>
-              <div class="area__caminho" data-area-caminho hidden>
-                <p class="area__caminho-titulo">{% if lang == "en" %}Next on the path{% else %}Próximos passos{% endif %}</p>
-                <ol></ol>
-              </div>
-            </article>
+            <h3 class="painel__h3">{{ titulo_area }}</h3>
+            <ul class="conta__lista painel__lista">
+              {%- for l in caps -%}
+                {%- assign total = total | plus: 1 %}
+              <li data-pagina="{{ l.url }}"><button type="button" class="conta__marca" data-marcar-licao aria-pressed="false" aria-label="{% if lang == "en" %}Mark {{ l.title | escape }} as finished{% else %}Marcar {{ l.title | escape }} como concluída{% endif %}"></button><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
+              {%- endfor %}
+            </ul>
               {%- endif -%}
             {%- endfor %}
-          </div>
-
-          <article class="area area--faixa" data-problemas-semanais>
-            <div class="area__faixa-info">
-              <span class="area__indice">07</span>
-              <div class="area__faixa-texto">
-                <h3 class="area__titulo"><a href="/problema-semanal/">{% if lang == "en" %}Weekly Problem{% else %}Problema Semanal{% endif %}</a></h3>
-                <p class="area__conta" data-problemas-conta></p>
-              </div>
-            </div>
-            <div class="area__faixa-direita">
-              <div class="area__ticker area__ticker--linha" aria-hidden="true">
-                <svg class="area__spark" viewBox="0 0 64 24" width="64" height="24" data-problemas-spark></svg>
-                <span class="area__delta" data-problemas-delta></span>
-              </div>
-              <a class="area__seguir area__seguir--compacto" href="/problema-semanal/">{% if lang == "en" %}Open this week's problem{% else %}Abrir problema da semana{% endif %}</a>
-            </div>
-          </article>
-        </section>
-
-        <section class="painel__bloco painel__bloco--evolucao" aria-labelledby="conta-evolucao-titulo">
-          <div class="painel__cabeca">
-            <div class="evolucao__titulo-grupo">
-              <h2 id="conta-evolucao-titulo" class="painel__h2">{% if lang == "en" %}Progress over time{% else %}Evolução{% endif %}</h2>
-              <div class="evolucao__ticker" data-evolucao-ticker>
-                <svg class="evolucao__icone" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><polyline points="1.5 11.5 6.5 6.5 10.5 9.5 18 2"/><polyline points="13.5 2 18 2 18 6.5"/></svg>
-                <span class="evolucao__valor" data-evolucao-valor>0%</span>
-                <span class="evolucao__delta" data-evolucao-delta></span>
-              </div>
-            </div>
-            <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Period{% else %}Período{% endif %}">
-              <button type="button" data-periodo="30" aria-pressed="true">30d</button>
-              <button type="button" data-periodo="90" aria-pressed="false">90d</button>
-              <button type="button" data-periodo="tudo" aria-pressed="false">{% if lang == "en" %}All{% else %}Tudo{% endif %}</button>
-            </div>
-          </div>
-          <div class="evolucao">
-            <div class="evolucao__barra-info">
-              <span class="evolucao__leitura" data-evolucao-leitura></span>
-              <span class="evolucao__legenda" data-evolucao-legenda></span>
-            </div>
-            <div class="evolucao__palco">
-              <svg class="evolucao__svg" viewBox="0 0 680 190" role="img" aria-labelledby="conta-evolucao-titulo" data-evolucao-svg></svg>
-            </div>
-            <p class="evolucao__vazio" data-evolucao-vazio hidden>{% if lang == "en" %}Finish your first lesson to see your learning curve take shape here.{% else %}Conclua sua primeira lição para acompanhar sua curva de evolução aqui.{% endif %}</p>
-            <div class="evolucao__ritmo">
-              <div class="heatmap">
-                <div class="heatmap__topo">
-                  <span class="heatmap__rotulo">{% if lang == "en" %}Consistency · 12 weeks{% else %}Consistência · 12 semanas{% endif %}</span>
-                  <span class="heatmap__leitura" data-heatmap-leitura></span>
-                </div>
-                <div class="heatmap__grade" data-conta-heatmap role="img" aria-label="{% if lang == "en" %}Activity over the last 12 weeks{% else %}Atividade nas últimas 12 semanas{% endif %}"></div>
-                <div class="heatmap__legenda" aria-hidden="true">
-                  <span>{% if lang == "en" %}Less{% else %}Menos{% endif %}</span>
-                  <i class="hm-0"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i>
-                  <span>{% if lang == "en" %}More{% else %}Mais{% endif %}</span>
-                </div>
-              </div>
-              <dl class="ritmo" data-evolucao-ritmo>
-                <div class="ritmo__item">
-                  <dt>{% if lang == "en" %}Recent pace{% else %}Ritmo recente{% endif %}</dt>
-                  <dd data-ritmo-velocidade>—</dd>
-                </div>
-                <div class="ritmo__item">
-                  <dt>{% if lang == "en" %}Active weeks{% else %}Semanas ativas{% endif %}</dt>
-                  <dd data-ritmo-semanas>0 / 12</dd>
-                </div>
-                <div class="ritmo__item">
-                  <dt>{% if lang == "en" %}Best week{% else %}Melhor semana{% endif %}</dt>
-                  <dd data-ritmo-recorde>—</dd>
-                </div>
-                <div class="ritmo__item">
-                  <dt>{% if lang == "en" %}Estimate{% else %}Estimativa{% endif %}</dt>
-                  <dd data-ritmo-estimativa>—</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="evolucao__dias" data-evolucao-dias>
-              <div class="dias__topo">
-                <span class="heatmap__rotulo">{% if lang == "en" %}By weekday{% else %}Por dia da semana{% endif %}</span>
-                <span class="heatmap__leitura" data-dias-resumo></span>
-              </div>
-              <div class="dias__barras" data-dias-barras aria-hidden="true"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="painel__bloco painel__bloco--cards" aria-labelledby="conta-cards-titulo" data-conta-flashcards>
-          {%- assign verbetes_c = site.data.glossario[lang] -%}
-          <script type="application/json" data-conta-cards data-glossario-base="{{ url_glossario }}">[
-            {%- assign prim_c = true -%}
-            {%- for v in verbetes_c -%}
-              {%- if v.termo and v.def and v.slug -%}
-                {%- unless prim_c %},{% endunless -%}
-                {"t":{{ v.termo | jsonify | replace: "</", "<\/" }},"d":{{ v.def | jsonify | replace: "</", "<\/" }},"s":{{ v.slug | jsonify }},"u":[{%- for r in v.veja -%}{%- unless forloop.first %},{% endunless -%}{{ r.u | jsonify }}{%- endfor -%}]}
-                {%- assign prim_c = false -%}
-              {%- endif -%}
-            {%- endfor -%}
-          ]</script>
-          <div class="cards__faixa" data-cards-intro>
-            <div class="cards__intro-texto">
-              <p class="cards__etiqueta">{% if lang == "en" %}Spaced repetition{% else %}Repetição espaçada{% endif %}</p>
-              <h2 id="conta-cards-titulo" class="cards__titulo">{% if lang == "en" %}Quick drill · 5 glossary cards{% else %}Treino rápido · 5 flashcards do glossário{% endif %}</h2>
-              <p class="cards__sub" data-cards-origem></p>
-              <p class="cards__stats" data-cards-stats></p>
-            </div>
-            <button type="button" class="area__seguir area__seguir--compacto" data-cards-iniciar>{% if lang == "en" %}Start 5-card drill{% else %}Iniciar treino{% endif %}</button>
-          </div>
-          <div class="cards__palco" data-cards-palco hidden>
-            <div class="cards__topo">
-              <div class="cards__pontos" data-cards-pontos aria-hidden="true"></div>
-              <span class="cards__contador" data-cards-contador>1 / 5</span>
-              <button type="button" class="painel__meta-btn" data-cards-fechar>{% if lang == "en" %}Close{% else %}Fechar{% endif %}</button>
-            </div>
-            <div class="cards__carta" data-cards-carta>
-              <p class="cards__termo" data-cards-termo></p>
-              <div class="cards__verso" data-cards-verso hidden>
-                <p class="cards__def" data-cards-def></p>
-                <a class="cards__link" data-cards-link href="#" target="_blank" rel="noopener">{% if lang == "en" %}Open in glossary →{% else %}Ver no glossário →{% endif %}</a>
-              </div>
-            </div>
-            <div class="cards__acoes" data-cards-acoes-frente>
-              <button type="button" class="conta__acao conta__acao--tactil" data-cards-virar>{% if lang == "en" %}Reveal definition{% else %}Mostrar definição{% endif %} <kbd class="cards__kbd">{% if lang == "en" %}Space{% else %}Espaço{% endif %}</kbd></button>
-            </div>
-            <div class="cards__acoes cards__acoes--par" data-cards-acoes-verso hidden>
-              <button type="button" class="conta__acao conta__acao--tactil" data-cards-rever><kbd class="cards__kbd">←</kbd> {% if lang == "en" %}Review again{% else %}Preciso rever{% endif %}</button>
-              <button type="button" class="area__seguir area__seguir--compacto cards__lembrei" data-cards-lembrei>{% if lang == "en" %}Got it ✓{% else %}Lembrei ✓{% endif %} <kbd class="cards__kbd">→</kbd></button>
-            </div>
-            <div class="cards__fim" data-cards-fim hidden>
-              <p class="cards__resultado" data-cards-resultado></p>
-              <div class="cards__acoes cards__acoes--par">
-                <button type="button" class="area__seguir area__seguir--compacto" data-cards-nova>{% if lang == "en" %}New round{% else %}Nova rodada{% endif %}</button>
-                <button type="button" class="conta__acao conta__acao--tactil" data-cards-fechar-fim>{% if lang == "en" %}Done{% else %}Concluir{% endif %}</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="painel__bloco" aria-labelledby="conta-revisar-titulo" data-conta-revisar hidden>
-          <h2 id="conta-revisar-titulo" class="painel__h2">{% if lang == "en" %}Time to review{% else %}Hora de revisar{% endif %}</h2>
-          <p class="painel__texto">{% if lang == "en" %}Lessons you finished or last reviewed more than 30 days ago, oldest first. Coming back to a topic after a while helps it stick.{% else %}Lições que você concluiu ou revisou há mais de 30 dias, das mais antigas para as mais recentes. Voltar a um assunto depois de um tempo ajuda a fixá-lo.{% endif %}</p>
-          <ul class="painel__revisar" data-conta-revisar-lista></ul>
-        </section>
-
-        <section class="painel__bloco" aria-labelledby="conta-progresso-titulo">
-          <div class="painel__cabeca">
-            <h2 id="conta-progresso-titulo" class="painel__h2">{% if lang == "en" %}Lessons{% else %}Lições{% endif %}</h2>
-            <div class="painel__controles">
-              <div class="painel__busca">
-                <svg class="painel__busca-ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" data-conta-busca placeholder="{% if lang == "en" %}Filter lessons…{% else %}Filtrar lições…{% endif %}" aria-label="{% if lang == "en" %}Filter lessons{% else %}Filtrar lições{% endif %}" autocomplete="off">
-                <button type="button" class="painel__busca-limpar" data-conta-busca-limpar hidden aria-label="{% if lang == "en" %}Clear search{% else %}Limpar busca{% endif %}">×</button>
-              </div>
-              <div class="painel__filtro" role="group" aria-label="{% if lang == "en" %}Show{% else %}Mostrar{% endif %}">
-                <button type="button" data-filtro="todas" aria-pressed="true">{% if lang == "en" %}All{% else %}Todas{% endif %}</button>
-                <button type="button" data-filtro="feitas" aria-pressed="false">{% if lang == "en" %}Finished{% else %}Concluídas{% endif %}</button>
-                <button type="button" data-filtro="faltam" aria-pressed="false">{% if lang == "en" %}To do{% else %}A fazer{% endif %}</button>
-              </div>
-            </div>
-          </div>
-          {%- for g in grupos -%}
-            {%- assign partes = g | split: "|" -%}
-            {%- assign prefixo = partes[0] -%}
-            {%- assign licoes = site.data.standalone | where: "lang", lang | where_exp: "p", "p.url contains prefixo" | where_exp: "p", "p.url != prefixo" -%}
-            {%- assign trilha = site.data.trilhas[lang][prefixo] -%}
-            {%- if licoes.size > 0 %}
-          <h3 class="painel__h3">{{ partes[1] }}</h3>
-          <ul class="conta__lista painel__lista">
-            {%- for u in trilha -%}
-              {%- assign l = licoes | where: "url", u | first -%}
-              {%- if l -%}
-              {%- assign total = total | plus: 1 %}
-            <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
-              {%- endif -%}
-            {%- endfor -%}
-            {%- for l in licoes -%}
-              {%- unless trilha contains l.url -%}
-              {%- assign total = total | plus: 1 %}
-            <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
-              {%- endunless -%}
-            {%- endfor %}
-          </ul>
-            {%- endif -%}
-          {%- endfor %}
-          {%- for g in grupos_est -%}
-            {%- assign partes = g | split: "|" -%}
-            {%- assign pai = partes[0] -%}
-            {%- assign titulo_area = partes[2] -%}
-            {%- assign caps = site.pages | where: "lang", lang | where: "parent", pai | sort: "order" -%}
-            {%- if caps.size > 0 %}
-          <h3 class="painel__h3">{{ titulo_area }}</h3>
-          <ul class="conta__lista painel__lista">
-            {%- for l in caps -%}
-              {%- assign total = total | plus: 1 %}
-            <li data-pagina="{{ l.url }}"><span class="conta__marca" aria-hidden="true"></span><span><a href="{{ l.url }}">{{ l.title }}</a><span class="conta__data"></span></span></li>
-            {%- endfor %}
-          </ul>
-            {%- endif -%}
-          {%- endfor %}
-          <p class="painel__vazio" data-filtro-vazio hidden>{% if lang == "en" %}Nothing here yet.{% else %}Nada aqui ainda.{% endif %}</p>
-        </section>
-      </div>
-
-      <aside class="painel__lado" aria-label="{% if lang == "en" %}Account settings{% else %}Configurações da conta{% endif %}">
-        <section class="braila-card" aria-labelledby="cartao-braila" data-braila>
-          <div class="braila-card__topo">
-            <h2 id="cartao-braila" class="cartao__titulo">Brai.la · {% if lang == "en" %}Focus{% else %}Foco{% endif %}</h2>
-            <a class="braila-card__abrir" href="/braila/" target="_blank" rel="noopener" title="{% if lang == "en" %}Open full-screen Brai.la{% else %}Abrir Brai.la em tela cheia{% endif %}">{% if lang == "en" %}Full screen ↗{% else %}Tela cheia ↗{% endif %}</a>
-          </div>
-          <div class="braila-card__fase" data-braila-fase>
-            <span class="braila-card__ponto" aria-hidden="true"></span>
-            <span data-braila-fase-txt>{% if lang == "en" %}Study session{% else %}Sessão de estudo{% endif %}</span>
-          </div>
-          <div class="braila-card__relogio" role="timer" aria-live="off" data-braila-display>30:00</div>
-          <div class="braila-card__barra" aria-hidden="true"><span data-braila-barra></span></div>
-          <div class="braila-card__controles" role="group" aria-label="{% if lang == "en" %}Timer controls{% else %}Controles do timer{% endif %}">
-            <button type="button" class="area__seguir area__seguir--compacto braila-card__play" data-braila-toggle>{% if lang == "en" %}Start{% else %}Iniciar{% endif %}</button>
-            <button type="button" class="braila-card__ico-btn" data-braila-stop disabled aria-label="{% if lang == "en" %}Stop{% else %}Parar{% endif %}" title="{% if lang == "en" %}Stop{% else %}Parar{% endif %}">
-              <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
-            </button>
-            <button type="button" class="braila-card__ico-btn" data-braila-reset aria-label="{% if lang == "en" %}Reset timer and cycles{% else %}Zerar timer e ciclos{% endif %}" title="{% if lang == "en" %}Reset{% else %}Zerar{% endif %}">
-              <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            </button>
-            <button type="button" class="braila-card__ico-btn" data-braila-mute aria-pressed="false" aria-label="{% if lang == "en" %}Mute sound{% else %}Silenciar som{% endif %}" title="{% if lang == "en" %}Sound{% else %}Som{% endif %}">
-              <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            </button>
-          </div>
-          <div class="braila-card__rodape">
-            <span class="braila-card__ciclos" data-braila-ciclos>{% if lang == "en" %}Completed cycles: 0{% else %}Ciclos concluídos: 0{% endif %}</span>
-            <button type="button" class="painel__meta-btn" data-braila-cfg-btn aria-expanded="false">{% if lang == "en" %}Adjust{% else %}Ajustar{% endif %}</button>
-          </div>
-          <div class="braila-card__cfg" data-braila-cfg hidden>
-            <label class="braila-card__slider">
-              <span>{% if lang == "en" %}Study{% else %}Estudo{% endif %} <strong data-braila-estudo-val>30 min</strong></span>
-              <input type="range" min="1" max="60" value="30" data-braila-estudo>
-            </label>
-            <label class="braila-card__slider">
-              <span>{% if lang == "en" %}Break{% else %}Pausa{% endif %} <strong data-braila-pausa-val>10 min</strong></span>
-              <input type="range" min="1" max="30" value="10" data-braila-pausa>
-            </label>
-          </div>
-        </section>
-
-        <div class="painel__config">
-          <section class="cartao cartao--secao" aria-labelledby="cartao-sinc">
-            <h2 id="cartao-sinc" class="cartao__titulo">{% if lang == "en" %}Sync{% else %}Sincronização{% endif %}</h2>
-            <p class="cartao__texto">{% if lang == "en" %}Your marks are saved in this browser and in your account, so they follow you to other devices.{% else %}Suas marcações ficam neste navegador e na sua conta, e seguem você para outros aparelhos.{% endif %}</p>
-            <div class="conta__acoes-lista" data-conta-acoes>
-              <button class="conta__acao conta__acao--tactil" type="button" data-conta-sincronizar>
-                <span class="conta__acao-rotulo">
-                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                  <span>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</span>
-                </span>
-              </button>
-            </div>
+            <p class="painel__vazio" data-filtro-vazio hidden>{% if lang == "en" %}Nothing here yet.{% else %}Nada aqui ainda.{% endif %}</p>
           </section>
+        </div>
 
-          <section class="cartao cartao--secao" aria-labelledby="cartao-seg">
-            <h2 id="cartao-seg" class="cartao__titulo">{% if lang == "en" %}Security{% else %}Segurança{% endif %}</h2>
-            <div class="conta__menu">
-              <button class="conta__item" type="button" data-conta-trocar-senha>
-                <span class="conta__acao-rotulo">
-                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <span>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</span>
-                </span>
+        <aside class="painel__lado" aria-label="{% if lang == "en" %}Focus timer{% else %}Timer de foco{% endif %}">
+          <section class="braila-card" aria-labelledby="cartao-braila" data-braila>
+            <div class="braila-card__topo">
+              <h2 id="cartao-braila" class="cartao__titulo">Brai.la · {% if lang == "en" %}Focus{% else %}Foco{% endif %}</h2>
+              <a class="braila-card__abrir" href="/braila/" target="_blank" rel="noopener" title="{% if lang == "en" %}Open full-screen Brai.la{% else %}Abrir Brai.la em tela cheia{% endif %}">{% if lang == "en" %}Full screen ↗{% else %}Tela cheia ↗{% endif %}</a>
+            </div>
+            <div class="braila-card__fase" data-braila-fase>
+              <span class="braila-card__ponto" aria-hidden="true"></span>
+              <span data-braila-fase-txt>{% if lang == "en" %}Study session{% else %}Sessão de estudo{% endif %}</span>
+            </div>
+            <div class="braila-card__relogio" role="timer" aria-live="off" data-braila-display>30:00</div>
+            <div class="braila-card__barra" aria-hidden="true"><span data-braila-barra></span></div>
+            <div class="braila-card__controles" role="group" aria-label="{% if lang == "en" %}Timer controls{% else %}Controles do timer{% endif %}">
+              <button type="button" class="area__seguir area__seguir--compacto braila-card__play" data-braila-toggle>{% if lang == "en" %}Start{% else %}Iniciar{% endif %}</button>
+              <button type="button" class="braila-card__ico-btn" data-braila-stop disabled aria-label="{% if lang == "en" %}Stop{% else %}Parar{% endif %}" title="{% if lang == "en" %}Stop{% else %}Parar{% endif %}">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
               </button>
-              <button class="conta__item" type="button" data-conta-trocar-email>
-                <span class="conta__acao-rotulo">
-                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  <span>{% if lang == "en" %}Change email{% else %}Trocar e-mail{% endif %}</span>
-                </span>
+              <button type="button" class="braila-card__ico-btn" data-braila-reset aria-label="{% if lang == "en" %}Reset timer and cycles{% else %}Zerar timer e ciclos{% endif %}" title="{% if lang == "en" %}Reset{% else %}Zerar{% endif %}">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
               </button>
-              <hr class="conta__divisor">
-              <button class="conta__item" type="button" data-conta-sair>
-                <span class="conta__acao-rotulo">
-                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                  <span>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</span>
-                </span>
-              </button>
-              <button class="conta__item conta__acao--suave" type="button" data-conta-sair-todos>
-                <span class="conta__acao-rotulo">
-                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                  <span>{% if lang == "en" %}Sign out everywhere{% else %}Sair de todos os aparelhos{% endif %}</span>
-                </span>
+              <button type="button" class="braila-card__ico-btn" data-braila-mute aria-pressed="false" aria-label="{% if lang == "en" %}Mute sound{% else %}Silenciar som{% endif %}" title="{% if lang == "en" %}Sound{% else %}Som{% endif %}">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               </button>
             </div>
-            <form class="conta__form" data-conta-novo-email hidden novalidate>
-              <h3>{% if lang == "en" %}New email{% else %}Novo e-mail{% endif %}</h3>
-              <label for="conta-email-novo">{% if lang == "en" %}New email address{% else %}Novo endereço de e-mail{% endif %}</label>
-              <input id="conta-email-novo" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="conta-email-nota">
-              <p class="conta__nota" id="conta-email-nota">{% if lang == "en" %}We send a confirmation link to the current address and to the new one. The change only happens after you open both.{% else %}Mandamos um link de confirmação para o endereço atual e para o novo. A troca só acontece depois que você abrir os dois.{% endif %}</p>
-              <div class="conta__linha">
-                <button class="btn btn--primary" type="submit">{% if lang == "en" %}Send confirmation{% else %}Enviar confirmação{% endif %}</button>
-                <button class="btn btn--outline" type="button" data-email-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+            <div class="braila-card__stats" data-braila-stats>
+              <div class="braila-card__stat">
+                <span>{% if lang == "en" %}Today{% else %}Hoje{% endif %}</span>
+                <strong data-braila-hoje>0m</strong>
               </div>
-            </form>
-            <div class="conta__confirmar" data-sair-todos-confirmar hidden>
-              <p>{% if lang == "en" %}This ends your session on every device where you are signed in, including this one. Devices may take up to 1 hour to notice.{% else %}Isto encerra a sua sessão em todos os aparelhos em que você entrou, inclusive neste. Os outros aparelhos podem levar até 1 hora para perceber.{% endif %}</p>
-              <div class="conta__linha">
-                <button class="btn btn--primary" type="button" data-sair-todos-sim>{% if lang == "en" %}Yes, sign out everywhere{% else %}Sim, sair de todos{% endif %}</button>
-                <button class="btn btn--outline" type="button" data-sair-todos-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+              <div class="braila-card__stat">
+                <span>{% if lang == "en" %}7 days{% else %}7 dias{% endif %}</span>
+                <strong data-braila-semana>0m</strong>
+              </div>
+              <div class="braila-card__stat">
+                <span>{% if lang == "en" %}Cycles{% else %}Ciclos{% endif %}</span>
+                <strong data-braila-ciclos-num>0</strong>
               </div>
             </div>
-            <form class="conta__form" data-conta-nova-senha hidden novalidate>
-              <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
-              <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
-              <div class="conta__senha">
-                <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
-                <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
+            <div class="braila-card__meta" data-braila-meta>
+              <div class="braila-card__meta-linha">
+                <span class="braila-card__meta-txt" data-braila-meta-txt></span>
+                <button type="button" class="painel__meta-btn" data-braila-meta-btn aria-expanded="false">{% if lang == "en" %}Goal{% else %}Meta{% endif %}</button>
               </div>
-              <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
-              <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
-              <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
-              <div class="conta__linha">
-                <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
-                <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+              <div class="braila-card__meta-barra" data-braila-meta-barra hidden><span></span></div>
+              <div class="braila-card__meta-opcoes" data-braila-meta-opcoes hidden role="group" aria-label="{% if lang == "en" %}Weekly focus goal{% else %}Meta semanal de foco{% endif %}">
+                <button type="button" data-braila-meta-val="0">Off</button>
+                <button type="button" data-braila-meta-val="120">2h</button>
+                <button type="button" data-braila-meta-val="300">5h</button>
+                <button type="button" data-braila-meta-val="480">8h</button>
+                <button type="button" data-braila-meta-val="600">10h</button>
+                <button type="button" data-braila-meta-val="900">15h</button>
               </div>
-            </form>
-          </section>
-
-          <section class="cartao cartao--secao" aria-labelledby="cartao-prefs">
-            <h2 id="cartao-prefs" class="cartao__titulo">{% if lang == "en" %}Preferences{% else %}Preferências{% endif %}</h2>
-            <div class="prefs">
-              <div class="prefs__grupo">
-                <span class="prefs__rotulo">{% if lang == "en" %}Theme{% else %}Tema{% endif %}</span>
-                <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Theme{% else %}Tema{% endif %}">
-                  <button type="button" data-pref-tema="light" aria-pressed="false">{% if lang == "en" %}Light{% else %}Claro{% endif %}</button>
-                  <button type="button" data-pref-tema="dark" aria-pressed="false">{% if lang == "en" %}Dark{% else %}Escuro{% endif %}</button>
-                </div>
-              </div>
-              <div class="prefs__grupo">
-                <span class="prefs__rotulo">{% if lang == "en" %}Code tabs{% else %}Código{% endif %}</span>
-                <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Preferred code language{% else %}Linguagem de código preferida{% endif %}">
-                  <button type="button" data-pref-codigo="julia" aria-pressed="false">Julia</button>
-                  <button type="button" data-pref-codigo="r" aria-pressed="false">R</button>
-                  <button type="button" data-pref-codigo="python" aria-pressed="false">Python</button>
-                </div>
-              </div>
-              <div class="prefs__grupo">
-                <span class="prefs__rotulo">{% if lang == "en" %}Text size{% else %}Leitura{% endif %}</span>
-                <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Reading text size{% else %}Tamanho de leitura{% endif %}">
-                  <button type="button" data-pref-escala="0" aria-pressed="false">90%</button>
-                  <button type="button" data-pref-escala="1" aria-pressed="false">100%</button>
-                  <button type="button" data-pref-escala="2" aria-pressed="false">110%</button>
-                  <button type="button" data-pref-escala="3" aria-pressed="false">125%</button>
-                </div>
-              </div>
-              <div class="prefs__grupo">
-                <span class="prefs__rotulo" id="pref-novidades-rotulo">{% if lang == "en" %}News by email{% else %}Novidades por e-mail{% endif %}</span>
-                <div class="prefs__opcoes" role="group" aria-labelledby="pref-novidades-rotulo">
-                  <button type="button" data-pref-novidades="1" aria-pressed="false">{% if lang == "en" %}Yes{% else %}Sim{% endif %}</button>
-                  <button type="button" data-pref-novidades="0" aria-pressed="false">{% if lang == "en" %}No{% else %}Não{% endif %}</button>
-                </div>
-              </div>
-              <p class="prefs__nota">{% if lang == "en" %}One email for each new post. Account emails (sign-in, password) always arrive. <a href="/en/terms-of-use">Terms of Use</a>{% else %}Um e-mail a cada post novo. Os e-mails da conta (acesso, senha) chegam sempre. <a href="/pt/terms-of-use">Termos de Uso</a>{% endif %}</p>
             </div>
-          </section>
-
-          <section class="cartao cartao--secao" aria-labelledby="conta-dados-titulo">
-            <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
-            <p class="cartao__texto">{% if lang == "en" %}What is stored: the lessons and Weekly Problems you marked, with the dates of completion and of your last review; your reading preferences and weekly goal; your flashcard results; your Brai.la timer statistics; and your email, the language of your emails, your acceptance of the Terms of Use and your choice about news emails.{% else %}O que fica guardado: as lições e os problemas do Problema Semanal que você marcou, com as datas de conclusão e da última revisão; as suas preferências de leitura e a meta semanal; o resultado dos flashcards; as estatísticas do temporizador Brai.la; e o seu e-mail, o idioma dos e-mails, o seu aceite dos Termos de Uso e a sua escolha sobre os e-mails de novidades.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
-            <div class="conta__par">
-              <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-exportar>
-                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>{% if lang == "en" %}Export{% else %}Exportar{% endif %}</span>
-              </button>
-              <label class="conta__acao conta__acao--tactil conta__acao--centro conta__arquivo">
-                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>{% if lang == "en" %}Import{% else %}Importar{% endif %}</span>
-                <input type="file" accept="application/json,.json" data-conta-importar>
+            <div class="braila-card__topicos" data-braila-topicos hidden>
+              <div class="braila-card__topicos-topo">
+                <span class="braila-card__topicos-tit">{% if lang == "en" %}Study topics · retention{% else %}Tópicos · retenção{% endif %}</span>
+                <span class="braila-card__topicos-conta" data-braila-topicos-conta></span>
+              </div>
+              <ul class="braila-card__topicos-lista" data-braila-topicos-lista></ul>
+            </div>
+            <div class="braila-card__rodape">
+              <span class="braila-card__ciclos" data-braila-ciclos>{% if lang == "en" %}Total focus: 0m{% else %}Foco total: 0m{% endif %}</span>
+              <button type="button" class="painel__meta-btn" data-braila-cfg-btn aria-expanded="false">{% if lang == "en" %}Adjust{% else %}Ajustar{% endif %}</button>
+            </div>
+            <div class="braila-card__cfg" data-braila-cfg hidden>
+              <label class="braila-card__slider">
+                <span>{% if lang == "en" %}Study{% else %}Estudo{% endif %} <strong data-braila-estudo-val>30 min</strong></span>
+                <input type="range" min="1" max="60" value="30" data-braila-estudo>
+              </label>
+              <label class="braila-card__slider">
+                <span>{% if lang == "en" %}Break{% else %}Pausa{% endif %} <strong data-braila-pausa-val>10 min</strong></span>
+                <input type="range" min="1" max="30" value="10" data-braila-pausa>
               </label>
             </div>
-            <div class="conta__acoes-lista">
-              <button class="conta__acao conta__acao--tactil" type="button" data-conta-cartao-svg>
+          </section>
+
+          <div class="painel__atalho-config">
+            <button type="button" class="conta__acao conta__acao--tactil" data-ir-config>
+              <span class="conta__acao-rotulo">
+                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>{% if lang == "en" %}Sync, export &amp; settings{% else %}Sincronizar, exportar e conta{% endif %}</span>
+              </span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="secao-config" class="painel__config-secao" role="tabpanel" aria-labelledby="aba-config" data-painel-secao="config" hidden>
+      <div class="painel__config-grade">
+        <div class="painel__config-col">
+          <div class="painel__config" data-bloco-conta-online>
+            <section class="cartao cartao--secao" aria-labelledby="cartao-sinc" data-cartao-sinc>
+              <h2 id="cartao-sinc" class="cartao__titulo">{% if lang == "en" %}Sync{% else %}Sincronização{% endif %}</h2>
+              <p class="cartao__texto">{% if lang == "en" %}Your marks, weekly goal, preferences, flashcards and Brai.la stats stay in this browser and in your account, following you across devices.{% else %}Suas marcações, meta semanal, preferências, flashcards e estatísticas do Brai.la ficam neste navegador e na sua conta, seguindo você entre aparelhos.{% endif %}</p>
+              <div class="conta__acoes-lista" data-conta-acoes>
+                <button class="conta__acao conta__acao--tactil" type="button" data-conta-sincronizar>
+                  <span class="conta__acao-rotulo">
+                    <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                    <span>{% if lang == "en" %}Sync now{% else %}Sincronizar agora{% endif %}</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+
+            <section class="cartao cartao--secao" aria-labelledby="cartao-seg" data-cartao-seg>
+              <h2 id="cartao-seg" class="cartao__titulo">{% if lang == "en" %}Security{% else %}Segurança{% endif %}</h2>
+              <div class="conta__menu">
+                <button class="conta__item" type="button" data-conta-trocar-senha>
+                  <span class="conta__acao-rotulo">
+                    <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>{% if lang == "en" %}Change password{% else %}Trocar senha{% endif %}</span>
+                  </span>
+                </button>
+                <button class="conta__item" type="button" data-conta-trocar-email>
+                  <span class="conta__acao-rotulo">
+                    <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>{% if lang == "en" %}Change email{% else %}Trocar e-mail{% endif %}</span>
+                  </span>
+                </button>
+                <hr class="conta__divisor">
+                <button class="conta__item" type="button" data-conta-sair>
+                  <span class="conta__acao-rotulo">
+                    <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>{% if lang == "en" %}Sign out{% else %}Sair{% endif %}</span>
+                  </span>
+                </button>
+                <button class="conta__item conta__acao--suave" type="button" data-conta-sair-todos>
+                  <span class="conta__acao-rotulo">
+                    <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>{% if lang == "en" %}Sign out everywhere{% else %}Sair de todos os aparelhos{% endif %}</span>
+                  </span>
+                </button>
+              </div>
+              <form class="conta__form" data-conta-novo-email hidden novalidate>
+                <h3>{% if lang == "en" %}New email{% else %}Novo e-mail{% endif %}</h3>
+                <label for="conta-email-novo">{% if lang == "en" %}New email address{% else %}Novo endereço de e-mail{% endif %}</label>
+                <input id="conta-email-novo" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="conta-email-nota">
+                <p class="conta__nota" id="conta-email-nota">{% if lang == "en" %}We send a confirmation link to the current address and to the new one. The change only happens after you open both.{% else %}Mandamos um link de confirmação para o endereço atual e para o novo. A troca só acontece depois que você abrir os dois.{% endif %}</p>
+                <div class="conta__linha">
+                  <button class="btn btn--primary" type="submit">{% if lang == "en" %}Send confirmation{% else %}Enviar confirmação{% endif %}</button>
+                  <button class="btn btn--outline" type="button" data-email-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+                </div>
+              </form>
+              <div class="conta__confirmar" data-sair-todos-confirmar hidden>
+                <p>{% if lang == "en" %}This ends your session on every device where you are signed in, including this one. Devices may take up to 1 hour to notice.{% else %}Isto encerra a sua sessão em todos os aparelhos em que você entrou, inclusive neste. Os outros aparelhos podem levar até 1 hora para perceber.{% endif %}</p>
+                <div class="conta__linha">
+                  <button class="btn btn--primary" type="button" data-sair-todos-sim>{% if lang == "en" %}Yes, sign out everywhere{% else %}Sim, sair de todos{% endif %}</button>
+                  <button class="btn btn--outline" type="button" data-sair-todos-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+                </div>
+              </div>
+              <form class="conta__form" data-conta-nova-senha hidden novalidate>
+                <h3>{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</h3>
+                <label for="conta-nova">{% if lang == "en" %}New password{% else %}Nova senha{% endif %}</label>
+                <div class="conta__senha">
+                  <input id="conta-nova" name="nova" type="password" autocomplete="new-password" maxlength="72" aria-describedby="conta-regra-nova">
+                  <button type="button" class="conta__ver" data-ver-senha="conta-nova" aria-pressed="false">{% if lang == "en" %}Show{% else %}Mostrar{% endif %}</button>
+                </div>
+                <label for="conta-nova2">{% if lang == "en" %}Repeat the new password{% else %}Repita a nova senha{% endif %}</label>
+                <input id="conta-nova2" name="nova2" type="password" autocomplete="new-password" maxlength="72">
+                <p class="conta__nota" id="conta-regra-nova">{% if lang == "en" %}At least 8 characters, with at least one letter from a to z and one number.{% else %}Pelo menos 8 caracteres, com pelo menos uma letra de a a z (sem acento) e um número.{% endif %}</p>
+                <div class="conta__linha">
+                  <button class="btn btn--primary" type="submit">{% if lang == "en" %}Save new password{% else %}Salvar nova senha{% endif %}</button>
+                  <button class="btn btn--outline" type="button" data-nova-cancelar>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <section class="cartao cartao--perigo" aria-labelledby="cartao-perigo">
+            <h2 id="cartao-perigo" class="cartao__titulo">{% if lang == "en" %}Danger zone{% else %}Zona de perigo{% endif %}</h2>
+            <div class="conta__perigo">
+              <button class="conta__item conta__item--perigo" type="button" data-conta-limpar>
                 <span class="conta__acao-rotulo">
-                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7 15 11 11 14 14 18 9"/></svg>
-                  <span>{% if lang == "en" %}Download progress card (SVG){% else %}Baixar cartão resumo (SVG){% endif %}</span>
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  <span>{% if lang == "en" %}Erase browser data{% else %}Apagar dados locais{% endif %}</span>
                 </span>
               </button>
+              <button class="conta__item conta__item--perigo" type="button" data-conta-apagar hidden>
+                <span class="conta__acao-rotulo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  <span>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</span>
+                </span>
+              </button>
+              <div class="conta__confirmar" data-conta-confirmar hidden>
+                <p data-conta-confirmar-texto></p>
+                <div class="conta__confirmar-check" data-conta-confirmar-check hidden>
+                  <label for="conta-confirmar-input" data-conta-confirmar-rotulo></label>
+                  <input id="conta-confirmar-input" type="email" autocomplete="off" spellcheck="false" data-conta-confirmar-input>
+                </div>
+                <div class="conta__linha">
+                  <button class="btn btn--primary conta__botao-perigo" type="button" data-conta-confirmar-sim>{% if lang == "en" %}Yes, erase{% else %}Sim, apagar{% endif %}</button>
+                  <button class="btn btn--outline" type="button" data-conta-confirmar-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+                </div>
+              </div>
             </div>
           </section>
         </div>
 
-        <section class="cartao cartao--perigo" aria-labelledby="cartao-perigo">
-          <h2 id="cartao-perigo" class="cartao__titulo">{% if lang == "en" %}Danger zone{% else %}Zona de perigo{% endif %}</h2>
-          <div class="conta__perigo">
-            <button class="conta__item conta__item--perigo" type="button" data-conta-limpar>
-              <span class="conta__acao-rotulo">
-                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                <span>{% if lang == "en" %}Erase browser progress{% else %}Apagar progresso local{% endif %}</span>
-              </span>
-            </button>
-            <button class="conta__item conta__item--perigo" type="button" data-conta-apagar hidden>
-              <span class="conta__acao-rotulo">
-                <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                <span>{% if lang == "en" %}Delete my account{% else %}Apagar minha conta{% endif %}</span>
-              </span>
-            </button>
-            <div class="conta__confirmar" data-conta-confirmar hidden>
-              <p data-conta-confirmar-texto></p>
-              <div class="conta__linha">
-                <button class="btn btn--primary conta__botao-perigo" type="button" data-conta-confirmar-sim>{% if lang == "en" %}Yes, erase{% else %}Sim, apagar{% endif %}</button>
-                <button class="btn btn--outline" type="button" data-conta-confirmar-nao>{% if lang == "en" %}Cancel{% else %}Cancelar{% endif %}</button>
+        <div class="painel__config-col">
+          <div class="painel__config">
+            <section class="cartao cartao--secao" aria-labelledby="cartao-prefs">
+              <h2 id="cartao-prefs" class="cartao__titulo">{% if lang == "en" %}Preferences{% else %}Preferências{% endif %}</h2>
+              <div class="prefs">
+                <div class="prefs__grupo">
+                  <span class="prefs__rotulo">{% if lang == "en" %}Theme{% else %}Tema{% endif %}</span>
+                  <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Theme{% else %}Tema{% endif %}">
+                    <button type="button" data-pref-tema="light" aria-pressed="false">{% if lang == "en" %}Light{% else %}Claro{% endif %}</button>
+                    <button type="button" data-pref-tema="dark" aria-pressed="false">{% if lang == "en" %}Dark{% else %}Escuro{% endif %}</button>
+                  </div>
+                </div>
+                <div class="prefs__grupo">
+                  <span class="prefs__rotulo">{% if lang == "en" %}Code tabs{% else %}Código{% endif %}</span>
+                  <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Preferred code language{% else %}Linguagem de código preferida{% endif %}">
+                    <button type="button" data-pref-codigo="julia" aria-pressed="false">Julia</button>
+                    <button type="button" data-pref-codigo="r" aria-pressed="false">R</button>
+                    <button type="button" data-pref-codigo="python" aria-pressed="false">Python</button>
+                  </div>
+                </div>
+                <div class="prefs__grupo">
+                  <span class="prefs__rotulo">{% if lang == "en" %}Text size{% else %}Leitura{% endif %}</span>
+                  <div class="prefs__opcoes" role="group" aria-label="{% if lang == "en" %}Reading text size{% else %}Tamanho de leitura{% endif %}">
+                    <button type="button" data-pref-escala="0" aria-pressed="false">90%</button>
+                    <button type="button" data-pref-escala="1" aria-pressed="false">100%</button>
+                    <button type="button" data-pref-escala="2" aria-pressed="false">110%</button>
+                    <button type="button" data-pref-escala="3" aria-pressed="false">125%</button>
+                  </div>
+                </div>
+                <div class="prefs__grupo" data-pref-novidades-bloco>
+                  <span class="prefs__rotulo" id="pref-novidades-rotulo">{% if lang == "en" %}News by email{% else %}Novidades por e-mail{% endif %}</span>
+                  <div class="prefs__opcoes" role="group" aria-labelledby="pref-novidades-rotulo">
+                    <button type="button" data-pref-novidades="1" aria-pressed="false">{% if lang == "en" %}Yes{% else %}Sim{% endif %}</button>
+                    <button type="button" data-pref-novidades="0" aria-pressed="false">{% if lang == "en" %}No{% else %}Não{% endif %}</button>
+                  </div>
+                  <p class="prefs__nota">{% if lang == "en" %}One email for each new post. Account emails (sign-in, password) always arrive. <a href="/en/terms-of-use">Terms of Use</a>{% else %}Um e-mail a cada post novo. Os e-mails da conta (acesso, senha) chegam sempre. <a href="/pt/terms-of-use">Termos de Uso</a>{% endif %}</p>
+                </div>
               </div>
-            </div>
+            </section>
+
+            <section class="cartao cartao--secao" aria-labelledby="conta-dados-titulo">
+              <h2 id="conta-dados-titulo" class="cartao__titulo">{% if lang == "en" %}Your data{% else %}Seus dados{% endif %}</h2>
+              <p class="cartao__meta" data-conta-criada hidden></p>
+              <p class="cartao__texto">{% if lang == "en" %}What is stored: the lessons and Weekly Problems you marked, with the dates of completion and of your last review; your saved pages; your reading preferences and weekly goal; your flashcard results; your Brai.la timer statistics; and your email, the language of your emails, your acceptance of the Terms of Use and your choice about news emails.{% else %}O que fica guardado: as lições e os problemas do Problema Semanal que você marcou, com as datas de conclusão e da última revisão; as páginas salvas para ler; as suas preferências de leitura e a meta semanal; o resultado dos flashcards; as estatísticas do temporizador Brai.la; e o seu e-mail, o idioma dos e-mails, o seu aceite dos Termos de Uso e a sua escolha sobre os e-mails de novidades.{% endif %} <a href="{% if lang == "en" %}/en/privacy-policy{% else %}/pt/privacy-policy{% endif %}">{% if lang == "en" %}Privacy policy{% else %}Política de privacidade{% endif %}</a></p>
+              <details class="consentimentos" data-conta-consentimentos hidden>
+                <summary>{% if lang == "en" %}Consent history (terms &amp; email){% else %}Histórico de consentimentos (termos e e-mail){% endif %}</summary>
+                <p class="consentimentos__estado" data-consentimentos-estado></p>
+                <ul class="consentimentos__lista" data-consentimentos-lista></ul>
+              </details>
+              <div class="conta__par">
+                <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-exportar>
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>{% if lang == "en" %}Export JSON{% else %}Exportar JSON{% endif %}</span>
+                </button>
+                <label class="conta__acao conta__acao--tactil conta__acao--centro conta__arquivo">
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>{% if lang == "en" %}Import JSON{% else %}Importar JSON{% endif %}</span>
+                  <input type="file" accept="application/json,.json" data-conta-importar>
+                </label>
+              </div>
+              <div class="conta__par">
+                <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-cartao-png>
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>{% if lang == "en" %}Card (PNG){% else %}Cartão (PNG){% endif %}</span>
+                </button>
+                <button class="conta__acao conta__acao--tactil conta__acao--centro" type="button" data-conta-cartao-svg>
+                  <svg class="conta__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7 15 11 11 14 14 18 9"/></svg>
+                  <span>{% if lang == "en" %}Card (SVG){% else %}Cartão (SVG){% endif %}</span>
+                </button>
+              </div>
+            </section>
           </div>
-        </section>
-      </aside>
+        </div>
+      </div>
     </div>
   </div>
+
+  <div class="conta__toast" data-conta-toast role="status" aria-live="polite" hidden></div>
 
 </div>
 
