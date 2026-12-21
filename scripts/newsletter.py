@@ -133,9 +133,10 @@ def posts_novos():
 
 
 def ja_enviados(urls):
-    if not urls:
+    validas = [u for u in urls if isinstance(u, str) and u.startswith(SITE + "/")]
+    if not validas:
         return set()
-    filtro = ",".join('"' + u.replace('"', '') + '"' for u in urls)
+    filtro = ",".join('"' + u.replace("\\", "\\\\").replace('"', '\\"') + '"' for u in validas)
     status, linhas = supabase("GET", "/rest/v1/newsletter_envios?select=post&post=in.("
                               + urllib.parse.quote(filtro, safe=',"') + ")")
     ok(status, linhas, "ler newsletter_envios")
@@ -223,15 +224,18 @@ def sincronizar(seg):
 
     for u in usuarios():
         email = (u.get("email") or "").lower()
-        meta = u.get("user_metadata") or {}
-        nov = meta.get("novidades") or {}
-        if not email or not u.get("email_confirmed_at") or nov.get("ativo") is not True:
+        meta = u.get("user_metadata")
+        if not isinstance(meta, dict):
+            continue
+        nov = meta.get("novidades")
+        if not email or not u.get("email_confirmed_at") or not isinstance(nov, dict) or nov.get("ativo") is not True:
             continue
         idioma = "en" if meta.get("idioma") == "en" else "pt"
         c = por_email.get(email)
 
         if c and c.get("unsubscribed"):
-            sinc, em = nov.get("sinc_em"), nov.get("em") or ""
+            sinc = nov.get("sinc_em") if isinstance(nov.get("sinc_em"), str) else ""
+            em = nov.get("em") if isinstance(nov.get("em"), str) else ""
             if sinc and em <= sinc:
                 # Descadastrou pelo link do e-mail depois da última sincronização:
                 # a escolha volta para a conta, com registro do consentimento.

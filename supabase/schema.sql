@@ -90,6 +90,8 @@ create trigger progresso_limite
   before insert on public.progresso
   for each row execute function public.progresso_limite();
 
+revoke all on function public.progresso_limite() from public, anon, authenticated;
+
 -- Apagar a conta (LGPD): o site não tem a chave de administrador, então a
 -- própria pessoa logada chama esta função, que apaga só o usuário dela.
 -- O "on delete cascade" leva junto o progresso.
@@ -153,10 +155,20 @@ create policy "le os proprios consentimentos" on public.consentimentos
   using ((select auth.uid()) = user_id);
 
 -- A hora é sempre a do servidor (o insert não pode mandar criado_em antigo).
+-- Usuário logado só registra origens do cliente ('painel', 'preferencias')
+-- com combinações válidas; 'cadastro' (gatilho) e 'email' (service_role)
+-- ficam bloqueados para authenticated.
 drop policy if exists "registra os proprios consentimentos" on public.consentimentos;
 create policy "registra os proprios consentimentos" on public.consentimentos
   for insert to authenticated
-  with check ((select auth.uid()) = user_id);
+  with check (
+    (select auth.uid()) = user_id
+    and origem in ('painel', 'preferencias')
+    and (
+      (tipo = 'termos' and valor = true and versao is not null)
+      or (tipo = 'novidades' and versao is null)
+    )
+  );
 
 create or replace function public.consentimentos_hora()
 returns trigger
@@ -178,6 +190,8 @@ drop trigger if exists consentimentos_hora on public.consentimentos;
 create trigger consentimentos_hora
   before insert on public.consentimentos
   for each row execute function public.consentimentos_hora();
+
+revoke all on function public.consentimentos_hora() from public, anon, authenticated;
 
 -- No cadastro ainda não há sessão (o e-mail precisa ser confirmado), então o
 -- site não consegue gravar a linha. Este gatilho copia do raw_user_meta_data
@@ -235,3 +249,121 @@ create table if not exists public.newsletter_envios (
 alter table public.newsletter_envios enable row level security;
 revoke all on public.newsletter_envios from anon, authenticated;
 grant select, insert, update, delete on public.newsletter_envios to service_role;
+
+-- ─── Dados de estudo fora do JWT (21/12/2026) ─────────────────────────────
+-- Guarda Brai.la (histórico diário/por hora e tópicos), flashcards (Leitner)
+-- e páginas salvas para ler numa linha por usuário, em vez de inflar o
+-- user_metadata dentro do token JWT de cada requisição.
+-- Em projeto que já existia, rodar só este bloco no SQL Editor.
+create table if not exists public.dados_usuario (
+  user_id       uuid        primary key default auth.uid()
+                            references auth.users (id) on delete cascade,
+  braila        jsonb       not null default '{}'::jsonb
+                            check (jsonb_typeof(braila) = 'object' and octet_length(braila::text) <= 32768),
+  cards         jsonb       not null default '{}'::jsonb
+                            check (jsonb_typeof(cards) = 'object' and octet_length(cards::text) <= 32768),
+  salvos        jsonb       not null default '{}'::jsonb
+                            check (jsonb_typeof(salvos) = 'object' and octet_length(salvos::text) <= 32768),
+  atualizado_em timestamptz not null default now()
+);
+
+alter table public.dados_usuario enable row level security;
+
+revoke all on public.dados_usuario from anon, authenticated;
+grant select, insert, update, delete on public.dados_usuario to authenticated;
+
+drop policy if exists "le os proprios dados_usuario" on public.dados_usuario;
+create policy "le os proprios dados_usuario" on public.dados_usuario
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+drop policy if exists "grava os proprios dados_usuario" on public.dados_usuario;
+create policy "grava os proprios dados_usuario" on public.dados_usuario
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "atualiza os proprios dados_usuario" on public.dados_usuario;
+create policy "atualiza os proprios dados_usuario" on public.dados_usuario
+  for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "apaga os proprios dados_usuario" on public.dados_usuario;
+create policy "apaga os proprios dados_usuario" on public.dados_usuario
+  for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+create or replace function public.dados_usuario_hora()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.atualizado_em := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists dados_usuario_hora on public.dados_usuario;
+create trigger dados_usuario_hora
+  before insert or update on public.dados_usuario
+  for each row execute function public.dados_usuario_hora();
+
+revoke all on function public.dados_usuario_hora() from public, anon, authenticated;
+
+-- ─── Endurecimento de segurança (21/12/2026) ──────────────────────────────
+-- Em projeto onde as tabelas acima já existem, basta rodar este bloco no SQL Editor:
+-- 1) Troca o limite comprimido TOAST por octet_length(::text) <= 32768 em dados_usuario;
+-- 2) Impede authenticated de forjar origem='email'/'cadastro' ou combinações
+--    inválidas em public.consentimentos;
+-- 3) Revoga EXECUTE das funções de gatilho dos papéis públicos.
+alter table public.dados_usuario
+  drop constraint if exists dados_usuario_braila_check,
+  drop constraint if exists dados_usuario_cards_check,
+  drop constraint if exists dados_usuario_salvos_check,
+  add constraint dados_usuario_braila_check
+    check (jsonb_typeof(braila) = 'object' and octet_length(braila::text) <= 32768),
+  add constraint dados_usuario_cards_check
+    check (jsonb_typeof(cards) = 'object' and octet_length(cards::text) <= 32768),
+  add constraint dados_usuario_salvos_check
+    check (jsonb_typeof(salvos) = 'object' and octet_length(salvos::text) <= 32768);
+
+drop policy if exists "registra os proprios consentimentos" on public.consentimentos;
+create policy "registra os proprios consentimentos" on public.consentimentos
+  for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and origem in ('painel', 'preferencias')
+    and (
+      (tipo = 'termos' and valor = true and versao is not null)
+      or (tipo = 'novidades' and versao is null)
+    )
+  );
+
+revoke all on function public.progresso_limite() from public, anon, authenticated;
+revoke all on function public.consentimentos_hora() from public, anon, authenticated;
+revoke all on function public.dados_usuario_hora() from public, anon, authenticated;
+
+-- ─── Monitor de uso do plano Free (21/12/2026) ────────────────────────────
+-- Usado só por scripts/monitor-supabase.py (GitHub Actions, chave secreta)
+-- para medir % dos 500 MB e evitar pausa por inatividade de 7 dias.
+-- Nenhum privilégio para public, anon ou authenticated.
+create or replace function public.uso_banco()
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'db_bytes', pg_database_size(current_database()),
+    'tabelas', jsonb_build_object(
+      'progresso', jsonb_build_object('linhas', (select count(*) from public.progresso), 'bytes', pg_total_relation_size('public.progresso')),
+      'dados_usuario', jsonb_build_object('linhas', (select count(*) from public.dados_usuario), 'bytes', pg_total_relation_size('public.dados_usuario')),
+      'consentimentos', jsonb_build_object('linhas', (select count(*) from public.consentimentos), 'bytes', pg_total_relation_size('public.consentimentos')),
+      'newsletter_envios', jsonb_build_object('linhas', (select count(*) from public.newsletter_envios), 'bytes', pg_total_relation_size('public.newsletter_envios'))
+    )
+  );
+$$;
+
+revoke all on function public.uso_banco() from public, anon, authenticated;
+grant execute on function public.uso_banco() to service_role;
