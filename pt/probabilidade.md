@@ -18,7 +18,7 @@ description: "O que é probabilidade: espaço amostral, eventos, regras da adiç
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -153,7 +153,7 @@ description: "O que é probabilidade: espaço amostral, eventos, regras da adiç
 <section class="mk-hero">
   <span class="mk-tag">PROBABILIDADE • INCERTEZA • DECISÃO</span>
 
-  <h1>Probabilidade</h1>
+  <h2 class="mk-hero-title">Probabilidade</h2>
 
   <p>
     A <strong>Probabilidade</strong> é a área da Matemática que estuda fenômenos

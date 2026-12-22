@@ -55,6 +55,29 @@ layout: null
   <script defer src="dados.js"></script>
   <script defer src="script.js"></script>
   <script defer src="planeta.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        "name": "Catálogo de Testes Estatísticos",
+        "description": {{ desc | jsonify }},
+        "url": "https://morrisonkuhlsen.com/testes-estatisticos/",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "provider": { "@type": "Organization", "name": "MorrisonKühlsen", "url": "https://morrisonkuhlsen.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "MorrisonKühlsen", "item": "https://morrisonkuhlsen.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Catálogo de Testes Estatísticos", "item": "https://morrisonkuhlsen.com/testes-estatisticos/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   {% include icons.html %}

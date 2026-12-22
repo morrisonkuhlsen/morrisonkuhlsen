@@ -425,6 +425,33 @@ async function main() {
     assert.ok(py.includes("isinstance(meta, dict)") && py.includes("isinstance(nov, dict)"), "validação de tipo de user_metadata ausente em newsletter.py");
   });
 
+  await teste("SEO: títulos únicos na home/blog, x-default consistente, 1 H1 e JSON-LD válido em _site/", () => {
+    const homePt = ler("_site/index.html");
+    const homeEn = ler("_site/en/index.html");
+    const tPt = (homePt.match(/<title>([^<]+)<\/title>/i) || [])[1];
+    const tEn = (homeEn.match(/<title>([^<]+)<\/title>/i) || [])[1];
+    assert.ok(tPt && tEn && tPt !== tEn, `títulos de home devem ser distintos: ${tPt} vs ${tEn}`);
+
+    const xdPt = (homePt.match(/hreflang="x-default"\s+href="([^"]+)"/i) || [])[1];
+    const xdEn = (homeEn.match(/hreflang="x-default"\s+href="([^"]+)"/i) || [])[1];
+    assert.ok(xdPt && xdPt === xdEn, `x-default divergente entre PT e EN: ${xdPt} vs ${xdEn}`);
+
+    const sm = ler("_site/sitemap.xml");
+    assert.equal(sm.includes("jekyll-site"), false, "stub jekyll-site não deve entrar no sitemap.xml");
+
+    const ga = ler("_site/greek-alphabet.html");
+    assert.ok(ga.includes('rel="canonical"') && ga.includes('name="description"') && ga.includes("application/ld+json"));
+
+    const deriv = ler("_site/derivadas/index.html");
+    assert.equal((deriv.match(/<h1\b/gi) || []).length, 1, "derivadas/index.html deve ter exatamente 1 <h1>");
+
+    const pot = ler("_site/matematica-basica/potencias.html");
+    const mLd = pot.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+    assert.ok(mLd, "potencias.html deve ter JSON-LD");
+    const parsed = JSON.parse(mLd[1]);
+    assert.ok(parsed["@graph"] && parsed["@graph"][0]["@type"] === "LearningResource");
+  });
+
   console.log(`\nResumo: ${total - falhas}/${total} passaram.`);
   if (falhas > 0) process.exit(1);
 }

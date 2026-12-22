@@ -19,7 +19,7 @@ description: "What Descriptive Statistics is: mean, median, mode, range, varianc
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -139,7 +139,7 @@ description: "What Descriptive Statistics is: mean, median, mode, range, varianc
 <section class="mk-hero">
   <span class="mk-tag">STATISTICS • DATA • INTERPRETATION</span>
 
-  <h1>Descriptive Statistics</h1>
+  <h2 class="mk-hero-title">Descriptive Statistics</h2>
 
   <p>
     <strong>Descriptive Statistics</strong> is the branch of Statistics concerned with

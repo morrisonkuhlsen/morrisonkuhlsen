@@ -18,7 +18,7 @@ description: "O que é Estatística Descritiva: média, mediana, moda, amplitude
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -138,7 +138,7 @@ description: "O que é Estatística Descritiva: média, mediana, moda, amplitude
 <section class="mk-hero">
   <span class="mk-tag">ESTATÍSTICA • DADOS • INTERPRETAÇÃO</span>
 
-  <h1>Estatística Descritiva</h1>
+  <h2 class="mk-hero-title">Estatística Descritiva</h2>
 
   <p>
     A <strong>Estatística Descritiva</strong> é o ramo da Estatística responsável por
@@ -845,4 +845,4 @@ Nesse processo, procuramos:
 ### Para saber mais
 
 - Bussab, W. O.; Morettin, P. A. (2023). *Estatística Básica*. 10. ed. Saraiva Uni.
-- Triola, M. F. (2024). *Introdução à Estatística*. 14. ed. LTC.
+- Triola, M. F. (2024). *Introdução à Estatística*. 14. ed. LTC.

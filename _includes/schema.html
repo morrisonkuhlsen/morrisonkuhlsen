@@ -3,8 +3,12 @@
   aspas na mão — assim título com aspas ou acento não quebra o JSON.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
+{%- assign lang_bcp = "pt-BR" -%}
+{%- if lang == "en" -%}{%- assign lang_bcp = "en" -%}{%- endif -%}
 {%- assign site_name = site.data.site.name -%}
 {%- assign seo = site.data.site.seo -%}
+{%- assign home_url = site.url | append: '/' -%}
+{%- if lang == "en" -%}{%- assign home_url = '/en/' | absolute_url -%}{%- endif -%}
 
 <script type="application/ld+json">
 {
@@ -12,20 +16,41 @@
   "@type": "WebSite",
   "name": {{ site_name | jsonify }},
   "url": {{ site.url | append: '/' | jsonify }},
-  "inLanguage": {{ lang | jsonify }}
+  "inLanguage": ["pt-BR", "en"],
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site_name | jsonify }},
+    "url": {{ site.url | append: '/' | jsonify }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ '/assets/images/mklogo-black.png' | absolute_url | jsonify }}
+    },
+    "sameAs": [
+      {%- assign first_soc = true -%}
+      {%- for s in site.data.site.social -%}
+        {%- if s.url contains 'https://' -%}
+          {%- unless first_soc %}, {% endunless -%}{{ s.url | jsonify }}
+          {%- assign first_soc = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
 }
 </script>
 
 {%- if page.layout == 'post' -%}
 {%- assign author = site.data.authors[page.author] -%}
 {%- assign description = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 200 -%}
+{%- assign schema_img = social_image | default: page.image | default: seo.social_card | absolute_url -%}
+{%- assign blog_url = '/blog/' | absolute_url -%}
+{%- if lang == "en" -%}{%- assign blog_url = '/en/blog/' | absolute_url -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": {{ page.title | jsonify }},
   "description": {{ description | jsonify }},
-  "image": {{ page.image | default: seo.social_card | absolute_url | jsonify }},
+  "image": {{ schema_img | jsonify }},
   "author": {
     "@type": "Person",
     "name": {{ author.name | default: seo.author | jsonify }}
@@ -41,7 +66,7 @@
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
   "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
-  "inLanguage": {{ lang | jsonify }}
+  "inLanguage": {{ lang_bcp | jsonify }}
 }
 </script>
 <script type="application/ld+json">
@@ -49,8 +74,43 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": {{ site_name | jsonify }}, "item": {{ site.url | append: '/' | jsonify }} },
-    { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+    { "@type": "ListItem", "position": 1, "name": {{ site_name | jsonify }}, "item": {{ home_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ blog_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+</script>
+{%- elsif page.layout == 'page' and page.noindex != true and page.ref != 'homepage' -%}
+{%- assign parent_pg = nil -%}
+{%- if page.parent -%}
+  {%- assign parent_pg = site.pages | where: "ref", page.parent | where: "lang", lang | first -%}
+{%- endif -%}
+{%- assign pg_desc = page.description | default: site.data.site.tagline[lang] | strip_html | normalize_whitespace | truncate: 200 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": {{ page.title | jsonify }},
+  "description": {{ pg_desc | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ lang_bcp | jsonify }},
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "Organization",
+    "name": {{ site_name | jsonify }},
+    "url": {{ site.url | append: '/' | jsonify }}
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ site_name | jsonify }}, "item": {{ home_url | jsonify }} }{%- if parent_pg -%},
+    { "@type": "ListItem", "position": 2, "name": {{ parent_pg.title | jsonify }}, "item": {{ parent_pg.url | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }{%- else -%},
+    { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }{%- endif -%}
   ]
 }
 </script>

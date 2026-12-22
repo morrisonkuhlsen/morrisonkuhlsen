@@ -18,7 +18,7 @@ description: "Análise de dados passo a passo: pergunta, coleta, limpeza, explor
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -153,7 +153,7 @@ description: "Análise de dados passo a passo: pergunta, coleta, limpeza, explor
 <section class="mk-hero">
   <span class="mk-tag">DADOS • PADRÕES • DECISÃO</span>
 
-  <h1>Análise de Dados</h1>
+  <h2 class="mk-hero-title">Análise de Dados</h2>
 
   <p>
     A <strong>Análise de Dados</strong> é o processo de coletar, organizar, limpar,

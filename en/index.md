@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Home
+seo_title: "MorrisonKühlsen — Statistics, Math and Calculus"
 description: >-
   This space is dedicated to the study and application of Statistics and Probability. Our aim is to make technical concepts more accessible by promoting understanding through clear content, practical examples and interactive tools.
 lang: en

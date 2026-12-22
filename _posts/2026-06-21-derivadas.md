@@ -70,7 +70,7 @@ A regra de ouro:
 
 ---
 
-# PARTE 01 — Derivada pela definição (limite do quociente diferencial)
+## PARTE 01 — Derivada pela definição (limite do quociente diferencial)
 
 <div style="border-left: 4px solid #2196F3; padding: 1em; background-color: #e3f2fd; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Definição</h4>
@@ -148,7 +148,7 @@ A derivada existe e vale $0$ em $x=0$, embora $\lvert x\rvert$ sozinha não foss
 
 ---
 
-# PARTE 02 — Regras básicas (potência, constante, soma e diferença)
+## PARTE 02 — Regras básicas (potência, constante, soma e diferença)
 
 <div style="border-left: 4px solid #4CAF50; padding: 1em; background-color: #e8f5e9; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Tabela-relâmpago</h4>
@@ -202,7 +202,7 @@ $$
 
 ---
 
-# PARTE 03 — Regra do produto e do quociente
+## PARTE 03 — Regra do produto e do quociente
 
 <div style="border-left: 4px solid #9C27B0; padding: 1em; background-color: #f3e5f5; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Fórmulas</h4>
@@ -269,7 +269,7 @@ $$
 
 ---
 
-# PARTE 04 — Regra da cadeia
+## PARTE 04 — Regra da cadeia
 
 <div style="border-left: 4px solid #FF9800; padding: 1em; background-color: #fff3e0; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Fórmula</h4>
@@ -333,7 +333,7 @@ $$
 
 ---
 
-# PARTE 05 — Derivadas de funções elementares (tabela completa)
+## PARTE 05 — Derivadas de funções elementares (tabela completa)
 
 <div style="border-left: 4px solid #607D8B; padding: 1em; background-color: #eceff1; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Decore estas (aparecem o tempo todo)</h4>
@@ -402,7 +402,7 @@ $$
 
 ---
 
-# PARTE 06 — Derivação implícita
+## PARTE 06 — Derivação implícita
 
 <div style="border-left: 4px solid #E91E63; padding: 1em; background-color: #fce4ec; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Quando usar</h4>
@@ -482,7 +482,7 @@ A tangente é horizontal nesse ponto.
 
 ---
 
-# PARTE 07 — Aplicações: equação da reta tangente
+## PARTE 07 — Aplicações: equação da reta tangente
 
 <div style="border-left: 4px solid #3F51B5; padding: 1em; background-color: #e8eaf6; margin: 1em 0; border-radius: 4px;">
   <h4 style="margin-top: 0;">Chave</h4>

@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Início
+seo_title: "MorrisonKühlsen — Estatística, Matemática e Cálculo"
 description: Este espaço é dedicado ao estudo e à aplicação de Estatística e Probabilidade. Nosso objetivo é tornar conceitos técnicos mais acessíveis, promovendo o entendimento por meio de conteúdos claros, exemplos práticos e ferramentas interativas.
 lang: pt
 ref: homepage

@@ -19,7 +19,7 @@ description: "What probability is: sample space, events, the addition and multip
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -154,7 +154,7 @@ description: "What probability is: sample space, events, the addition and multip
 <section class="mk-hero">
   <span class="mk-tag">PROBABILITY • UNCERTAINTY • DECISION</span>
 
-  <h1>Probability</h1>
+  <h2 class="mk-hero-title">Probability</h2>
 
   <p>
     <strong>Probability</strong> is the area of Mathematics that studies uncertain

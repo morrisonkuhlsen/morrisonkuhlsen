@@ -18,7 +18,7 @@ description: "Inferência estatística: população e amostra, erro padrão, Teo
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -153,7 +153,7 @@ description: "Inferência estatística: população e amostra, erro padrão, Teo
 <section class="mk-hero">
   <span class="mk-tag">INFERÊNCIA • AMOSTRAS • DECISÃO ESTATÍSTICA</span>
 
-  <h1>Inferência Estatística</h1>
+  <h2 class="mk-hero-title">Inferência Estatística</h2>
 
   <p>
     A <strong>Inferência Estatística</strong> é a área da Estatística que permite

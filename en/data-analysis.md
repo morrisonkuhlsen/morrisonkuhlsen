@@ -19,7 +19,7 @@ description: "Data analysis step by step: question, collection, cleaning, explor
     box-shadow: 0 12px 30px rgba(80, 45, 10, 0.08);
   }
 
-  .mk-hero h1 {
+  .mk-hero .mk-hero-title {
     margin-top: 0;
     color: #0b1f35;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -154,7 +154,7 @@ description: "Data analysis step by step: question, collection, cleaning, explor
 <section class="mk-hero">
   <span class="mk-tag">DATA • PATTERNS • DECISIONS</span>
 
-  <h1>Data Analysis</h1>
+  <h2 class="mk-hero-title">Data Analysis</h2>
 
   <p>
     <strong>Data Analysis</strong> is the process of collecting, organizing, cleaning,

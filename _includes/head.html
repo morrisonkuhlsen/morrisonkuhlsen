@@ -2,9 +2,10 @@
 {%- assign site_name = site.data.site.name -%}
 {%- assign seo = site.data.site.seo -%}
 
-{%- comment -%} Título: a home não repete o nome do site duas vezes. {%- endcomment -%}
+{%- comment -%} Título: usa seo_title se definido; senão título | site (ou lema na home). {%- endcomment -%}
 {%- capture meta_title -%}
-{%- if page.title and page.ref != 'homepage' -%}{{ page.title }} | {{ site_name }}
+{%- if page.seo_title -%}{{ page.seo_title }}
+{%- elsif page.title and page.ref != 'homepage' -%}{{ page.title }} | {{ site_name }}
 {%- else -%}{{ site_name }} — {{ site.data.site.tagline[lang] }}{%- endif -%}
 {%- endcapture -%}
 
@@ -66,7 +67,8 @@
   {%- for alt in alternates %}
 <link rel="alternate" hreflang="{% if alt.lang == 'en' %}en{% else %}pt-BR{% endif %}" href="{{ alt.url | absolute_url }}">
   {%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ page.url | absolute_url }}">
+  {%- assign xdef = alternates | where: "lang", "pt" | first | default: page %}
+<link rel="alternate" hreflang="x-default" href="{{ xdef.url | absolute_url }}">
 {%- endif %}
 
 {%- comment -%}
