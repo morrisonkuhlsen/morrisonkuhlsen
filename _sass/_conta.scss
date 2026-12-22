@@ -571,8 +571,14 @@
   }
 }
 
+.painel {
+  position: relative;
+  background-color: var(--paper);
+}
+
 /* ── Faixa superior (cabeçalho da conta + instrumento de progresso) ─────── */
 .painel__topo {
+  position: relative;
   background-color: var(--paper-alt);
   background-image:
     radial-gradient(55% 130% at 88% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
@@ -589,7 +595,7 @@
 .painel__abas-wrap,
 .painel__grade,
 .painel__config-grade {
-  width: min(100% - 2 * var(--gutter), 72rem);
+  width: min(100% - 2 * var(--header-pad), 92rem);
   margin-inline: auto;
 }
 
@@ -826,13 +832,11 @@
   flex-direction: column;
   gap: 0.45rem;
   min-width: 17.5rem;
-  padding: 0.95rem 1.25rem;
-  border: 1px solid var(--line);
+  padding: 0.25rem 0;
+  border: 1px solid transparent;
   border-radius: 14px;
-  background: var(--paper);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent),
-    0 12px 28px -20px rgb(0 0 0 / 35%);
+  background: transparent;
+  box-shadow: none;
 }
 
 .painel__ticker-topo {
@@ -1008,6 +1012,10 @@
 }
 
 /* Traços comuns dos sparklines */
+.painel__spark,
+.area__spark {
+  overflow: visible;
+}
 .spark__base {
   stroke: var(--line);
   stroke-width: 1.5;
@@ -1020,17 +1028,105 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.spark__halo {
-  fill: var(--accent);
-  opacity: 0.22;
+.spark__ember-aura {
+  fill: #3b82f6;
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-aura 0.72s ease-in-out infinite alternate;
 }
-.spark__ponto { fill: var(--accent); }
-.spark__ponto--zero { fill: var(--ink-faint); opacity: 0.6; }
+.spark__halo {
+  fill: #38bdf8;
+  opacity: 0.44;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-flicker 0.48s steps(3, end) infinite alternate;
+}
+.spark__lingua {
+  fill: #60a5fa;
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: spark-flame 0.36s ease-in-out infinite alternate;
+}
+.spark__ponto {
+  fill: #bae6fd;
+  filter: drop-shadow(0 0 3.5px rgb(56 189 248 / 90%));
+}
+.spark__nucleo {
+  fill: #f0f9ff;
+  animation: spark-core 0.28s ease-in-out infinite alternate;
+}
+.spark__faisca {
+  fill: #bae6fd;
+  opacity: 0;
+  animation: spark-burst var(--fd, 0.8s) cubic-bezier(0.12, 0.72, 0.3, 1) var(--fdel, 0s) infinite;
+}
+.spark__ponto--zero {
+  fill: var(--ink-faint);
+  opacity: 0.6;
+  filter: none;
+}
+
+@keyframes spark-aura {
+  0%   { transform: scale(0.84); opacity: 0.18; }
+  45%  { transform: scale(1.18); opacity: 0.36; }
+  100% { transform: scale(0.96); opacity: 0.24; }
+}
+
+@keyframes spark-flicker {
+  0%   { transform: scale(0.88); opacity: 0.32; }
+  50%  { transform: scale(1.22); opacity: 0.56; }
+  100% { transform: scale(0.98); opacity: 0.42; }
+}
+
+@keyframes spark-flame {
+  0%   { transform: scaleY(0.85) scaleX(1.06) rotate(-7deg); fill: #3b82f6; }
+  50%  { transform: scaleY(1.22) scaleX(0.92) rotate(5deg);  fill: #38bdf8; }
+  100% { transform: scaleY(0.95) scaleX(1.02) rotate(-3deg); fill: #818cf8; }
+}
+
+@keyframes spark-core {
+  0%   { opacity: 0.84; }
+  100% { opacity: 1; }
+}
+
+@keyframes spark-burst {
+  0% {
+    transform: translate(0, 0) scale(1.1);
+    opacity: 1;
+    fill: #f0f9ff;
+  }
+  40% {
+    opacity: 0.95;
+    fill: #7dd3fc;
+  }
+  78% {
+    opacity: 0.58;
+    fill: #3b82f6;
+  }
+  100% {
+    transform: translate(var(--fx, 6px), calc(var(--fy, -8px) + 3px)) scale(0.2);
+    opacity: 0;
+    fill: #6366f1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark__ember-aura,
+  .spark__halo,
+  .spark__lingua,
+  .spark__nucleo,
+  .spark__faisca {
+    animation: none;
+  }
+  .spark__faisca { opacity: 0; }
+}
 
 /* ── Grade principal (estudo à esquerda + painel lateral coeso à direita) ─ */
 .painel__grade {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 19rem;
+  grid-template-columns: minmax(0, 1fr) 21rem;
   gap: clamp(1.75rem, 3.2vw, 3.25rem);
   align-items: start;
   padding-block: clamp(2.1rem, 1.6rem + 1.5vw, 2.85rem) clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
@@ -3159,7 +3255,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  width: min(100% - 2 * var(--gutter), 72rem);
+  width: min(100% - 2 * var(--header-pad), 92rem);
   margin: 1.25rem auto 0;
 
   a {
@@ -3196,8 +3292,7 @@
 :root[data-theme="dark"] {
   .cartao,
   .area,
-  .braila-card,
-  .painel__metrica {
+  .braila-card {
     box-shadow: var(--card-edge);
   }
 }

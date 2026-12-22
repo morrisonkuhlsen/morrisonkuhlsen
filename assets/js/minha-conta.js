@@ -355,13 +355,46 @@
     const linhaD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(" ");
     const areaD = `${linhaD} L${coords[coords.length - 1][0].toFixed(1)} ${(H - py + 1).toFixed(1)} L${coords[0][0].toFixed(1)} ${(H - py + 1).toFixed(1)} Z`;
     const ult = coords[coords.length - 1];
+    const ux = ult[0].toFixed(1);
+    const uy = ult[1].toFixed(1);
+
+    // Chama de pólvora na ponta ativa: halo incandescente + núcleo pulsante + faíscas voando
+    const chama = svgEl("g", {
+      class: "spark__chama",
+      transform: `translate(${ux} ${uy})`,
+    });
+    const faiscas = [
+      { dx: 7.5, dy: -8.5, d: "0.78s", del: "0s", w: 1.2 },
+      { dx: -6.0, dy: -9.5, d: "0.92s", del: "0.14s", w: 1.0 },
+      { dx: 10.5, dy: -2.0, d: "0.68s", del: "0.28s", w: 1.1 },
+      { dx: 4.0, dy: -11.5, d: "0.85s", del: "0.41s", w: 0.95 },
+      { dx: -8.0, dy: -4.0, d: "0.74s", del: "0.53s", w: 0.9 },
+      { dx: 8.5, dy: 4.5, d: "0.88s", del: "0.22s", w: 0.95 },
+      { dx: 1.5, dy: -7.0, d: "0.62s", del: "0.66s", w: 1.15 },
+    ];
+    chama.append(
+      svgEl("circle", { cx: 0, cy: 0, r: 7.2, class: "spark__ember-aura" }),
+      svgEl("circle", { cx: 0, cy: 0, r: 4.2, class: "spark__halo" }),
+      svgEl("path", { d: "M0,-4.4 C1.9,-2.4 2.4,-0.3 0,2.2 C-2.4,-0.3 -1.9,-2.4 0,-4.4 Z", class: "spark__lingua" })
+    );
+    for (const f of faiscas) {
+      const sp = svgEl("circle", { cx: 0, cy: 0, r: f.w, class: "spark__faisca" });
+      sp.style.setProperty("--fx", `${f.dx}px`);
+      sp.style.setProperty("--fy", `${f.dy}px`);
+      sp.style.setProperty("--fd", f.d);
+      sp.style.setProperty("--fdel", f.del);
+      chama.appendChild(sp);
+    }
+    chama.append(
+      svgEl("circle", { cx: 0, cy: 0, r: 2.3, class: "spark__ponto" }),
+      svgEl("circle", { cx: 0, cy: 0, r: 1.1, class: "spark__nucleo" })
+    );
 
     el.append(
       defs,
       svgEl("path", { d: areaD, fill: `url(#${gradId})` }),
       svgEl("path", { d: linhaD, class: "spark__linha" }),
-      svgEl("circle", { cx: ult[0].toFixed(1), cy: ult[1].toFixed(1), r: 5, class: "spark__halo" }),
-      svgEl("circle", { cx: ult[0].toFixed(1), cy: ult[1].toFixed(1), r: 2.5, class: "spark__ponto" })
+      chama
     );
   }
 
