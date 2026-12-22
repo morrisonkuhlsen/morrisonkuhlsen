@@ -192,6 +192,12 @@
     </section>
 
     <div id="secao-estudo" role="tabpanel" aria-labelledby="aba-estudo" data-painel-secao="estudo">
+      <nav class="painel__atalhos" aria-label="{% if lang == "en" %}Jump to section{% else %}Ir para seção{% endif %}">
+        <a href="#conta-areas-titulo">{% if lang == "en" %}Areas{% else %}Áreas{% endif %}</a>
+        <a href="#conta-evolucao-titulo">{% if lang == "en" %}Progress{% else %}Evolução{% endif %}</a>
+        <a href="#conta-cards-titulo">Flashcards</a>
+        <a href="#conta-progresso-titulo">{% if lang == "en" %}Lessons{% else %}Lições{% endif %}</a>
+      </nav>
       <div class="painel__grade">
         <div class="painel__principal">
           <script type="application/json" data-conta-pares>{{ site.data.pares | jsonify }}</script>

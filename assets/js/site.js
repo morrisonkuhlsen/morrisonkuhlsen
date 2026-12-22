@@ -932,6 +932,90 @@
     document.head.appendChild(s);
   }
 
+  function initReadingProgress() {
+    var prose = document.querySelector('.prose');
+    if (!prose) return;
+    var bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    var fill = document.createElement('span');
+    fill.className = 'read-progress__fill';
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var rect = prose.getBoundingClientRect();
+      var total = prose.offsetHeight - window.innerHeight * 0.7;
+      if (total < 240) {
+        bar.classList.remove('is-visible');
+        return;
+      }
+      var passed = -rect.top;
+      var ratio = Math.max(0, Math.min(1, passed / total));
+      bar.classList.toggle('is-visible', window.scrollY > 80);
+      fill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
+  function initHeadingAnchors() {
+    var headings = document.querySelectorAll('.prose h2[id], .prose h3[id]');
+    if (!headings.length) return;
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    headings.forEach(function (h) {
+      if (h.querySelector('.prose__anchor')) return;
+      var a = document.createElement('a');
+      a.className = 'prose__anchor';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', (en ? 'Link to section: ' : 'Link para a seção: ') + (h.textContent || '').trim());
+      a.title = en ? 'Copy section link' : 'Copiar link da seção';
+      a.addEventListener('click', function () {
+        var url = location.origin + location.pathname + '#' + h.id;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            a.textContent = '✓';
+            a.classList.add('is-copied');
+            setTimeout(function () {
+              a.textContent = '#';
+              a.classList.remove('is-copied');
+            }, 1400);
+          }).catch(function () {});
+        }
+      });
+      h.appendChild(a);
+    });
+  }
+
+  function initOverflowHints() {
+    var nodes = document.querySelectorAll('.prose .table-wrap, .prose .katex-display');
+    if (!nodes.length) return;
+    function sync(el) {
+      var canScroll = el.scrollWidth - el.clientWidth > 6;
+      el.classList.toggle('is-scrollable', canScroll);
+      if (canScroll) {
+        el.classList.toggle('is-at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+      } else {
+        el.classList.remove('is-at-end');
+      }
+    }
+    nodes.forEach(function (el) {
+      sync(el);
+      el.addEventListener('scroll', function () { sync(el); }, { passive: true });
+    });
+    window.addEventListener('resize', function () { nodes.forEach(sync); }, { passive: true });
+  }
+
   function init() {
     initHeader();
     initContaTopo();
@@ -950,6 +1034,9 @@
     initRail();
     initTables();
     initGlossary();
+    initReadingProgress();
+    initHeadingAnchors();
+    initOverflowHints();
   }
 
   if (document.readyState === 'loading') {

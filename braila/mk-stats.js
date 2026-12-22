@@ -23,6 +23,13 @@
     aurora: "#06111c",
     city: "#061036",
   };
+  const TEMA_IMGS = {
+    forest: "./assets/night-forest-Ddy2L7k1.webp",
+    rain: "./assets/rain-night.webp",
+    aurora: "./assets/aurora-night.webp",
+    city: "./assets/city-night.webp",
+  };
+  const temasCarregados = new Set();
   const PRESETS = [
     { study: 25, brk: 5, label: "25/5" },
     { study: 50, brk: 10, label: "50/10" },
@@ -462,6 +469,7 @@
           sincronizarRemoto(false);
         }
       }
+      if (modoZen) atualizarBarraZen();
     }, 1000);
 
     window.addEventListener("pagehide", () => {
@@ -1550,14 +1558,32 @@
     return t("Floresta", "Forest");
   }
 
+  function precarregarTema(tm) {
+    const src = TEMA_IMGS[tm];
+    if (!src || temasCarregados.has(tm)) return Promise.resolve();
+    return new Promise(resolve => {
+      const img = new Image();
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        temasCarregados.add(tm);
+        resolve();
+      };
+      img.onload = finish;
+      img.onerror = finish;
+      setTimeout(finish, 900);
+      img.src = src;
+    });
+  }
+
+  let trocaTemaSeq = 0;
+
   function aplicarTema(tm, sincronizar = true) {
-    temaAtual = TEMAS.includes(tm) ? tm : "forest";
-    document.documentElement.dataset.brailaTheme = temaAtual;
+    const alvo = TEMAS.includes(tm) ? tm : "forest";
+    const mudou = alvo !== temaAtual && Boolean(document.documentElement.dataset.brailaTheme);
+    temaAtual = alvo;
     salvarTemaLocal(temaAtual);
-    const metaCor = document.querySelector('meta[name="theme-color"]');
-    if (metaCor && TEMA_CORES[temaAtual]) metaCor.setAttribute("content", TEMA_CORES[temaAtual]);
-    if (temaAtual === "forest") themeEngine.stop();
-    else themeEngine.start();
     if (ui.themeTxt) ui.themeTxt.textContent = nomeTema(temaAtual);
     if (ui.themeBtn) {
       const prox = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
@@ -1566,12 +1592,51 @@
     if (ui.themeBtns) {
       for (const b of ui.themeBtns) b.setAttribute("aria-pressed", String(b.dataset.tema === temaAtual));
     }
+
+    const seq = ++trocaTemaSeq;
+    const aplicarVisual = () => {
+      if (seq !== trocaTemaSeq) return;
+      const bg = document.querySelector(".pixel-container");
+      const metaCor = document.querySelector('meta[name="theme-color"]');
+      if (metaCor && TEMA_CORES[alvo]) metaCor.setAttribute("content", TEMA_CORES[alvo]);
+      const concluir = () => {
+        if (seq !== trocaTemaSeq) return;
+        document.documentElement.dataset.brailaTheme = alvo;
+        if (alvo === "forest") themeEngine.stop();
+        else themeEngine.start();
+        if (bg) requestAnimationFrame(() => bg.classList.remove("is-fading"));
+        // Pré-carrega o próximo tema em segundo plano para a próxima troca ser instantânea
+        const prox = TEMAS[(TEMAS.indexOf(alvo) + 1) % TEMAS.length];
+        setTimeout(() => precarregarTema(prox), 1200);
+      };
+      if (mudou && bg) {
+        bg.classList.add("is-fading");
+        setTimeout(concluir, 120);
+      } else {
+        concluir();
+      }
+    };
+
+    if (mudou) precarregarTema(alvo).then(aplicarVisual);
+    else aplicarVisual();
+
     if (sincronizar) agendarSync(1200);
+  }
+
+  function atualizarBarraZen() {
+    if (!ui.zenBarFill || !ui.zenBar) return;
+    const tm = lerTimerLocal();
+    const totalMs = (emPausa ? tm.breakTimeMin : tm.studyTimeMin) * 60000;
+    const remMs = lerRestanteMsDOM();
+    const frac = totalMs > 0 ? Math.max(0, Math.min(100, ((totalMs - remMs) / totalMs) * 100)) : 0;
+    ui.zenBar.classList.toggle("is-break", emPausa);
+    ui.zenBarFill.style.width = `${frac.toFixed(1)}%`;
   }
 
   function alternarZen(forcar) {
     modoZen = typeof forcar === "boolean" ? forcar : !modoZen;
     document.documentElement.dataset.brailaZen = modoZen ? "1" : "0";
+    if (modoZen) atualizarBarraZen();
     if (ui.zenBtn) {
       ui.zenBtn.setAttribute("aria-pressed", String(modoZen));
       ui.zenBtn.classList.toggle("is-on", modoZen);
@@ -1698,6 +1763,14 @@
 
     hud.append(contaLink, themeBtn, zenBtn, statsBtn);
     document.body.prepend(hud);
+
+    // Barra pixelada de progresso abaixo do relógio (exibida no Modo Zen)
+    const timerEl = document.getElementById("timer");
+    const zenBar = el("div", "mk-zen-bar");
+    zenBar.setAttribute("aria-hidden", "true");
+    const zenBarFill = el("span", "mk-zen-bar__fill");
+    zenBar.appendChild(zenBarFill);
+    if (timerEl) timerEl.after(zenBar);
 
     // 2. Faixa compacta abaixo dos ciclos dentro de main.container
     const cyclesEl = document.getElementById("cycles");
@@ -2112,7 +2185,7 @@
     document.body.append(backdrop, drawer);
 
     Object.assign(ui, {
-      contaLink, dot, userTxt, themeBtn, themeTxt, themeBtns, zenBtn, statsBtn, badgeHoje,
+      contaLink, dot, userTxt, themeBtn, themeTxt, themeBtns, zenBtn, zenBar, zenBarFill, statsBtn, badgeHoje,
       valEstHoje, valPauHoje, topicChip,
       backdrop, drawer, status, closeBtn,
       kpiEstVal, kpiEstSub, kpiPauVal, kpiPauSub,

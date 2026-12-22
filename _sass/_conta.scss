@@ -194,7 +194,13 @@
   display: flex;
   align-items: center;
   min-height: calc(100svh - var(--header-h) - var(--annbar-h, 0px));
-  background: var(--mk-tint-info);
+  background-color: var(--mk-tint-info);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 7%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
   padding-block: clamp(0.75rem, 3vh, 3rem);
   border-bottom: 0;
 
@@ -251,9 +257,10 @@
 
 .entrada__cartao {
   padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem) clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
-  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-radius: var(--radius-lg, 14px);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), var(--card-edge);
 }
 
 .entrada__cartao-titulo {
@@ -3146,6 +3153,53 @@
 
 @media print {
   .painel__lado, .painel__filtro, .area__seguir { display: none; }
+}
+
+.painel__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  width: min(100% - 2 * var(--gutter), 72rem);
+  margin: 1.25rem auto 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.72rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper-alt);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.16s, color 0.16s, background-color 0.16s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: color-mix(in srgb, var(--accent) 10%, var(--paper-alt));
+    }
+  }
+}
+
+.painel__atalhos + .painel__grade {
+  padding-top: 1.35rem;
+}
+
+.painel__h2[id] {
+  scroll-margin-top: calc(var(--headerbar-compact) + 1.5rem);
+}
+
+:root[data-theme="dark"] {
+  .cartao,
+  .area,
+  .braila-card,
+  .painel__metrica {
+    box-shadow: var(--card-edge);
+  }
 }
 
 /* Nova senha dentro do cartão de entrada (volta do link do e-mail). */

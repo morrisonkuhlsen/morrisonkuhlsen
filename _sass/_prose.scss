@@ -480,3 +480,83 @@ mjx-container[display="true"] {
 
 /* Escala de leitura, controlada pela barra e guardada por visitante. */
 .prose { font-size: calc(var(--step-0) * var(--prose-scale, 1)); }
+
+/* Barra fina de progresso de leitura em posts e lições longas */
+.read-progress {
+  position: fixed;
+  top: var(--headerbar-compact);
+  left: 0;
+  right: 0;
+  z-index: calc(var(--z-header) - 1);
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+.read-progress.is-visible { opacity: 1; }
+
+.read-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* Âncora discreta (#) ao passar o mouse em h2/h3 com id dentro de .prose */
+.prose h2[id],
+.prose h3[id] {
+  position: relative;
+  scroll-margin-top: calc(var(--headerbar-compact) + 1.4rem);
+}
+
+.prose__anchor {
+  margin-left: 0.4rem;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.78em;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.prose h2[id]:hover .prose__anchor,
+.prose h3[id]:hover .prose__anchor,
+.prose__anchor:focus-visible,
+.prose__anchor.is-copied {
+  opacity: 1;
+}
+
+.prose__anchor:hover,
+.prose__anchor.is-copied {
+  color: var(--accent);
+}
+
+/* Fórmulas longas (KaTeX/MathJax) e tabelas roláveis em telas estreitas */
+.prose .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose .table-wrap.is-scrollable,
+.prose .katex-display.is-scrollable {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent 100%);
+}
+
+.prose .table-wrap.is-scrollable.is-at-end,
+.prose .katex-display.is-scrollable.is-at-end {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .read-progress,
+  .prose__anchor { transition: none; }
+}

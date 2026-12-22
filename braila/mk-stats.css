@@ -1325,6 +1325,43 @@
   justify-content: center;
 }
 
+/* Transição suave ao alternar entre temas pixel art */
+.pixel-container {
+  transition: opacity 0.24s ease;
+}
+
+.pixel-container.is-fading {
+  opacity: 0.42;
+}
+
+/* Barra pixelada de progresso exibida discretamente no Modo Zen */
+.mk-zen-bar {
+  display: none;
+  width: min(220px, 68vw);
+  height: 4px;
+  margin: 2px auto 12px;
+  border: 1px solid #a8cefa38;
+  border-radius: 2px;
+  background: #081228b8;
+  overflow: hidden;
+}
+
+:root[data-braila-zen="1"] .mk-zen-bar {
+  display: block;
+}
+
+.mk-zen-bar__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--mk-theme-accent, #7dd3fc);
+  transition: width 0.5s linear;
+}
+
+.mk-zen-bar.is-break .mk-zen-bar__fill {
+  background: var(--mk-theme-break, #86efac);
+}
+
 /* Garante respiro entre a faixa de hoje / atalhos e a marca fixa no rodapé */
 @media (width > 640px) and (height > 740px) {
   body { padding-bottom: 84px; }

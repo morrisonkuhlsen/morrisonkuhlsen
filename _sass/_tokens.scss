@@ -2,6 +2,7 @@
    tipo literal nos outros arquivos — sempre via custom property. */
 
 :root {
+  color-scheme: light;
   /* Cor */
   --ink:          #14161c;   /* texto principal */
   --ink-soft:     #575d6b;
@@ -75,7 +76,11 @@
   --headerbar-compact: var(--headerbar-h);
   --header-pad: 1.25rem;
   --radius:     4px;
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  14px;
   --shadow:     0 2px 16px rgb(20 22 28 / 12%);
+  --card-edge:  none;
   --ease:       cubic-bezier(0.22, 0.61, 0.36, 1);
   --speed:      220ms;
 
@@ -96,9 +101,10 @@
    piscar (ver o script inline em head.html). */
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --ink:          #e8eaf0;
   --ink-soft:     #a8aebd;
-  --ink-faint:    #757c8c;
+  --ink-faint:    #8e95a6;
   --paper:        #14161c;
   --paper-alt:    #1c1f27;
   --line:         #2b2f3a;
@@ -122,4 +128,40 @@
   --toc-active:   #8ba4ff;
   --chip-bg:      #262b36;
   --shadow:       0 2px 16px rgb(0 0 0 / 55%);
+  --card-edge:    inset 0 1px 0 rgb(255 255 255 / 4.5%);
+}
+
+/* Barra de rolagem combinando com os dois temas (claro e escuro). */
+html::-webkit-scrollbar,
+.prose pre::-webkit-scrollbar,
+.prose .table-wrap::-webkit-scrollbar {
+  width: 9px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+.prose pre::-webkit-scrollbar-track,
+.prose .table-wrap::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+html::-webkit-scrollbar-thumb,
+.prose pre::-webkit-scrollbar-thumb,
+.prose .table-wrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink-faint) 42%, transparent);
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.prose pre::-webkit-scrollbar-thumb:hover,
+.prose .table-wrap::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink-soft) 68%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink-faint) 50%, transparent) var(--paper);
+  }
 }

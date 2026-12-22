@@ -3,7 +3,7 @@
  * - Cacheia sob demanda as artes de temas (.webp) e fontes em stale-while-revalidate.
  * - Nunca intercepta chamadas à API do Supabase ou requisições não-GET.
  */
-const CACHE_NAME = "braila-v3";
+const CACHE_NAME = "braila-v4";
 const PRECACHE = [
   "./",
   "./index.html",
