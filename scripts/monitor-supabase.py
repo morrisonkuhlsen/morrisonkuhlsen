@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monitor de uso e saúde do Supabase (Plano Free) para GitHub Actions.
 
-Roda a cada 3 dias (evitando também a pausa automática por 7 dias de
+Roda todo dia (para reduzir o risco da pausa automática por 7 dias de
 inatividade) e pode ser disparado manualmente em Actions -> Monitor Supabase.
 
 Métricas monitoradas contra os limites do plano Free:
@@ -13,6 +13,9 @@ Métricas monitoradas contra os limites do plano Free:
  - Opcional (com SUPABASE_ACCESS_TOKEN): Supabase Security Advisor (erros/avisos).
 
 Alertas:
+ - Quando o Supabase não responde ou recusa a chave (projeto pausado, chave
+   trocada), o job sempre falha, mesmo com FALHAR_EM_ALERTA=false: sem uma
+   leitura do banco que deu certo, não há anti-pausa.
  - Quando qualquer métrica atingir ou ultrapassar ALERTA_PCT (padrão: 50%),
    ou quando o Security Advisor apontar erro crítico:
    1. Grava um resumo visual no GitHub Actions Step Summary.
@@ -76,8 +79,8 @@ def http(metodo, url, cabecalhos=None, corpo=None, tentativas=3):
         except urllib.error.HTTPError as e:
             bruto = e.read().decode("utf-8", "replace")
             status = e.code
-        except urllib.error.URLError as e:
-            status, bruto = 0, str(e.reason)
+        except OSError as e:  # inclui URLError (DNS, conexão) e tempo esgotado
+            status, bruto = 0, str(e)
         if status == 429 or status >= 500 or status == 0:
             time.sleep(min(2 ** i, 8))
             continue
@@ -107,6 +110,25 @@ def barra_pct(pct, largura=16):
 
 def fmt_mb(n_bytes):
     return f"{n_bytes / (1024 * 1024):.2f} MB"
+
+
+def verificar_contato():
+    """Lê uma linha do banco. Devolve None se deu certo ou o motivo da falha.
+
+    É esta leitura que conta como atividade; o motivo traz só o status HTTP,
+    porque o log do Actions é público.
+    """
+    if SUPABASE_KEY:
+        st, r = supabase_req("GET", "/rest/v1/newsletter_envios?select=post&limit=1")
+    else:
+        st, r = mgmt_req("POST", f"/v1/projects/{PROJECT_REF}/database/query", {"query": "select 1 as ok"})
+    if 200 <= st < 300 and isinstance(r, list):
+        return None
+    if st == 0:
+        return "Supabase não respondeu (projeto pausado ou fora do ar?)"
+    if st in (401, 403):
+        return f"Supabase recusou a chave (HTTP {st})"
+    return f"Supabase não devolveu a leitura do banco (HTTP {st})"
 
 
 def consultar_usuarios():
@@ -165,9 +187,6 @@ def consultar_banco():
         if 200 <= st < 300 and isinstance(r, list) and r and isinstance(r[0].get("resumo"), dict):
             return r[0]["resumo"]
 
-    # 3) Ping leve em tabela pequena só para garantir anti-pausa mesmo sem RPC
-    if SUPABASE_KEY:
-        supabase_req("GET", "/rest/v1/newsletter_envios?select=post&limit=1")
     return None
 
 
@@ -191,12 +210,12 @@ def consultar_security_advisor():
 def enviar_email_alerta(alertas, linhas_md):
     if not RESEND_KEY or not ALERTA_EMAIL:
         return False
-    assunto = f"[MorrisonKühlsen] Alerta Supabase ({len(alertas)} indicador(es) acima de {ALERTA_PCT:.0f}%)"
+    assunto = f"[MorrisonKühlsen] Alerta Supabase ({len(alertas)} problema(s))"
     itens_html = "".join(f"<li>{html.escape(a)}</li>" for a in alertas)
     detalhes_html = "<br>".join(html.escape(l) for l in linhas_md)
     corpo_html = f"""<!DOCTYPE html>
 <html lang="pt-BR"><body style="font-family:system-ui,sans-serif;color:#14161c;line-height:1.5;">
-  <h2 style="margin:0 0 12px;">Alerta de uso do Supabase (Plano Free)</h2>
+  <h2 style="margin:0 0 12px;">Alerta do Supabase (Plano Free)</h2>
   <p>O monitor automático detectou alertas no projeto <code>{html.escape(PROJECT_REF)}</code>:</p>
   <ul>{itens_html}</ul>
   <p style="font-family:monospace;font-size:13px;background:#f5f6f8;padding:12px;border-radius:8px;">{detalhes_html}</p>
@@ -233,6 +252,17 @@ def main():
         log("Monitor desligado: defina SUPABASE_SECRET_KEY (e opcionalmente SUPABASE_ACCESS_TOKEN).")
         return 0
 
+    # 0. Contato: sem ele, as outras consultas não dizem nada
+    falha = verificar_contato()
+    if falha:
+        painel = f"https://supabase.com/dashboard/project/{PROJECT_REF}"
+        log(f"FALHA: {falha}. Painel: {painel}")
+        escrever_summary(["## Monitor Supabase · FALHA", "", f"{falha}. [Abrir o painel]({painel})."])
+        if enviar_email_alerta([falha], [f"Painel do projeto: {painel}"]):
+            log("E-mail de alerta enviado via Resend.")
+        return 1
+    log("  Contato: leitura do banco OK")
+
     alertas = []
     resumo_plain = []
     md = [
@@ -267,6 +297,8 @@ def main():
         md.append(f"| MAU (últimos 30 dias) | {usr['mau_30d']} | 50.000 | **{pct_mau:.3f}%** | `{barra_pct(pct_mau)}` |")
         if pct_mau >= ALERTA_PCT:
             alertas.append(f"MAUs em {pct_mau:.1f}% ({usr['mau_30d']} de 50.000)")
+    elif SUPABASE_KEY:
+        alertas.append("Não foi possível consultar os usuários (Auth Admin API)")
 
     # 3. Tabelas (detalhamento)
     if banco and isinstance(banco.get("tabelas"), dict):
@@ -302,7 +334,7 @@ def main():
         if FALHAR_EM_ALERTA:
             return 1
     else:
-        log(f"\nOK: todas as métricas abaixo de {ALERTA_PCT:.0f}% (anti-pausa concluído).")
+        log(f"\nOK: banco lido e métricas consultadas abaixo de {ALERTA_PCT:.0f}%.")
     return 0
 
 

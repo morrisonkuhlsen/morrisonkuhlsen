@@ -1,13 +1,14 @@
 name: Monitor de uso do Supabase
 
-# Roda a cada 3 dias (mantém o plano Free ativo evitando a pausa de 7 dias) e
+# Roda todo dia (para reduzir o risco da pausa do plano Free após 7 dias sem
+# atividade), falha se o Supabase não responder ou recusar a chave e
 # alerta se o banco (500 MB) ou os MAUs (50.000) passarem de ALERTA_PCT (50%).
 # Se ultrapassar o limite, o job falha (o GitHub envia e-mail ao dono) e, se
 # ALERTA_EMAIL + RESEND_API_KEY estiverem configurados, envia também pelo Resend.
 
 on:
   schedule:
-    - cron: '0 11 */3 * *' # A cada 3 dias às 11:00 UTC (08:00 BRT)
+    - cron: '0 11 * * *' # Todo dia às 11:00 UTC (08:00 BRT)
   workflow_dispatch:
 
 permissions:
