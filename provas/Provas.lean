@@ -61,3 +61,4 @@ import Provas.Tensores
 import Provas.Pitagoras
 import Provas.Secretaria
 import Provas.Trigonometria
+import Provas.Bootstrap

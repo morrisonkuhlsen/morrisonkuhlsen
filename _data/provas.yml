@@ -2,10 +2,10 @@
 {
  "lean": "leanprover/lean4:v4.37.0-rc1",
  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
- "arquivos": 63,
- "teoremas": 1194,
- "teoremas_pt": "1.194",
- "teoremas_en": "1,194",
+ "arquivos": 64,
+ "teoremas": 1207,
+ "teoremas_pt": "1.207",
+ "teoremas_en": "1,207",
  "itens": [
   {
    "arquivo": "provas/Provas/Drake.lean",
@@ -420,6 +420,78 @@
     {
      "nome": "contas",
      "doc": "Contas do exemplo dos fertilizantes (seções 5 a 8), em aritmética exata."
+    }
+   ]
+  },
+  {
+   "arquivo": "provas/Provas/Bootstrap.lean",
+   "titulo": "Bootstrap: como medir a incerteza quando não existe fórmula",
+   "grupo": "posts",
+   "n": 13,
+   "pt": [
+    {
+     "url": "/bootstrap-incerteza-sem-formula/",
+     "titulo": "Bootstrap: como medir a incerteza quando não existe fórmula"
+    }
+   ],
+   "en": [
+    {
+     "url": "/bootstrap-measuring-uncertainty/",
+     "titulo": "Bootstrap: how to measure uncertainty when there is no formula"
+    }
+   ],
+   "teoremas": [
+    {
+     "nome": "total_reamostras",
+     "doc": "Há exatamente 4⁴ = 256 reamostras ordenadas."
+    },
+    {
+     "nome": "contagem_medianas",
+     "doc": "Contagem exata de cada um dos 9 valores possíveis da mediana nas 256 reamostras."
+    },
+    {
+     "nome": "somas_media_bootstrap",
+     "doc": "Somas exatas sobre as 256 reamostras para a média: Σ soma4 = 8.192 (logo E[x̄*] = 8.192 / 1.024 = 8) e Σ (soma4 − 32)² = 51.200 (logo Var[x̄*] = 51.200 / (16 · 256) = 25/2 = 12,5)."
+    },
+    {
+     "nome": "media_bootstrap_exata",
+     "doc": "A esperança exata da média bootstrap é 8 e a variância exata é 25/2 = 12,5 (igual a σ̂²/n = 50/4)."
+    },
+    {
+     "nome": "somas_mediana_bootstrap",
+     "doc": "Somas exatas sobre as 256 reamostras para a mediana: Σ m = 1.760 e Σ m² = 17.472."
+    },
+    {
+     "nome": "mediana_bootstrap_exata",
+     "doc": "A esperança exata da mediana bootstrap é 55/8 = 6,875, o segundo momento é 273/4 = 68,25 e a variância exata é 1.343/64 = 20,984375."
+    },
+    {
+     "nome": "fora_e_maximo_quatro",
+     "doc": "Das 256 reamostras, exatamente 81 (= 3⁴) omitem o valor 2, e exatamente 175 (= 256 − 81) contêm o máximo 20 pelo menos uma vez."
+    },
+    {
+     "nome": "razao_variancia_bootstrap_classica",
+     "doc": "Para qualquer amostra de tamanho n ≥ 2 e soma de quadrados dos desvios S, a variância bootstrap exata da média (σ̂²/n = S/n²) é (n − 1)/n vezes a variância estimada clássica (s²/n = S/(n(n − 1)))."
+    },
+    {
+     "nome": "chance_fora_le_inv_e",
+     "doc": "Para todo n ≥ 1, a chance (1 − 1/n)ⁿ de uma observação ficar de fora da reamostra é sempre menor ou igual a 1/e."
+    },
+    {
+     "nome": "limite_chance_fora",
+     "doc": "Quando n cresce, a chance (1 − 1/n)ⁿ de uma observação ficar de fora converge para 1/e ≈ 0,367879."
+    },
+    {
+     "nome": "card_reamostras_sem_elemento",
+     "doc": "Entre todas as nⁿ reamostras de tamanho n com reposição, exatamente (n − 1)ⁿ omitem um elemento fixo i₀."
+    },
+    {
+     "nome": "card_reamostras_com_elemento",
+     "doc": "Entre todas as nⁿ reamostras, exatamente nⁿ − (n − 1)ⁿ contêm um elemento fixo i₀ (por exemplo, o máximo de uma amostra sem empates) pelo menos uma vez."
+    },
+    {
+     "nome": "chance_maximo_observado",
+     "doc": "Para n ≥ 1, a fração de reamostras que contêm o máximo observado é exatamente 1 − (1 − 1/n)ⁿ (que converge para 1 − 1/e ≈ 63,2%)."
     }
    ]
   },

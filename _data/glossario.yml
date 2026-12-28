@@ -2470,6 +2470,35 @@ pt:
     veja:
       - { t: "O problema da secretária", u: "/problema-da-secretaria/" }
 
+  - termo: "Bootstrap"
+    slug: bootstrap
+    ordem: "bootstrap"
+    def: "Método de reamostragem que estima o erro padrão e intervalos de confiança sorteando novas amostras com reposição da própria amostra original. Funciona mesmo quando não existe fórmula fechada para a estatística."
+    veja:
+      - { t: "Bootstrap: como medir a incerteza quando não existe fórmula", u: "/bootstrap-incerteza-sem-formula/" }
+      - { t: "Calculadora de Bootstrap", u: "/formulas/bootstrap.html" }
+
+  - termo: "Reamostragem"
+    slug: reamostragem
+    ordem: "reamostragem"
+    def: "Sorteio repetido de novas amostras a partir dos próprios dados observados, como no bootstrap e nos testes de permutação. Substitui fórmulas teóricas por cálculo direto sobre a amostra."
+    veja:
+      - { t: "Bootstrap: como medir a incerteza quando não existe fórmula", u: "/bootstrap-incerteza-sem-formula/" }
+
+  - termo: "Distribuição empírica"
+    slug: distribuicao-empirica
+    ordem: "distribuicao empirica"
+    def: "Distribuição de probabilidade definida pela própria amostra, que dá peso 1/n a cada uma das n observações. É dela que o bootstrap sorteia cada reamostra."
+    veja:
+      - { t: "Bootstrap: como medir a incerteza quando não existe fórmula", u: "/bootstrap-incerteza-sem-formula/" }
+
+  - termo: "Intervalo de confiança percentil"
+    slug: intervalo-de-confianca-percentil
+    ordem: "intervalo de confianca percentil"
+    def: "Intervalo de confiança bootstrap formado diretamente pelos percentis das reamostras (como 2,5% e 97,5% para 95%). Captura assimetrias, mas pode ficar estreito demais em amostras muito pequenas."
+    veja:
+      - { t: "Bootstrap: como medir a incerteza quando não existe fórmula", u: "/bootstrap-incerteza-sem-formula/" }
+
 en:
   - termo: "Neyman allocation"
     slug: neyman-allocation
@@ -4914,3 +4943,32 @@ en:
     def: "Choosing the best of n candidates who arrive in random order, deciding on the spot with no going back. The best rule watches about 37% (1/e) of them and takes the first who beats them all."
     veja:
       - { t: "The secretary problem", u: "/secretary-problem/" }
+
+  - termo: "Bootstrap"
+    slug: bootstrap
+    ordem: "bootstrap"
+    def: "A resampling method that estimates standard errors and confidence intervals by drawing new samples with replacement from the observed sample. It works even when the statistic has no closed-form formula."
+    veja:
+      - { t: "Bootstrap: how to measure uncertainty when there is no formula", u: "/bootstrap-measuring-uncertainty/" }
+      - { t: "Bootstrap calculator", u: "/en/formulas/bootstrap.html" }
+
+  - termo: "Resampling"
+    slug: resampling
+    ordem: "resampling"
+    def: "Repeatedly drawing new samples from the observed data themselves, as in the bootstrap and permutation tests. It replaces analytical formulas with direct computation on the sample."
+    veja:
+      - { t: "Bootstrap: how to measure uncertainty when there is no formula", u: "/bootstrap-measuring-uncertainty/" }
+
+  - termo: "Empirical distribution"
+    slug: empirical-distribution
+    ordem: "empirical distribution"
+    def: "The probability distribution defined by the sample itself, assigning weight 1/n to each of the n observations. Each bootstrap resample is drawn from it."
+    veja:
+      - { t: "Bootstrap: how to measure uncertainty when there is no formula", u: "/bootstrap-measuring-uncertainty/" }
+
+  - termo: "Percentile confidence interval"
+    slug: percentile-confidence-interval
+    ordem: "percentile confidence interval"
+    def: "A bootstrap confidence interval taken directly from the percentiles of the resamples (such as 2.5% and 97.5% for 95%). It reflects skewness, though it can be too narrow in very small samples."
+    veja:
+      - { t: "Bootstrap: how to measure uncertainty when there is no formula", u: "/bootstrap-measuring-uncertainty/" }

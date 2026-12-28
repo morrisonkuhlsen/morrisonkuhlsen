@@ -807,6 +807,10 @@ mesmo commit, sem esperar pedido:
 | relação fundamental da trigonometria | Pythagorean identity |
 | funções trigonométricas inversas (arco seno, arco cosseno, arco tangente) | inverse trigonometric functions (arcsine, arccosine, arctangent) |
 | ângulos complementares | complementary angles |
+| bootstrap | bootstrap |
+| reamostragem | resampling |
+| distribuição empírica | empirical distribution |
+| intervalo de confiança percentil | percentile confidence interval |
 
 ---
 
